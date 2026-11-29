@@ -24,6 +24,7 @@ const (
 	AlignmentResponsesRejectedTypeMcpListTools        AlignmentResponsesRejectedType = "mcp_list_tools"
 	AlignmentResponsesRejectedTypeMessage             AlignmentResponsesRejectedType = "message"
 	AlignmentResponsesRejectedTypeReasoning           AlignmentResponsesRejectedType = "reasoning"
+	AlignmentResponsesRejectedTypeToolSearchCall      AlignmentResponsesRejectedType = "tool_search_call"
 	AlignmentResponsesRejectedTypeWebSearchCall       AlignmentResponsesRejectedType = "web_search_call"
 	AlignmentResponsesRejectedTypeUnknown             AlignmentResponsesRejectedType = "UNKNOWN"
 )
@@ -42,6 +43,7 @@ type AlignmentResponsesRejected struct {
 	OutputItemMcpListTools        *OutputItemMcpListTools        `queryParam:"inline" union:"member"`
 	OutputItemMcpCall             *OutputItemMcpCall             `queryParam:"inline" union:"member"`
 	OutputItemMcpApprovalRequest  *OutputItemMcpApprovalRequest  `queryParam:"inline" union:"member"`
+	OutputItemToolSearchCall      *OutputItemToolSearchCall      `queryParam:"inline" union:"member"`
 	UnknownRaw                    json.RawMessage                `json:"-" union:"unknown"`
 
 	Type AlignmentResponsesRejectedType
@@ -188,6 +190,18 @@ func CreateAlignmentResponsesRejectedReasoning(reasoning OutputItemReasoning) Al
 	return AlignmentResponsesRejected{
 		OutputItemReasoning: &reasoning,
 		Type:                typ,
+	}
+}
+
+func CreateAlignmentResponsesRejectedToolSearchCall(toolSearchCall OutputItemToolSearchCall) AlignmentResponsesRejected {
+	typ := AlignmentResponsesRejectedTypeToolSearchCall
+
+	typStr := OutputItemToolSearchCallType(typ)
+	toolSearchCall.Type = typStr
+
+	return AlignmentResponsesRejected{
+		OutputItemToolSearchCall: &toolSearchCall,
+		Type:                     typ,
 	}
 }
 
@@ -356,6 +370,15 @@ func (u *AlignmentResponsesRejected) UnmarshalJSON(data []byte) (err error) {
 		u.OutputItemReasoning = outputItemReasoning
 		u.Type = AlignmentResponsesRejectedTypeReasoning
 		return nil
+	case "tool_search_call":
+		outputItemToolSearchCall := new(OutputItemToolSearchCall)
+		if err := utils.UnmarshalJSON(data, &outputItemToolSearchCall, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == tool_search_call) type OutputItemToolSearchCall within AlignmentResponsesRejected: %w", string(data), err)
+		}
+
+		u.OutputItemToolSearchCall = outputItemToolSearchCall
+		u.Type = AlignmentResponsesRejectedTypeToolSearchCall
+		return nil
 	case "web_search_call":
 		outputItemWebSearchCall := new(OutputItemWebSearchCall)
 		if err := utils.UnmarshalJSON(data, &outputItemWebSearchCall, "", true, nil); err != nil {
@@ -424,6 +447,10 @@ func (u AlignmentResponsesRejected) MarshalJSON() ([]byte, error) {
 
 	if u.OutputItemMcpApprovalRequest != nil {
 		return utils.MarshalJSON(u.OutputItemMcpApprovalRequest, "", true)
+	}
+
+	if u.OutputItemToolSearchCall != nil {
+		return utils.MarshalJSON(u.OutputItemToolSearchCall, "", true)
 	}
 
 	if u.UnknownRaw != nil {
