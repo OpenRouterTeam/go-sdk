@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: df18b47ce22523e758ac3092eaee0d13
+  docChecksum: b4aa079a5652bbf530cd5a9403ae6730
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.142
-  configChecksum: 3af9956e506d133885fbfc4c9bf06cbd
+  releaseVersion: 0.9.143
+  configChecksum: f0413f3748914a23558158d02b619795
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 176269c6-4935-46f4-be88-c5c62369b5a8
-  pristine_commit_hash: 536c78e24410740aa235d3297eb61144425f65f1
-  pristine_tree_hash: 08cad47b35ac8ab1ae6f13ddf3068f3f79f8dbc0
+  generation_id: dcefe582-ba6b-488d-9d6b-8b8b89a9c88b
+  pristine_commit_hash: e3001d12cc839e8d9b3a5cbcf54b8714b4213632
+  pristine_tree_hash: fde7367ceed041fde730d67fffb6c1444585433b
 features:
   go:
     acceptHeaders: 2.81.2
@@ -321,8 +321,8 @@ trackedFiles:
     pristine_git_object: 27aabc3d3322ad06430aed609f848c63bde0d562
   docs/models/components/alignmentresponsesrejected.mdx:
     id: 1292aed9a8d6
-    last_write_checksum: sha1:53524de9de7878ab1f226092d7269f1b6d563884
-    pristine_git_object: b12d857fa8110125502f9bc7ab8cb404857295f0
+    last_write_checksum: sha1:f656e5336a6816b480e37bde8372a449c19aaf3a
+    pristine_git_object: 5c2b5e1f6c6cfb4e6bd6cdca6836394895720380
   docs/models/components/alignmentrule.mdx:
     id: 447a85add7c2
     last_write_checksum: sha1:9758d120ff3e95460bc8aaab04a290d99142c33e
@@ -6875,6 +6875,22 @@ trackedFiles:
     id: 3d527caa0057
     last_write_checksum: sha1:9939ec37279f26324e04814071bbbed55cdf75b9
     pristine_git_object: 6732ac92c58bbec1b84a716ba8f38f343083fdca
+  docs/models/components/outputitemtoolsearchcall.mdx:
+    id: ebda3df50364
+    last_write_checksum: sha1:fb4ccdcf62a572113f3b744ad74821bc97782b28
+    pristine_git_object: 483d5fdb4b2d69693c12582e1c5a296774c25c0f
+  docs/models/components/outputitemtoolsearchcallexecution.mdx:
+    id: 50ea0dd0ab71
+    last_write_checksum: sha1:eebc96cbd531625876010709123922dc484f4215
+    pristine_git_object: 207fb58e86b94122b6a59767f195d2203ed27972
+  docs/models/components/outputitemtoolsearchcallstatus.mdx:
+    id: b3a6883b549e
+    last_write_checksum: sha1:77ccbb223ef292b90416a5230dcf537e31599a0f
+    pristine_git_object: f3d4cc834be3b610b66dd979afbada3b973d6d42
+  docs/models/components/outputitemtoolsearchcalltype.mdx:
+    id: b6a1121cd518
+    last_write_checksum: sha1:b602564a533153c03c84d8d66095d9b72e6f0d9a
+    pristine_git_object: 910118ce53d9ffbffb8fe5c4cd4b81ec89ad76e9
   docs/models/components/outputitemwebsearchcall.mdx:
     id: 6f87e8926578
     last_write_checksum: sha1:aac1e4dac8467b7a2d8ac302dda1783a38f73981
@@ -11281,8 +11297,8 @@ trackedFiles:
     pristine_git_object: 7b70c5dcb7f8cb48302faad362bf0c304c7006e9
   models/components/alignmentresponsesrejected.go:
     id: 9eb946d2dfd5
-    last_write_checksum: sha1:5f4b5c2d2f5e34e9333149f16a4b4440338c0aa5
-    pristine_git_object: e15fc92e091ec04003b7769b2c3dedb5e5557c31
+    last_write_checksum: sha1:a212717c9b8fd838590b15a893bb168e43b667e6
+    pristine_git_object: a27029510d028560e5b4e66c011cef170ea6fafd
   models/components/alignmentrule.go:
     id: b705c6c7ec06
     last_write_checksum: sha1:33b6921bb9ecef9a385a5cc83e4fdfe366418eb2
@@ -13935,6 +13951,10 @@ trackedFiles:
     id: 4e6d9de43717
     last_write_checksum: sha1:2431e71cd8cb4d046781dc69e3824e31386974de
     pristine_git_object: 076ddcc376d363dca3dfcd8a9ebb8a283c385016
+  models/components/outputitemtoolsearchcall.go:
+    id: 0ba29d8542aa
+    last_write_checksum: sha1:c321c31c7f3089ca4524c5e88f3db5fb2650f5b2
+    pristine_git_object: 2e9c92a09139db027ba77f8defdc4fcbb11a6674
   models/components/outputitemwebsearchcall.go:
     id: 6d7217d626fd
     last_write_checksum: sha1:a3c18459d560eedd2073faf0a1002fbeb5a2ffbf
@@ -15853,8 +15873,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:f44d0a4a1aa1a242f326b1ee79f5f145fa03f2a7
-    pristine_git_object: ff7157f74057c1426bd22a113741d89f7d51756f
+    last_write_checksum: sha1:b2890338dbfdacdd4663bdd8475792aa195cdaec
+    pristine_git_object: 9fee536a409120192b9e710ea3e42606e4d18401
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -21067,3 +21087,8 @@ examples:
         "500":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Go SDK Changes:
+  * `OpenRouter.Batch.CreateBatches()`:  `response.Results[].Response.Body.union(OpenResponsesResult).Error.Metadata.Alignment.Rejected.union(Array<AlignmentResponsesRejected>)[].union(tool_search_call)` **Added**
+  * `OpenRouter.Batch.GetBatches()`:  `response.Results[].Response.Body.union(OpenResponsesResult).Error.Metadata.Alignment.Rejected.union(Array<AlignmentResponsesRejected>)[].union(tool_search_call)` **Added**
+  * `OpenRouter.Batch.GetResults()`:  `response.Data[].Response.Body.union(OpenResponsesResult).Error.Metadata.Alignment.Rejected.union(Array<AlignmentResponsesRejected>)[].union(tool_search_call)` **Added**

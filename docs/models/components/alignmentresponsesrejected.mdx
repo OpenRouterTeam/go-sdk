@@ -76,6 +76,12 @@ alignmentResponsesRejected := components.CreateAlignmentResponsesRejectedMessage
 alignmentResponsesRejected := components.CreateAlignmentResponsesRejectedReasoning(components.OutputItemReasoning{/* values here */})
 ```
 
+### OutputItemToolSearchCall
+
+```go
+alignmentResponsesRejected := components.CreateAlignmentResponsesRejectedToolSearchCall(components.OutputItemToolSearchCall{/* values here */})
+```
+
 ### OutputItemWebSearchCall
 
 ```go
@@ -112,6 +118,8 @@ switch alignmentResponsesRejected.Type {
 		// alignmentResponsesRejected.OutputMessage is populated
 	case components.AlignmentResponsesRejectedTypeReasoning:
 		// alignmentResponsesRejected.OutputItemReasoning is populated
+	case components.AlignmentResponsesRejectedTypeToolSearchCall:
+		// alignmentResponsesRejected.OutputItemToolSearchCall is populated
 	case components.AlignmentResponsesRejectedTypeWebSearchCall:
 		// alignmentResponsesRejected.OutputItemWebSearchCall is populated
 	default:
