@@ -36,7 +36,7 @@ type PublicPricing struct {
 	Overrides []PricingOverride `json:"overrides,omitzero"`
 	// Price in USD per token for prompt (input) processing
 	Prompt string `json:"prompt"`
-	// Price in USD per request
+	// Price in USD per request. For rerank models, price in USD per search unit: one query over up to 100 documents, so a call with more documents costs a multiple of this rate
 	Request *string `json:"request,omitzero"`
 	// Price in USD per web search
 	WebSearch *string `json:"web_search,omitzero"`

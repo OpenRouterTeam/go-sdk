@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 2517666b3eb049c4d97012aa07d8a8c8
+  docChecksum: 69c5d44a266a2ed00e5825c98844555c
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.146
-  configChecksum: a76c1ab0250fa49af6b5a6984a9a4f5e
+  releaseVersion: 0.9.147
+  configChecksum: 899d283007e2b029bb495440039ec0d4
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: e74de3ad-3eb8-4a5a-aebd-2cb8b097f64c
-  pristine_commit_hash: 7cf536f2a69c98074ceee58748a303992a03ff13
-  pristine_tree_hash: 6a0d47160f53ab5fcbfda1dc10c139beed7c243b
+  generation_id: a6be02c7-4f32-4e5b-bba7-f2b592ee2443
+  pristine_commit_hash: 8f2bb49f10b170fa42d0f42313b20fb9b5b90ee7
+  pristine_tree_hash: fa87cbd5dad39267a1ff0aedebb81e3eb8a579fb
 features:
   go:
     acceptHeaders: 2.81.2
@@ -7417,8 +7417,8 @@ trackedFiles:
     pristine_git_object: 1c727feb9ada936d2a3ddd4cd16e218f0baaa9f9
   docs/models/components/pricing.mdx:
     id: 624a492324e1
-    last_write_checksum: sha1:be34fbe58494f054cad26f26f792565c250390df
-    pristine_git_object: 256062205b5f771ff691a660646eab86a4e03cae
+    last_write_checksum: sha1:ca7219ac5cc97a9043feac89af317c5c9d01b084
+    pristine_git_object: 66c7b72dd255d12e31f41fc61e851a388fad962c
   docs/models/components/pricingoverride.mdx:
     id: 6352e897cc34
     last_write_checksum: sha1:16c9defe05f1e7c55b3a8e5cec989672e98683d0
@@ -7613,8 +7613,8 @@ trackedFiles:
     pristine_git_object: f5638e261e54dd6254aefb2ddf4f178cb1e82f3d
   docs/models/components/publicpricing.mdx:
     id: c23229563aba
-    last_write_checksum: sha1:3b5dcc44e162bf4249ab5fbc541499d0a5b0ed61
-    pristine_git_object: db0fcf5efaefd8f8cb9693257ef5e6397f7a26a8
+    last_write_checksum: sha1:e54a938519ef23d63f7b374e1e8dc4c1d08a4f92
+    pristine_git_object: 3165fbe3e82d9abd3d7585ac1a4235f743aec82f
   docs/models/components/publicservicetier.mdx:
     id: fd20b4dcbaa1
     last_write_checksum: sha1:3bc945b055fb494f193e122691f6ad912bfd583b
@@ -14141,8 +14141,8 @@ trackedFiles:
     pristine_git_object: 9c5052dcbd4085210d64680aa3f0137c5f8ee116
   models/components/pricing.go:
     id: 0fab598c3a92
-    last_write_checksum: sha1:62dbfe6278bcc731b308203962631b2c59062112
-    pristine_git_object: bd676b67d5b2ed50fed75b4dd47180065c9bcf81
+    last_write_checksum: sha1:a996448acea3a03d1544d21053e39e5f1dc9df05
+    pristine_git_object: 14498c5b4332a74c532b2dbdfb297eb9e89c25b8
   models/components/pricingoverride.go:
     id: 12ed2ef32a6a
     last_write_checksum: sha1:edeb9a1491cb6b2657d910507135418610c77871
@@ -14269,8 +14269,8 @@ trackedFiles:
     pristine_git_object: e11815c074219d0fec526cb1cd292b867570470b
   models/components/publicpricing.go:
     id: 8596f6c62439
-    last_write_checksum: sha1:27958df794cc170d479c41ce42c79839ce3118b3
-    pristine_git_object: e9ed29d3776374e54e364b264ee226071370ff26
+    last_write_checksum: sha1:96e7d8d278bd418169dd6e94335bc965543644ff
+    pristine_git_object: d8f92e4b25735bdb73a4d5e4f46f3807ceb2592a
   models/components/publicservicetier.go:
     id: 945137c3f568
     last_write_checksum: sha1:2b2927e923f07b3745f2fbb0868cbd2ed7d6c456
@@ -15889,8 +15889,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:f3972cb3d664e4533d5fa0b1ec68534f3550f3cb
-    pristine_git_object: f2d22c772d0166eee08851f7cc1d840f6999a641
+    last_write_checksum: sha1:72f4148d4451b1222d1382ba6eb5e4858f4f2c2b
+    pristine_git_object: 9da34d97d42ed72c1f8cbdec93cfd0672fc2ef57
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -21103,4 +21103,3 @@ examples:
         "500":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Batch.CreateBatches()`: \n  *  `request.Request.Endpoint.Enum(/v1/images/generations)` **Added**\n  *  `response.Results[].Response.Body.union(BatchImageGenerationResponse)` **Added** (Breaking ⚠️)\n* `OpenRouter.Batch.GetBatches()`:  `response.Results[].Response.Body.union(BatchImageGenerationResponse)` **Added** (Breaking ⚠️)\n* `OpenRouter.Batch.GetResults()`:  `response.Data[].Response.Body.union(BatchImageGenerationResponse)` **Added** (Breaking ⚠️)\n"
