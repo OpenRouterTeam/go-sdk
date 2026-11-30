@@ -61,7 +61,7 @@ type CreateKeysRequest struct {
 	ExpiresAt optionalnullable.OptionalNullable[time.Time] `json:"expires_at,omitzero"`
 	// Optional partner-defined identity associated with the created API key.
 	External *External `json:"external,omitzero"`
-	// Whether to include BYOK usage in the limit
+	// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
 	IncludeBYOKInLimit *bool `json:"include_byok_in_limit,omitzero"`
 	// Optional spending limit for the API key in USD
 	Limit optionalnullable.OptionalNullable[float64] `json:"limit,omitzero"`
@@ -142,11 +142,11 @@ func (c *CreateKeysRequest) GetWorkspaceID() *string {
 
 // CreateKeysData - The created API key information
 type CreateKeysData struct {
-	// Total external BYOK usage (in USD) for the API key
+	// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
 	BYOKUsage float64 `json:"byok_usage"`
 	// External BYOK usage (in USD) for the current UTC day
 	BYOKUsageDaily float64 `json:"byok_usage_daily"`
-	// External BYOK usage (in USD) for current UTC month
+	// External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
 	BYOKUsageMonthly float64 `json:"byok_usage_monthly"`
 	// External BYOK usage (in USD) for the current UTC week (Monday-Sunday)
 	BYOKUsageWeekly float64 `json:"byok_usage_weekly"`
@@ -162,7 +162,7 @@ type CreateKeysData struct {
 	ExternalUser *string `json:"external_user"`
 	// Unique hash identifier for the API key
 	Hash string `json:"hash"`
-	// Whether to include external BYOK usage in the credit limit
+	// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
 	IncludeBYOKInLimit bool `json:"include_byok_in_limit"`
 	// Human-readable label for the API key
 	Label string `json:"label"`
@@ -170,7 +170,7 @@ type CreateKeysData struct {
 	LastUsedAt *time.Time `json:"last_used_at"`
 	// Spending limit for the API key in USD
 	Limit *float64 `json:"limit"`
-	// Remaining spending limit in USD
+	// Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.
 	LimitRemaining *float64 `json:"limit_remaining"`
 	// Type of limit reset for the API key
 	LimitReset *string `json:"limit_reset"`
@@ -178,13 +178,13 @@ type CreateKeysData struct {
 	Name string `json:"name"`
 	// ISO 8601 timestamp of when the API key was last updated
 	UpdatedAt *string `json:"updated_at"`
-	// Total OpenRouter credit usage (in USD) for the API key
+	// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
 	Usage float64 `json:"usage"`
-	// OpenRouter credit usage (in USD) for the current UTC day
+	// OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
 	UsageDaily float64 `json:"usage_daily"`
-	// OpenRouter credit usage (in USD) for the current UTC month
+	// OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
 	UsageMonthly float64 `json:"usage_monthly"`
-	// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+	// OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
 	UsageWeekly float64 `json:"usage_weekly"`
 	// The workspace ID this API key belongs to.
 	WorkspaceID string `json:"workspace_id"`
