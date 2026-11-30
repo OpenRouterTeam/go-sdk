@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: b4aa079a5652bbf530cd5a9403ae6730
+  docChecksum: 03191aa15d436d1a37d199ea506340d1
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.143
-  configChecksum: f0413f3748914a23558158d02b619795
+  releaseVersion: 0.9.144
+  configChecksum: 7330d3e25e3de864d68c0d9acbae059f
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: dcefe582-ba6b-488d-9d6b-8b8b89a9c88b
-  pristine_commit_hash: e3001d12cc839e8d9b3a5cbcf54b8714b4213632
-  pristine_tree_hash: fde7367ceed041fde730d67fffb6c1444585433b
+  generation_id: e4632b02-25c9-4314-8920-af788abce0c9
+  pristine_commit_hash: 631bde0acabc917341decf91ee524683fc2b8121
+  pristine_tree_hash: 3002708a9150dc4ed4933e563a6875dd1f8790b1
 features:
   go:
     acceptHeaders: 2.81.2
@@ -8321,8 +8321,8 @@ trackedFiles:
     pristine_git_object: f616cd9fb35d1df78726cc0f35d3e0207626c893
   docs/models/components/speechoutputmodality.mdx:
     id: 480d316b405c
-    last_write_checksum: sha1:14585cf09e306d7a9e01b220037cfbaab5ea8016
-    pristine_git_object: 651cc49e15fcc0f0bb413a2aac2178f29f4eb745
+    last_write_checksum: sha1:26a455401c5904ec503ae140e9471e918aa94dd9
+    pristine_git_object: 3c327d777b0e8d288ef7d0c053cc6d721c34a029
   docs/models/components/speechoutputmodalitytype.mdx:
     id: 753f80e9fcd7
     last_write_checksum: sha1:28134640e501263dd00a9fce45917ee25593a16a
@@ -14609,8 +14609,8 @@ trackedFiles:
     pristine_git_object: 9e431a51421ce2802165c8d0964c6fd33afcddfd
   models/components/speechoutputmodality.go:
     id: 277064b31330
-    last_write_checksum: sha1:64576d7c01d131b13595e24495958b1770f0f006
-    pristine_git_object: 944ae2cce7c72c266ce5dba1a5500efe092f8621
+    last_write_checksum: sha1:a2dba62f8244ccc94f434071f7e5ccf41e17140d
+    pristine_git_object: c11746e99c13970478a99a113a26f46284a63def
   models/components/speechrangeparameter.go:
     id: d3d0e80356f3
     last_write_checksum: sha1:4451657d93ff56fa26d07f70fe6be335193e442c
@@ -15873,8 +15873,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:b2890338dbfdacdd4663bdd8475792aa195cdaec
-    pristine_git_object: 9fee536a409120192b9e710ea3e42606e4d18401
+    last_write_checksum: sha1:a3e7f5476f599221d1ed5396f5718ef977129905
+    pristine_git_object: bd556342661631922227b03c8e7e5411a1c6c71a
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -21089,6 +21089,5 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Go SDK Changes:
-  * `OpenRouter.Batch.CreateBatches()`:  `response.Results[].Response.Body.union(OpenResponsesResult).Error.Metadata.Alignment.Rejected.union(Array<AlignmentResponsesRejected>)[].union(tool_search_call)` **Added**
-  * `OpenRouter.Batch.GetBatches()`:  `response.Results[].Response.Body.union(OpenResponsesResult).Error.Metadata.Alignment.Rejected.union(Array<AlignmentResponsesRejected>)[].union(tool_search_call)` **Added**
-  * `OpenRouter.Batch.GetResults()`:  `response.Data[].Response.Body.union(OpenResponsesResult).Error.Metadata.Alignment.Rejected.union(Array<AlignmentResponsesRejected>)[].union(tool_search_call)` **Added**
+  * `OpenRouter.Tts.ListModels()`:  `response.Data[].Endpoints[].OutputModalities[].Languages` **Added**
+  * `OpenRouter.Tts.GetModel()`:  `response.Endpoints[].OutputModalities[].Languages` **Added**
