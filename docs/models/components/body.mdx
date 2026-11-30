@@ -34,6 +34,12 @@ body := components.CreateBodyBodyList(components.BodyList{/* values here */})
 body := components.CreateBodyBodyAudioSpeech(components.BodyAudioSpeech{/* values here */})
 ```
 
+### BatchImageGenerationResponse
+
+```go
+body := components.CreateBodyBatchImageGenerationResponse(components.BatchImageGenerationResponse{/* values here */})
+```
+
 ## Union Discrimination
 
 Use the `Type` field to determine which variant is active, then access the corresponding field:
@@ -50,5 +56,7 @@ switch body.Type {
 		// body.BodyList is populated
 	case components.BodyTypeBodyAudioSpeech:
 		// body.BodyAudioSpeech is populated
+	case components.BodyTypeBatchImageGenerationResponse:
+		// body.BatchImageGenerationResponse is populated
 }
 ```

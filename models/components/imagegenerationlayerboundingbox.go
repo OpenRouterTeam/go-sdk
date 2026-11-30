@@ -2,12 +2,27 @@
 
 package components
 
+import (
+	"github.com/OpenRouterTeam/go-sdk/internal/utils"
+)
+
 // ImageGenerationLayerBoundingBox - Where a layer sits on the base image
 type ImageGenerationLayerBoundingBox struct {
 	// Layer box in pixels of the base image, as `[x_min, y_min, x_max, y_max]`
 	Absolute []int64 `json:"absolute"`
 	// Layer box scaled to 0-1000 on each axis, as `[x_min, y_min, x_max, y_max]`
 	Normalized []int64 `json:"normalized"`
+}
+
+func (i ImageGenerationLayerBoundingBox) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(i, "", false)
+}
+
+func (i *ImageGenerationLayerBoundingBox) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &i, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (i *ImageGenerationLayerBoundingBox) GetAbsolute() []int64 {
