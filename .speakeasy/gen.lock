@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 00a26d6cb9ad9befaa2149cd31a2d52e
+  docChecksum: 5a066f8e1078a9c24ff52db1c26f99b6
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.148
-  configChecksum: ebda86ad4bded4dd790484fe94401a83
+  releaseVersion: 0.9.149
+  configChecksum: 85ce281bcc3d159a04fffa6031ae2d7c
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: b5d31b57-be30-483a-b269-2211654d6ec4
-  pristine_commit_hash: 5c63948cac5ac275e7aa3966978bc8ee6be31771
-  pristine_tree_hash: f99de1e9afddb9659f1a9d6611797691c5aa8aac
+  generation_id: 31ff4557-39f3-4254-a905-6a2a5b59c9d2
+  pristine_commit_hash: 1047ce30abc11c655b171e7c8f3fd991827f09f9
+  pristine_tree_hash: 20c808c12aba90687ddd886ebf1f878e711b98cf
 features:
   go:
     acceptHeaders: 2.81.2
@@ -7417,8 +7417,8 @@ trackedFiles:
     pristine_git_object: 1c727feb9ada936d2a3ddd4cd16e218f0baaa9f9
   docs/models/components/pricing.mdx:
     id: 624a492324e1
-    last_write_checksum: sha1:ca7219ac5cc97a9043feac89af317c5c9d01b084
-    pristine_git_object: 66c7b72dd255d12e31f41fc61e851a388fad962c
+    last_write_checksum: sha1:c9ed2aa514b32f8c036750156c0a6df107af9d34
+    pristine_git_object: 5c31d1abd4cdad6defe4de6222e8dadb247c4ca2
   docs/models/components/pricingoverride.mdx:
     id: 6352e897cc34
     last_write_checksum: sha1:16c9defe05f1e7c55b3a8e5cec989672e98683d0
@@ -7613,8 +7613,8 @@ trackedFiles:
     pristine_git_object: f5638e261e54dd6254aefb2ddf4f178cb1e82f3d
   docs/models/components/publicpricing.mdx:
     id: c23229563aba
-    last_write_checksum: sha1:e54a938519ef23d63f7b374e1e8dc4c1d08a4f92
-    pristine_git_object: 3165fbe3e82d9abd3d7585ac1a4235f743aec82f
+    last_write_checksum: sha1:f8b49719eaf1c2e9ad966bc5deb686443e4ab521
+    pristine_git_object: e975bc73528068b5949173d9121a6891c19b9656
   docs/models/components/publicservicetier.mdx:
     id: fd20b4dcbaa1
     last_write_checksum: sha1:3bc945b055fb494f193e122691f6ad912bfd583b
@@ -14141,8 +14141,8 @@ trackedFiles:
     pristine_git_object: 9c5052dcbd4085210d64680aa3f0137c5f8ee116
   models/components/pricing.go:
     id: 0fab598c3a92
-    last_write_checksum: sha1:a996448acea3a03d1544d21053e39e5f1dc9df05
-    pristine_git_object: 14498c5b4332a74c532b2dbdfb297eb9e89c25b8
+    last_write_checksum: sha1:e21c3faa7c127f38b5bd8d8c254a9d0c656ffaed
+    pristine_git_object: 7bb2aa01f4bd6afff25eb8b0bcd356893c5c77b8
   models/components/pricingoverride.go:
     id: 12ed2ef32a6a
     last_write_checksum: sha1:edeb9a1491cb6b2657d910507135418610c77871
@@ -14269,8 +14269,8 @@ trackedFiles:
     pristine_git_object: e11815c074219d0fec526cb1cd292b867570470b
   models/components/publicpricing.go:
     id: 8596f6c62439
-    last_write_checksum: sha1:96e7d8d278bd418169dd6e94335bc965543644ff
-    pristine_git_object: d8f92e4b25735bdb73a4d5e4f46f3807ceb2592a
+    last_write_checksum: sha1:bc0803900cfa1ab255e207d735b5ea58b1c02db7
+    pristine_git_object: 9acea007bd65be442fa17ea5bf08e0b74ec8f098
   models/components/publicservicetier.go:
     id: 945137c3f568
     last_write_checksum: sha1:2b2927e923f07b3745f2fbb0868cbd2ed7d6c456
@@ -15889,8 +15889,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:93166108dc83d7d9318c3f73027c0d5c55582157
-    pristine_git_object: 43e4d8e8bf9b33729a9ee673d1c5aaa872788d87
+    last_write_checksum: sha1:300545b3b632d6fc5209a00027d0ce7b19a3f353
+    pristine_git_object: c7e160ed15ff037b9e0871bd733e94415dc8b0a0
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
