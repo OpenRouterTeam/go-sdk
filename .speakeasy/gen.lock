@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 28af3f46c2fb4be097c60ff62f26efb7
+  docChecksum: e97c3daced43d57d9ba41bcc7d4f25ed
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.153
-  configChecksum: f5c485d6416f58a84310ce29ca66ce9f
+  releaseVersion: 0.9.154
+  configChecksum: 9597579defd10572ed42e16815f6f57d
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: b42f2ab5-1134-4c14-b316-c2a12ee3ddc5
-  pristine_commit_hash: c911297dfd200d997eaf8544ab55d0f82864274c
-  pristine_tree_hash: 4030821cf86ee4ed4faf273a8732b820b620d50d
+  generation_id: 2803013a-c259-4572-8ad9-c208805e5564
+  pristine_commit_hash: 469d7a09c06b0f5ea06d474c72b92cb4673674c0
+  pristine_tree_hash: 90212ea774d9e5cf03c6d5c44208ab4efc3fbc12
 features:
   go:
     acceptHeaders: 2.81.2
@@ -2979,6 +2979,18 @@ trackedFiles:
     id: 9147d1a5b953
     last_write_checksum: sha1:0babd6b2fb5f383de032edcc8b40bb4d77e3a4c6
     pristine_git_object: 82bdee6145e0cb24f48473f34af846b986bf030a
+  docs/models/components/createscimorganizationrolemappingrequest.mdx:
+    id: e9c8fd281634
+    last_write_checksum: sha1:15ae8f9e69edd24ff1209b211f93faf6e2b66013
+    pristine_git_object: dacf03ab3eb03ec37bd31f5ab891f74b197309cf
+  docs/models/components/createscimorganizationrolemappingrequestrole.mdx:
+    id: 8a800b9e5dac
+    last_write_checksum: sha1:40d1bd593e9262818076a68d30765220617f566a
+    pristine_git_object: 8b040847c8ed209058014596d048330e81dab6a9
+  docs/models/components/createscimorganizationrolemappingresponse.mdx:
+    id: c3614a8734ef
+    last_write_checksum: sha1:c6481c85041b3861cca17fa3bd5d391ee9819b91
+    pristine_git_object: 991516397fcfee68c241330a7c47d06451c9dbcf
   docs/models/components/createscimsyncjobresponse.mdx:
     id: b49487762c11
     last_write_checksum: sha1:3873992f09d8f5d5e7aff9a8156818bd00b20452
@@ -3339,6 +3351,10 @@ trackedFiles:
     id: 1aa50dc011ce
     last_write_checksum: sha1:b0432019d6dd617527c4adc655a88961bd9737a3
     pristine_git_object: 83ab84d85ae40ec32c16af925dd04af22fd8df57
+  docs/models/components/deletescimorganizationrolemappingresponse.mdx:
+    id: 3f0c9116d86b
+    last_write_checksum: sha1:e0c58c68cf1c1c07c4ceee83bf24d6d04edae724
+    pristine_git_object: dd71c9dde70e7425be130fe3b0eb323a62b4bf0b
   docs/models/components/deleteworkspacebudgetresponse.mdx:
     id: 01aef0ddb67b
     last_write_checksum: sha1:6c76d4278c368a610a5380352fcb7007cea93074
@@ -5071,6 +5087,10 @@ trackedFiles:
     id: 8a5350c708ed
     last_write_checksum: sha1:c00a1dbf05f4b13606c1e3c4d3369bd9a4bcaaa4
     pristine_git_object: 360ccf71774212e6f7b5aa2a48ec3c1269e0a305
+  docs/models/components/listscimorganizationrolemappingsresponse.mdx:
+    id: d16194cc45ff
+    last_write_checksum: sha1:f1f6a2b4a031069aa09bdbcf28f8fcc2b30cc542
+    pristine_git_object: 32a52785168f2af4ec8518ebf57e282f467566ec
   docs/models/components/listtoolsresponse.mdx:
     id: ca9343ce4fff
     last_write_checksum: sha1:1fec313247627bfb3036f9ca04ef272225a579f0
@@ -8279,6 +8299,14 @@ trackedFiles:
     id: 93261006c44b
     last_write_checksum: sha1:68ca229f5e0f0003ae57db958ce7bf70b085422b
     pristine_git_object: fe25a1e0d22aba5c3da66da3c200982fe61b23e5
+  docs/models/components/scimorganizationrolemapping.mdx:
+    id: ac1da59ab391
+    last_write_checksum: sha1:b93b1469b96d8b754d78321c8e7ee4f8c7b2c75c
+    pristine_git_object: 9b9e8befd03d67ca2b32576f857f597184ee882a
+  docs/models/components/scimorganizationrolemappingrole.mdx:
+    id: 71c296065522
+    last_write_checksum: sha1:70ccd65926bc4b9e9feda512e1399a95056b5afd
+    pristine_git_object: cb6534e951a85527ba4e3ad93b5e8c74ab38c190
   docs/models/components/scimsyncjob.mdx:
     id: 29e541485e00
     last_write_checksum: sha1:a1bd7e804838999327f247674ab15d0d69e20530
@@ -10331,6 +10359,10 @@ trackedFiles:
     id: fd975a641213
     last_write_checksum: sha1:c1437a0aae8837ed1a898c3b7d63ba02f4c1c03d
     pristine_git_object: 07e53c52fb10e4cee4dd4bcfbfb9e21d7e9edf96
+  docs/models/operations/deletescimorganizationrolemappingrequest.mdx:
+    id: b94666628348
+    last_write_checksum: sha1:12e2fb9bdc7f23d9d3bc1c746c40ad4568bb3ed8
+    pristine_git_object: 254b1eba3a35e6c1570cc93235566bc4d0b87d71
   docs/models/operations/deletevaultsecretrequest.mdx:
     id: 0fd28a888194
     last_write_checksum: sha1:2352aceada07235d8264d2b5ef85c708bf85778c
@@ -11477,8 +11509,8 @@ trackedFiles:
     pristine_git_object: 1525e8e64fa3dcfa6bd4a06d1304387a9aee2fc2
   docs/sdks/scim/README.mdx:
     id: fd6d8a91a053
-    last_write_checksum: sha1:1b293e6cfa1feafb894f51d04bffd1a98cef329b
-    pristine_git_object: 9d45c25c971fc41d195bfb1bfaade189d87ec4bd
+    last_write_checksum: sha1:933f72af06f511ecbcff4c9848d6508d206fefad
+    pristine_git_object: 75bed23122c86365b247eaa293b121c8ea1ef4d3
   docs/sdks/stt/README.mdx:
     id: 190b0dc9a5d1
     last_write_checksum: sha1:e56f115541e8771e08a73c35419d1248db86a998
@@ -12879,6 +12911,14 @@ trackedFiles:
     id: 741f63582f28
     last_write_checksum: sha1:425dd3aaab2dee0c3c4012be7c741e2b180b5b04
     pristine_git_object: ee594a8fa7a0518ddeeb6363ce4ebc6765673feb
+  models/components/createscimorganizationrolemappingrequest.go:
+    id: ba9b6fddaeff
+    last_write_checksum: sha1:92ba72326144bedbc3294ad351e919be86aa2d0a
+    pristine_git_object: 279c2dd9fd92a99ac6a591f8c98dede65de246c4
+  models/components/createscimorganizationrolemappingresponse.go:
+    id: 7bb91432082a
+    last_write_checksum: sha1:87f9801cfa71e40fdf10d0cbdbcc6b5d2ef10320
+    pristine_git_object: 90c0febc0803f394faa568873833dd545f61be9e
   models/components/createscimsyncjobresponse.go:
     id: bd3fed942716
     last_write_checksum: sha1:366d12c8b0d58ed28d82359a3bf427a4af814fa1
@@ -13039,6 +13079,10 @@ trackedFiles:
     id: bf9836d224f7
     last_write_checksum: sha1:5672de7d16179d29f39c7474221fbc88ebde93be
     pristine_git_object: 9a94ee9be90e6b83e57fde38cc66412f724e9a2c
+  models/components/deletescimorganizationrolemappingresponse.go:
+    id: 9f063b2c8f5d
+    last_write_checksum: sha1:84834b8c92e367a0f7eb6f4114365d56b39d234d
+    pristine_git_object: 3c8963bc89fad31d33faafb7d84a1d7e4cf5462a
   models/components/deleteworkspacebudgetresponse.go:
     id: c1586708ba92
     last_write_checksum: sha1:ff5e66bacd74a5105a757027189585596a858cf5
@@ -13719,6 +13763,10 @@ trackedFiles:
     id: 69fcc6e29f34
     last_write_checksum: sha1:24b32dd6445f85055ce791b3402219d007a8bc7c
     pristine_git_object: b7c0e85423aaacbf6089b2f3bb0cf51546fabb61
+  models/components/listscimorganizationrolemappingsresponse.go:
+    id: b4063b1d4e8c
+    last_write_checksum: sha1:203e99ba3be7467526435740416e45228f466ad2
+    pristine_git_object: 05bf9e8465b8e00b020413cd38083d4cc6cedfe6
   models/components/listtoolsresponse.go:
     id: a02287eb4c03
     last_write_checksum: sha1:941ffb5325a6ff1329f9c34256a729dd8576beb6
@@ -14879,6 +14927,10 @@ trackedFiles:
     id: 747afa308358
     last_write_checksum: sha1:4cc002cc93ce7685274d7ca3cd1453fa545c5133
     pristine_git_object: 9038466204f4af6a0c7a442079bfd6b40b4cfaa7
+  models/components/scimorganizationrolemapping.go:
+    id: 8994d9b72f43
+    last_write_checksum: sha1:72794e127113ff5f9a866a06268d5beddd51a6da
+    pristine_git_object: 503e3e4e4b4276f493df857dabc5e57a5f639f4d
   models/components/scimsyncjob.go:
     id: 0b7761c3d64a
     last_write_checksum: sha1:4fcb074578084bfbe141e023b6195233290a4145
@@ -15779,6 +15831,10 @@ trackedFiles:
     id: b961e7a6061e
     last_write_checksum: sha1:8a5956464f5b83ac3e2537b83bca805f97948986
     pristine_git_object: f493c0ea2ab8d59f4e660180aef7d69caa66b3bd
+  models/operations/deletescimorganizationrolemapping.go:
+    id: 4c3df0647689
+    last_write_checksum: sha1:7192950c0b76baff49140d90d39342cd59920fde
+    pristine_git_object: 56d85544504179373475b771128585a87d25ed3b
   models/operations/deletevaultsecret.go:
     id: 433943966c0b
     last_write_checksum: sha1:4e73a5ab3ed3efa5f74e13ed559fcb3b7423385c
@@ -16337,8 +16393,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:725418b556ed3c693041dea5d2accdcc2de59b1b
-    pristine_git_object: 756cb72a9789f7be9408b5210c5a6a368656ddf7
+    last_write_checksum: sha1:3ee09f9d741c4afa53cbe3b2da23ea1353ca3004
+    pristine_git_object: ed861c620171dbd511670becec7dcaf1f346f33f
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -16381,8 +16437,8 @@ trackedFiles:
     pristine_git_object: 767002c7898128324d8741ce9c534bd466492169
   scim.go:
     id: 7cae7699a750
-    last_write_checksum: sha1:10b54c86385e07bae1125ada79ae46916b96a7b1
-    pristine_git_object: b0f752c5d88e2b510bd12924078e83c24b61d018
+    last_write_checksum: sha1:896aa41b96ad12693d69bea6529db9b2e7effbe0
+    pristine_git_object: 7b61f1a2db294360def6aa49869ecef6e1613e90
   stt.go:
     id: 04852909348f
     last_write_checksum: sha1:ecf0b7dfdc066e89c3447688fc77754918befb07
@@ -21591,9 +21647,61 @@ examples:
           application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  listScimOrganizationRoleMappings:
+    speakeasy-default-list-scim-organization-role-mappings:
+      responses:
+        "200":
+          application/json: {"data": [{"created_at": "2025-08-24T10:30:00.000Z", "id": "scimgrm_2abc123", "precedence": 1, "role": "member", "scim_group_display_name": "Engineering", "scim_group_id": "550e8400-e29b-41d4-a716-446655440000", "updated_at": "2025-08-24T10:30:00.000Z"}], "role_mapping_enabled": true, "total_count": 604343}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  createScimOrganizationRoleMapping:
+    speakeasy-default-create-scim-organization-role-mapping:
+      requestBody:
+        application/json: {"role": "member", "scim_group_id": "d8ef171b-bf4a-489e-9ae2-36debb7b72b2"}
+      responses:
+        "201":
+          application/json: {"data": {"created_at": "2025-08-24T10:30:00.000Z", "id": "scimgrm_2abc123", "precedence": 1, "role": "member", "scim_group_display_name": "Engineering", "scim_group_id": "550e8400-e29b-41d4-a716-446655440000", "updated_at": "2025-08-24T10:30:00.000Z"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  deleteScimOrganizationRoleMapping:
+    speakeasy-default-delete-scim-organization-role-mapping:
+      parameters:
+        path:
+          id: "<id>"
+      responses:
+        "200":
+          application/json: {"deleted": true}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Go SDK Changes:
-  * `OpenRouter.Batch.CreateBatches()`:  `response.Results[].Response.Body.union(BatchImageGenerationResponse).Id` **Added**
-  * `OpenRouter.Batch.GetBatches()`:  `response.Results[].Response.Body.union(BatchImageGenerationResponse).Id` **Added**
-  * `OpenRouter.Batch.GetResults()`:  `response.Data[].Response.Body.union(BatchImageGenerationResponse).Id` **Added**
+  * `OpenRouter.Scim.ListOrganizationRoleMappings()`: **Added**
+  * `OpenRouter.Scim.CreateOrganizationRoleMapping()`: **Added**
+  * `OpenRouter.Scim.DeleteOrganizationRoleMapping()`: **Added**
