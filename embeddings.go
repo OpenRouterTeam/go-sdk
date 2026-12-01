@@ -802,7 +802,7 @@ func (s *Embeddings) ListModels(ctx context.Context, offset optionalnullable.Opt
 				return nil, err
 			}
 
-			var out components.ModelsListResponse
+			var out components.EmbeddingsModelsListResponse
 			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
 				return nil, err
 			}

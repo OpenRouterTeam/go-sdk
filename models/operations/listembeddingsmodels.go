@@ -41,14 +41,14 @@ func (l *ListEmbeddingsModelsRequest) GetLimit() *int64 {
 }
 
 type ListEmbeddingsModelsResponse struct {
-	Result components.ModelsListResponse
+	Result components.EmbeddingsModelsListResponse
 
 	Next func() (*ListEmbeddingsModelsResponse, error)
 }
 
-func (l *ListEmbeddingsModelsResponse) GetResult() components.ModelsListResponse {
+func (l *ListEmbeddingsModelsResponse) GetResult() components.EmbeddingsModelsListResponse {
 	if l == nil {
-		return components.ModelsListResponse{}
+		return components.EmbeddingsModelsListResponse{}
 	}
 	return l.Result
 }
