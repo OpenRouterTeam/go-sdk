@@ -432,6 +432,9 @@ func main() {
 * [Read](docs/sdks/scim/README.md#read) - Get a SCIM group mapping
 * [Update](docs/sdks/scim/README.md#update) - Update a SCIM group mapping
 * [ListGroups](docs/sdks/scim/README.md#listgroups) - List SCIM groups
+* [ListOrganizationRoleMappings](docs/sdks/scim/README.md#listorganizationrolemappings) - List SCIM organization role mappings
+* [CreateOrganizationRoleMapping](docs/sdks/scim/README.md#createorganizationrolemapping) - Create a SCIM organization role mapping
+* [DeleteOrganizationRoleMapping](docs/sdks/scim/README.md#deleteorganizationrolemapping) - Delete a SCIM organization role mapping
 * [CreateSyncJob](docs/sdks/scim/README.md#createsyncjob) - Start a SCIM directory sync
 * [GetSyncJob](docs/sdks/scim/README.md#getsyncjob) - Get SCIM directory sync status
 
