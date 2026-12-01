@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 93848bef0d499b2094d233f49cd4cf70
+  docChecksum: a7c443c0f233a2c9d9b03a0a21545cf9
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.150
-  configChecksum: b612ada239d3d521cbe3386737b320f6
+  releaseVersion: 0.9.151
+  configChecksum: e4f794c2aa2d7e3022918eb37ccebb95
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: a068825b-d435-444d-8930-b1444523e388
-  pristine_commit_hash: cc620399014ff490164802d3be43d6dcf2e48804
-  pristine_tree_hash: 1d6457c7c10d883e76c47104a7df799ed0ce6510
+  generation_id: 1876bea1-f11d-466f-b25a-a38702617900
+  pristine_commit_hash: 14cf87e753999bf8a3cf132982bcc876bfda212e
+  pristine_tree_hash: b9b38ef3f09929fd03969ddfeed825a06b10409b
 features:
   go:
     acceptHeaders: 2.81.2
@@ -3443,6 +3443,18 @@ trackedFiles:
     id: 2b126cceeda7
     last_write_checksum: sha1:9f73ebfda3ff496062f731e1b4330293cf688d2e
     pristine_git_object: 328ba7d1a1e4320df0fc5e36c9c78d770b836e74
+  docs/models/components/embeddingsmodel.mdx:
+    id: 0ce1afb15ee3
+    last_write_checksum: sha1:6390c475315c7624dc2b1de1eaee27ee15691a19
+    pristine_git_object: 8a2f558ff37acb8dc924153aef0b98f974587250
+  docs/models/components/embeddingsmodelslistresponse.mdx:
+    id: aa7c02846559
+    last_write_checksum: sha1:30badd08319bedbb8444948ba26e2217bba54d31
+    pristine_git_object: f36400a09bcf277e69f68de4adadcdded53197b7
+  docs/models/components/embeddingsmodelslistresponselinks.mdx:
+    id: 4b2a30a03638
+    last_write_checksum: sha1:533ef6a7d793b45b1f35bb1c8219a7c81382063a
+    pristine_git_object: 09d39b28fe613ca19b91ffa45e027442ed3f7128
   docs/models/components/endpoint.mdx:
     id: 7c311cc6072d
     last_write_checksum: sha1:31311b35d0d07ddca1911d3a82d11dbc1154ab7b
@@ -7825,8 +7837,8 @@ trackedFiles:
     pristine_git_object: 64e37e81a5a6750b5a8b15ae3bc406e4af1aec26
   docs/models/components/providerpreferences.mdx:
     id: add44b220760
-    last_write_checksum: sha1:76cbdf8c6749fd68b1f51b84865e05634011f5e1
-    pristine_git_object: d407a526a90c5133974b9861fe26ddbaea813840
+    last_write_checksum: sha1:4a73b6b198eea31422e4f884cdde7ad56dd91121
+    pristine_git_object: 3b48bb9e27d788574ecd0219b9f544b7dc51dd05
   docs/models/components/providerpreferencesignore.mdx:
     id: eef71bba75a2
     last_write_checksum: sha1:3339b2a2caeb10720d249805106afd1a058805d1
@@ -10689,8 +10701,8 @@ trackedFiles:
     pristine_git_object: a76440dfb5de16a6ac19bb3ae1130fa42dec2983
   docs/models/operations/listembeddingsmodelsresponse.mdx:
     id: 6e67db4a0711
-    last_write_checksum: sha1:3eb3e09f06403c90324421eeb3a34f1d77eefca8
-    pristine_git_object: eb94b6aec7335a76b2b5a3f58e1f50e374921d1e
+    last_write_checksum: sha1:dbee1088860f88031f90aba5c51c83a24c765dca
+    pristine_git_object: 4acb04b50f6e300fcca01ee8029c5f900d0176fe
   docs/models/operations/listendpointsrequest.mdx:
     id: 0ca7a24e6f92
     last_write_checksum: sha1:90b524213ce85d29f9f77b75d8949c62232d5856
@@ -11465,8 +11477,8 @@ trackedFiles:
     pristine_git_object: 937556d9434c51f8057ba18ef993e95762b015ed
   embeddings.go:
     id: f7354b2d5b3e
-    last_write_checksum: sha1:ea8bf06b9a8276623666891b6455e11d281b32fd
-    pristine_git_object: 861f535c0a0fd3eebd68643419a8d8e9fcb2ee2e
+    last_write_checksum: sha1:c5bcd1871ca264fa8c0ac873f21236cf08e452c4
+    pristine_git_object: b92a8bdf46b4afda8daddb64d72dc46b5a21942a
   endpoints.go:
     id: fca50a3c2336
     last_write_checksum: sha1:76459c998942269533898e21730ed39a819da95b
@@ -13011,6 +13023,14 @@ trackedFiles:
     id: d25ca9583325
     last_write_checksum: sha1:c6c8cc8a70f41f70dc8f483971ef3fb113043de3
     pristine_git_object: afa990bba08ed2cddd287eb74e6147ac476cf9bc
+  models/components/embeddingsmodel.go:
+    id: 61b39e3ba5f5
+    last_write_checksum: sha1:2a49d764d2911f17216175e18fa51bd3893e23a5
+    pristine_git_object: 79c927a3a5f113c6a348a7a2474e5c2d79b55803
+  models/components/embeddingsmodelslistresponse.go:
+    id: 1b5e68d11dcb
+    last_write_checksum: sha1:ff6e3298582f7201620191eaef8e3675a924cf74
+    pristine_git_object: f451a0c2548c18becc5477b5ff4984b9ac7478cb
   models/components/endpointinfo.go:
     id: 31130ea9f3fc
     last_write_checksum: sha1:7b716bb956579e5e78bd280dbf8782d43948eac2
@@ -14613,8 +14633,8 @@ trackedFiles:
     pristine_git_object: 2d45a2a93c2409f1054efd1d535601fe05a134a4
   models/components/providerpreferences.go:
     id: 7df9c8025650
-    last_write_checksum: sha1:20cbbcfb3fd5af724f618063b64ca1ca5b4991fc
-    pristine_git_object: 18591157101cf69f43a3db9e589da7da2ca3cf11
+    last_write_checksum: sha1:4f55e2073ab330e7175c53e76880f1f8f127d398
+    pristine_git_object: a743cf30856bfc997a8f557638085d33db0065df
   models/components/providerresponse.go:
     id: d7f4a6aea47d
     last_write_checksum: sha1:9fbec6cb8fb2a43564a4d4cc0b00cd05aa04a38c
@@ -15913,8 +15933,8 @@ trackedFiles:
     pristine_git_object: 68d8b3cedd38307fd16b4c4c4e222d898c04e5fb
   models/operations/listembeddingsmodels.go:
     id: cb1333992087
-    last_write_checksum: sha1:105c804e688e5843f80c09e4562df4f08f3181dc
-    pristine_git_object: 8444bc047414ebb188e60449fd238894c4607350
+    last_write_checksum: sha1:663917ddab0251c56a6f3403484b580012317f29
+    pristine_git_object: 118237d25a20697a84905bfbf7a99443bd0f7f30
   models/operations/listendpoints.go:
     id: c56c221a535d
     last_write_checksum: sha1:a233c86cd9e267260fc2f3d33dc8990b805aec53
@@ -16253,8 +16273,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:9510d6e00913fd38478fdfb97fc7621789b3a3bc
-    pristine_git_object: 9f92d5b959a73d4343fb5198e28014db08eed7b8
+    last_write_checksum: sha1:e3169cf7005c004b2a506391f10a5403549cbd1a
+    pristine_git_object: e15b147b2248e556008368d344748131c0fd13b1
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -16496,7 +16516,7 @@ examples:
           limit: 500
       responses:
         "200":
-          application/json: {"data": [{"architecture": {"input_modalities": ["text"], "modality": "text->text", "output_modalities": ["text"]}, "canonical_slug": "openai/gpt-4", "context_length": 8192, "created": 1692901234, "default_parameters": null, "endpoints": ["/api/v1/chat/completions", "/api/v1/completions", "/api/v1/messages", "/api/v1/responses"], "id": "openai/gpt-4", "links": {"details": "/api/v1/models/openai/gpt-4/endpoints"}, "name": "GPT-4", "per_request_limits": null, "pricing": {"completion": "0.00006", "prompt": "0.00003"}, "supported_parameters": ["temperature", "top_p", "max_tokens", "frequency_penalty", "presence_penalty"], "supported_voices": null, "top_provider": {"is_moderated": true}}], "links": {"next": "/api/v1/models?offset=500&limit=500"}, "total_count": 150}
+          application/json: {"data": [{"architecture": {"input_modalities": ["text"], "modality": "text->embeddings", "output_modalities": ["embeddings"]}, "canonical_slug": "openai/text-embedding-3-small", "context_length": 8192, "created": 1692901234, "default_parameters": null, "endpoints": ["/api/v1/embeddings"], "id": "openai/text-embedding-3-small", "links": {"details": "/api/v1/models/openai/text-embedding-3-small/endpoints"}, "name": "Text Embedding 3 Small", "per_request_limits": null, "pricing": {"completion": "0", "prompt": "0.00000002"}, "supported_parameters": [], "supported_voices": null, "top_provider": {"is_moderated": false}}], "links": {"next": null}, "total_count": 1}
         "400":
           application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
         "500":
@@ -21467,4 +21487,4 @@ examples:
         "500":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Batch.CreateBatches()`:  `response.Results[].Response.Body.union(OpenResponsesResult).Output[].union(reasoning).Format.Enum(bedrockAmazonResponsesV1)` **Added**\n* `OpenRouter.Batch.GetBatches()`:  `response.Results[].Response.Body.union(class (0)).Choices[].Message.ReasoningDetails[].union(reasoning.summary).Format.Enum(bedrockAmazonResponsesV1)` **Added**\n* `OpenRouter.Batch.GetResults()`:  `response.Data[].Response.Body.union(OpenResponsesResult).Output[].union(reasoning).Format.Enum(bedrockAmazonResponsesV1)` **Added**\n* `OpenRouter.Images.ListModels()`:  `response.Data[]` **Changed**\n* `OpenRouter.Images.ListModelEndpoints()`:  `response.Endpoints[]` **Changed**\n* `OpenRouter.Organization.ListMembers()`:  `response.Data[].ExternalId` **Added**\n* `OpenRouter.Presets.CreatePresetsChatCompletions()`: \n  *  `request.ChatRequest.Messages[].union(assistant).ReasoningDetails[].union(reasoning.server_tool_call).Format.Enum(bedrockAmazonResponsesV1)` **Added**\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.Input.union(Array<>)[].union(ReasoningItem).Format.Enum(bedrockAmazonResponsesV1)` **Added**\n* `OpenRouter.VideoGeneration.ListVideosModels()`:  `response.Data[]` **Changed**\n"
+releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Alpha.Decisions.Create()`: \n  *  `request.Request.Provider.Tee` **Added**\n* `OpenRouter.Alpha.Extractions.Create()`: \n  *  `request.Request.Provider.Tee` **Added**\n* `OpenRouter.Embeddings.Generate()`: \n  *  `request.Request.Provider.Tee` **Added**\n* `OpenRouter.Embeddings.ListModels()`:  `response.Data[]` **Changed**\n* `OpenRouter.Presets.CreatePresetsChatCompletions()`: \n  *  `request.ChatRequest.Provider.Tee` **Added**\n* `OpenRouter.Presets.CreatePresetsMessages()`: \n  *  `request.MessagesRequest.Provider.Tee` **Added**\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.Provider.Tee` **Added**\n* `OpenRouter.Rerank.Rerank()`: \n  *  `request.Request.Provider.Tee` **Added**\n* `OpenRouter.SystemOne.Create()`: \n  *  `request.Request.Provider.Tee` **Added**\n"

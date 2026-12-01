@@ -1,0 +1,14 @@
+---
+title: "EmbeddingsModelsListResponse"
+---
+
+List of embeddings models available through the embeddings API
+
+
+## Fields
+
+| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  | Example                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `Data`                                                                                                       | [][components.EmbeddingsModel](../../models/components/embeddingsmodel.mdx)                                   | ✔️                                                                                           | List of embeddings models                                                                                    |                                                                                                              |
+| `Links`                                                                                                      | [components.EmbeddingsModelsListResponseLinks](../../models/components/embeddingsmodelslistresponselinks.mdx) | ✔️                                                                                           | Pagination links                                                                                             |                                                                                                              |
+| `TotalCount`                                                                                                 | `int64`                                                                                                      | ✔️                                                                                           | Total number of models matching the query                                                                    | 150                                                                                                          |
