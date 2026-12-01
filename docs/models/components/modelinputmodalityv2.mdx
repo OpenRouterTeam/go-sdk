@@ -1,0 +1,56 @@
+---
+title: "ModelInputModalityV2"
+---
+
+## Supported Types
+
+### ModelInputModalityV2Text
+
+```go
+modelInputModalityV2 := components.CreateModelInputModalityV2Text(components.ModelInputModalityV2Text{/* values here */})
+```
+
+### ModelInputModalityV2Image
+
+```go
+modelInputModalityV2 := components.CreateModelInputModalityV2Image(components.ModelInputModalityV2Image{/* values here */})
+```
+
+### ModelInputModalityV2Video
+
+```go
+modelInputModalityV2 := components.CreateModelInputModalityV2Video(components.ModelInputModalityV2Video{/* values here */})
+```
+
+### ModelInputModalityV2Audio
+
+```go
+modelInputModalityV2 := components.CreateModelInputModalityV2Audio(components.ModelInputModalityV2Audio{/* values here */})
+```
+
+### ModelInputModalityV2File
+
+```go
+modelInputModalityV2 := components.CreateModelInputModalityV2File(components.ModelInputModalityV2File{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch modelInputModalityV2.Type {
+	case components.ModelInputModalityV2TypeTextValue:
+		// modelInputModalityV2.ModelInputModalityV2Text is populated
+	case components.ModelInputModalityV2TypeImageValue:
+		// modelInputModalityV2.ModelInputModalityV2Image is populated
+	case components.ModelInputModalityV2TypeVideoValue:
+		// modelInputModalityV2.ModelInputModalityV2Video is populated
+	case components.ModelInputModalityV2TypeAudioValue:
+		// modelInputModalityV2.ModelInputModalityV2Audio is populated
+	case components.ModelInputModalityV2TypeFileValue:
+		// modelInputModalityV2.ModelInputModalityV2File is populated
+	default:
+		// Unknown type - use modelInputModalityV2.GetUnknownRaw() for raw JSON
+}
+```

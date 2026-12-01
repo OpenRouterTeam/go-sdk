@@ -2,6 +2,10 @@
 
 package components
 
+import (
+	"github.com/OpenRouterTeam/go-sdk/internal/utils"
+)
+
 // ImageModelListItem - A single image model in the discovery listing.
 type ImageModelListItem struct {
 	Architecture ImageModelArchitecture `json:"architecture"`
@@ -12,12 +16,27 @@ type ImageModelListItem struct {
 	Endpoints string `json:"endpoints"`
 	// Model slug
 	ID string `json:"id"`
+	// Typed inputs the model accepts, following the Models API V2 document.
+	InputModalities []ModelInputModalityV2 `json:"input_modalities,omitzero"`
 	// Display name
 	Name string `json:"name"`
+	// Typed outputs with the request fields each accepts, following the Models API V2 document.
+	OutputModalities []ModelOutputModalityV2 `json:"output_modalities,omitzero"`
 	// Union of supported parameters across every endpoint of this model. Coarse discovery aid; the definitive per-endpoint set is behind the endpoints URL.
 	SupportedParameters map[string]CapabilityDescriptor `json:"supported_parameters"`
 	// Whether any endpoint of this model supports native SSE streaming on the dedicated Image API (i.e. `stream: true` in the request). OR across endpoints.
 	SupportsStreaming bool `json:"supports_streaming"`
+}
+
+func (i ImageModelListItem) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(i, "", false)
+}
+
+func (i *ImageModelListItem) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &i, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (i *ImageModelListItem) GetArchitecture() ImageModelArchitecture {
@@ -55,11 +74,25 @@ func (i *ImageModelListItem) GetID() string {
 	return i.ID
 }
 
+func (i *ImageModelListItem) GetInputModalities() []ModelInputModalityV2 {
+	if i == nil {
+		return nil
+	}
+	return i.InputModalities
+}
+
 func (i *ImageModelListItem) GetName() string {
 	if i == nil {
 		return ""
 	}
 	return i.Name
+}
+
+func (i *ImageModelListItem) GetOutputModalities() []ModelOutputModalityV2 {
+	if i == nil {
+		return nil
+	}
+	return i.OutputModalities
 }
 
 func (i *ImageModelListItem) GetSupportedParameters() map[string]CapabilityDescriptor {

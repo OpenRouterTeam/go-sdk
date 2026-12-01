@@ -32,39 +32,39 @@ func (e *AudioEnum) IsExact() bool {
 	return false
 }
 
-type SupportedInputs2 struct {
+type SpeechInputModalitySupportedInputs2 struct {
 	// `required`: an image reference is accepted only together with an audio reference. `excluded`: only without one. Absent: either.
 	Audio      *AudioEnum           `json:"audio,omitzero"`
 	References SpeechReferenceCount `json:"references"`
 }
 
-func (s SupportedInputs2) MarshalJSON() ([]byte, error) {
+func (s SpeechInputModalitySupportedInputs2) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(s, "", false)
 }
 
-func (s *SupportedInputs2) UnmarshalJSON(data []byte) error {
+func (s *SpeechInputModalitySupportedInputs2) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (s *SupportedInputs2) GetAudio() *AudioEnum {
+func (s *SpeechInputModalitySupportedInputs2) GetAudio() *AudioEnum {
 	if s == nil {
 		return nil
 	}
 	return s.Audio
 }
 
-func (s *SupportedInputs2) GetReferences() SpeechReferenceCount {
+func (s *SpeechInputModalitySupportedInputs2) GetReferences() SpeechReferenceCount {
 	if s == nil {
 		return SpeechReferenceCount{}
 	}
 	return s.References
 }
 
-// #region class-body-supportedinputs2
-// #endregion class-body-supportedinputs2
+// #region class-body-speechinputmodalitysupportedinputs2
+// #endregion class-body-speechinputmodalitysupportedinputs2
 
 type SpeechInputModalityTypeImage string
 
@@ -90,8 +90,8 @@ func (e *SpeechInputModalityTypeImage) UnmarshalJSON(data []byte) error {
 }
 
 type SpeechInputModalityImage struct {
-	SupportedInputs SupportedInputs2             `json:"supported_inputs"`
-	Type            SpeechInputModalityTypeImage `json:"type"`
+	SupportedInputs SpeechInputModalitySupportedInputs2 `json:"supported_inputs"`
+	Type            SpeechInputModalityTypeImage        `json:"type"`
 }
 
 func (s SpeechInputModalityImage) MarshalJSON() ([]byte, error) {
@@ -105,9 +105,9 @@ func (s *SpeechInputModalityImage) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (s *SpeechInputModalityImage) GetSupportedInputs() SupportedInputs2 {
+func (s *SpeechInputModalityImage) GetSupportedInputs() SpeechInputModalitySupportedInputs2 {
 	if s == nil {
-		return SupportedInputs2{}
+		return SpeechInputModalitySupportedInputs2{}
 	}
 	return s.SupportedInputs
 }
@@ -119,59 +119,59 @@ func (s *SpeechInputModalityImage) GetType() SpeechInputModalityTypeImage {
 	return s.Type
 }
 
-// SupportedInputs1 - `references` is how many audio clips a request may send. With more than one, some providers require the text to address every clip with an `@AudioN` placeholder.
-type SupportedInputs1 struct {
+// SpeechInputModalitySupportedInputs1 - `references` is how many audio clips a request may send. With more than one, some providers require the text to address every clip with an `@AudioN` placeholder.
+type SpeechInputModalitySupportedInputs1 struct {
 	References SpeechReferenceCount `json:"references"`
 }
 
-func (s SupportedInputs1) MarshalJSON() ([]byte, error) {
+func (s SpeechInputModalitySupportedInputs1) MarshalJSON() ([]byte, error) {
 	return utils.MarshalJSON(s, "", false)
 }
 
-func (s *SupportedInputs1) UnmarshalJSON(data []byte) error {
+func (s *SpeechInputModalitySupportedInputs1) UnmarshalJSON(data []byte) error {
 	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (s *SupportedInputs1) GetReferences() SpeechReferenceCount {
+func (s *SpeechInputModalitySupportedInputs1) GetReferences() SpeechReferenceCount {
 	if s == nil {
 		return SpeechReferenceCount{}
 	}
 	return s.References
 }
 
-// #region class-body-supportedinputs1
-// #endregion class-body-supportedinputs1
+// #region class-body-speechinputmodalitysupportedinputs1
+// #endregion class-body-speechinputmodalitysupportedinputs1
 
-type TypeAudio string
+type SpeechInputModalityTypeAudio string
 
 const (
-	TypeAudioAudio TypeAudio = "audio"
+	SpeechInputModalityTypeAudioAudio SpeechInputModalityTypeAudio = "audio"
 )
 
-func (e TypeAudio) ToPointer() *TypeAudio {
+func (e SpeechInputModalityTypeAudio) ToPointer() *SpeechInputModalityTypeAudio {
 	return &e
 }
-func (e *TypeAudio) UnmarshalJSON(data []byte) error {
+func (e *SpeechInputModalityTypeAudio) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
 	}
 	switch v {
 	case "audio":
-		*e = TypeAudio(v)
+		*e = SpeechInputModalityTypeAudio(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for TypeAudio: %v", v)
+		return fmt.Errorf("invalid value for SpeechInputModalityTypeAudio: %v", v)
 	}
 }
 
 type SpeechInputModalityAudio struct {
 	// `references` is how many audio clips a request may send. With more than one, some providers require the text to address every clip with an `@AudioN` placeholder.
-	SupportedInputs SupportedInputs1 `json:"supported_inputs"`
-	Type            TypeAudio        `json:"type"`
+	SupportedInputs SpeechInputModalitySupportedInputs1 `json:"supported_inputs"`
+	Type            SpeechInputModalityTypeAudio        `json:"type"`
 }
 
 func (s SpeechInputModalityAudio) MarshalJSON() ([]byte, error) {
@@ -185,16 +185,16 @@ func (s *SpeechInputModalityAudio) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (s *SpeechInputModalityAudio) GetSupportedInputs() SupportedInputs1 {
+func (s *SpeechInputModalityAudio) GetSupportedInputs() SpeechInputModalitySupportedInputs1 {
 	if s == nil {
-		return SupportedInputs1{}
+		return SpeechInputModalitySupportedInputs1{}
 	}
 	return s.SupportedInputs
 }
 
-func (s *SpeechInputModalityAudio) GetType() TypeAudio {
+func (s *SpeechInputModalityAudio) GetType() SpeechInputModalityTypeAudio {
 	if s == nil {
-		return TypeAudio("")
+		return SpeechInputModalityTypeAudio("")
 	}
 	return s.Type
 }
@@ -281,7 +281,7 @@ type SpeechInputModalityType string
 
 const (
 	SpeechInputModalityTypeTextValue  SpeechInputModalityType = "text"
-	SpeechInputModalityTypeAudio      SpeechInputModalityType = "audio"
+	SpeechInputModalityTypeAudioValue SpeechInputModalityType = "audio"
 	SpeechInputModalityTypeImageValue SpeechInputModalityType = "image"
 	SpeechInputModalityTypeUnknown    SpeechInputModalityType = "UNKNOWN"
 )
@@ -309,9 +309,9 @@ func CreateSpeechInputModalityText(text SpeechInputModalityText) SpeechInputModa
 }
 
 func CreateSpeechInputModalityAudio(audio SpeechInputModalityAudio) SpeechInputModality {
-	typ := SpeechInputModalityTypeAudio
+	typ := SpeechInputModalityTypeAudioValue
 
-	typStr := TypeAudio(typ)
+	typStr := SpeechInputModalityTypeAudio(typ)
 	audio.Type = typStr
 
 	return SpeechInputModality{
@@ -393,7 +393,7 @@ func (u *SpeechInputModality) UnmarshalJSON(data []byte) (err error) {
 		}
 
 		u.SpeechInputModalityAudio = speechInputModalityAudio
-		u.Type = SpeechInputModalityTypeAudio
+		u.Type = SpeechInputModalityTypeAudioValue
 		return nil
 	case "image":
 		speechInputModalityImage := new(SpeechInputModalityImage)
