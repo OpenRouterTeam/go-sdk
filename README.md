@@ -13,7 +13,7 @@ To learn more, see the [API Reference](https://openrouter.ai/docs/sdks/go/api-re
 > This SDK is in **beta**. Pin to a specific version to avoid unexpected breaking changes:
 >
 > ```bash
-> go get github.com/OpenRouterTeam/go-sdk@v0.9.151
+> go get github.com/OpenRouterTeam/go-sdk@v0.9.152
 > ```
 
 <!-- No Summary [summary] -->
@@ -418,6 +418,7 @@ func main() {
 ### [Rerank](docs/sdks/rerank/README.md)
 
 * [Rerank](docs/sdks/rerank/README.md#rerank) - Submit a rerank request
+* [ListModels](docs/sdks/rerank/README.md#listmodels) - List all rerank models
 
 ### [Responses](docs/sdks/responses/README.md)
 
@@ -438,6 +439,8 @@ func main() {
 
 * [CreateTranscription](docs/sdks/stt/README.md#createtranscription) - Create transcription
 * [CreateTranscriptionMultipart](docs/sdks/stt/README.md#createtranscriptionmultipart) - Create transcription
+* [ListModels](docs/sdks/stt/README.md#listmodels) - List speech-to-text models
+* [GetModel](docs/sdks/stt/README.md#getmodel) - Get a speech-to-text model
 
 ### [SystemOne](docs/sdks/systemone/README.md)
 
