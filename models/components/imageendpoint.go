@@ -2,10 +2,18 @@
 
 package components
 
+import (
+	"github.com/OpenRouterTeam/go-sdk/internal/utils"
+)
+
 // ImageEndpoint - An endpoint that serves a given image model.
 type ImageEndpoint struct {
 	// Provider-specific options accepted under provider.options[provider_slug].
 	AllowedPassthroughParameters []string `json:"allowed_passthrough_parameters"`
+	// Typed inputs the model accepts, following the Models API V2 document.
+	InputModalities []ModelInputModalityV2 `json:"input_modalities,omitzero"`
+	// Typed outputs with the request fields each accepts, following the Models API V2 document.
+	OutputModalities []ModelOutputModalityV2 `json:"output_modalities,omitzero"`
 	// Billable pricing lines for this endpoint.
 	Pricing []ImagePricingEntry `json:"pricing"`
 	// Provider display name
@@ -19,11 +27,36 @@ type ImageEndpoint struct {
 	SupportsStreaming bool `json:"supports_streaming"`
 }
 
+func (i ImageEndpoint) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(i, "", false)
+}
+
+func (i *ImageEndpoint) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &i, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
 func (i *ImageEndpoint) GetAllowedPassthroughParameters() []string {
 	if i == nil {
 		return []string{}
 	}
 	return i.AllowedPassthroughParameters
+}
+
+func (i *ImageEndpoint) GetInputModalities() []ModelInputModalityV2 {
+	if i == nil {
+		return nil
+	}
+	return i.InputModalities
+}
+
+func (i *ImageEndpoint) GetOutputModalities() []ModelOutputModalityV2 {
+	if i == nil {
+		return nil
+	}
+	return i.OutputModalities
 }
 
 func (i *ImageEndpoint) GetPricing() []ImagePricingEntry {

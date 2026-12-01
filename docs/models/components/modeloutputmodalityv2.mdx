@@ -1,0 +1,88 @@
+---
+title: "ModelOutputModalityV2"
+---
+
+## Supported Types
+
+### ModelOutputModalityV2Text
+
+```go
+modelOutputModalityV2 := components.CreateModelOutputModalityV2Text(components.ModelOutputModalityV2Text{/* values here */})
+```
+
+### ModelOutputModalityV2Image
+
+```go
+modelOutputModalityV2 := components.CreateModelOutputModalityV2Image(components.ModelOutputModalityV2Image{/* values here */})
+```
+
+### ModelOutputModalityV2Video
+
+```go
+modelOutputModalityV2 := components.CreateModelOutputModalityV2Video(components.ModelOutputModalityV2Video{/* values here */})
+```
+
+### ModelOutputModalityV2Speech
+
+```go
+modelOutputModalityV2 := components.CreateModelOutputModalityV2Speech(components.ModelOutputModalityV2Speech{/* values here */})
+```
+
+### ModelOutputModalityV2Transcription
+
+```go
+modelOutputModalityV2 := components.CreateModelOutputModalityV2Transcription(components.ModelOutputModalityV2Transcription{/* values here */})
+```
+
+### ModelOutputModalityV2Embeddings
+
+```go
+modelOutputModalityV2 := components.CreateModelOutputModalityV2Embeddings(components.ModelOutputModalityV2Embeddings{/* values here */})
+```
+
+### ModelOutputModalityV2Rerank
+
+```go
+modelOutputModalityV2 := components.CreateModelOutputModalityV2Rerank(components.ModelOutputModalityV2Rerank{/* values here */})
+```
+
+### ModelOutputModalityV2Decisions
+
+```go
+modelOutputModalityV2 := components.CreateModelOutputModalityV2Decisions(components.ModelOutputModalityV2Decisions{/* values here */})
+```
+
+### ModelOutputModalityV2Audio
+
+```go
+modelOutputModalityV2 := components.CreateModelOutputModalityV2Audio(components.ModelOutputModalityV2Audio{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch modelOutputModalityV2.Type {
+	case components.ModelOutputModalityV2TypeTextValue:
+		// modelOutputModalityV2.ModelOutputModalityV2Text is populated
+	case components.ModelOutputModalityV2TypeImageValue:
+		// modelOutputModalityV2.ModelOutputModalityV2Image is populated
+	case components.ModelOutputModalityV2TypeVideoValue:
+		// modelOutputModalityV2.ModelOutputModalityV2Video is populated
+	case components.ModelOutputModalityV2TypeSpeechValue:
+		// modelOutputModalityV2.ModelOutputModalityV2Speech is populated
+	case components.ModelOutputModalityV2TypeTranscription:
+		// modelOutputModalityV2.ModelOutputModalityV2Transcription is populated
+	case components.ModelOutputModalityV2TypeEmbeddings:
+		// modelOutputModalityV2.ModelOutputModalityV2Embeddings is populated
+	case components.ModelOutputModalityV2TypeRerank:
+		// modelOutputModalityV2.ModelOutputModalityV2Rerank is populated
+	case components.ModelOutputModalityV2TypeDecisions:
+		// modelOutputModalityV2.ModelOutputModalityV2Decisions is populated
+	case components.ModelOutputModalityV2TypeAudioValue:
+		// modelOutputModalityV2.ModelOutputModalityV2Audio is populated
+	default:
+		// Unknown type - use modelOutputModalityV2.GetUnknownRaw() for raw JSON
+}
+```

@@ -66,6 +66,8 @@ func (e *Role) IsExact() bool {
 type ListOrganizationMembersData struct {
 	// Email address of the member
 	Email string `json:"email"`
+	// The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.
+	ExternalID *string `json:"external_id"`
 	// First name of the member
 	FirstName *string `json:"first_name"`
 	// User ID of the organization member
@@ -81,6 +83,13 @@ func (l *ListOrganizationMembersData) GetEmail() string {
 		return ""
 	}
 	return l.Email
+}
+
+func (l *ListOrganizationMembersData) GetExternalID() *string {
+	if l == nil {
+		return nil
+	}
+	return l.ExternalID
 }
 
 func (l *ListOrganizationMembersData) GetFirstName() *string {

@@ -232,8 +232,12 @@ type VideoModel struct {
 	HuggingFaceID optionalnullable.OptionalNullable[string] `json:"hugging_face_id,omitzero"`
 	// Unique identifier for the model
 	ID string `json:"id"`
+	// Typed inputs the model accepts, following the Models API V2 document. An image input lists the frame roles it may take.
+	InputModalities []ModelInputModalityV2 `json:"input_modalities,omitzero"`
 	// Display name of the model
 	Name string `json:"name"`
+	// Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing_skus`.
+	OutputModalities []ModelOutputModalityV2 `json:"output_modalities,omitzero"`
 	// Pricing SKUs with provider prefix stripped, values as strings
 	PricingSkus optionalnullable.OptionalNullable[map[string]string] `json:"pricing_skus,omitzero"`
 	// Whether the model supports deterministic generation via seed parameter
@@ -319,11 +323,25 @@ func (v *VideoModel) GetID() string {
 	return v.ID
 }
 
+func (v *VideoModel) GetInputModalities() []ModelInputModalityV2 {
+	if v == nil {
+		return nil
+	}
+	return v.InputModalities
+}
+
 func (v *VideoModel) GetName() string {
 	if v == nil {
 		return ""
 	}
 	return v.Name
+}
+
+func (v *VideoModel) GetOutputModalities() []ModelOutputModalityV2 {
+	if v == nil {
+		return nil
+	}
+	return v.OutputModalities
 }
 
 func (v *VideoModel) GetPricingSkus() optionalnullable.OptionalNullable[map[string]string] {

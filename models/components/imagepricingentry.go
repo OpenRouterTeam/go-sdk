@@ -27,21 +27,21 @@ func (e *Billable) IsExact() bool {
 	return false
 }
 
-type Unit string
+type ImagePricingEntryUnit string
 
 const (
-	UnitRequest   Unit = "request"
-	UnitImage     Unit = "image"
-	UnitMegapixel Unit = "megapixel"
-	UnitToken     Unit = "token"
+	ImagePricingEntryUnitRequest   ImagePricingEntryUnit = "request"
+	ImagePricingEntryUnitImage     ImagePricingEntryUnit = "image"
+	ImagePricingEntryUnitMegapixel ImagePricingEntryUnit = "megapixel"
+	ImagePricingEntryUnitToken     ImagePricingEntryUnit = "token"
 )
 
-func (e Unit) ToPointer() *Unit {
+func (e ImagePricingEntryUnit) ToPointer() *ImagePricingEntryUnit {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *Unit) IsExact() bool {
+func (e *ImagePricingEntryUnit) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "request", "image", "megapixel", "token":
@@ -53,10 +53,10 @@ func (e *Unit) IsExact() bool {
 
 // ImagePricingEntry - One billable pricing line for an image provider.
 type ImagePricingEntry struct {
-	Billable Billable `json:"billable"`
-	CostUsd  float64  `json:"cost_usd"`
-	Unit     Unit     `json:"unit"`
-	Variant  *string  `json:"variant,omitzero"`
+	Billable Billable              `json:"billable"`
+	CostUsd  float64               `json:"cost_usd"`
+	Unit     ImagePricingEntryUnit `json:"unit"`
+	Variant  *string               `json:"variant,omitzero"`
 }
 
 func (i *ImagePricingEntry) GetBillable() Billable {
@@ -73,9 +73,9 @@ func (i *ImagePricingEntry) GetCostUsd() float64 {
 	return i.CostUsd
 }
 
-func (i *ImagePricingEntry) GetUnit() Unit {
+func (i *ImagePricingEntry) GetUnit() ImagePricingEntryUnit {
 	if i == nil {
-		return Unit("")
+		return ImagePricingEntryUnit("")
 	}
 	return i.Unit
 }
