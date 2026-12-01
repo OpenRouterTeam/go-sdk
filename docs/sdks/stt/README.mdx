@@ -11,6 +11,8 @@ Speech-to-text endpoints
 
 * [CreateTranscription](#createtranscription) - Create transcription
 * [CreateTranscriptionMultipart](#createtranscriptionmultipart) - Create transcription
+* [ListModels](#listmodels) - List speech-to-text models
+* [GetModel](#getmodel) - Get a speech-to-text model
 
 ## CreateTranscription
 
@@ -161,4 +163,107 @@ func main() {
 | sdkerrors.GatewayTimeoutResponseError     | 504                                       | application/json                          |
 | sdkerrors.EdgeNetworkTimeoutResponseError | 524                                       | application/json                          |
 | sdkerrors.ProviderOverloadedResponseError | 529                                       | application/json                          |
+| sdkerrors.APIError                        | 4XX, 5XX                                  | \*/\*                                     |
+
+## ListModels
+
+Lists every speech-to-text model with its typed Models API V2 input and output members, merged across its endpoints, plus each endpoint with its own.
+
+### Example Usage
+
+```go
+package main
+
+import(
+	"context"
+	openrouter "github.com/OpenRouterTeam/go-sdk"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := openrouter.New()
+
+    res, err := s.STT.ListModels(ctx)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                | Type                                                     | Required                                                 | Description                                              |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `ctx`                                                    | [context.Context](https://pkg.go.dev/context#Context)    | ✔️                                       | The context to use for the request.                      |
+| `opts`                                                   | [][operations.Option](../../models/operations/option.mdx) | ➖                                       | The options for this request.                            |
+
+### Response
+
+**[*components.TranscriptionModelsListResponse](../../models/components/transcriptionmodelslistresponse.mdx), error**
+
+### Errors
+
+| Error Type                                | Status Code                               | Content Type                              |
+| ----------------------------------------- | ----------------------------------------- | ----------------------------------------- |
+| sdkerrors.ForbiddenResponseError          | 403                                       | application/json                          |
+| sdkerrors.InternalServerResponseError     | 500                                       | application/json                          |
+| sdkerrors.ServiceUnavailableResponseError | 503                                       | application/json                          |
+| sdkerrors.APIError                        | 4XX, 5XX                                  | \*/\*                                     |
+
+## GetModel
+
+Returns a speech-to-text model with each endpoint's own typed members.
+
+### Example Usage
+
+```go
+package main
+
+import(
+	"context"
+	openrouter "github.com/OpenRouterTeam/go-sdk"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := openrouter.New()
+
+    res, err := s.STT.GetModel(ctx, "openai", "whisper-1")
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                | Type                                                     | Required                                                 | Description                                              | Example                                                  |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `ctx`                                                    | [context.Context](https://pkg.go.dev/context#Context)    | ✔️                                       | The context to use for the request.                      |                                                          |
+| `author`                                                 | `string`                                                 | ✔️                                       | Model author/organization                                | openai                                                   |
+| `slug`                                                   | `string`                                                 | ✔️                                       | Model slug                                               | whisper-1                                                |
+| `opts`                                                   | [][operations.Option](../../models/operations/option.mdx) | ➖                                       | The options for this request.                            |                                                          |
+
+### Response
+
+**[*components.TranscriptionModel](../../models/components/transcriptionmodel.mdx), error**
+
+### Errors
+
+| Error Type                                | Status Code                               | Content Type                              |
+| ----------------------------------------- | ----------------------------------------- | ----------------------------------------- |
+| sdkerrors.ForbiddenResponseError          | 403                                       | application/json                          |
+| sdkerrors.NotFoundResponseError           | 404                                       | application/json                          |
+| sdkerrors.InternalServerResponseError     | 500                                       | application/json                          |
+| sdkerrors.ServiceUnavailableResponseError | 503                                       | application/json                          |
 | sdkerrors.APIError                        | 4XX, 5XX                                  | \*/\*                                     |
