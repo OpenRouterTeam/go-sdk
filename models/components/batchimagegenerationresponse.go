@@ -13,6 +13,8 @@ type BatchImageGenerationResponse struct {
 	Data    []BatchImageGenerationImage `json:"data"`
 	// Unix timestamp (seconds) when the image URLs in `data` stop working. Download the images before then.
 	ExpiresAt int64 `json:"expires_at"`
+	// Generation ID of this request. Look up its cost and details with `GET /api/v1/generation?id=<id>`.
+	ID *string `json:"id,omitzero"`
 	// Token and cost usage for the image generation request, when available
 	Usage *ImageGenerationUsage `json:"usage,omitzero"`
 }
@@ -47,6 +49,13 @@ func (b *BatchImageGenerationResponse) GetExpiresAt() int64 {
 		return 0
 	}
 	return b.ExpiresAt
+}
+
+func (b *BatchImageGenerationResponse) GetID() *string {
+	if b == nil {
+		return nil
+	}
+	return b.ID
 }
 
 func (b *BatchImageGenerationResponse) GetUsage() *ImageGenerationUsage {
