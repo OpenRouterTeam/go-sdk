@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 69c5d44a266a2ed00e5825c98844555c
+  docChecksum: 00a26d6cb9ad9befaa2149cd31a2d52e
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.147
-  configChecksum: 899d283007e2b029bb495440039ec0d4
+  releaseVersion: 0.9.148
+  configChecksum: ebda86ad4bded4dd790484fe94401a83
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: a6be02c7-4f32-4e5b-bba7-f2b592ee2443
-  pristine_commit_hash: 8f2bb49f10b170fa42d0f42313b20fb9b5b90ee7
-  pristine_tree_hash: fa87cbd5dad39267a1ff0aedebb81e3eb8a579fb
+  generation_id: b5d31b57-be30-483a-b269-2211654d6ec4
+  pristine_commit_hash: 5c63948cac5ac275e7aa3966978bc8ee6be31771
+  pristine_tree_hash: f99de1e9afddb9659f1a9d6611797691c5aa8aac
 features:
   go:
     acceptHeaders: 2.81.2
@@ -15889,8 +15889,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:72f4148d4451b1222d1382ba6eb5e4858f4f2c2b
-    pristine_git_object: 9da34d97d42ed72c1f8cbdec93cfd0672fc2ef57
+    last_write_checksum: sha1:93166108dc83d7d9318c3f73027c0d5c55582157
+    pristine_git_object: 43e4d8e8bf9b33729a9ee673d1c5aaa872788d87
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
