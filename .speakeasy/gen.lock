@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 9c921cba17ea42be050e9a2d0db241eb
+  docChecksum: 28af3f46c2fb4be097c60ff62f26efb7
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.152
-  configChecksum: 5be46e8d01e223bfd743e8fc6b30c43a
+  releaseVersion: 0.9.153
+  configChecksum: f5c485d6416f58a84310ce29ca66ce9f
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 5053b9cd-cda6-4446-ae57-56df0930e2ca
-  pristine_commit_hash: 81ec8887c83ea24c3f79554aefb5ec27988209a5
-  pristine_tree_hash: e905287a7c3046bbb9b39ed4a6581d5c428a472c
+  generation_id: b42f2ab5-1134-4c14-b316-c2a12ee3ddc5
+  pristine_commit_hash: c911297dfd200d997eaf8544ab55d0f82864274c
+  pristine_tree_hash: 4030821cf86ee4ed4faf273a8732b820b620d50d
 features:
   go:
     acceptHeaders: 2.81.2
@@ -1529,8 +1529,8 @@ trackedFiles:
     pristine_git_object: 583e100674fab93ec1a93425fffd985ae2313c28
   docs/models/components/batchimagegenerationresponse.mdx:
     id: 6858d12f286d
-    last_write_checksum: sha1:351f9485dba473f9f70840bcd380683bbe41bc49
-    pristine_git_object: c213d11ed4572a7ad4a0069249e4dbfbd08c3444
+    last_write_checksum: sha1:138aa7feba4655f2d6b4cfb1a4b407b029d16cf8
+    pristine_git_object: 9e12b88f4d4cd5fe248fe339aedfcaeb3ed3dde9
   docs/models/components/batchinputreference.mdx:
     id: cb3f3a6d8bb1
     last_write_checksum: sha1:613539eeff6612025283fc333473b19e97fc29a7
@@ -10329,8 +10329,8 @@ trackedFiles:
     pristine_git_object: 262c069db422065c2ce0eab0ace9f81e10132b4a
   docs/models/operations/deletescimgroupmappingrequest.mdx:
     id: fd975a641213
-    last_write_checksum: sha1:381201be0f7924d20110213a6a282ad00e7f3626
-    pristine_git_object: d5c14a0e9db5990be1dbfac4806f0e2e3eda72a6
+    last_write_checksum: sha1:c1437a0aae8837ed1a898c3b7d63ba02f4c1c03d
+    pristine_git_object: 07e53c52fb10e4cee4dd4bcfbfb9e21d7e9edf96
   docs/models/operations/deletevaultsecretrequest.mdx:
     id: 0fd28a888194
     last_write_checksum: sha1:2352aceada07235d8264d2b5ef85c708bf85778c
@@ -10673,8 +10673,8 @@ trackedFiles:
     pristine_git_object: 6ccd51fd0565fffb26823c5b31804e9093a7fea5
   docs/models/operations/keepmembers.mdx:
     id: 591598fdced8
-    last_write_checksum: sha1:714a75242afaac5b24fbe9285d96c4fb939680a2
-    pristine_git_object: df97a23d987d464eb8865fe78eef322433d45327
+    last_write_checksum: sha1:c3c886c22f4e2ec48b567dc23c8349530fd9e9d1
+    pristine_git_object: 89132acebfc5d7d69e7b54f8d68695a508c97b2d
   docs/models/operations/keepmembersenum.mdx:
     id: d4f3719b3875
     last_write_checksum: sha1:9a62f9585536395daf51ea6e774b7e0ba81844be
@@ -11477,8 +11477,8 @@ trackedFiles:
     pristine_git_object: 1525e8e64fa3dcfa6bd4a06d1304387a9aee2fc2
   docs/sdks/scim/README.mdx:
     id: fd6d8a91a053
-    last_write_checksum: sha1:c46031f92d0b25238ed34dc4701bde091f41b2e7
-    pristine_git_object: ab724e331b8b1bf40c007f1cbd09aef3f3d2b077
+    last_write_checksum: sha1:1b293e6cfa1feafb894f51d04bffd1a98cef329b
+    pristine_git_object: 9d45c25c971fc41d195bfb1bfaade189d87ec4bd
   docs/sdks/stt/README.mdx:
     id: 190b0dc9a5d1
     last_write_checksum: sha1:e56f115541e8771e08a73c35419d1248db86a998
@@ -12281,8 +12281,8 @@ trackedFiles:
     pristine_git_object: c937692c775199ad735bd532ceb7954777e57058
   models/components/batchimagegenerationresponse.go:
     id: 3c6fb436c725
-    last_write_checksum: sha1:38971d3a695c499e107af909dac420aac1413b27
-    pristine_git_object: d130ba63255d32c1dd37d78884a23b531eddef03
+    last_write_checksum: sha1:9e58443a8919ca4f443b2c9862b8f8030e8b4098
+    pristine_git_object: 1dc0233376e3d5dc5e86343bd7dfe2da2deaf0c6
   models/components/batchinputreference.go:
     id: c5dcaa4bc822
     last_write_checksum: sha1:adad347a6ca1a2f7ab8c275b0364fb2ce63e020c
@@ -15777,8 +15777,8 @@ trackedFiles:
     pristine_git_object: 997dbb8b3055201ef4adad30e1c1d6803b554bc3
   models/operations/deletescimgroupmapping.go:
     id: b961e7a6061e
-    last_write_checksum: sha1:7fcb8626328b34d99615f5ce9c4b2896b3aeb2e6
-    pristine_git_object: b0dddfe0fa1255894f87db33c57a39e7898707b2
+    last_write_checksum: sha1:8a5956464f5b83ac3e2537b83bca805f97948986
+    pristine_git_object: f493c0ea2ab8d59f4e660180aef7d69caa66b3bd
   models/operations/deletevaultsecret.go:
     id: 433943966c0b
     last_write_checksum: sha1:4e73a5ab3ed3efa5f74e13ed559fcb3b7423385c
@@ -16337,8 +16337,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:fe7135de25e6d53bc225ce2e419a55da0381de59
-    pristine_git_object: c28f3912d55aab2aa534bf39de17448406120164
+    last_write_checksum: sha1:725418b556ed3c693041dea5d2accdcc2de59b1b
+    pristine_git_object: 756cb72a9789f7be9408b5210c5a6a368656ddf7
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -16381,8 +16381,8 @@ trackedFiles:
     pristine_git_object: 767002c7898128324d8741ce9c534bd466492169
   scim.go:
     id: 7cae7699a750
-    last_write_checksum: sha1:731c8b523b37da4bcbea0e10c6bf25d58a1e39ba
-    pristine_git_object: 3dd7506f228cf6371c7ff39bf95c56f05ee8033b
+    last_write_checksum: sha1:10b54c86385e07bae1125ada79ae46916b96a7b1
+    pristine_git_object: b0f752c5d88e2b510bd12924078e83c24b61d018
   stt.go:
     id: 04852909348f
     last_write_checksum: sha1:ecf0b7dfdc066e89c3447688fc77754918befb07
@@ -21594,6 +21594,6 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Go SDK Changes:
-  * `OpenRouter.Stt.ListModels()`: **Added**
-  * `OpenRouter.Stt.GetModel()`: **Added**
-  * `OpenRouter.Rerank.ListModels()`: **Added**
+  * `OpenRouter.Batch.CreateBatches()`:  `response.Results[].Response.Body.union(BatchImageGenerationResponse).Id` **Added**
+  * `OpenRouter.Batch.GetBatches()`:  `response.Results[].Response.Body.union(BatchImageGenerationResponse).Id` **Added**
+  * `OpenRouter.Batch.GetResults()`:  `response.Data[].Response.Body.union(BatchImageGenerationResponse).Id` **Added**
