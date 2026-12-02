@@ -284,6 +284,7 @@ type VideoGenerationRequestOptions struct {
 	Baseten                  map[string]any `json:"baseten,omitzero"`
 	BlackForestLabs          map[string]any `json:"black-forest-labs,omitzero"`
 	Byteplus                 map[string]any `json:"byteplus,omitzero"`
+	Celeris                  map[string]any `json:"celeris,omitzero"`
 	Centml                   map[string]any `json:"centml,omitzero"`
 	Cerebras                 map[string]any `json:"cerebras,omitzero"`
 	Chutes                   map[string]any `json:"chutes,omitzero"`
@@ -592,6 +593,13 @@ func (v *VideoGenerationRequestOptions) GetByteplus() map[string]any {
 		return nil
 	}
 	return v.Byteplus
+}
+
+func (v *VideoGenerationRequestOptions) GetCeleris() map[string]any {
+	if v == nil {
+		return nil
+	}
+	return v.Celeris
 }
 
 func (v *VideoGenerationRequestOptions) GetCentml() map[string]any {
