@@ -18,7 +18,7 @@ func ExampleNew() {
 		openrouter.WithSecurity("your-api-key"),
 	)
 	fmt.Println(sdk.SDKVersion)
-	// Output: 0.9.157
+	// Output: 0.9.158
 }
 
 // Example demonstrates basic usage of the OpenRouter SDK for chat completions.
