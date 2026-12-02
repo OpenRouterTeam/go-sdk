@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: e97c3daced43d57d9ba41bcc7d4f25ed
+  docChecksum: 5de028bf07294729027e0b52c1c4a651
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.154
-  configChecksum: 9597579defd10572ed42e16815f6f57d
+  releaseVersion: 0.9.155
+  configChecksum: 9e17a6e14bbea36ae1921e2b04bfb996
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 2803013a-c259-4572-8ad9-c208805e5564
-  pristine_commit_hash: 469d7a09c06b0f5ea06d474c72b92cb4673674c0
-  pristine_tree_hash: 90212ea774d9e5cf03c6d5c44208ab4efc3fbc12
+  generation_id: d56396cb-2888-41f2-bd34-ff3d239fbc70
+  pristine_commit_hash: ca94a98b830ef921a96644bc3261b25366c83f12
+  pristine_tree_hash: f855ceecbb38dc5caae55e6b19e0219c305ed0bb
 features:
   go:
     acceptHeaders: 2.81.2
@@ -11461,8 +11461,8 @@ trackedFiles:
     pristine_git_object: 176e42cbaa87df6b2ead7018063a315e4bc29fd0
   docs/sdks/guardrails/README.mdx:
     id: a0cd4218b8fa
-    last_write_checksum: sha1:229c0fcdaa790f0309d7418eafb7109b5232da48
-    pristine_git_object: c08c292c7bfbd7e031fa90b840a2cc11333ff295
+    last_write_checksum: sha1:6b4b21486a0e6b327dd1872d125e88fc1343074e
+    pristine_git_object: db12e17ed36bca53a0f606338d187b7d037b28e6
   docs/sdks/images/README.mdx:
     id: 534a6c102c4f
     last_write_checksum: sha1:bb19c8792729b245cbd916a5b679bf75a909e7cd
@@ -11577,8 +11577,8 @@ trackedFiles:
     pristine_git_object: af613efe512bca737cdbcd564ba362cd14cd79ca
   guardrails.go:
     id: eb364a316712
-    last_write_checksum: sha1:f7f94f6bde39131cfefcdb73f444f72969026666
-    pristine_git_object: 8654066124380e835df063a3aaa0aae57f9be905
+    last_write_checksum: sha1:e602ccdc037253f40b58480036105941086302d5
+    pristine_git_object: 3514df89404a406d5f7ef79d1242fcaa785334e7
   images.go:
     id: d0bc8e6fab7e
     last_write_checksum: sha1:36e083c61668919592cb95e4360c1a3c7c146965
@@ -16393,8 +16393,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:3ee09f9d741c4afa53cbe3b2da23ea1353ca3004
-    pristine_git_object: ed861c620171dbd511670becec7dcaf1f346f33f
+    last_write_checksum: sha1:5b41f772c99b5a5c55d3ba7e394c8eb2778c3eda
+    pristine_git_object: 52e75fd3e40b9a2b3d19420e487dcac169d6061c
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -16940,6 +16940,8 @@ examples:
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
         "403":
           application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
   updateGuardrail:
     speakeasy-default-update-guardrail:
       parameters:
@@ -16978,6 +16980,8 @@ examples:
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
         "403":
           application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
   listKeyAssignments:
     speakeasy-default-list-key-assignments:
       parameters:
@@ -21702,6 +21706,5 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Go SDK Changes:
-  * `OpenRouter.Scim.ListOrganizationRoleMappings()`: **Added**
-  * `OpenRouter.Scim.CreateOrganizationRoleMapping()`: **Added**
-  * `OpenRouter.Scim.DeleteOrganizationRoleMapping()`: **Added**
+  * `OpenRouter.Guardrails.Delete()`:  `error.status[400]` **Added**
+  * `OpenRouter.Guardrails.Get()`:  `error.status[400]` **Added**
