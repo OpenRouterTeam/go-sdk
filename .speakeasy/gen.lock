@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 2ca51226a552a06b69382929029577e4
+  docChecksum: 762de8ee3e264ed7b37672621c1f47d7
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.160
-  configChecksum: 780099fc04c847a08b325ab13f361bde
+  releaseVersion: 0.9.161
+  configChecksum: abb2a4c27d6a4a6ef92dddc8476e2dc7
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 6adafcfe-5fa0-4fa6-a9f3-412cba28b528
-  pristine_commit_hash: 8daec58b417aea098009813eb885233bdc6b951e
-  pristine_tree_hash: d18794b09e709a61ea3b7df2d0705bdb3c95db8f
+  generation_id: a5f95a7c-6300-429a-a04c-100cd180cb5d
+  pristine_commit_hash: 05e456e0047ad4a179d033cce8b3feccd567e21d
+  pristine_tree_hash: 85d1c033942fea8d236c6c29e5ca673e2f47cf20
 features:
   go:
     acceptHeaders: 2.81.2
@@ -3309,8 +3309,8 @@ trackedFiles:
     pristine_git_object: 2224b53acbf716d5c40cdfad361adebbf437915d
   docs/models/components/deferredtoolscontrol.mdx:
     id: 53a288f1563c
-    last_write_checksum: sha1:de4330495516e09e99c9c6f01762029e44e4c1d3
-    pristine_git_object: aa210d3a619f222051393a17bee8890b42b2bdc8
+    last_write_checksum: sha1:de54f54d7af5217896219598537e4678a937d853
+    pristine_git_object: b428cb76cc984c11aa6850bb219f0046048bd5ca
   docs/models/components/deferredtoolscontrolscope.mdx:
     id: a0f3b03a59b9
     last_write_checksum: sha1:07d3b5e23e66be9ac7e7827991be53938bcc777a
@@ -4541,8 +4541,8 @@ trackedFiles:
     pristine_git_object: 18ce714e4cd5a3a2fe942befe02d4628bcdc2f3e
   docs/models/components/imagegenerationrequestresolution.mdx:
     id: 648403136a6f
-    last_write_checksum: sha1:b0f46065675ccb68c4f7d7e796c62ebad519c169
-    pristine_git_object: a1906ef3f0fc9065ebcce65dcfc3d50eac18584e
+    last_write_checksum: sha1:3c485cc83846b21ad4b7fe78998cbc979c14c898
+    pristine_git_object: 7f3f2910f707c4828fe55fe9d2ce4fe1ee08c734
   docs/models/components/imagegenerationrequestresponseformat.mdx:
     id: 46668cc8449c
     last_write_checksum: sha1:1d098a9dac798297612686294f6d387ef35ca0ea
@@ -4913,8 +4913,8 @@ trackedFiles:
     pristine_git_object: 5dc4b37fea61334e3c5334aa87acdf955423cc59
   docs/models/components/interface.mdx:
     id: ea007d3ee657
-    last_write_checksum: sha1:45b2a66e2f426e73a539c1a980bca1b93cf7e7f9
-    pristine_git_object: fcb36de20bc304ec844f21cf84d9b64da8ffc8d9
+    last_write_checksum: sha1:518ba3003370b3902841fee5ad00ff0869d39f9f
+    pristine_git_object: 93b17225018d5ea0a744276ca68c43783bcd2b0a
   docs/models/components/internalserverresponseerrordata.mdx:
     id: c65888573375
     last_write_checksum: sha1:4236f7c799fe5bdb37f4cddf5d5e73ab9de51d1a
@@ -13049,8 +13049,8 @@ trackedFiles:
     pristine_git_object: a775c070cc948e5b1f7c060df86db96492c57b16
   models/components/deferredtoolscontrol.go:
     id: d25450c387b4
-    last_write_checksum: sha1:faa66da2691066d5ed69b48802e5eab73b2aace7
-    pristine_git_object: a06006e7fb3bbc677ea160a4495311fd6d9c6b09
+    last_write_checksum: sha1:3dc1aae1018ce37333a1a15a39704c97895f0316
+    pristine_git_object: 0341c3bfe926eccd780c4e0ff769d65d75790975
   models/components/deferredtoolsdetails.go:
     id: 02bded72c98d
     last_write_checksum: sha1:f87f8de82319acad3992aa11bfe68190bfa6c337
@@ -13553,8 +13553,8 @@ trackedFiles:
     pristine_git_object: e5a18e4ef8df03dddc4a56937ed5df1529a5f197
   models/components/imagegenerationrequest.go:
     id: 2a1c3242c506
-    last_write_checksum: sha1:a7cfe2d15d0dd997d9234c775dcb15084869ef11
-    pristine_git_object: 61e6e172f51d8734ab7bcd057adb68b016cdcbf8
+    last_write_checksum: sha1:01b379da05ec99ba861a886643f8661f92cec400
+    pristine_git_object: 75a33e55150432fb8921ba8a5ba4755e7295a6fb
   models/components/imagegenerationresponse.go:
     id: bfcc44d3ad67
     last_write_checksum: sha1:5fc5dd8e07c0943eadd3bf0fbef723c9ac058594
@@ -16401,8 +16401,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:a0be18d94839829347ed82a2d5ad7f69744bddb1
-    pristine_git_object: a588ec98c780b04f4d97054702ff57b6474f36a6
+    last_write_checksum: sha1:381071b15d72af17e96b0404b16f57595ab1a376
+    pristine_git_object: b1f491fd2b61d11ba1d94566b5ab7b7fa8bf1bfe
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -21724,6 +21724,3 @@ examples:
         "500":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Go SDK Changes:
-  * `OpenRouter.Generations.GetGeneration()`:  `response.Data.ApiType.Enum(realtime)` **Added**
