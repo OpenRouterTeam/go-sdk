@@ -419,6 +419,9 @@ type ValueEnum7 string
 const (
 	ValueEnum7AudioWav  ValueEnum7 = "audio/wav"
 	ValueEnum7AudioMpeg ValueEnum7 = "audio/mpeg"
+	ValueEnum7AudioPcm  ValueEnum7 = "audio/pcm"
+	ValueEnum7AudioPcmu ValueEnum7 = "audio/pcmu"
+	ValueEnum7AudioPcma ValueEnum7 = "audio/pcma"
 )
 
 func (e ValueEnum7) ToPointer() *ValueEnum7 {
@@ -429,7 +432,7 @@ func (e ValueEnum7) ToPointer() *ValueEnum7 {
 func (e *ValueEnum7) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "audio/wav", "audio/mpeg":
+		case "audio/wav", "audio/mpeg", "audio/pcm", "audio/pcmu", "audio/pcma":
 			return true
 		}
 	}

@@ -31,6 +31,7 @@ type ProviderOptions struct {
 	Baseten                  map[string]any `json:"baseten,omitzero"`
 	BlackForestLabs          map[string]any `json:"black-forest-labs,omitzero"`
 	Byteplus                 map[string]any `json:"byteplus,omitzero"`
+	Celeris                  map[string]any `json:"celeris,omitzero"`
 	Centml                   map[string]any `json:"centml,omitzero"`
 	Cerebras                 map[string]any `json:"cerebras,omitzero"`
 	Chutes                   map[string]any `json:"chutes,omitzero"`
@@ -339,6 +340,13 @@ func (p *ProviderOptions) GetByteplus() map[string]any {
 		return nil
 	}
 	return p.Byteplus
+}
+
+func (p *ProviderOptions) GetCeleris() map[string]any {
+	if p == nil {
+		return nil
+	}
+	return p.Celeris
 }
 
 func (p *ProviderOptions) GetCentml() map[string]any {
