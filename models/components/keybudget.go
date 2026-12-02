@@ -62,7 +62,7 @@ func (e *KeyBudgetScope) IsExact() bool {
 type KeyBudget struct {
 	// ID of the workspace budget for the `workspace` scope; null for other scopes.
 	BudgetID *string `json:"budget_id"`
-	// ID of the guardrail that carries this budget; null for other scopes.
+	// ID of the budget that applies at this layer: a guardrail policy ID (look it up with `GET /api/v1/guardrails/policies`) or, for accounts still on v1 guardrails, a guardrail ID. Null for the `workspace` and `key_limit` scopes.
 	GuardrailID *string `json:"guardrail_id"`
 	// Whether external BYOK inference spend counts toward this budget.
 	IncludeBYOK bool `json:"include_byok"`
