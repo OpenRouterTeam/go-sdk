@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 6bcd036b5510d94543ef57dfd1bf4745
+  docChecksum: 2ca51226a552a06b69382929029577e4
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.159
-  configChecksum: e37730053499549be40ce74ff24d1bcc
+  releaseVersion: 0.9.160
+  configChecksum: 780099fc04c847a08b325ab13f361bde
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 9faf160d-ac17-440d-a311-50e4b7011a75
-  pristine_commit_hash: b25f94d0f259156fc25f9c45d948522f2346c1bd
-  pristine_tree_hash: f69461e4480a5250dba52229aebde391becbd4eb
+  generation_id: 6adafcfe-5fa0-4fa6-a9f3-412cba28b528
+  pristine_commit_hash: 8daec58b417aea098009813eb885233bdc6b951e
+  pristine_tree_hash: d18794b09e709a61ea3b7df2d0705bdb3c95db8f
 features:
   go:
     acceptHeaders: 2.81.2
@@ -1201,8 +1201,8 @@ trackedFiles:
     pristine_git_object: f499d5880c2bbb30fcfb549005f13c9f1ef07605
   docs/models/components/apitype.mdx:
     id: cd725a011961
-    last_write_checksum: sha1:4012bf0c146b15211949f129acbd382fa303c932
-    pristine_git_object: e1f0835ad09739d737719629c4aa9adb093f9e57
+    last_write_checksum: sha1:fab666052487ca1cf3458bd160e508b24d56a01c
+    pristine_git_object: 1abc4915a3b922978aba3a44e749613a612179d4
   docs/models/components/app.mdx:
     id: dfe3d69036e7
     last_write_checksum: sha1:c1a2b0b1267b12100e02a40bbd6dbd0b0210e2a4
@@ -13413,8 +13413,8 @@ trackedFiles:
     pristine_git_object: 9fa4e66f1b9e1a0882870f2633e90ffec3e2f698
   models/components/generationresponse.go:
     id: 89ce21b091ac
-    last_write_checksum: sha1:bcab6f26bc3458a89b4e797d9c1fc8c6f202ea03
-    pristine_git_object: da11b9d27b5f07cf431ccb7bfe2c91e8d7d2d682
+    last_write_checksum: sha1:508330836eb06fb55a3f52e080b326670b2fcfa6
+    pristine_git_object: f6fe7bb128ba69f436c52bc7ff451a7e6621eb6a
   models/components/getbyokkeyresponse.go:
     id: 7a2bc074b2e0
     last_write_checksum: sha1:2c730a305b0f4628e664405f1a4f9e23a2285cf4
@@ -16401,8 +16401,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:4fc88b0d3f1fa17a6f0e7b036531bf8ae3bf1422
-    pristine_git_object: 36fb413296bf9c419191f473d3674fc1ca092d7a
+    last_write_checksum: sha1:a0be18d94839829347ed82a2d5ad7f69744bddb1
+    pristine_git_object: a588ec98c780b04f4d97054702ff57b6474f36a6
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -21724,4 +21724,6 @@ examples:
         "500":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Alpha.Decisions.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Alpha.Extractions.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Tts.CreateSpeech()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Stt.CreateTranscription()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Stt.ListModels()`:  `response.Data[].Endpoints[].InputModalities[].union(audio).SupportedInputs.Formats.Values[]` **Changed**\n* `OpenRouter.Stt.GetModel()`:  `response.Endpoints[].InputModalities[].union(audio).SupportedInputs.Formats.Values[]` **Changed**\n* `OpenRouter.Batch.CreateBatches()`: \n  *  `request.Request.Provider.Only[].union(ProviderName).Enum(celeris)` **Added**\n* `OpenRouter.Byok.List()`: \n  *  `request.Provider` **Changed**\n  *  `response.Data[].Provider.Enum(celeris)` **Added**\n* `OpenRouter.Byok.Create()`: \n  *  `request.Request.Provider.Enum(celeris)` **Added**\n  *  `response.Data.Provider.Enum(celeris)` **Added**\n* `OpenRouter.Byok.Get()`:  `response.Data.Provider.Enum(celeris)` **Added**\n* `OpenRouter.Byok.Update()`:  `response.Data.Provider.Enum(celeris)` **Added**\n* `OpenRouter.Embeddings.Generate()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Embeddings.ListModels()`:  `response.Data[].InputModalities[].union(audio).SupportedInputs.Formats.Values[]` **Changed**\n* `OpenRouter.Endpoints.ListZdrEndpoints()`:  `response.Data[].ProviderName.Enum(celeris)` **Added**\n* `OpenRouter.Endpoints.List()`:  `response.Data.Endpoints[].ProviderName.Enum(celeris)` **Added**\n* `OpenRouter.Generations.GetGeneration()`:  `response.Data.ProviderResponses[].ProviderName.Enum(celeris)` **Added**\n* `OpenRouter.Images.ListModels()`:  `response.Data[].InputModalities[].union(audio).SupportedInputs.Formats.Values[]` **Changed**\n* `OpenRouter.Images.ListModelEndpoints()`:  `response.Endpoints[].InputModalities[].union(audio).SupportedInputs.Formats.Values[]` **Changed**\n* `OpenRouter.Presets.CreatePresetsChatCompletions()`: \n  *  `request.ChatRequest.Provider` **Changed**\n* `OpenRouter.Presets.CreatePresetsMessages()`: \n  *  `request.MessagesRequest.Provider` **Changed**\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.Provider` **Changed**\n* `OpenRouter.Rerank.Rerank()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Rerank.ListModels()`:  `response.Data[].InputModalities[].union(audio).SupportedInputs.Formats.Values[]` **Changed**\n* `OpenRouter.SystemOne.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.VideoGeneration.Generate()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.VideoGeneration.ListVideosModels()`:  `response.Data[].InputModalities[].union(audio).SupportedInputs.Formats.Values[]` **Changed**\n"
+releaseNotes: |
+  ## Go SDK Changes:
+  * `OpenRouter.Generations.GetGeneration()`:  `response.Data.ApiType.Enum(realtime)` **Added**
