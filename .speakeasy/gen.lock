@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 8374f7fb9b94c5758dd239e2b45e8d77
+  docChecksum: b7d85935c5bdbea4cb9fd7e40e257733
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.157
-  configChecksum: 9708e0be43d5e3c96c05235333e0ac1a
+  releaseVersion: 0.9.158
+  configChecksum: 832f7ab452400ce0d2de6dd82ebeee7e
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 10843ac8-6e84-4bdf-9f6e-aa29f261292c
-  pristine_commit_hash: 9e88fd417c5c79b20cc2cc9508245e8f7fc3079e
-  pristine_tree_hash: 29051c3d883887e905cb5ee903508bf0c61bb094
+  generation_id: 4e71cda5-ef0f-4a1a-b2c5-6f206b72a49f
+  pristine_commit_hash: 49cdd83c01ab89e916e3fb424f7ca083fb35e33b
+  pristine_tree_hash: c78b38225513786ac6233a628d711c2f52c5af8a
 features:
   go:
     acceptHeaders: 2.81.2
@@ -85,8 +85,8 @@ trackedFiles:
     pristine_git_object: 968cae76ad551b96a030e3ac1c82063eaa8eedc1
   batch.go:
     id: f0580a64f821
-    last_write_checksum: sha1:614deed077a9b9044cae230deac83395c8ab34c4
-    pristine_git_object: afad734db232f2a5998152f099714c95706c6504
+    last_write_checksum: sha1:e3fd68ac0d923e3f6d51ba46080c81c5214b899b
+    pristine_git_object: 59330c278e00132e3c199dd3a2b66cfaf5869fa5
   benchmarks.go:
     id: 645ff3c22b39
     last_write_checksum: sha1:3e0bb94c51784b8af9bea90637f7344a3a052bad
@@ -10127,6 +10127,10 @@ trackedFiles:
     id: 712e15346453
     last_write_checksum: sha1:f4ae4bff86927cd043903e29efa8955660d55088
     pristine_git_object: 70f844d09daecfab778c7f9751fc82e18bd5a1f4
+  docs/models/operations/cancelbatchrequest.mdx:
+    id: 4dcf0a16bd0c
+    last_write_checksum: sha1:f5c40787a28c2a6737e2d3872b009616caf23100
+    pristine_git_object: 67671bd638fc5532ec0448c1956bd684a7ac3a51
   docs/models/operations/changeapikeypolicyassignmentrequest.mdx:
     id: 10f0de6bb014
     last_write_checksum: sha1:7564652d727717d0282a75675bd12a05819995e0
@@ -11393,8 +11397,8 @@ trackedFiles:
     pristine_git_object: 41c2e61eebf1226fd0aa523e1b96d73f68fedf52
   docs/sdks/batch/README.mdx:
     id: e367aa4f4295
-    last_write_checksum: sha1:eabb05422bb5f564a2434b40382b4e9d7e2b304a
-    pristine_git_object: f584b92b75f41c86d0e8f4fc913b491b822aa947
+    last_write_checksum: sha1:ab6a90c31d8d3eb60e20f63318c33058a8ccf735
+    pristine_git_object: e588ef5b4c15fb406569dfacb1d137d61988e61c
   docs/sdks/benchmarks/README.mdx:
     id: 5b483a6770ba
     last_write_checksum: sha1:aa1d3a7575cc3f286b6a3b8ae8c16565354b3135
@@ -11469,8 +11473,8 @@ trackedFiles:
     pristine_git_object: fd93c8147ac2bb94ab2be84d18ea0a898f7807ee
   docs/sdks/models/README.mdx:
     id: 58f1ca464e0b
-    last_write_checksum: sha1:6e60c55e7af1a8a847be0c1726e110efa3a81e1a
-    pristine_git_object: 868893fbfad49fb6d6486255eda0e52f1ad9cda2
+    last_write_checksum: sha1:ceb79be8775b337d25f6b318e7eae7d93637f1e5
+    pristine_git_object: 8ad0e1456c0377089497ce584b4bbf871f1e626f
   docs/sdks/oauth/README.mdx:
     id: 42b5079343d2
     last_write_checksum: sha1:3c6c69888c73d3093743e97883e68fcf0686d008
@@ -11649,8 +11653,8 @@ trackedFiles:
     pristine_git_object: 7bd3a6588032f3be35c7dc8bc7d07ce62b190868
   models.go:
     id: 3af78faf181b
-    last_write_checksum: sha1:cd501ad7927f93abc1e1eeee763c104ab15fa95e
-    pristine_git_object: 4ecc9ee688439166eadfab3c465babff5794a166
+    last_write_checksum: sha1:07330873048fe8e3ce08c951972f13dbcbd73f28
+    pristine_git_object: addeb05efd3a1e66fefd70fe5f87f5bbddf74bc6
   models/components/aabenchmarkentry.go:
     id: 4c2460857b24
     last_write_checksum: sha1:cd7259649d80f4948c672b5e5d6b58f2c57ddea5
@@ -15695,6 +15699,10 @@ trackedFiles:
     id: c0fc8328b906
     last_write_checksum: sha1:3522798850fb6afc46ab3ca167515c45ef85659b
     pristine_git_object: 9635d93e491d737ff59996e20070aa39d2f8050d
+  models/operations/cancelbatch.go:
+    id: 617ba55965b7
+    last_write_checksum: sha1:604e90eeea17b9eff7e45668db31439a6c640bf2
+    pristine_git_object: 12b0727282dc635ca401c64ceab10f223bb5bb40
   models/operations/changeapikeypolicyassignment.go:
     id: 2254db7cc043
     last_write_checksum: sha1:cebf270b09296ffadddb43fddc52014df81c99a3
@@ -16393,8 +16401,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:950a5abe6b850595b7588f6c6c61d3933dc97cbd
-    pristine_git_object: 32766b702fac341d8e5b1edf1a0b6f40cb5237a6
+    last_write_checksum: sha1:7c448cadc46efb948090601f431cfbd6e2f481cb
+    pristine_git_object: fabb73c53b50e66762ae4bdd1d21b7e459a74011
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -21703,5 +21711,19 @@ examples:
           application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  cancelBatch:
+    speakeasy-default-cancel-batch:
+      parameters:
+        path:
+          id: "batch_abc123"
+      responses:
+        "200":
+          application/json: {"completion_window": "24h", "created_at": 532952, "endpoint": "<value>", "error": {"message": "<value>"}, "expires_at": 340450, "finalized_at": 285267, "id": "<id>", "model": "Taurus", "object": "batch", "provider": "<value>", "request_counts": {"completed": 228691, "failed": 283504, "total": 213468}, "results": [], "status": "expired", "usage": {"completion_tokens": 41402, "prompt_tokens": 122283, "total_tokens": 34931}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
+        "500":
+          application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Alpha.Decisions.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Alpha.Extractions.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Tts.CreateSpeech()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Stt.CreateTranscription()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Batch.CreateBatches()`: \n  *  `request.Request.Provider.Only[].union(ProviderName).Enum(langChain)` **Added**\n* `OpenRouter.Byok.List()`: \n  *  `request.Provider` **Changed**\n  *  `response.Data[].Provider.Enum(langchain)` **Added**\n* `OpenRouter.Byok.Create()`: \n  *  `request.Request.Provider.Enum(langchain)` **Added**\n  *  `response.Data.Provider.Enum(langchain)` **Added**\n* `OpenRouter.Byok.Get()`:  `response.Data.Provider.Enum(langchain)` **Added**\n* `OpenRouter.Byok.Update()`:  `response.Data.Provider.Enum(langchain)` **Added**\n* `OpenRouter.Embeddings.Generate()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Endpoints.ListZdrEndpoints()`:  `response.Data[].ProviderName.Enum(langChain)` **Added**\n* `OpenRouter.Endpoints.List()`:  `response.Data.Endpoints[].ProviderName.Enum(langChain)` **Added**\n* `OpenRouter.Generations.GetGeneration()`:  `response.Data.ProviderResponses[].ProviderName.Enum(langChain)` **Added**\n* `OpenRouter.Presets.CreatePresetsChatCompletions()`: \n  *  `request.ChatRequest.Provider` **Changed**\n* `OpenRouter.Presets.CreatePresetsMessages()`: \n  *  `request.MessagesRequest.Provider` **Changed**\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.Provider` **Changed**\n* `OpenRouter.Rerank.Rerank()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.SystemOne.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.VideoGeneration.Generate()`: \n  *  `request.Request.Provider` **Changed**\n"
+releaseNotes: |
+  ## Go SDK Changes:
+  * `OpenRouter.Batch.Cancel()`: **Added**
