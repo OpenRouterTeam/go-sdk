@@ -303,6 +303,7 @@ type ImageGenerationProviderPreferencesOptions struct {
 	Krea                     map[string]any `json:"krea,omitzero"`
 	Kt                       map[string]any `json:"kt,omitzero"`
 	Lambda                   map[string]any `json:"lambda,omitzero"`
+	Langchain                map[string]any `json:"langchain,omitzero"`
 	Lepton                   map[string]any `json:"lepton,omitzero"`
 	Liquid                   map[string]any `json:"liquid,omitzero"`
 	Lynn                     map[string]any `json:"lynn,omitzero"`
@@ -916,6 +917,13 @@ func (i *ImageGenerationProviderPreferencesOptions) GetLambda() map[string]any {
 		return nil
 	}
 	return i.Lambda
+}
+
+func (i *ImageGenerationProviderPreferencesOptions) GetLangchain() map[string]any {
+	if i == nil {
+		return nil
+	}
+	return i.Langchain
 }
 
 func (i *ImageGenerationProviderPreferencesOptions) GetLepton() map[string]any {

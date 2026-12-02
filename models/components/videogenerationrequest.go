@@ -335,6 +335,7 @@ type VideoGenerationRequestOptions struct {
 	Krea                     map[string]any `json:"krea,omitzero"`
 	Kt                       map[string]any `json:"kt,omitzero"`
 	Lambda                   map[string]any `json:"lambda,omitzero"`
+	Langchain                map[string]any `json:"langchain,omitzero"`
 	Lepton                   map[string]any `json:"lepton,omitzero"`
 	Liquid                   map[string]any `json:"liquid,omitzero"`
 	Lynn                     map[string]any `json:"lynn,omitzero"`
@@ -948,6 +949,13 @@ func (v *VideoGenerationRequestOptions) GetLambda() map[string]any {
 		return nil
 	}
 	return v.Lambda
+}
+
+func (v *VideoGenerationRequestOptions) GetLangchain() map[string]any {
+	if v == nil {
+		return nil
+	}
+	return v.Langchain
 }
 
 func (v *VideoGenerationRequestOptions) GetLepton() map[string]any {

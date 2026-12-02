@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 765c7e909690b3769f0b98af10133541
+  docChecksum: 8374f7fb9b94c5758dd239e2b45e8d77
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.156
-  configChecksum: 9c64f24ec59330ab517ee0504e4fe6b5
+  releaseVersion: 0.9.157
+  configChecksum: 9708e0be43d5e3c96c05235333e0ac1a
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: d4a08ed6-5503-486d-b11d-538c98cebaba
-  pristine_commit_hash: 0dbefa45ee891c0501907397bf98f017b9a4951c
-  pristine_tree_hash: f89d1407064dae09dfc53e44b67e344018bbaf05
+  generation_id: 10843ac8-6e84-4bdf-9f6e-aa29f261292c
+  pristine_commit_hash: 9e88fd417c5c79b20cc2cc9508245e8f7fc3079e
+  pristine_tree_hash: 29051c3d883887e905cb5ee903508bf0c61bb094
 features:
   go:
     acceptHeaders: 2.81.2
@@ -1949,8 +1949,8 @@ trackedFiles:
     pristine_git_object: 8d21a2444782147182680e29dacde48f886fd099
   docs/models/components/byokproviderslug.mdx:
     id: bf78d7c64c23
-    last_write_checksum: sha1:f57bc05786f7c35ebc8cc8e5ac911fa0e26d0f51
-    pristine_git_object: 4032551b66fc707a0c26dafe66f16217ec763e42
+    last_write_checksum: sha1:e552236d7e324cd17be4a0922b1dbc06d4df7ddc
+    pristine_git_object: 38a8d672da18e8551f7049aef1067a71d76c5dbb
   docs/models/components/capabilitydescriptor.mdx:
     id: 4d699c4b70ec
     last_write_checksum: sha1:6c58e8df800ebcefe9a8e6311270492126066b2e
@@ -4501,8 +4501,8 @@ trackedFiles:
     pristine_git_object: e3e7bb4f750c78b4fcff1fcdd286d042510139e0
   docs/models/components/imagegenerationproviderpreferencesoptions.mdx:
     id: cc5647cf9fa1
-    last_write_checksum: sha1:c8cec25404a68f98e4d26b253f2671aa98ee4f27
-    pristine_git_object: 74e84f59f5701d1e2653e888d8166e7b6585cce0
+    last_write_checksum: sha1:b00d112ca4a2d01bfd3d915f3f9c7685386f7e46
+    pristine_git_object: 5eb89928cacab45fd316071371450471f33a6f52
   docs/models/components/imagegenerationproviderpreferencesorder.mdx:
     id: d009ab061dcc
     last_write_checksum: sha1:2207451363c0e06c008e1a081b90ba57ac3110f5
@@ -7845,12 +7845,12 @@ trackedFiles:
     pristine_git_object: e0d70c37be829e0c240dfb190e908973303e587c
   docs/models/components/providername.mdx:
     id: 8e0a10860f62
-    last_write_checksum: sha1:02f0d5647859853a3e736785133de6f7047171d8
-    pristine_git_object: 99f04eb275e6859a30be66f2d6ffbd8985da6542
+    last_write_checksum: sha1:51e2f7c76bb4b980e08092dff71dcf41204c3f46
+    pristine_git_object: 2170f39655ce889fbc14d2e8cc79bc18e983e5d8
   docs/models/components/provideroptions.mdx:
     id: 9b36b036b5e5
-    last_write_checksum: sha1:7ceb6f8ee7d785b8fc2b12016bd37341b027d9fa
-    pristine_git_object: aa6b3d510c0a71fd028236719dbd59572ad090a4
+    last_write_checksum: sha1:479746d2ed0edfe1a1acce952f6085ce260760a1
+    pristine_git_object: a540a665c6c49f239e330f986377badceee204d7
   docs/models/components/provideroverloadedresponseerrordata.mdx:
     id: 0458c5c0d5bd
     last_write_checksum: sha1:bdba79d1cd25adec2113b2b78a1bab09f8234ae8
@@ -7881,8 +7881,8 @@ trackedFiles:
     pristine_git_object: f4082e92e4f2e136345265e5cdd5884f68794516
   docs/models/components/providerresponseprovidername.mdx:
     id: d0e6dc9b89c5
-    last_write_checksum: sha1:f6fa32bb2d95967379b84c531853ab30608864f9
-    pristine_git_object: bc5ce779d076db3e1b7a6587b8f63064c61d26f7
+    last_write_checksum: sha1:817923e614e5f01079724ab654d675b0b9de376f
+    pristine_git_object: 12e4d8354d877154a8e4b1d28955e637de5467ae
   docs/models/components/providersort.mdx:
     id: 9132f978d860
     last_write_checksum: sha1:c5fea09a49178f7081b6431ba4faa128ecad4d04
@@ -9881,8 +9881,8 @@ trackedFiles:
     pristine_git_object: ef157afb594426d9be658cd7bada67dc42cd7068
   docs/models/components/videogenerationrequestoptions.mdx:
     id: 02bb0d2acb68
-    last_write_checksum: sha1:255ad3ca8a5a380ef502f1b08389bdc3c849cb08
-    pristine_git_object: a80262195f1e8a0a414660b685cf4c942e99dc62
+    last_write_checksum: sha1:547e42d8a7ad4a7e75e0872f50a86e640dacb62d
+    pristine_git_object: ae41fe69760f0ad5dc9cba12fc36a470645de235
   docs/models/components/videogenerationrequestorder.mdx:
     id: ed8ee846bd3d
     last_write_checksum: sha1:e9974e0a90b0bd0551ac36157e9a03b16057fcb4
@@ -9897,8 +9897,8 @@ trackedFiles:
     pristine_git_object: c818c74c9c0ee41358835c5bafc54d306fe86ddc
   docs/models/components/videogenerationresponse.mdx:
     id: c34243f010f7
-    last_write_checksum: sha1:6f4d98cd1ea01016bdacc916a869e772fe712190
-    pristine_git_object: cc63258bf195737859a5ed9ae574ebbec36173df
+    last_write_checksum: sha1:613d57c2698d03a2d1ab2dfb02f8fda6ddf95fde
+    pristine_git_object: 2390fa78817b252cd57cbcfc9b4f8832f39cc0f1
   docs/models/components/videogenerationresponsestatus.mdx:
     id: 10a9a5c57135
     last_write_checksum: sha1:43a591bc7b6a286cce7f2192547897a2248a5720
@@ -11069,8 +11069,8 @@ trackedFiles:
     pristine_git_object: 9002770fa9aef37c1f8ced62fe819386b3d1b6c7
   docs/models/operations/provider.mdx:
     id: 45f471a16baa
-    last_write_checksum: sha1:abf854740a76ef4888316b9caf1c71fcbd156e0b
-    pristine_git_object: 164243a163d8dd9094276859e769ea23d627c599
+    last_write_checksum: sha1:63d0513c749a1f98de1b9268a80f3009fb102ad5
+    pristine_git_object: e0c926304040d65c9692619206a8445e4745f83c
   docs/models/operations/queryanalyticsdata1.mdx:
     id: 465047fb896a
     last_write_checksum: sha1:f9a349b4fee07f786180e94b45f92002bfae0e56
@@ -12445,8 +12445,8 @@ trackedFiles:
     pristine_git_object: 54c264daa70d44bb5143c8b22841951fb4984b3f
   models/components/byokproviderslug.go:
     id: 13d55e8b344b
-    last_write_checksum: sha1:bfad6e55bb8a34c95ad25602b8331b4ba4f78bf2
-    pristine_git_object: ff6fe88175a90ee0c53f11765c74e5452a12368e
+    last_write_checksum: sha1:16af2dfb10d9ca57a06abba6c52645260435cb75
+    pristine_git_object: 4d1d976e8a16c74dc42f30e120c4893d2c65a391
   models/components/capabilitydescriptor.go:
     id: 61addd6d2068
     last_write_checksum: sha1:12a5534b0726728153b9a71ee71884cbdd2be985
@@ -13545,8 +13545,8 @@ trackedFiles:
     pristine_git_object: 4980893cae5b1f2fc1ef58990e5654a3437776ac
   models/components/imagegenerationproviderpreferences.go:
     id: 1e510281b908
-    last_write_checksum: sha1:6be9396bf4a47ecdbf3261344cdac1ed0667dcfc
-    pristine_git_object: aea25fafa2e4dc48c314b5f1ab75e68b5cb38213
+    last_write_checksum: sha1:ae099d4c131103e7885f3a3ec79fa25baf6678bc
+    pristine_git_object: ffe1f6011bc7de3e0d907e57b11ecbec3426d7a5
   models/components/imagegenerationrequest.go:
     id: 2a1c3242c506
     last_write_checksum: sha1:a7cfe2d15d0dd997d9234c775dcb15084869ef11
@@ -14705,12 +14705,12 @@ trackedFiles:
     pristine_git_object: c50b74b336dc92f3e72e52d5e3954ae9554aeee1
   models/components/providername.go:
     id: 7ecf3a6869c5
-    last_write_checksum: sha1:6ace0c72bfce3126b4ad22f57eab26d0d88a2379
-    pristine_git_object: faf284f890644916baf2dedcdbd0c94b77e8eb8b
+    last_write_checksum: sha1:a130352b98baddfc8334fff7137db16ff4d09eff
+    pristine_git_object: 2f19543b7154665909841ae408d503f2da1688d7
   models/components/provideroptions.go:
     id: 83f8e5feb563
-    last_write_checksum: sha1:7eba70881bcf1acf727a0e3f20b732d328e56097
-    pristine_git_object: 143ad78f59396f73abe7cddbb9375373a0697245
+    last_write_checksum: sha1:8ab1041d70de802717c3f8e71f8bb2cf6f9d3741
+    pristine_git_object: dc7a1271c781104619cca79f1961b1d49a5e6c45
   models/components/provideroverloadedresponseerrordata.go:
     id: 4e228708c428
     last_write_checksum: sha1:4ecd1f1efbdf106340872d720ebb8bb9891be205
@@ -14721,8 +14721,8 @@ trackedFiles:
     pristine_git_object: a743cf30856bfc997a8f557638085d33db0065df
   models/components/providerresponse.go:
     id: d7f4a6aea47d
-    last_write_checksum: sha1:9fbec6cb8fb2a43564a4d4cc0b00cd05aa04a38c
-    pristine_git_object: 5578c994122722b46d5722aab0bee3aedd75f976
+    last_write_checksum: sha1:d95d5156a7cfc161823b13ee4643938115fd9291
+    pristine_git_object: cfe285d7683df2fbc11eaa363f8928a98bf7ecae
   models/components/providersort.go:
     id: c183c158e614
     last_write_checksum: sha1:d56d1125483e113e3f1c1cb7dc566ef0837b485e
@@ -15549,12 +15549,12 @@ trackedFiles:
     pristine_git_object: 3c344f6030b9dda2bc7a9f7c97594f76cbd8f286
   models/components/videogenerationrequest.go:
     id: 11162ee57e53
-    last_write_checksum: sha1:7ddfd0dd45b31fc04523c407d1b1791f62a50270
-    pristine_git_object: b3691419f50955be6f7ddb68d3d173bf5fd25ec9
+    last_write_checksum: sha1:f09a2426d65caf96c43980e377a7b482dc717dfa
+    pristine_git_object: 7ce637ab0c817aec455ab18ca5876e1f9366a815
   models/components/videogenerationresponse.go:
     id: 5841b7ef3de9
-    last_write_checksum: sha1:92fa811bd767aa11526ec2ea50d59d7c581f6aac
-    pristine_git_object: a1469a34dafd50066d0d0e8172c9af3db3bb2113
+    last_write_checksum: sha1:bd2056597adfbf3191446791838c9b7178132181
+    pristine_git_object: 8a88db1b7231ecf3ce239fa06f9ab00807deedcb
   models/components/videogenerationusage.go:
     id: 87ab46b77bbf
     last_write_checksum: sha1:77faab3760c9778d5c4fa37cc6de9549cb3096be
@@ -16041,8 +16041,8 @@ trackedFiles:
     pristine_git_object: 3d2e78e7c51b37210d2245ef117ca4f2e132a3a6
   models/operations/listbyokkeys.go:
     id: e40d557d5875
-    last_write_checksum: sha1:a426a20666b91063f9134b1597399cf151ae757a
-    pristine_git_object: 0f6986b759805ff3841d1caef91233260be8d2f8
+    last_write_checksum: sha1:a1e397134ef3545948c968a40d96b4c1bc86d38c
+    pristine_git_object: 3a8715e5e7cd8563f68ad4a5642adf8569417c33
   models/operations/listcontainerfiles.go:
     id: a5d7da5fd18e
     last_write_checksum: sha1:3a8ea810e8c7ebbb88c7f50550442ac36e94d1a1
@@ -16393,8 +16393,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:16714204a7096438921c8b0850c6ca3c27202ee6
-    pristine_git_object: 89f66929845a0c6cd55213ed76d4b8a300ee2590
+    last_write_checksum: sha1:950a5abe6b850595b7588f6c6c61d3933dc97cbd
+    pristine_git_object: 32766b702fac341d8e5b1edf1a0b6f40cb5237a6
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -17272,7 +17272,7 @@ examples:
         application/json: {"model": "google/veo-3.1"}
       responses:
         "202":
-          application/json: {"id": "gen-vid-1789480874-Ab3dEf9hIjKlMnOpQrSt", "polling_url": "/api/v1/videos/gen-vid-1789480874-Ab3dEf9hIjKlMnOpQrSt", "status": "pending"}
+          application/json: {"id": "gen-vid-1789480874-Ab3dEf9hIjKlMnOpQrSt", "polling_url": "https://eu.openrouter.ai/api/v1/videos/gen-vid-1789480874-Ab3dEf9hIjKlMnOpQrSt", "status": "pending"}
         "400":
           application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
         "401":
@@ -17300,7 +17300,7 @@ examples:
           jobId: "job-abc123"
       responses:
         "200":
-          application/json: {"id": "gen-vid-1789480874-Ab3dEf9hIjKlMnOpQrSt", "polling_url": "/api/v1/videos/gen-vid-1789480874-Ab3dEf9hIjKlMnOpQrSt", "status": "pending"}
+          application/json: {"id": "gen-vid-1789480874-Ab3dEf9hIjKlMnOpQrSt", "polling_url": "https://eu.openrouter.ai/api/v1/videos/gen-vid-1789480874-Ab3dEf9hIjKlMnOpQrSt", "status": "pending"}
         "401":
           application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
         "404":
@@ -21704,3 +21704,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
+releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Alpha.Decisions.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Alpha.Extractions.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Tts.CreateSpeech()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Stt.CreateTranscription()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Batch.CreateBatches()`: \n  *  `request.Request.Provider.Only[].union(ProviderName).Enum(langChain)` **Added**\n* `OpenRouter.Byok.List()`: \n  *  `request.Provider` **Changed**\n  *  `response.Data[].Provider.Enum(langchain)` **Added**\n* `OpenRouter.Byok.Create()`: \n  *  `request.Request.Provider.Enum(langchain)` **Added**\n  *  `response.Data.Provider.Enum(langchain)` **Added**\n* `OpenRouter.Byok.Get()`:  `response.Data.Provider.Enum(langchain)` **Added**\n* `OpenRouter.Byok.Update()`:  `response.Data.Provider.Enum(langchain)` **Added**\n* `OpenRouter.Embeddings.Generate()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Endpoints.ListZdrEndpoints()`:  `response.Data[].ProviderName.Enum(langChain)` **Added**\n* `OpenRouter.Endpoints.List()`:  `response.Data.Endpoints[].ProviderName.Enum(langChain)` **Added**\n* `OpenRouter.Generations.GetGeneration()`:  `response.Data.ProviderResponses[].ProviderName.Enum(langChain)` **Added**\n* `OpenRouter.Presets.CreatePresetsChatCompletions()`: \n  *  `request.ChatRequest.Provider` **Changed**\n* `OpenRouter.Presets.CreatePresetsMessages()`: \n  *  `request.MessagesRequest.Provider` **Changed**\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.Provider` **Changed**\n* `OpenRouter.Rerank.Rerank()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.SystemOne.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.VideoGeneration.Generate()`: \n  *  `request.Request.Provider` **Changed**\n"

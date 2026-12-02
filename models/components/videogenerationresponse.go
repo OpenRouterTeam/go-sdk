@@ -64,14 +64,15 @@ type VideoGenerationResponse struct {
 	// The generation ID associated with this video generation job. Available once the job has been processed.
 	GenerationID *string `json:"generation_id,omitzero"`
 	// The video job ID, in the `gen-vid-<timestamp>-<20 alphanumerics>` generation ID format. Pass it as `previous_job_id` to continue the generation.
-	ID         string `json:"id"`
+	ID string `json:"id"`
+	// Absolute URL on the job’s OpenRouter regional host. Use it as returned to poll the job with your API key.
 	PollingURL string `json:"polling_url"`
 	// Percent complete, from 0 to 100 and possibly fractional, reported by the provider while `status_detail` is `generating`. Present only for providers that report it, and absent once the job moves to `finalizing`.
 	Progress *float64                      `json:"progress,omitzero"`
 	Status   VideoGenerationResponseStatus `json:"status"`
 	// The step within `status` for a job that is not finished: `submitting` and `queued_at_provider` under `pending`, `generating` and `finalizing` under `in_progress`. When present, it only moves forward, and steps may be skipped between polls. It is absent once the job is finished and can also be absent mid-job when the step is unknown, so use `status` to tell whether the job is finished.
 	StatusDetail *StatusDetail `json:"status_detail,omitzero"`
-	// OpenRouter content URLs for each output. They need your API key in the `Authorization` header and keep working for as long as the output is available.
+	// Absolute URLs on the job’s OpenRouter regional host, one per output. Use the selected URL as returned with your API key in the `Authorization` header. It works while the output is available.
 	UnsignedUrls []string `json:"unsigned_urls,omitzero"`
 	// Signed download URLs for OpenRouter's stored copy of each output, usable without an API key until `expires_at`. Anyone holding a URL can download that output until it expires, so treat it like a secret. Present only when the stored copy exists.
 	Urls []string `json:"urls,omitzero"`
