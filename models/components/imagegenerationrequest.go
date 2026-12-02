@@ -197,6 +197,8 @@ const (
 	ImageGenerationRequestResolutionOneK                      ImageGenerationRequestResolution = "1K"
 	ImageGenerationRequestResolutionOneDot5K                  ImageGenerationRequestResolution = "1.5K"
 	ImageGenerationRequestResolutionTwoK                      ImageGenerationRequestResolution = "2K"
+	ImageGenerationRequestResolutionTwoDot5K                  ImageGenerationRequestResolution = "2.5K"
+	ImageGenerationRequestResolutionThreeDot5K                ImageGenerationRequestResolution = "3.5K"
 	ImageGenerationRequestResolutionFourK                     ImageGenerationRequestResolution = "4K"
 	ImageGenerationRequestResolutionEightK                    ImageGenerationRequestResolution = "8K"
 )
@@ -209,7 +211,7 @@ func (e ImageGenerationRequestResolution) ToPointer() *ImageGenerationRequestRes
 func (e *ImageGenerationRequestResolution) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "512", "768", "1K", "1.5K", "2K", "4K", "8K":
+		case "512", "768", "1K", "1.5K", "2K", "2.5K", "3.5K", "4K", "8K":
 			return true
 		}
 	}

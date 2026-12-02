@@ -30,7 +30,7 @@ func (e *CascadeMode) IsExact() bool {
 	return false
 }
 
-// Interface - How the universal profile exposes the hidden catalog to the provider. Absent or `wrappers`: the `tool_search` and `tool_exec` tools. `code_mode`: one `tool_code` tool that runs a short JavaScript program in which `search()` and `call()` reach the catalog, so several searches and calls complete in one tool result. Experimental.
+// Interface - How the universal profile exposes the hidden catalog to the provider. Absent or `wrappers`: the `tool_search` and `tool_exec` tools. `code_mode` is retired and rejected with HTTP 400 (kept in the enum for schema backward compatibility).
 type Interface string
 
 const (
@@ -154,7 +154,7 @@ type DeferredToolsControl struct {
 	CascadeMode *CascadeMode `json:"cascade_mode,omitzero"`
 	// Universal profile only. Caller text announced to the model with the deferred catalog before its first turn, for example which sources the task needs. Repeated only when it changes. Trimmed before the length bounds apply. Recorded in the `catalog_index` discovery record of the response, so it is replayed with the conversation.
 	Hint *string `json:"hint,omitzero"`
-	// How the universal profile exposes the hidden catalog to the provider. Absent or `wrappers`: the `tool_search` and `tool_exec` tools. `code_mode`: one `tool_code` tool that runs a short JavaScript program in which `search()` and `call()` reach the catalog, so several searches and calls complete in one tool result. Experimental.
+	// How the universal profile exposes the hidden catalog to the provider. Absent or `wrappers`: the `tool_search` and `tool_exec` tools. `code_mode` is retired and rejected with HTTP 400 (kept in the enum for schema backward compatibility).
 	Interface *Interface `json:"interface,omitzero"`
 	// Universal profile only. When fewer tools than this would be deferred, the universal profile defers none of them and sends the client tools unchanged, so a harness with a handful of non-core tools and no MCP servers pays no search turn for them. Counted after the interface exclusions; ignored with a custom search, whose client decides what it loads. Absent: every wrappable tool in scope is deferred.
 	MinDeferredTools *int64 `json:"min_deferred_tools,omitzero"`
