@@ -15,6 +15,8 @@ type BatchImageGenerationResponse struct {
 	ExpiresAt int64 `json:"expires_at"`
 	// Generation ID of this request. Look up its cost and details with `GET /api/v1/generation?id=<id>`.
 	ID *string `json:"id,omitzero"`
+	// Images the provider returned without usable image data. Present only when some images of the request are missing; `data` lists the rest.
+	MissingImages []BatchImageGenerationMissingImage `json:"missing_images,omitzero"`
 	// Token and cost usage for the image generation request, when available
 	Usage *ImageGenerationUsage `json:"usage,omitzero"`
 }
@@ -56,6 +58,13 @@ func (b *BatchImageGenerationResponse) GetID() *string {
 		return nil
 	}
 	return b.ID
+}
+
+func (b *BatchImageGenerationResponse) GetMissingImages() []BatchImageGenerationMissingImage {
+	if b == nil {
+		return nil
+	}
+	return b.MissingImages
 }
 
 func (b *BatchImageGenerationResponse) GetUsage() *ImageGenerationUsage {

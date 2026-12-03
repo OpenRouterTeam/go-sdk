@@ -1,0 +1,12 @@
+---
+title: "BatchResultDeferredToolsDetails"
+---
+
+## Fields
+
+| Field                                             | Type                                              | Required                                          | Description                                       |
+| ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- |
+| `CompletionTokens`                                | `int64`                                           | ✔️                                | Completion tokens summed over every upstream call |
+| `PromptTokens`                                    | `int64`                                           | ✔️                                | Prompt tokens summed over every upstream call     |
+| `TotalTokens`                                     | `int64`                                           | ✔️                                | Sum of the above two fields                       |
+| `Turns`                                           | `int64`                                           | ✔️                                | Upstream model calls the run made                 |

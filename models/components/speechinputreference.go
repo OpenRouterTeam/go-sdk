@@ -15,6 +15,7 @@ const (
 	SpeechInputReferenceTypeImageURL   SpeechInputReferenceType = "image_url"
 	SpeechInputReferenceTypeInputAudio SpeechInputReferenceType = "input_audio"
 	SpeechInputReferenceTypeText       SpeechInputReferenceType = "text"
+	SpeechInputReferenceTypeVideoURL   SpeechInputReferenceType = "video_url"
 )
 
 // SpeechInputReference - Reference content part for stateless voice cloning or voice design
@@ -22,6 +23,7 @@ type SpeechInputReference struct {
 	SpeechInputReferenceAudio *SpeechInputReferenceAudio `queryParam:"inline" union:"member"`
 	SpeechInputReferenceText  *SpeechInputReferenceText  `queryParam:"inline" union:"member"`
 	SpeechInputReferenceImage *SpeechInputReferenceImage `queryParam:"inline" union:"member"`
+	SpeechInputReferenceVideo *SpeechInputReferenceVideo `queryParam:"inline" union:"member"`
 
 	Type SpeechInputReferenceType
 }
@@ -59,6 +61,18 @@ func CreateSpeechInputReferenceText(text SpeechInputReferenceText) SpeechInputRe
 	return SpeechInputReference{
 		SpeechInputReferenceText: &text,
 		Type:                     typ,
+	}
+}
+
+func CreateSpeechInputReferenceVideoURL(videoURL SpeechInputReferenceVideo) SpeechInputReference {
+	typ := SpeechInputReferenceTypeVideoURL
+
+	typStr := SpeechInputReferenceVideoType(typ)
+	videoURL.Type = typStr
+
+	return SpeechInputReference{
+		SpeechInputReferenceVideo: &videoURL,
+		Type:                      typ,
 	}
 }
 
@@ -108,6 +122,15 @@ func (u *SpeechInputReference) UnmarshalJSON(data []byte) (err error) {
 		u.SpeechInputReferenceText = speechInputReferenceText
 		u.Type = SpeechInputReferenceTypeText
 		return nil
+	case "video_url":
+		speechInputReferenceVideo := new(SpeechInputReferenceVideo)
+		if err := utils.UnmarshalJSON(data, &speechInputReferenceVideo, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == video_url) type SpeechInputReferenceVideo within SpeechInputReference: %w", string(data), err)
+		}
+
+		u.SpeechInputReferenceVideo = speechInputReferenceVideo
+		u.Type = SpeechInputReferenceTypeVideoURL
+		return nil
 	}
 
 	return fmt.Errorf("could not unmarshal `%s` into any supported union types for SpeechInputReference", string(data))
@@ -124,6 +147,10 @@ func (u SpeechInputReference) MarshalJSON() ([]byte, error) {
 
 	if u.SpeechInputReferenceImage != nil {
 		return utils.MarshalJSON(u.SpeechInputReferenceImage, "", true)
+	}
+
+	if u.SpeechInputReferenceVideo != nil {
+		return utils.MarshalJSON(u.SpeechInputReferenceVideo, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type SpeechInputReference: all fields are null")

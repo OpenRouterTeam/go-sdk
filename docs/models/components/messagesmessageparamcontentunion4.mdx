@@ -112,6 +112,18 @@ messagesMessageParamContentUnion4 := components.CreateMessagesMessageParamConten
 messagesMessageParamContentUnion4 := components.CreateMessagesMessageParamContentUnion4ToolSearchToolResult(components.MessagesToolSearchToolResultBlock{/* values here */})
 ```
 
+### MessagesMcpToolUseBlock
+
+```go
+messagesMessageParamContentUnion4 := components.CreateMessagesMessageParamContentUnion4McpToolUse(components.MessagesMcpToolUseBlock{/* values here */})
+```
+
+### MessagesMcpToolResultBlock
+
+```go
+messagesMessageParamContentUnion4 := components.CreateMessagesMessageParamContentUnion4McpToolResult(components.MessagesMcpToolResultBlock{/* values here */})
+```
+
 ## Union Discrimination
 
 Use the `Type` field to determine which variant is active, then access the corresponding field:
@@ -154,5 +166,9 @@ switch messagesMessageParamContentUnion4.Type {
 		// messagesMessageParamContentUnion4.ORAnthropicToolSearchResultParam is populated
 	case components.MessagesMessageParamContentUnion4TypeToolSearchToolResult:
 		// messagesMessageParamContentUnion4.MessagesToolSearchToolResultBlock is populated
+	case components.MessagesMessageParamContentUnion4TypeMcpToolUse:
+		// messagesMessageParamContentUnion4.MessagesMcpToolUseBlock is populated
+	case components.MessagesMessageParamContentUnion4TypeMcpToolResult:
+		// messagesMessageParamContentUnion4.MessagesMcpToolResultBlock is populated
 }
 ```

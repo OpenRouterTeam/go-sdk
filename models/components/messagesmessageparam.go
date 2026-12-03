@@ -1016,6 +1016,8 @@ const (
 	MessagesMessageParamContentUnion4TypeOpenrouterBashToolResult   MessagesMessageParamContentUnion4Type = "openrouter_bash_tool_result"
 	MessagesMessageParamContentUnion4TypeOpenrouterToolSearchResult MessagesMessageParamContentUnion4Type = "openrouter_tool_search_result"
 	MessagesMessageParamContentUnion4TypeToolSearchToolResult       MessagesMessageParamContentUnion4Type = "tool_search_tool_result"
+	MessagesMessageParamContentUnion4TypeMcpToolUse                 MessagesMessageParamContentUnion4Type = "mcp_tool_use"
+	MessagesMessageParamContentUnion4TypeMcpToolResult              MessagesMessageParamContentUnion4Type = "mcp_tool_result"
 )
 
 type MessagesMessageParamContentUnion4 struct {
@@ -1037,6 +1039,8 @@ type MessagesMessageParamContentUnion4 struct {
 	MessagesBashToolResultBlock       *MessagesBashToolResultBlock       `queryParam:"inline" union:"member"`
 	ORAnthropicToolSearchResultParam  *ORAnthropicToolSearchResultParam  `queryParam:"inline" union:"member"`
 	MessagesToolSearchToolResultBlock *MessagesToolSearchToolResultBlock `queryParam:"inline" union:"member"`
+	MessagesMcpToolUseBlock           *MessagesMcpToolUseBlock           `queryParam:"inline" union:"member"`
+	MessagesMcpToolResultBlock        *MessagesMcpToolResultBlock        `queryParam:"inline" union:"member"`
 
 	Type MessagesMessageParamContentUnion4Type
 }
@@ -1257,6 +1261,30 @@ func CreateMessagesMessageParamContentUnion4ToolSearchToolResult(toolSearchToolR
 	}
 }
 
+func CreateMessagesMessageParamContentUnion4McpToolUse(mcpToolUse MessagesMcpToolUseBlock) MessagesMessageParamContentUnion4 {
+	typ := MessagesMessageParamContentUnion4TypeMcpToolUse
+
+	typStr := MessagesMcpToolUseBlockType(typ)
+	mcpToolUse.Type = typStr
+
+	return MessagesMessageParamContentUnion4{
+		MessagesMcpToolUseBlock: &mcpToolUse,
+		Type:                    typ,
+	}
+}
+
+func CreateMessagesMessageParamContentUnion4McpToolResult(mcpToolResult MessagesMcpToolResultBlock) MessagesMessageParamContentUnion4 {
+	typ := MessagesMessageParamContentUnion4TypeMcpToolResult
+
+	typStr := MessagesMcpToolResultBlockType(typ)
+	mcpToolResult.Type = typStr
+
+	return MessagesMessageParamContentUnion4{
+		MessagesMcpToolResultBlock: &mcpToolResult,
+		Type:                       typ,
+	}
+}
+
 func (u *MessagesMessageParamContentUnion4) UnmarshalJSON(data []byte) (err error) {
 	previous := *u
 	*u = MessagesMessageParamContentUnion4{}
@@ -1438,6 +1466,24 @@ func (u *MessagesMessageParamContentUnion4) UnmarshalJSON(data []byte) (err erro
 		u.MessagesToolSearchToolResultBlock = messagesToolSearchToolResultBlock
 		u.Type = MessagesMessageParamContentUnion4TypeToolSearchToolResult
 		return nil
+	case "mcp_tool_use":
+		messagesMcpToolUseBlock := new(MessagesMcpToolUseBlock)
+		if err := utils.UnmarshalJSON(data, &messagesMcpToolUseBlock, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == mcp_tool_use) type MessagesMcpToolUseBlock within MessagesMessageParamContentUnion4: %w", string(data), err)
+		}
+
+		u.MessagesMcpToolUseBlock = messagesMcpToolUseBlock
+		u.Type = MessagesMessageParamContentUnion4TypeMcpToolUse
+		return nil
+	case "mcp_tool_result":
+		messagesMcpToolResultBlock := new(MessagesMcpToolResultBlock)
+		if err := utils.UnmarshalJSON(data, &messagesMcpToolResultBlock, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == mcp_tool_result) type MessagesMcpToolResultBlock within MessagesMessageParamContentUnion4: %w", string(data), err)
+		}
+
+		u.MessagesMcpToolResultBlock = messagesMcpToolResultBlock
+		u.Type = MessagesMessageParamContentUnion4TypeMcpToolResult
+		return nil
 	}
 
 	return fmt.Errorf("could not unmarshal `%s` into any supported union types for MessagesMessageParamContentUnion4", string(data))
@@ -1514,6 +1560,14 @@ func (u MessagesMessageParamContentUnion4) MarshalJSON() ([]byte, error) {
 
 	if u.MessagesToolSearchToolResultBlock != nil {
 		return utils.MarshalJSON(u.MessagesToolSearchToolResultBlock, "", true)
+	}
+
+	if u.MessagesMcpToolUseBlock != nil {
+		return utils.MarshalJSON(u.MessagesMcpToolUseBlock, "", true)
+	}
+
+	if u.MessagesMcpToolResultBlock != nil {
+		return utils.MarshalJSON(u.MessagesMcpToolResultBlock, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type MessagesMessageParamContentUnion4: all fields are null")

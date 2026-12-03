@@ -1,0 +1,30 @@
+---
+title: "MessagesMcpToolResultBlockContent"
+---
+
+## Supported Types
+
+### 
+
+```go
+messagesMcpToolResultBlockContent := components.CreateMessagesMcpToolResultBlockContentStr(string{/* values here */})
+```
+
+### 
+
+```go
+messagesMcpToolResultBlockContent := components.CreateMessagesMcpToolResultBlockContentArrayOfAnthropicTextBlockParam([]components.AnthropicTextBlockParam{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch messagesMcpToolResultBlockContent.Type {
+	case components.MessagesMcpToolResultBlockContentTypeStr:
+		// messagesMcpToolResultBlockContent.Str is populated
+	case components.MessagesMcpToolResultBlockContentTypeArrayOfAnthropicTextBlockParam:
+		// messagesMcpToolResultBlockContent.ArrayOfAnthropicTextBlockParam is populated
+}
+```
