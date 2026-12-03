@@ -324,6 +324,11 @@ func main() {
 * [DeleteBudgetPolicy](docs/sdks/guardrailpolicies/README.md#deletebudgetpolicy) - Delete a budget policy
 * [GetBudgetPolicy](docs/sdks/guardrailpolicies/README.md#getbudgetpolicy) - Get a budget policy
 * [UpdateBudgetPolicy](docs/sdks/guardrailpolicies/README.md#updatebudgetpolicy) - Update a budget policy
+* [ListCapacityPolicies](docs/sdks/guardrailpolicies/README.md#listcapacitypolicies) - List capacity policies
+* [CreateCapacityPolicy](docs/sdks/guardrailpolicies/README.md#createcapacitypolicy) - Create a capacity policy
+* [DeleteCapacityPolicy](docs/sdks/guardrailpolicies/README.md#deletecapacitypolicy) - Delete a capacity policy
+* [GetCapacityPolicy](docs/sdks/guardrailpolicies/README.md#getcapacitypolicy) - Get a capacity policy
+* [UpdateCapacityPolicy](docs/sdks/guardrailpolicies/README.md#updatecapacitypolicy) - Update a capacity policy
 * [ListModelAvailabilityPolicies](docs/sdks/guardrailpolicies/README.md#listmodelavailabilitypolicies) - List model availability policies
 * [CreateModelAvailabilityPolicy](docs/sdks/guardrailpolicies/README.md#createmodelavailabilitypolicy) - Create a model availability policy
 * [DeleteModelAvailabilityPolicy](docs/sdks/guardrailpolicies/README.md#deletemodelavailabilitypolicy) - Delete a model availability policy

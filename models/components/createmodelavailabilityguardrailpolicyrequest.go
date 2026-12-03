@@ -39,6 +39,8 @@ type CreateModelAvailabilityGuardrailPolicyRequest struct {
 	IsWorkspaceDefault *bool `json:"is_workspace_default,omitzero"`
 	// Organization member user IDs
 	MemberIds []string `json:"member_ids,omitzero"`
+	// When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`.
+	MoveExistingAssignments *bool `json:"move_existing_assignments,omitzero"`
 	// Policy name
 	Name string `json:"name"`
 	// API keys that should not inherit the policy when it is the workspace default
@@ -87,6 +89,13 @@ func (c *CreateModelAvailabilityGuardrailPolicyRequest) GetMemberIds() []string 
 		return nil
 	}
 	return c.MemberIds
+}
+
+func (c *CreateModelAvailabilityGuardrailPolicyRequest) GetMoveExistingAssignments() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.MoveExistingAssignments
 }
 
 func (c *CreateModelAvailabilityGuardrailPolicyRequest) GetName() string {
