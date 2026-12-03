@@ -10,7 +10,8 @@ type SpeechSupportedParameters struct {
 	Instructions   *SpeechUnknownParameter `json:"instructions,omitzero"`
 	ResponseFormat *SpeechEnumParameter    `json:"response_format,omitzero"`
 	// The accepted `speed` range. Absent: the provider documents no range; some providers still forward `speed`.
-	Speed *SpeechRangeParameter `json:"speed,omitzero"`
+	Speed                  *SpeechRangeParameter `json:"speed,omitzero"`
+	TimestampGranularities *SpeechEnumParameter  `json:"timestamp_granularities,omitzero"`
 	// `enum` lists the documented voices in `values`; some providers also accept voice IDs not listed there (custom or cloned voices). `unknown` means the field is accepted but no voices are listed.
 	Voice *SpeechVoiceParameter `json:"voice,omitzero"`
 }
@@ -45,6 +46,13 @@ func (s *SpeechSupportedParameters) GetSpeed() *SpeechRangeParameter {
 		return nil
 	}
 	return s.Speed
+}
+
+func (s *SpeechSupportedParameters) GetTimestampGranularities() *SpeechEnumParameter {
+	if s == nil {
+		return nil
+	}
+	return s.TimestampGranularities
 }
 
 func (s *SpeechSupportedParameters) GetVoice() *SpeechVoiceParameter {
