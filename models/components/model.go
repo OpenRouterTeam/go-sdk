@@ -33,6 +33,8 @@ type Model struct {
 	HuggingFaceID optionalnullable.OptionalNullable[string] `json:"hugging_face_id,omitzero"`
 	// Unique identifier for the model
 	ID string `json:"id"`
+	// Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
+	IsOpenWeight *bool `json:"is_open_weight,omitzero"`
 	// The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
 	KnowledgeCutoff optionalnullable.OptionalNullable[string] `json:"knowledge_cutoff,omitzero"`
 	// Related API endpoints and resources for this model.
@@ -146,6 +148,13 @@ func (m *Model) GetID() string {
 		return ""
 	}
 	return m.ID
+}
+
+func (m *Model) GetIsOpenWeight() *bool {
+	if m == nil {
+		return nil
+	}
+	return m.IsOpenWeight
 }
 
 func (m *Model) GetKnowledgeCutoff() optionalnullable.OptionalNullable[string] {
