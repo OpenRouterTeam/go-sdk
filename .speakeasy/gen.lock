@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 762de8ee3e264ed7b37672621c1f47d7
+  docChecksum: 5f6117d421d621478911bee7f9b0957b
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.161
-  configChecksum: abb2a4c27d6a4a6ef92dddc8476e2dc7
+  releaseVersion: 0.9.162
+  configChecksum: 474e79f90b3b4d509f72213b704c6704
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: a5f95a7c-6300-429a-a04c-100cd180cb5d
-  pristine_commit_hash: 05e456e0047ad4a179d033cce8b3feccd567e21d
-  pristine_tree_hash: 85d1c033942fea8d236c6c29e5ca673e2f47cf20
+  generation_id: f51dec20-06d1-44ef-8c98-dcec68d367a0
+  pristine_commit_hash: 12afc72dd86fb43a210f425d87dac28af4f29227
+  pristine_tree_hash: 255be89982d4e7cbb1adaaf721e7e8fa09d6faf3
 features:
   go:
     acceptHeaders: 2.81.2
@@ -3351,6 +3351,10 @@ trackedFiles:
     id: 1aa50dc011ce
     last_write_checksum: sha1:b0432019d6dd617527c4adc655a88961bd9737a3
     pristine_git_object: 83ab84d85ae40ec32c16af925dd04af22fd8df57
+  docs/models/components/deletescimgroupoptoutresponse.mdx:
+    id: 7a506645f214
+    last_write_checksum: sha1:becd71ec4c607f769669ffa132ae6fa5cd955bd3
+    pristine_git_object: 19300f15cac794d8be82fa47392f1b4962731ef2
   docs/models/components/deletescimorganizationrolemappingresponse.mdx:
     id: 3f0c9116d86b
     last_write_checksum: sha1:e0c58c68cf1c1c07c4ceee83bf24d6d04edae724
@@ -5083,6 +5087,14 @@ trackedFiles:
     id: 224f16572f0b
     last_write_checksum: sha1:201eef688b498c2205c8cbc117895b35478679b5
     pristine_git_object: c58bb7f0853fe9726f67dd523559310997eca443
+  docs/models/components/listscimgroupoptoutsresponse.mdx:
+    id: 8638d7b05e2d
+    last_write_checksum: sha1:5e97b5cb93975b9aebe32eea3800d10d4deee939
+    pristine_git_object: b77ab3326d73d46294a8939728f230bd33a74f07
+  docs/models/components/listscimgrouppolicyassignmentsresponse.mdx:
+    id: e046d33c0510
+    last_write_checksum: sha1:2069c2b7790eb13eb51c7078b6e0fa1002faa2b3
+    pristine_git_object: 0b5791644eb835c5d2eee65464759d2d3546291c
   docs/models/components/listscimgroupsresponse.mdx:
     id: 8a5350c708ed
     last_write_checksum: sha1:c00a1dbf05f4b13606c1e3c4d3369bd9a4bcaaa4
@@ -8299,6 +8311,22 @@ trackedFiles:
     id: 93261006c44b
     last_write_checksum: sha1:68ca229f5e0f0003ae57db958ce7bf70b085422b
     pristine_git_object: fe25a1e0d22aba5c3da66da3c200982fe61b23e5
+  docs/models/components/scimgroupoptout.mdx:
+    id: 756be92d2ee6
+    last_write_checksum: sha1:553e28b35362b2d143a99356df7479043ae267cf
+    pristine_git_object: 6b169ddbfa72940d98f0b1e41358a4287bbb65a9
+  docs/models/components/scimgroupoptoutpolicytype.mdx:
+    id: 9ce6134c50db
+    last_write_checksum: sha1:7367f03c705b48f311f3eed906ba3e353c04645c
+    pristine_git_object: b983c145d437359c396d977d291277929cd2498e
+  docs/models/components/scimgrouppolicyassignment.mdx:
+    id: 5cd0fbde0c4a
+    last_write_checksum: sha1:fafe56e85f62b69fba2fb630124cb30c0b51a8cd
+    pristine_git_object: 25d61af54aa1421c20286103b4ff21e3f6b3dfe3
+  docs/models/components/scimgrouppolicyassignmentresponse.mdx:
+    id: c8118eacce92
+    last_write_checksum: sha1:8992a0d60afc844d69e8d38a5afa7e0e38ab4484
+    pristine_git_object: b3cbc4afa2a1b37b21e62b9729e3a6b5cf3434d3
   docs/models/components/scimorganizationrolemapping.mdx:
     id: ac1da59ab391
     last_write_checksum: sha1:b93b1469b96d8b754d78321c8e7ee4f8c7b2c75c
@@ -9695,6 +9723,10 @@ trackedFiles:
     id: 2870d7cc7f39
     last_write_checksum: sha1:3e97c77b1b3a7bf19acd3d96cafe4bc82ea31655
     pristine_git_object: 02e887ac4d0e022f7ee34ceeeaa7202503a0c780
+  docs/models/components/updatescimgrouppolicyassignmentrequest.mdx:
+    id: 456a7376a6bc
+    last_write_checksum: sha1:95e1378069409e9ba0a8a601abdf8983dc5d5d17
+    pristine_git_object: 6963e5a2edd0360e63724d369d56e6cc6e56a14e
   docs/models/components/updateworkspacerequest.mdx:
     id: 37bea9aebf76
     last_write_checksum: sha1:385b89fc1b866e1cc5b8900d8d166c6cac734038
@@ -10363,6 +10395,14 @@ trackedFiles:
     id: fd975a641213
     last_write_checksum: sha1:c1437a0aae8837ed1a898c3b7d63ba02f4c1c03d
     pristine_git_object: 07e53c52fb10e4cee4dd4bcfbfb9e21d7e9edf96
+  docs/models/operations/deletescimgrouppolicyoptoutpolicytype.mdx:
+    id: c196a2858984
+    last_write_checksum: sha1:116ef3ad77e7f74592bd6b7bdf57a8d3123501eb
+    pristine_git_object: 4f510eca1cafca37444b77b32fa791b9b66a9355
+  docs/models/operations/deletescimgrouppolicyoptoutrequest.mdx:
+    id: 5b6ad4ca3b11
+    last_write_checksum: sha1:8d05ac92303796904f2220e0bc7944c478c8aaab
+    pristine_git_object: a6951d6620c7119a44e9290a8c009dc11796efcc
   docs/models/operations/deletescimorganizationrolemappingrequest.mdx:
     id: b94666628348
     last_write_checksum: sha1:12e2fb9bdc7f23d9d3bc1c746c40ad4568bb3ed8
@@ -10631,6 +10671,10 @@ trackedFiles:
     id: 22025542670f
     last_write_checksum: sha1:bb7d0986ba2c1f348d99f973529699d8e3730db9
     pristine_git_object: 9be91344e0d861ddafed16b13e281938400ac3d6
+  docs/models/operations/getscimgrouppolicyassignmentrequest.mdx:
+    id: 00d36578d3a5
+    last_write_checksum: sha1:4d59cdd63788cc93d6d6989b4895e84a193815a4
+    pristine_git_object: c1f3b8c732acf30d2d602e2d22de4efccc772160
   docs/models/operations/getscimsyncjobrequest.mdx:
     id: 1e1a3a6e629c
     last_write_checksum: sha1:a94dff41a8955f66bf026df4c29239019bfdd24a
@@ -10979,6 +11023,10 @@ trackedFiles:
     id: 85554d10e6b5
     last_write_checksum: sha1:d467d90784d0ba6ca142cef08f4d5b6905e2268e
     pristine_git_object: 8544f1925c784fb04637089c738236d9a3a48ea8
+  docs/models/operations/listscimgrouppolicyoptoutsrequest.mdx:
+    id: 66ac8a905b81
+    last_write_checksum: sha1:fc0829f9dcd417729e853df091a6c2c9ff6654a0
+    pristine_git_object: d9a9fa68adb05323287c1b23554e77b5c743cff0
   docs/models/operations/listscimgroupsrequest.mdx:
     id: e55a38cd82ce
     last_write_checksum: sha1:bab86d296da825c88a0a8d302673c79d82a73f28
@@ -11239,6 +11287,10 @@ trackedFiles:
     id: 43c83b37300b
     last_write_checksum: sha1:984022ca3a1ccdc622349c0c008604839c1898f0
     pristine_git_object: e645d12bc0e7410c8d117cc77d3930918755dc0f
+  docs/models/operations/updatescimgrouppolicyassignmentrequest.mdx:
+    id: 8cc8b4aa4d59
+    last_write_checksum: sha1:6a024a18cec56b2f11f1527bc0ce964ddb23bf0d
+    pristine_git_object: d3af77b90a4c840d413db712e55324abb532c79b
   docs/models/operations/updateworkspacerequest.mdx:
     id: 8dea36ab48a2
     last_write_checksum: sha1:f6c97a86dac1a5fe623301788a9b9606b5d608a9
@@ -11461,8 +11513,8 @@ trackedFiles:
     pristine_git_object: 7da135199aafc342568030bd2c52658f55b1babe
   docs/sdks/guardrailpolicies/README.mdx:
     id: 0e5ed6ce5965
-    last_write_checksum: sha1:0478d8021b583c43be9764ddc731a5726e99b74f
-    pristine_git_object: 176e42cbaa87df6b2ead7018063a315e4bc29fd0
+    last_write_checksum: sha1:3071c6ea7779097aa1083772b71d74d5a83f4c11
+    pristine_git_object: dbefa27d6c5c19271dedffcaf5628ad0235a8fa7
   docs/sdks/guardrails/README.mdx:
     id: a0cd4218b8fa
     last_write_checksum: sha1:6b4b21486a0e6b327dd1872d125e88fc1343074e
@@ -11577,8 +11629,8 @@ trackedFiles:
     pristine_git_object: ddaa0f473074c6138a350f8fde2c2ffe523c960f
   guardrailpolicies.go:
     id: e71460fcc133
-    last_write_checksum: sha1:ed98c1fa66ba0deaf2c953dd8081f7be36dd4d99
-    pristine_git_object: af613efe512bca737cdbcd564ba362cd14cd79ca
+    last_write_checksum: sha1:944b73bdfcb4dd9d2b57c42cb2e80de76d3b132f
+    pristine_git_object: 91cd1abe3b95b2ff10ae12b32795c29e50544a77
   guardrails.go:
     id: eb364a316712
     last_write_checksum: sha1:e602ccdc037253f40b58480036105941086302d5
@@ -13083,6 +13135,10 @@ trackedFiles:
     id: bf9836d224f7
     last_write_checksum: sha1:5672de7d16179d29f39c7474221fbc88ebde93be
     pristine_git_object: 9a94ee9be90e6b83e57fde38cc66412f724e9a2c
+  models/components/deletescimgroupoptoutresponse.go:
+    id: 98841b9421fb
+    last_write_checksum: sha1:8184c3ce111a43dfa42d803b1319bc41c97d6fd6
+    pristine_git_object: 53ea5f7ccf56349aac49d47d5e0ec59c27e07554
   models/components/deletescimorganizationrolemappingresponse.go:
     id: 9f063b2c8f5d
     last_write_checksum: sha1:84834b8c92e367a0f7eb6f4114365d56b39d234d
@@ -13763,6 +13819,14 @@ trackedFiles:
     id: 3c54a423dd6a
     last_write_checksum: sha1:5d92509da12f9c66c338549f13ffe752478a7669
     pristine_git_object: 0866ea1931adff07e46ef78b21161da6795b5eb2
+  models/components/listscimgroupoptoutsresponse.go:
+    id: 7663f8601b74
+    last_write_checksum: sha1:9f7e706839ee4ca53b8b402cf545695862bec1dd
+    pristine_git_object: 563260aca488083c21b4c71bc216e89ff0b97f52
+  models/components/listscimgrouppolicyassignmentsresponse.go:
+    id: 214c66d9ea45
+    last_write_checksum: sha1:2ae29d66e3a80d180f576db221590963205559df
+    pristine_git_object: 585b6c0e281cc4e3e1a7d7ec20c4a831a686d6e8
   models/components/listscimgroupsresponse.go:
     id: 69fcc6e29f34
     last_write_checksum: sha1:24b32dd6445f85055ce791b3402219d007a8bc7c
@@ -14931,6 +14995,18 @@ trackedFiles:
     id: 747afa308358
     last_write_checksum: sha1:4cc002cc93ce7685274d7ca3cd1453fa545c5133
     pristine_git_object: 9038466204f4af6a0c7a442079bfd6b40b4cfaa7
+  models/components/scimgroupoptout.go:
+    id: 669c802d90e2
+    last_write_checksum: sha1:339d0c3281024d6e9a9671bf7eeff0251d6440da
+    pristine_git_object: 4e1d7bf37ea5937a9b82e0c8d4a6f1c23defe064
+  models/components/scimgrouppolicyassignment.go:
+    id: 412e3a496c03
+    last_write_checksum: sha1:93437ddf8e7b02fb4b2e78e15da1a7d29f12a880
+    pristine_git_object: 654c6f853fae229dd1dbf90d682425220f0f47b9
+  models/components/scimgrouppolicyassignmentresponse.go:
+    id: ec134d1026c1
+    last_write_checksum: sha1:c83035627275c5168443caff55cfd872e7653054
+    pristine_git_object: 23e210f18eb0cc4e8c5bfd2bff118f0250f23593
   models/components/scimorganizationrolemapping.go:
     id: 8994d9b72f43
     last_write_checksum: sha1:72794e127113ff5f9a866a06268d5beddd51a6da
@@ -15487,6 +15563,10 @@ trackedFiles:
     id: a950bff3d00e
     last_write_checksum: sha1:322f5a761665080482d189d3c85f57ed187875c1
     pristine_git_object: 3d166d9c9aed8c347dd22d312e19367aac14679c
+  models/components/updatescimgrouppolicyassignmentrequest.go:
+    id: efde8152ab88
+    last_write_checksum: sha1:71c7dd700441b93ff2b1bcf159a864b31e36a19c
+    pristine_git_object: 9c0cc9578b2cb51d744c9e08b37373ffcde9ce63
   models/components/updateworkspacerequest.go:
     id: 056999cd6eac
     last_write_checksum: sha1:2e15b88469f63d855deec6bf12660ee1a9afdbfb
@@ -15839,6 +15919,10 @@ trackedFiles:
     id: b961e7a6061e
     last_write_checksum: sha1:8a5956464f5b83ac3e2537b83bca805f97948986
     pristine_git_object: f493c0ea2ab8d59f4e660180aef7d69caa66b3bd
+  models/operations/deletescimgrouppolicyoptout.go:
+    id: 7000d88c1a11
+    last_write_checksum: sha1:0e9bdc248c05da857b80117db1de06f18284a38c
+    pristine_git_object: 663f0461044c0e0ddf141527a26dcd09859ba4ac
   models/operations/deletescimorganizationrolemapping.go:
     id: 4c3df0647689
     last_write_checksum: sha1:7192950c0b76baff49140d90d39342cd59920fde
@@ -15991,6 +16075,10 @@ trackedFiles:
     id: f4cb5a729758
     last_write_checksum: sha1:a7f0d63f423cab7d7c8ddcaccf7b64aaac34d368
     pristine_git_object: c644da4a23f493e3b65b78440a05d2151088e05b
+  models/operations/getscimgrouppolicyassignment.go:
+    id: a070962113a6
+    last_write_checksum: sha1:cd654aed8e4251bc4446168c33c6910f4d13b659
+    pristine_git_object: 6d60165f57e3fb750478551fdc86189d0e6e9cdf
   models/operations/getscimsyncjob.go:
     id: b3fe192730e8
     last_write_checksum: sha1:9357747f0a09d24853bdc08fe29db7da151a93a7
@@ -16163,6 +16251,10 @@ trackedFiles:
     id: d6d959b7052a
     last_write_checksum: sha1:7cceffd0fcb4ed670474be4f681333f6e3ff7da1
     pristine_git_object: 78c8458de9250b49bec954d268be1bbd9199da17
+  models/operations/listscimgrouppolicyoptouts.go:
+    id: 292bf2d0e626
+    last_write_checksum: sha1:18c9b5598ba3ff91482329e3ab55fcfa4e78da75
+    pristine_git_object: ae74deff6ac6e6be686b3274472893e7caa5d773
   models/operations/listscimgroups.go:
     id: 75cbce5df5cc
     last_write_checksum: sha1:1ac32f0f37ae0e89ace90d8acce60c2cb6ffe35c
@@ -16271,6 +16363,10 @@ trackedFiles:
     id: de6d2919493e
     last_write_checksum: sha1:78e408237b5118f2ffa2639f7f732f87886022a4
     pristine_git_object: c598eba3435c28a62fd83fbf85e7c3a71afe7bac
+  models/operations/updatescimgrouppolicyassignment.go:
+    id: 33efa354da22
+    last_write_checksum: sha1:c5da678f388fac8244e9870886b9e6a245df9beb
+    pristine_git_object: c571307edf0a73e74dff6e6c90a0e3046fb27cc3
   models/operations/updateworkspace.go:
     id: 934a2a29355f
     last_write_checksum: sha1:6dd2f10642a3db5001743d01ccf3e2969840976f
@@ -16401,8 +16497,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:381071b15d72af17e96b0404b16f57595ab1a376
-    pristine_git_object: b1f491fd2b61d11ba1d94566b5ab7b7fa8bf1bfe
+    last_write_checksum: sha1:b0a7755705b775f088adedfbd12232d13f8b9147
+    pristine_git_object: 27fd9f1217ef74ea5d6b82a462281d8ca8698909
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -21723,4 +21819,113 @@ examples:
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
         "500":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
+  listScimGroupPolicyAssignments:
+    speakeasy-default-list-scim-group-policy-assignments:
+      responses:
+        "200":
+          application/json: {"data": [{"budget": "6f1c2d3e-4b5a-4c7d-8e9f-0a1b2c3d4e5f", "model_availability": null, "moderation": null, "rate_limit": null, "scim_group_id": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e", "scim_group_mapping_id": "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f", "workspace_id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d"}]}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  getScimGroupPolicyAssignment:
+    speakeasy-default-get-scim-group-policy-assignment:
+      parameters:
+        path:
+          mapping_id: "af65e842-2eb2-4feb-bc51-929aca5a7147"
+      responses:
+        "200":
+          application/json: {"data": {"budget": "6f1c2d3e-4b5a-4c7d-8e9f-0a1b2c3d4e5f", "model_availability": null, "moderation": null, "rate_limit": null, "scim_group_id": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e", "scim_group_mapping_id": "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f", "workspace_id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  updateScimGroupPolicyAssignment:
+    speakeasy-default-update-scim-group-policy-assignment:
+      parameters:
+        path:
+          mapping_id: "10d15a71-fe5b-43e7-a9cc-284d994de944"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"data": {"budget": "6f1c2d3e-4b5a-4c7d-8e9f-0a1b2c3d4e5f", "model_availability": null, "moderation": null, "rate_limit": null, "scim_group_id": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e", "scim_group_mapping_id": "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f", "workspace_id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  deleteScimGroupPolicyOptOut:
+    speakeasy-default-delete-scim-group-policy-opt-out:
+      parameters:
+        path:
+          mapping_id: "104dbbf4-a30b-427e-8207-76203c3fadc5"
+        query:
+          user_id: "<id>"
+          policy_type: "rate_limit"
+      responses:
+        "200":
+          application/json: {"deleted": true}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  listScimGroupPolicyOptOuts:
+    speakeasy-default-list-scim-group-policy-opt-outs:
+      parameters:
+        path:
+          mapping_id: "732784db-8051-4b40-9258-0ffc259c47ec"
+      responses:
+        "200":
+          application/json: {"data": []}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Go SDK Changes:
+  * `OpenRouter.GuardrailPolicies.ListScimGroupPolicyAssignments()`: **Added**
+  * `OpenRouter.GuardrailPolicies.GetScimGroupPolicyAssignment()`: **Added**
+  * `OpenRouter.GuardrailPolicies.UpdateScimGroupPolicyAssignment()`: **Added**
+  * `OpenRouter.GuardrailPolicies.DeleteScimGroupPolicyOptOut()`: **Added**
+  * `OpenRouter.GuardrailPolicies.ListScimGroupPolicyOptOuts()`: **Added**

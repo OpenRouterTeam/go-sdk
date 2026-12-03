@@ -13,7 +13,7 @@ To learn more, see the [API Reference](https://openrouter.ai/docs/sdks/go/api-re
 > This SDK is in **beta**. Pin to a specific version to avoid unexpected breaking changes:
 >
 > ```bash
-> go get github.com/OpenRouterTeam/go-sdk@v0.9.161
+> go get github.com/OpenRouterTeam/go-sdk@v0.9.162
 > ```
 
 <!-- No Summary [summary] -->
@@ -314,6 +314,11 @@ func main() {
 * [ChangeAPIKeyPolicyAssignment](docs/sdks/guardrailpolicies/README.md#changeapikeypolicyassignment) - Change an API key policy assignment
 * [GetMemberPolicyAssignment](docs/sdks/guardrailpolicies/README.md#getmemberpolicyassignment) - Get a member policy assignment
 * [ChangeMemberPolicyAssignment](docs/sdks/guardrailpolicies/README.md#changememberpolicyassignment) - Change a member policy assignment
+* [ListScimGroupPolicyAssignments](docs/sdks/guardrailpolicies/README.md#listscimgrouppolicyassignments) - List SCIM group policy assignments
+* [GetScimGroupPolicyAssignment](docs/sdks/guardrailpolicies/README.md#getscimgrouppolicyassignment) - Get a SCIM group policy assignment
+* [UpdateScimGroupPolicyAssignment](docs/sdks/guardrailpolicies/README.md#updatescimgrouppolicyassignment) - Update a SCIM group policy assignment
+* [DeleteScimGroupPolicyOptOut](docs/sdks/guardrailpolicies/README.md#deletescimgrouppolicyoptout) - Restore a member to a SCIM group policy
+* [ListScimGroupPolicyOptOuts](docs/sdks/guardrailpolicies/README.md#listscimgrouppolicyoptouts) - List opt-outs from a SCIM group policy assignment
 * [ListBudgetPolicies](docs/sdks/guardrailpolicies/README.md#listbudgetpolicies) - List budget policies
 * [CreateBudgetPolicy](docs/sdks/guardrailpolicies/README.md#createbudgetpolicy) - Create a budget policy
 * [DeleteBudgetPolicy](docs/sdks/guardrailpolicies/README.md#deletebudgetpolicy) - Delete a budget policy

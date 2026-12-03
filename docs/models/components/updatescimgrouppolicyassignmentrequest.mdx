@@ -1,0 +1,15 @@
+---
+title: "UpdateScimGroupPolicyAssignmentRequest"
+---
+
+Merges per policy type: a policy ID attaches that policy, `null` removes the type, and an omitted type is unchanged; an unknown type is rejected. Every type is validated before any is written.
+
+
+## Fields
+
+| Field                                       | Type                                        | Required                                    | Description                                 |
+| ------------------------------------------- | ------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
+| `Budget`                                    | optionalnullable.OptionalNullable[`string`] | ➖                          | N/A                                         |
+| `ModelAvailability`                         | optionalnullable.OptionalNullable[`string`] | ➖                          | N/A                                         |
+| `Moderation`                                | optionalnullable.OptionalNullable[`string`] | ➖                          | N/A                                         |
+| `RateLimit`                                 | optionalnullable.OptionalNullable[`string`] | ➖                          | N/A                                         |

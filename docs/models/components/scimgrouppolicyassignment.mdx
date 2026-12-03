@@ -1,0 +1,18 @@
+---
+title: "ScimGroupPolicyAssignment"
+---
+
+Guardrail policy attached to a SCIM group mapping for each policy type, or `null` when none. Members receive the group policy unless they have a manual assignment or opted out; when a member is in several mapped groups, the least restrictive policy of each type applies. `rate_limit` is `null` unless capacity policies are enabled for the account (Enterprise-only feature with a custom plan).
+
+
+## Fields
+
+| Field                | Type                 | Required             | Description          |
+| -------------------- | -------------------- | -------------------- | -------------------- |
+| `Budget`             | `*string`            | ✔️   | N/A                  |
+| `ModelAvailability`  | `*string`            | ✔️   | N/A                  |
+| `Moderation`         | `*string`            | ✔️   | N/A                  |
+| `RateLimit`          | `*string`            | ✔️   | N/A                  |
+| `ScimGroupID`        | `string`             | ✔️   | N/A                  |
+| `ScimGroupMappingID` | `string`             | ✔️   | N/A                  |
+| `WorkspaceID`        | `string`             | ✔️   | N/A                  |
