@@ -808,6 +808,58 @@ func (b *BodyList) GetUsage() *BatchResultUsage3 {
 	return b.Usage
 }
 
+type AppliedEdit struct {
+	Type                 string         `json:"type"`
+	AdditionalProperties map[string]any `additionalProperties:"true" json:"-"`
+}
+
+func (a AppliedEdit) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AppliedEdit) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *AppliedEdit) GetType() string {
+	if a == nil {
+		return ""
+	}
+	return a.Type
+}
+
+func (a *AppliedEdit) GetAdditionalProperties() map[string]any {
+	if a == nil {
+		return nil
+	}
+	return a.AdditionalProperties
+}
+
+type BatchResultContextManagement struct {
+	AppliedEdits []AppliedEdit `json:"applied_edits"`
+}
+
+func (b BatchResultContextManagement) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(b, "", false)
+}
+
+func (b *BatchResultContextManagement) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &b, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (b *BatchResultContextManagement) GetAppliedEdits() []AppliedEdit {
+	if b == nil {
+		return []AppliedEdit{}
+	}
+	return b.AppliedEdits
+}
+
 type BatchResultRole string
 
 const (
@@ -854,18 +906,73 @@ func (e *BatchResultTypeMessage) UnmarshalJSON(data []byte) error {
 	}
 }
 
+type BatchResultDeferredToolsDetails struct {
+	// Completion tokens summed over every upstream call
+	CompletionTokens int64 `json:"completion_tokens"`
+	// Prompt tokens summed over every upstream call
+	PromptTokens int64 `json:"prompt_tokens"`
+	// Sum of the above two fields
+	TotalTokens int64 `json:"total_tokens"`
+	// Upstream model calls the run made
+	Turns int64 `json:"turns"`
+}
+
+func (b BatchResultDeferredToolsDetails) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(b, "", false)
+}
+
+func (b *BatchResultDeferredToolsDetails) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &b, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (b *BatchResultDeferredToolsDetails) GetCompletionTokens() int64 {
+	if b == nil {
+		return 0
+	}
+	return b.CompletionTokens
+}
+
+func (b *BatchResultDeferredToolsDetails) GetPromptTokens() int64 {
+	if b == nil {
+		return 0
+	}
+	return b.PromptTokens
+}
+
+func (b *BatchResultDeferredToolsDetails) GetTotalTokens() int64 {
+	if b == nil {
+		return 0
+	}
+	return b.TotalTokens
+}
+
+func (b *BatchResultDeferredToolsDetails) GetTurns() int64 {
+	if b == nil {
+		return 0
+	}
+	return b.Turns
+}
+
 type BatchResultUsage2 struct {
-	CacheCreation            *AnthropicCacheCreation                           `json:"cache_creation"`
-	CacheCreationInputTokens *int64                                            `json:"cache_creation_input_tokens"`
-	CacheReadInputTokens     *int64                                            `json:"cache_read_input_tokens"`
-	InferenceGeo             *string                                           `json:"inference_geo"`
-	InputTokens              int64                                             `json:"input_tokens"`
-	OutputTokens             int64                                             `json:"output_tokens"`
-	OutputTokensDetails      *AnthropicOutputTokensDetails                     `json:"output_tokens_details"`
-	ServerToolUse            *AnthropicServerToolUsage                         `json:"server_tool_use"`
-	ServiceTier              *AnthropicServiceTier                             `json:"service_tier"`
-	Iterations               []AnthropicUsageIteration                         `json:"iterations,omitzero"`
-	Speed                    optionalnullable.OptionalNullable[AnthropicSpeed] `json:"speed,omitzero"`
+	CacheCreation            *AnthropicCacheCreation                    `json:"cache_creation"`
+	CacheCreationInputTokens *int64                                     `json:"cache_creation_input_tokens"`
+	CacheReadInputTokens     *int64                                     `json:"cache_read_input_tokens"`
+	Cost                     optionalnullable.OptionalNullable[float64] `json:"cost,omitzero"`
+	// Breakdown of upstream inference costs
+	CostDetails          optionalnullable.OptionalNullable[CostDetails]    `json:"cost_details,omitzero"`
+	DeferredToolsDetails *BatchResultDeferredToolsDetails                  `json:"deferred_tools_details,omitzero"`
+	InferenceGeo         *string                                           `json:"inference_geo"`
+	InputTokens          int64                                             `json:"input_tokens"`
+	IsBYOK               *bool                                             `json:"is_byok,omitzero"`
+	Iterations           []AnthropicUsageIteration                         `json:"iterations,omitzero"`
+	OutputTokens         int64                                             `json:"output_tokens"`
+	OutputTokensDetails  *AnthropicOutputTokensDetails                     `json:"output_tokens_details"`
+	ServerToolUse        *ORAnthropicServerToolUsage                       `json:"server_tool_use"`
+	ServiceTier          *string                                           `json:"service_tier"`
+	Speed                optionalnullable.OptionalNullable[AnthropicSpeed] `json:"speed,omitzero"`
 }
 
 func (b BatchResultUsage2) MarshalJSON() ([]byte, error) {
@@ -900,6 +1007,27 @@ func (b *BatchResultUsage2) GetCacheReadInputTokens() *int64 {
 	return b.CacheReadInputTokens
 }
 
+func (b *BatchResultUsage2) GetCost() optionalnullable.OptionalNullable[float64] {
+	if b == nil {
+		return nil
+	}
+	return b.Cost
+}
+
+func (b *BatchResultUsage2) GetCostDetails() optionalnullable.OptionalNullable[CostDetails] {
+	if b == nil {
+		return nil
+	}
+	return b.CostDetails
+}
+
+func (b *BatchResultUsage2) GetDeferredToolsDetails() *BatchResultDeferredToolsDetails {
+	if b == nil {
+		return nil
+	}
+	return b.DeferredToolsDetails
+}
+
 func (b *BatchResultUsage2) GetInferenceGeo() *string {
 	if b == nil {
 		return nil
@@ -912,6 +1040,20 @@ func (b *BatchResultUsage2) GetInputTokens() int64 {
 		return 0
 	}
 	return b.InputTokens
+}
+
+func (b *BatchResultUsage2) GetIsBYOK() *bool {
+	if b == nil {
+		return nil
+	}
+	return b.IsBYOK
+}
+
+func (b *BatchResultUsage2) GetIterations() []AnthropicUsageIteration {
+	if b == nil {
+		return nil
+	}
+	return b.Iterations
 }
 
 func (b *BatchResultUsage2) GetOutputTokens() int64 {
@@ -928,25 +1070,18 @@ func (b *BatchResultUsage2) GetOutputTokensDetails() *AnthropicOutputTokensDetai
 	return b.OutputTokensDetails
 }
 
-func (b *BatchResultUsage2) GetServerToolUse() *AnthropicServerToolUsage {
+func (b *BatchResultUsage2) GetServerToolUse() *ORAnthropicServerToolUsage {
 	if b == nil {
 		return nil
 	}
 	return b.ServerToolUse
 }
 
-func (b *BatchResultUsage2) GetServiceTier() *AnthropicServiceTier {
+func (b *BatchResultUsage2) GetServiceTier() *string {
 	if b == nil {
 		return nil
 	}
 	return b.ServiceTier
-}
-
-func (b *BatchResultUsage2) GetIterations() []AnthropicUsageIteration {
-	if b == nil {
-		return nil
-	}
-	return b.Iterations
 }
 
 func (b *BatchResultUsage2) GetSpeed() optionalnullable.OptionalNullable[AnthropicSpeed] {
@@ -962,10 +1097,14 @@ func (b *BatchResultUsage2) GetSpeed() optionalnullable.OptionalNullable[Anthrop
 type BodyMessage struct {
 	Container            *AnthropicContainer                                               `json:"container"`
 	Content              []ORAnthropicContentBlock                                         `json:"content"`
+	ContextManagement    optionalnullable.OptionalNullable[BatchResultContextManagement]   `json:"context_management,omitzero"`
 	ID                   string                                                            `json:"id"`
 	InputTransformations optionalnullable.OptionalNullable[[]AnthropicInputTransformation] `json:"input_transformations,omitzero"`
 	Model                string                                                            `json:"model"`
+	OpenrouterMetadata   *OpenRouterMetadata                                               `json:"openrouter_metadata,omitzero"`
+	Provider             *string                                                           `json:"provider,omitzero"`
 	Role                 BatchResultRole                                                   `json:"role"`
+	SafeguardResults     optionalnullable.OptionalNullable[[]AnthropicSafeguardResult]     `json:"safeguard_results,omitzero"`
 	// Structured information about a refusal
 	StopDetails  *AnthropicRefusalStopDetails `json:"stop_details"`
 	StopReason   *ORAnthropicStopReason       `json:"stop_reason"`
@@ -999,6 +1138,13 @@ func (b *BodyMessage) GetContent() []ORAnthropicContentBlock {
 	return b.Content
 }
 
+func (b *BodyMessage) GetContextManagement() optionalnullable.OptionalNullable[BatchResultContextManagement] {
+	if b == nil {
+		return nil
+	}
+	return b.ContextManagement
+}
+
 func (b *BodyMessage) GetID() string {
 	if b == nil {
 		return ""
@@ -1020,11 +1166,32 @@ func (b *BodyMessage) GetModel() string {
 	return b.Model
 }
 
+func (b *BodyMessage) GetOpenrouterMetadata() *OpenRouterMetadata {
+	if b == nil {
+		return nil
+	}
+	return b.OpenrouterMetadata
+}
+
+func (b *BodyMessage) GetProvider() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Provider
+}
+
 func (b *BodyMessage) GetRole() BatchResultRole {
 	if b == nil {
 		return BatchResultRole("")
 	}
 	return b.Role
+}
+
+func (b *BodyMessage) GetSafeguardResults() optionalnullable.OptionalNullable[[]AnthropicSafeguardResult] {
+	if b == nil {
+		return nil
+	}
+	return b.SafeguardResults
 }
 
 func (b *BodyMessage) GetStopDetails() *AnthropicRefusalStopDetails {

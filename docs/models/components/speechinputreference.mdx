@@ -25,6 +25,12 @@ speechInputReference := components.CreateSpeechInputReferenceInputAudio(componen
 speechInputReference := components.CreateSpeechInputReferenceText(components.SpeechInputReferenceText{/* values here */})
 ```
 
+### SpeechInputReferenceVideo
+
+```go
+speechInputReference := components.CreateSpeechInputReferenceVideoURL(components.SpeechInputReferenceVideo{/* values here */})
+```
+
 ## Union Discrimination
 
 Use the `Type` field to determine which variant is active, then access the corresponding field:
@@ -37,5 +43,7 @@ switch speechInputReference.Type {
 		// speechInputReference.SpeechInputReferenceAudio is populated
 	case components.SpeechInputReferenceTypeText:
 		// speechInputReference.SpeechInputReferenceText is populated
+	case components.SpeechInputReferenceTypeVideoURL:
+		// speechInputReference.SpeechInputReferenceVideo is populated
 }
 ```

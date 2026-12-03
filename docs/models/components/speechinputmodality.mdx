@@ -2,7 +2,7 @@
 title: "SpeechInputModality"
 ---
 
-An input the model accepts. `audio` and `image` are `input_references` for voice cloning and voice design.
+An input the model accepts. `audio` and `image` are `input_references` for voice cloning and voice design; `video` is a reference video the generated audio is made for.
 
 
 ## Supported Types
@@ -25,6 +25,12 @@ speechInputModality := components.CreateSpeechInputModalityAudio(components.Spee
 speechInputModality := components.CreateSpeechInputModalityImage(components.SpeechInputModalityImage{/* values here */})
 ```
 
+### SpeechInputModalityVideo
+
+```go
+speechInputModality := components.CreateSpeechInputModalityVideo(components.SpeechInputModalityVideo{/* values here */})
+```
+
 ## Union Discrimination
 
 Use the `Type` field to determine which variant is active, then access the corresponding field:
@@ -37,6 +43,8 @@ switch speechInputModality.Type {
 		// speechInputModality.SpeechInputModalityAudio is populated
 	case components.SpeechInputModalityTypeImageValue:
 		// speechInputModality.SpeechInputModalityImage is populated
+	case components.SpeechInputModalityTypeVideoValue:
+		// speechInputModality.SpeechInputModalityVideo is populated
 	default:
 		// Unknown type - use speechInputModality.GetUnknownRaw() for raw JSON
 }
