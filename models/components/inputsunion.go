@@ -232,9 +232,10 @@ type InputsReasoning struct {
 	Status           *InputsStatusUnion2                                       `json:"status,omitzero"`
 	Summary          []ReasoningSummaryText                                    `json:"summary"`
 	Type             InputsTypeReasoning                                       `json:"type"`
-	Format           optionalnullable.OptionalNullable[ReasoningFormat]        `json:"format,omitzero"`
 	// A signature for the reasoning content, used for verification
 	Signature optionalnullable.OptionalNullable[string] `json:"signature,omitzero"`
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+	Format optionalnullable.OptionalNullable[string] `json:"format,omitzero"`
 }
 
 func (i InputsReasoning) MarshalJSON() ([]byte, error) {
@@ -290,18 +291,18 @@ func (i *InputsReasoning) GetType() InputsTypeReasoning {
 	return i.Type
 }
 
-func (i *InputsReasoning) GetFormat() optionalnullable.OptionalNullable[ReasoningFormat] {
-	if i == nil {
-		return nil
-	}
-	return i.Format
-}
-
 func (i *InputsReasoning) GetSignature() optionalnullable.OptionalNullable[string] {
 	if i == nil {
 		return nil
 	}
 	return i.Signature
+}
+
+func (i *InputsReasoning) GetFormat() optionalnullable.OptionalNullable[string] {
+	if i == nil {
+		return nil
+	}
+	return i.Format
 }
 
 type InputsContent1Type string

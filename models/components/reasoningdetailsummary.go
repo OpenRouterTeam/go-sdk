@@ -34,11 +34,12 @@ func (e *ReasoningDetailSummaryType) UnmarshalJSON(data []byte) error {
 
 // ReasoningDetailSummary - Reasoning detail summary schema
 type ReasoningDetailSummary struct {
-	Format  optionalnullable.OptionalNullable[ReasoningFormat] `json:"format,omitzero"`
-	ID      optionalnullable.OptionalNullable[string]          `json:"id,omitzero"`
-	Index   *int64                                             `json:"index,omitzero"`
-	Summary string                                             `json:"summary"`
-	Type    ReasoningDetailSummaryType                         `json:"type"`
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+	Format  optionalnullable.OptionalNullable[string] `json:"format,omitzero"`
+	ID      optionalnullable.OptionalNullable[string] `json:"id,omitzero"`
+	Index   *int64                                    `json:"index,omitzero"`
+	Summary string                                    `json:"summary"`
+	Type    ReasoningDetailSummaryType                `json:"type"`
 }
 
 func (r ReasoningDetailSummary) MarshalJSON() ([]byte, error) {
@@ -52,7 +53,7 @@ func (r *ReasoningDetailSummary) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (r *ReasoningDetailSummary) GetFormat() optionalnullable.OptionalNullable[ReasoningFormat] {
+func (r *ReasoningDetailSummary) GetFormat() optionalnullable.OptionalNullable[string] {
 	if r == nil {
 		return nil
 	}

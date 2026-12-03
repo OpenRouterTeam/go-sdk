@@ -34,11 +34,12 @@ func (e *ReasoningDetailEncryptedType) UnmarshalJSON(data []byte) error {
 
 // ReasoningDetailEncrypted - Reasoning detail encrypted schema
 type ReasoningDetailEncrypted struct {
-	Data   string                                             `json:"data"`
-	Format optionalnullable.OptionalNullable[ReasoningFormat] `json:"format,omitzero"`
-	ID     optionalnullable.OptionalNullable[string]          `json:"id,omitzero"`
-	Index  *int64                                             `json:"index,omitzero"`
-	Type   ReasoningDetailEncryptedType                       `json:"type"`
+	Data string `json:"data"`
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+	Format optionalnullable.OptionalNullable[string] `json:"format,omitzero"`
+	ID     optionalnullable.OptionalNullable[string] `json:"id,omitzero"`
+	Index  *int64                                    `json:"index,omitzero"`
+	Type   ReasoningDetailEncryptedType              `json:"type"`
 }
 
 func (r ReasoningDetailEncrypted) MarshalJSON() ([]byte, error) {
@@ -59,7 +60,7 @@ func (r *ReasoningDetailEncrypted) GetData() string {
 	return r.Data
 }
 
-func (r *ReasoningDetailEncrypted) GetFormat() optionalnullable.OptionalNullable[ReasoningFormat] {
+func (r *ReasoningDetailEncrypted) GetFormat() optionalnullable.OptionalNullable[string] {
 	if r == nil {
 		return nil
 	}

@@ -224,7 +224,7 @@ func (e *ReasoningItemType) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// ReasoningItem - Reasoning output item with signature and format extensions
+// ReasoningItem - Reasoning output item with signature extension
 type ReasoningItem struct {
 	Content          optionalnullable.OptionalNullable[[]ReasoningTextContent] `json:"content,omitzero"`
 	EncryptedContent optionalnullable.OptionalNullable[string]                 `json:"encrypted_content,omitzero"`
@@ -232,8 +232,9 @@ type ReasoningItem struct {
 	Status           *ReasoningItemStatusUnion                                 `json:"status,omitzero"`
 	Summary          []ReasoningSummaryText                                    `json:"summary"`
 	Type             ReasoningItemType                                         `json:"type"`
-	Format           optionalnullable.OptionalNullable[ReasoningFormat]        `json:"format,omitzero"`
-	Signature        optionalnullable.OptionalNullable[string]                 `json:"signature,omitzero"`
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+	Format    optionalnullable.OptionalNullable[string] `json:"format,omitzero"`
+	Signature optionalnullable.OptionalNullable[string] `json:"signature,omitzero"`
 }
 
 func (r ReasoningItem) MarshalJSON() ([]byte, error) {
@@ -289,7 +290,7 @@ func (r *ReasoningItem) GetType() ReasoningItemType {
 	return r.Type
 }
 
-func (r *ReasoningItem) GetFormat() optionalnullable.OptionalNullable[ReasoningFormat] {
+func (r *ReasoningItem) GetFormat() optionalnullable.OptionalNullable[string] {
 	if r == nil {
 		return nil
 	}
