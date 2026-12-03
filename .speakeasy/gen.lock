@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 04635557d7f141712592e4def0ebc07b
+  docChecksum: 573d1ec86e1d03b7afa20bb65b14125c
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.166
-  configChecksum: 054b7470d29c0ff0104403028b575d62
+  releaseVersion: 0.9.167
+  configChecksum: ad0514c89f6294b61725a8ac7adce148
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 93309e7f-c4ad-421d-bc0f-47495eeea22a
-  pristine_commit_hash: b6bdcd8f2a43f5e30f0876f5a659421afb570fcd
-  pristine_tree_hash: bb1b38bf500b50d3f20e57edd5cdaff1364690e7
+  generation_id: 4728b857-531b-4c7d-8144-6ede98f4232a
+  pristine_commit_hash: ee012fbbd716d93c6acb3b43f4ed8b2225638733
+  pristine_tree_hash: d480a8f4badb21925ba704068fac3d3a999e2032
 features:
   go:
     acceptHeaders: 2.81.2
@@ -7785,8 +7785,8 @@ trackedFiles:
     pristine_git_object: 1c727feb9ada936d2a3ddd4cd16e218f0baaa9f9
   docs/models/components/pricing.mdx:
     id: 624a492324e1
-    last_write_checksum: sha1:c9ed2aa514b32f8c036750156c0a6df107af9d34
-    pristine_git_object: 5c31d1abd4cdad6defe4de6222e8dadb247c4ca2
+    last_write_checksum: sha1:7e46f6f1cce1bd3cb5dbd70ad27f347c1b4248d2
+    pristine_git_object: f9e613bafda76e21d8bd68004b8fe427ac207f0c
   docs/models/components/pricingoverride.mdx:
     id: 6352e897cc34
     last_write_checksum: sha1:16c9defe05f1e7c55b3a8e5cec989672e98683d0
@@ -7981,8 +7981,8 @@ trackedFiles:
     pristine_git_object: f5638e261e54dd6254aefb2ddf4f178cb1e82f3d
   docs/models/components/publicpricing.mdx:
     id: c23229563aba
-    last_write_checksum: sha1:f8b49719eaf1c2e9ad966bc5deb686443e4ab521
-    pristine_git_object: e975bc73528068b5949173d9121a6891c19b9656
+    last_write_checksum: sha1:bef4bd13fd8a02a2ac759c10336c6b168aeff596
+    pristine_git_object: 34864e60c657878e3e8846ff46795258f7913109
   docs/models/components/publicservicetier.mdx:
     id: fd20b4dcbaa1
     last_write_checksum: sha1:3bc945b055fb494f193e122691f6ad912bfd583b
@@ -14809,8 +14809,8 @@ trackedFiles:
     pristine_git_object: 9c5052dcbd4085210d64680aa3f0137c5f8ee116
   models/components/pricing.go:
     id: 0fab598c3a92
-    last_write_checksum: sha1:e21c3faa7c127f38b5bd8d8c254a9d0c656ffaed
-    pristine_git_object: 7bb2aa01f4bd6afff25eb8b0bcd356893c5c77b8
+    last_write_checksum: sha1:5a97b256c2fd9a63df68ddffe78b79d4e6161965
+    pristine_git_object: dd3780cccf7946d68ed39b5c834ac2117c25e179
   models/components/pricingoverride.go:
     id: 12ed2ef32a6a
     last_write_checksum: sha1:edeb9a1491cb6b2657d910507135418610c77871
@@ -14937,8 +14937,8 @@ trackedFiles:
     pristine_git_object: e11815c074219d0fec526cb1cd292b867570470b
   models/components/publicpricing.go:
     id: 8596f6c62439
-    last_write_checksum: sha1:bc0803900cfa1ab255e207d735b5ea58b1c02db7
-    pristine_git_object: 9acea007bd65be442fa17ea5bf08e0b74ec8f098
+    last_write_checksum: sha1:da1f089ac79d6dcf85988c8c9448e5ca2dd39b4f
+    pristine_git_object: d21e7641224dc626c69eabf2e612238f47e71e70
   models/components/publicservicetier.go:
     id: 945137c3f568
     last_write_checksum: sha1:2b2927e923f07b3745f2fbb0868cbd2ed7d6c456
@@ -16645,8 +16645,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:450bdb06f9b5e016f180b05982c8e4714777d6a4
-    pristine_git_object: d227a7a27d579e53de4c9b21fe4f1c5894cd648a
+    last_write_checksum: sha1:e420023b6d546f6956c662ed955e9aabb09de138
+    pristine_git_object: b09c2c15e537f5a7138724e7f78f96bf223f6815
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -22173,4 +22173,3 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Tts.CreateSpeech()`: \n  *  `request.Request.TimestampGranularities` **Added**\n  *  `error.status[504]` **Added**\n* `OpenRouter.Tts.ListModels()`:  `response.Data[].Endpoints[].OutputModalities[].SupportedParameters.TimestampGranularities` **Added**\n* `OpenRouter.Tts.GetModel()`:  `response.Endpoints[].OutputModalities[].SupportedParameters.TimestampGranularities` **Added**\n"
