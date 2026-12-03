@@ -34,14 +34,15 @@ func (e *ReasoningDetailServerToolCallType) UnmarshalJSON(data []byte) error {
 
 // ReasoningDetailServerToolCall - Record of an OpenRouter server-tool invocation (e.g. openrouter:fusion), carried in reasoning_details so a prior tool call can be rehydrated into a later turn of the same conversation.
 type ReasoningDetailServerToolCall struct {
-	Arguments  string                                             `json:"arguments"`
-	Format     optionalnullable.OptionalNullable[ReasoningFormat] `json:"format,omitzero"`
-	ID         optionalnullable.OptionalNullable[string]          `json:"id,omitzero"`
-	Index      *int64                                             `json:"index,omitzero"`
-	Result     string                                             `json:"result"`
-	ToolCallID optionalnullable.OptionalNullable[string]          `json:"tool_call_id,omitzero"`
-	ToolName   string                                             `json:"tool_name"`
-	Type       ReasoningDetailServerToolCallType                  `json:"type"`
+	Arguments string `json:"arguments"`
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+	Format     optionalnullable.OptionalNullable[string] `json:"format,omitzero"`
+	ID         optionalnullable.OptionalNullable[string] `json:"id,omitzero"`
+	Index      *int64                                    `json:"index,omitzero"`
+	Result     string                                    `json:"result"`
+	ToolCallID optionalnullable.OptionalNullable[string] `json:"tool_call_id,omitzero"`
+	ToolName   string                                    `json:"tool_name"`
+	Type       ReasoningDetailServerToolCallType         `json:"type"`
 }
 
 func (r ReasoningDetailServerToolCall) MarshalJSON() ([]byte, error) {
@@ -62,7 +63,7 @@ func (r *ReasoningDetailServerToolCall) GetArguments() string {
 	return r.Arguments
 }
 
-func (r *ReasoningDetailServerToolCall) GetFormat() optionalnullable.OptionalNullable[ReasoningFormat] {
+func (r *ReasoningDetailServerToolCall) GetFormat() optionalnullable.OptionalNullable[string] {
 	if r == nil {
 		return nil
 	}

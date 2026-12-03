@@ -34,12 +34,13 @@ func (e *ReasoningDetailTextType) UnmarshalJSON(data []byte) error {
 
 // ReasoningDetailText - Reasoning detail text schema
 type ReasoningDetailText struct {
-	Format    optionalnullable.OptionalNullable[ReasoningFormat] `json:"format,omitzero"`
-	ID        optionalnullable.OptionalNullable[string]          `json:"id,omitzero"`
-	Index     *int64                                             `json:"index,omitzero"`
-	Signature optionalnullable.OptionalNullable[string]          `json:"signature,omitzero"`
-	Text      optionalnullable.OptionalNullable[string]          `json:"text,omitzero"`
-	Type      ReasoningDetailTextType                            `json:"type"`
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+	Format    optionalnullable.OptionalNullable[string] `json:"format,omitzero"`
+	ID        optionalnullable.OptionalNullable[string] `json:"id,omitzero"`
+	Index     *int64                                    `json:"index,omitzero"`
+	Signature optionalnullable.OptionalNullable[string] `json:"signature,omitzero"`
+	Text      optionalnullable.OptionalNullable[string] `json:"text,omitzero"`
+	Type      ReasoningDetailTextType                   `json:"type"`
 }
 
 func (r ReasoningDetailText) MarshalJSON() ([]byte, error) {
@@ -53,7 +54,7 @@ func (r *ReasoningDetailText) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (r *ReasoningDetailText) GetFormat() optionalnullable.OptionalNullable[ReasoningFormat] {
+func (r *ReasoningDetailText) GetFormat() optionalnullable.OptionalNullable[string] {
 	if r == nil {
 		return nil
 	}

@@ -232,7 +232,6 @@ type OutputReasoningItem struct {
 	Status           *OutputReasoningItemStatusUnion                           `json:"status,omitzero"`
 	Summary          []ReasoningSummaryText                                    `json:"summary"`
 	Type             OutputReasoningItemType                                   `json:"type"`
-	Format           optionalnullable.OptionalNullable[ReasoningFormat]        `json:"format,omitzero"`
 	// A signature for the reasoning content, used for verification
 	Signature optionalnullable.OptionalNullable[string] `json:"signature,omitzero"`
 }
@@ -288,13 +287,6 @@ func (o *OutputReasoningItem) GetType() OutputReasoningItemType {
 		return OutputReasoningItemType("")
 	}
 	return o.Type
-}
-
-func (o *OutputReasoningItem) GetFormat() optionalnullable.OptionalNullable[ReasoningFormat] {
-	if o == nil {
-		return nil
-	}
-	return o.Format
 }
 
 func (o *OutputReasoningItem) GetSignature() optionalnullable.OptionalNullable[string] {
