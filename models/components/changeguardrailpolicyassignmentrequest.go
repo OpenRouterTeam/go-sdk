@@ -2,7 +2,7 @@
 
 package components
 
-// ChangeGuardrailPolicyAssignmentRequestPolicyType - Policy type the assignment is read or changed for
+// ChangeGuardrailPolicyAssignmentRequestPolicyType - Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.
 type ChangeGuardrailPolicyAssignmentRequestPolicyType string
 
 const (
@@ -33,7 +33,7 @@ type ChangeGuardrailPolicyAssignmentRequest struct {
 	ExpectedAssignment GuardrailPolicyAssignmentState `json:"expected_assignment"`
 	// Policy ID
 	PolicyID string `json:"policy_id"`
-	// Policy type the assignment is read or changed for
+	// Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.
 	PolicyType ChangeGuardrailPolicyAssignmentRequestPolicyType `json:"policy_type"`
 	// Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
 	WorkspaceID *string `json:"workspace_id,omitzero"`

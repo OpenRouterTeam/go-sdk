@@ -1,0 +1,33 @@
+---
+title: "Models"
+---
+
+Either `"all"` to cover every model or a non-empty list of exact model slugs.
+
+
+## Supported Types
+
+### ModelsEnum
+
+```go
+models := components.CreateModelsModelsEnum(components.ModelsEnum{/* values here */})
+```
+
+### 
+
+```go
+models := components.CreateModelsArrayOfStr([]string{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch models.Type {
+	case components.ModelsTypeModelsEnum:
+		// models.ModelsEnum is populated
+	case components.ModelsTypeArrayOfStr:
+		// models.ArrayOfStr is populated
+}
+```
