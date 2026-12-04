@@ -17,6 +17,8 @@ type ListRequest struct {
 	Offset optionalnullable.OptionalNullable[int64] `queryParam:"style=form,explode=true,name=offset"`
 	// Filter API keys by workspace ID. By default an organization-scoped management key gets the default workspace; a workspace-scoped management key always gets its own workspace and cannot list another.
 	WorkspaceID *string `queryParam:"style=form,explode=true,name=workspace_id"`
+	// Only return API keys with this tag: `team` matches the tag key with any value, `team:billing` that exact value (case-insensitive).
+	Tag *string `queryParam:"style=form,explode=true,name=tag"`
 	// Only return API keys created by this user ID (the `creator_user_id` on each key). Requires a management key that can view key creators.
 	CreatorUserID *string `queryParam:"style=form,explode=true,name=creator_user_id"`
 }
@@ -49,11 +51,39 @@ func (l *ListRequest) GetWorkspaceID() *string {
 	return l.WorkspaceID
 }
 
+func (l *ListRequest) GetTag() *string {
+	if l == nil {
+		return nil
+	}
+	return l.Tag
+}
+
 func (l *ListRequest) GetCreatorUserID() *string {
 	if l == nil {
 		return nil
 	}
 	return l.CreatorUserID
+}
+
+type ListTag struct {
+	// Tag key, as it was entered.
+	Key string `json:"key"`
+	// Tag value, as it was entered, or null when the tag is just a key.
+	Value *string `json:"value"`
+}
+
+func (l *ListTag) GetKey() string {
+	if l == nil {
+		return ""
+	}
+	return l.Key
+}
+
+func (l *ListTag) GetValue() *string {
+	if l == nil {
+		return nil
+	}
+	return l.Value
 }
 
 type ListData struct {
@@ -91,6 +121,8 @@ type ListData struct {
 	LimitReset *string `json:"limit_reset"`
 	// Name of the API key
 	Name string `json:"name"`
+	// Custom key-value tags attached to this API key.
+	Tags []ListTag `json:"tags"`
 	// ISO 8601 timestamp of when the API key was last updated
 	UpdatedAt *string `json:"updated_at"`
 	// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
@@ -233,6 +265,13 @@ func (l *ListData) GetName() string {
 		return ""
 	}
 	return l.Name
+}
+
+func (l *ListData) GetTags() []ListTag {
+	if l == nil {
+		return []ListTag{}
+	}
+	return l.Tags
 }
 
 func (l *ListData) GetUpdatedAt() *string {

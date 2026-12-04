@@ -54,6 +54,25 @@ func (e *CreateKeysLimitReset) IsExact() bool {
 	return false
 }
 
+type CreateKeysTagRequest struct {
+	Key   string                                    `json:"key"`
+	Value optionalnullable.OptionalNullable[string] `json:"value,omitzero"`
+}
+
+func (c *CreateKeysTagRequest) GetKey() string {
+	if c == nil {
+		return ""
+	}
+	return c.Key
+}
+
+func (c *CreateKeysTagRequest) GetValue() optionalnullable.OptionalNullable[string] {
+	if c == nil {
+		return nil
+	}
+	return c.Value
+}
+
 type CreateKeysRequest struct {
 	// Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace.
 	CreatorUserID optionalnullable.OptionalNullable[string] `json:"creator_user_id,omitzero"`
@@ -69,6 +88,8 @@ type CreateKeysRequest struct {
 	LimitReset optionalnullable.OptionalNullable[CreateKeysLimitReset] `json:"limit_reset,omitzero"`
 	// Name for the new API key
 	Name string `json:"name"`
+	// Custom key-value tags for the API key (at most 5, each tag key at most once). Keys are 1-32 characters of letters, numbers, spaces and - _ . /; the optional value is 1-64 characters and may also contain ':'. Matching is case-insensitive. Your plan limits how many distinct tag keys your account uses and how many distinct values each key has.
+	Tags []CreateKeysTagRequest `json:"tags,omitzero"`
 	// The workspace to create the API key in. Defaults to the default workspace for an organization-scoped management key, or to the management key's own workspace for a workspace-scoped one, which cannot create keys elsewhere.
 	WorkspaceID *string `json:"workspace_id,omitzero"`
 }
@@ -133,11 +154,39 @@ func (c *CreateKeysRequest) GetName() string {
 	return c.Name
 }
 
+func (c *CreateKeysRequest) GetTags() []CreateKeysTagRequest {
+	if c == nil {
+		return nil
+	}
+	return c.Tags
+}
+
 func (c *CreateKeysRequest) GetWorkspaceID() *string {
 	if c == nil {
 		return nil
 	}
 	return c.WorkspaceID
+}
+
+type CreateKeysTagResponse struct {
+	// Tag key, as it was entered.
+	Key string `json:"key"`
+	// Tag value, as it was entered, or null when the tag is just a key.
+	Value *string `json:"value"`
+}
+
+func (c *CreateKeysTagResponse) GetKey() string {
+	if c == nil {
+		return ""
+	}
+	return c.Key
+}
+
+func (c *CreateKeysTagResponse) GetValue() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Value
 }
 
 // CreateKeysData - The created API key information
@@ -176,6 +225,8 @@ type CreateKeysData struct {
 	LimitReset *string `json:"limit_reset"`
 	// Name of the API key
 	Name string `json:"name"`
+	// Custom key-value tags attached to this API key.
+	Tags []CreateKeysTagResponse `json:"tags"`
 	// ISO 8601 timestamp of when the API key was last updated
 	UpdatedAt *string `json:"updated_at"`
 	// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
@@ -318,6 +369,13 @@ func (c *CreateKeysData) GetName() string {
 		return ""
 	}
 	return c.Name
+}
+
+func (c *CreateKeysData) GetTags() []CreateKeysTagResponse {
+	if c == nil {
+		return []CreateKeysTagResponse{}
+	}
+	return c.Tags
 }
 
 func (c *CreateKeysData) GetUpdatedAt() *string {

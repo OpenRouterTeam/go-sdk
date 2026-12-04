@@ -145,6 +145,8 @@ func (t *TimeRange) GetStart() time.Time {
 }
 
 type QueryAnalyticsRequest struct {
+	// Tag key to group by when `dimensions` includes `api_key_tag`, e.g. `team`. Each API key has at most one value per tag key, so groups do not overlap: keys with the tag group under its value, and keys with the tag but no value under the key name. Keys without the tag are left out of the results. Without this field, each `key:value` tag is its own group and a key with several tags counts toward each.
+	APIKeyTagKey *string `json:"api_key_tag_key,omitzero"`
 	// Group results by custom classifier tags, breaking down metrics by the specified dimension values. Requires an active classifier on the workspace.
 	ClassifierDimensions *ClassifierDimensions `json:"classifier_dimensions,omitzero"`
 	// Filter results to generations with specific classifier tag values. Can be combined with classifier_dimensions (must use the same classifier_id) or used independently with standard dimensions.
@@ -171,6 +173,13 @@ func (q *QueryAnalyticsRequest) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (q *QueryAnalyticsRequest) GetAPIKeyTagKey() *string {
+	if q == nil {
+		return nil
+	}
+	return q.APIKeyTagKey
 }
 
 func (q *QueryAnalyticsRequest) GetClassifierDimensions() *ClassifierDimensions {

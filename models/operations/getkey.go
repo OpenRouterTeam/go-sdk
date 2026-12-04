@@ -20,6 +20,27 @@ func (g *GetKeyRequest) GetHash() string {
 	return g.Hash
 }
 
+type GetKeyTag struct {
+	// Tag key, as it was entered.
+	Key string `json:"key"`
+	// Tag value, as it was entered, or null when the tag is just a key.
+	Value *string `json:"value"`
+}
+
+func (g *GetKeyTag) GetKey() string {
+	if g == nil {
+		return ""
+	}
+	return g.Key
+}
+
+func (g *GetKeyTag) GetValue() *string {
+	if g == nil {
+		return nil
+	}
+	return g.Value
+}
+
 // GetKeyData - The API key information
 type GetKeyData struct {
 	// Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
@@ -56,6 +77,8 @@ type GetKeyData struct {
 	LimitReset *string `json:"limit_reset"`
 	// Name of the API key
 	Name string `json:"name"`
+	// Custom key-value tags attached to this API key.
+	Tags []GetKeyTag `json:"tags"`
 	// ISO 8601 timestamp of when the API key was last updated
 	UpdatedAt *string `json:"updated_at"`
 	// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
@@ -198,6 +221,13 @@ func (g *GetKeyData) GetName() string {
 		return ""
 	}
 	return g.Name
+}
+
+func (g *GetKeyData) GetTags() []GetKeyTag {
+	if g == nil {
+		return []GetKeyTag{}
+	}
+	return g.Tags
 }
 
 func (g *GetKeyData) GetUpdatedAt() *string {
