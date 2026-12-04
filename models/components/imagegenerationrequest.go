@@ -263,8 +263,8 @@ type ImageGenerationRequest struct {
 	OutputCompression *int64 `json:"output_compression,omitzero"`
 	// Encoding of the returned image bytes. Most models produce raster formats (png, jpeg, webp). SVG is supported by vectorization models (e.g. Quiver) — the SVG markup is UTF-8 base64-encoded in `b64_json`. GIF produces an animation on models that support it (OpenAI gpt-image-2.6; see `frame_count`).
 	OutputFormat *ImageGenerationRequestOutputFormat `json:"output_format,omitzero"`
-	// Text description of the desired image
-	Prompt string `json:"prompt"`
+	// Text description of the desired image. Required by every model except image-only tools such as background removal, which reject requests without an input image instead.
+	Prompt *string `json:"prompt,omitzero"`
 	// Provider routing preferences and provider-specific passthrough configuration.
 	Provider *ImageGenerationProviderPreferences `json:"provider,omitzero"`
 	// Rendering quality. Providers without a quality knob ignore this.
@@ -368,9 +368,9 @@ func (i *ImageGenerationRequest) GetOutputFormat() *ImageGenerationRequestOutput
 	return i.OutputFormat
 }
 
-func (i *ImageGenerationRequest) GetPrompt() string {
+func (i *ImageGenerationRequest) GetPrompt() *string {
 	if i == nil {
-		return ""
+		return nil
 	}
 	return i.Prompt
 }
