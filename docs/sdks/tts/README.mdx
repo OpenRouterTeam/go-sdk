@@ -42,6 +42,7 @@ func main() {
             "Hello world",
         ),
         Model: "mistralai/voxtral-mini-tts-2603",
+        ResponseFormat: components.SpeechRequestResponseFormatPcm.ToPointer(),
         Speed: openrouter.Pointer[float64](1.0),
         Voice: openrouter.Pointer("en_paul_neutral"),
     })
