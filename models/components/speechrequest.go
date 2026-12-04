@@ -491,7 +491,7 @@ type SpeechRequest struct {
 	// Provider configuration: provider routing preferences (`order`, `only`, `ignore`, `allow_fallbacks`), data policy routing preferences (`zdr`, `data_collection`) and provider-specific passthrough options
 	Provider *SpeechRequestProvider `json:"provider,omitzero"`
 	// Audio output format. Defaults to `pcm`, or to `mp3` when `timestamp_granularities` is nonempty.
-	ResponseFormat *SpeechRequestResponseFormat `default:"pcm" json:"response_format"`
+	ResponseFormat *SpeechRequestResponseFormat `json:"response_format,omitzero"`
 	// A unique identifier for grouping related requests (e.g., a conversation or agent workflow). Used for observability grouping in Broadcast and private logging; never sent to the provider. If provided in both the request body and the x-session-id header, the body value takes precedence. Maximum of 256 characters.
 	SessionID *string `json:"session_id,omitzero"`
 	// Playback speed multiplier. Honored by models that support it (e.g. OpenAI TTS). Other providers either ignore it or return a 400 for a non-default value when the model has no speed control.

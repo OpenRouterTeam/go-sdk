@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 3e84d7471b74cb496c586ddffccc3157
+  docChecksum: 2d4eb3ccbea9e015b7ebc37e82e08193
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.172
-  configChecksum: 48fad36261b02509c7a6d55d7bb844af
+  releaseVersion: 0.9.173
+  configChecksum: 9e9a23aa5caf7688161ac9d93f6fe8ed
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 32c3a8fd-8911-4a71-9ce8-73fd0f02bc0c
-  pristine_commit_hash: a49ca799eb85bc8c0a7b107fededa827846289f8
-  pristine_tree_hash: 2873519549f7fdb893b502ecec277531cccb7072
+  generation_id: 329df864-0e92-4909-8160-21753bc0856d
+  pristine_commit_hash: 0ebc69f765198822ea7e8b6b4ad2654388e1aa78
+  pristine_tree_hash: 6c511cc9769198a9549ab59e37bd426cee879688
 features:
   go:
     acceptHeaders: 2.81.2
@@ -11745,8 +11745,8 @@ trackedFiles:
     pristine_git_object: 7f4dbd79c9c2d530d3e0023024072308a5ffce5f
   docs/sdks/tts/README.mdx:
     id: cd1132543884
-    last_write_checksum: sha1:e2ab838fb090d60e04db66c82a316191f3f13804
-    pristine_git_object: 0c8f82913fbd651582a11150ce34bbaf42305640
+    last_write_checksum: sha1:88abdf3d1ea1d3c673289de3354f30610f51bcc0
+    pristine_git_object: cdd31816b46bbe1a89d0ed5c4681f523c6aa0b71
   docs/sdks/vault/README.mdx:
     id: 3738c6722acd
     last_write_checksum: sha1:4999aa63bef7cfc1ac20b726b263c03dccc55b4d
@@ -15413,8 +15413,8 @@ trackedFiles:
     pristine_git_object: d431a225e6b860268d0883770b0056e33eed4851
   models/components/speechrequest.go:
     id: c5f83d3285eb
-    last_write_checksum: sha1:ae6ebd2e725f71bfe6c6db0f6271686c36734c47
-    pristine_git_object: 871e11fa4d2873e1edde27109d4932b6911868fb
+    last_write_checksum: sha1:5f2a23b2477aea809a4f8c5cd66532bf5939a7fb
+    pristine_git_object: 79bd8b3e48fa9936dd78758716c496673501b69c
   models/components/speechsupportedparameters.go:
     id: 297439c8d2ac
     last_write_checksum: sha1:2def06f7b9a34f50e956f17d533b568c6211b543
@@ -16733,8 +16733,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:4fecf00fb2bfcd900b5bba467e86ef8fcba821b4
-    pristine_git_object: a183ad078dbf64be43ab45f1150d3cf2d3bee127
+    last_write_checksum: sha1:45b60e2d50a7eaa8000d6fc6cb7e205f1eaf0eaa
+    pristine_git_object: f8a7d0693a687f6f6ca65e1b32e852dd5eca2cde
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -17688,7 +17688,7 @@ examples:
   createAudioSpeech:
     speakeasy-default-create-audio-speech:
       requestBody:
-        application/json: {"input": "Hello world", "model": "mistralai/voxtral-mini-tts-2603", "response_format": "pcm"}
+        application/json: {"input": "Hello world", "model": "mistralai/voxtral-mini-tts-2603"}
       responses:
         "200":
           audio/*: "<binary audio data>"
@@ -22261,6 +22261,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Go SDK Changes:
-  * `OpenRouter.Images.ListModelEndpoints()`:  `response.Endpoints[].InputImageRole` **Added**
+releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Tts.CreateSpeech()`: \n  *  `request.Request.ResponseFormat` **Changed**\n"
