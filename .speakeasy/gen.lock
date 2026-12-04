@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 62f26000f3a683a7754bb0667d23f1c4
+  docChecksum: 3e84d7471b74cb496c586ddffccc3157
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.171
-  configChecksum: 8296e888f3b3a49c836d8e007e5669fe
+  releaseVersion: 0.9.172
+  configChecksum: 48fad36261b02509c7a6d55d7bb844af
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: da8079f2-f924-427f-a44b-7b170979c81a
-  pristine_commit_hash: d6f72a514524b4612668233208da1c68c940488d
-  pristine_tree_hash: 9234ec0ff5babf9b1607b3b7f26a70c0dc39bc5f
+  generation_id: 32c3a8fd-8911-4a71-9ce8-73fd0f02bc0c
+  pristine_commit_hash: a49ca799eb85bc8c0a7b107fededa827846289f8
+  pristine_tree_hash: 2873519549f7fdb893b502ecec277531cccb7072
 features:
   go:
     acceptHeaders: 2.81.2
@@ -4497,8 +4497,8 @@ trackedFiles:
     pristine_git_object: 8e2e21f189a4e7d0e411516d94dcc531c9d87973
   docs/models/components/imageendpoint.mdx:
     id: b3a03aeb34fa
-    last_write_checksum: sha1:06068de0f4076eb6e7b30d17b828dc9854e4ef5a
-    pristine_git_object: a543f716398733ae4a007cbe007c0ca2fad97208
+    last_write_checksum: sha1:8a8ca49687d73e3b1321b0ef81076dcbdfc5a7aa
+    pristine_git_object: dd84c5c3088793a75dec413e72b26b458d53beba
   docs/models/components/imagegencallcompletedevent.mdx:
     id: 28bfd7ba876e
     last_write_checksum: sha1:a8de22b83cd86323619421d42db7faf1cb0e4f51
@@ -4819,6 +4819,10 @@ trackedFiles:
     id: 2e243d3fdf35
     last_write_checksum: sha1:2d15e120d9562d47557242833bc1b721d3b35638
     pristine_git_object: c2f53da00b6c97f47a237dbf4e381398426e9430
+  docs/models/components/inputimagerole.mdx:
+    id: 23d5fdabe52d
+    last_write_checksum: sha1:80277b525936544e8c532735252a3e97ac1585dc
+    pristine_git_object: 5fb6091ba62bfd0401519c14514712671dad1af6
   docs/models/components/inputimagetype.mdx:
     id: ba77f1728302
     last_write_checksum: sha1:57e30fe038e741c461e3686e262dafe856156ab5
@@ -13753,8 +13757,8 @@ trackedFiles:
     pristine_git_object: 457d3fa22cfa5ae9c4354d2529e952f7e0613e8b
   models/components/imageendpoint.go:
     id: 6907174f89f5
-    last_write_checksum: sha1:4487b97672e15c69156dbb0cc720687787f9d23d
-    pristine_git_object: 54472b2f33bef670dacd2ecb5883ff5684e8877f
+    last_write_checksum: sha1:c0dd990a3a9aa80af9f98de295ff1b68a46b8a27
+    pristine_git_object: 7f8870fb7bdfdc942b2940a8ce638e2bd52172f4
   models/components/imagegencallcompletedevent.go:
     id: f23e0523ed32
     last_write_checksum: sha1:2ca37236f146a07b1a7819361d43d24a251bda56
@@ -16729,8 +16733,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:339db33695f658987f4f0f99438f139b9e18a081
-    pristine_git_object: f44257e30e92028e8d0d03414b2539146c9cc721
+    last_write_checksum: sha1:4fecf00fb2bfcd900b5bba467e86ef8fcba821b4
+    pristine_git_object: a183ad078dbf64be43ab45f1150d3cf2d3bee127
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -22257,3 +22261,6 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Go SDK Changes:
+  * `OpenRouter.Images.ListModelEndpoints()`:  `response.Endpoints[].InputImageRole` **Added**
