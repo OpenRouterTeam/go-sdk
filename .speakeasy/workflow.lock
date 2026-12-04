@@ -2,8 +2,8 @@ speakeasyVersion: 1.803.2
 sources:
     OpenRouter API:
         sourceNamespace: open-router-chat-completions-api
-        sourceRevisionDigest: sha256:e5d16dd19b9dc60bb5515a7990dd8adb4ab01e33df99e8ce0d4ae6d089096c91
-        sourceBlobDigest: sha256:933108daaf308de1f871edcf75ccd9c766c8d53c9b067c5f392408e44ef94d75
+        sourceRevisionDigest: sha256:49cf6958f7ccee45036b1987943b480fff69e9653d31c9da8551e62f21e108f5
+        sourceBlobDigest: sha256:0410982ba8c757a99324a34d0816c65061fd9c9eb34e319a39aa5cd641516f6f
         tags:
             - latest
             - 1.0.0
@@ -11,10 +11,10 @@ targets:
     openrouter:
         source: OpenRouter API
         sourceNamespace: open-router-chat-completions-api
-        sourceRevisionDigest: sha256:e5d16dd19b9dc60bb5515a7990dd8adb4ab01e33df99e8ce0d4ae6d089096c91
-        sourceBlobDigest: sha256:933108daaf308de1f871edcf75ccd9c766c8d53c9b067c5f392408e44ef94d75
+        sourceRevisionDigest: sha256:49cf6958f7ccee45036b1987943b480fff69e9653d31c9da8551e62f21e108f5
+        sourceBlobDigest: sha256:0410982ba8c757a99324a34d0816c65061fd9c9eb34e319a39aa5cd641516f6f
         codeSamplesNamespace: open-router-chat-completions-api-go-code-samples
-        codeSamplesRevisionDigest: sha256:f6bf590fc5ecca596b1784f99cdf51b21480a72d8f9e56fb73f0f534c4f280be
+        codeSamplesRevisionDigest: sha256:cc22982a469c635987b6047f161d6921a0cbbebc8f4d04adf7449c4c2cef409d
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: 1.803.2
