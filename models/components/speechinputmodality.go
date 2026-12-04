@@ -9,7 +9,7 @@ import (
 	"github.com/OpenRouterTeam/go-sdk/internal/utils"
 )
 
-// SpeechInputModalitySupportedInputs3 - `references` is how many `video_url` parts a request may send. A video reference is the only part of its request and bills at the endpoint's video rate.
+// SpeechInputModalitySupportedInputs3 - `references` is how many `video_url` parts a request may send. A video may come with `input_audio` clips, never with an image, but only on an endpoint that accepts both itself: the model lists each modality from any endpoint, so check the endpoint's own `audio` modality for its clip limit; and the request bills at the endpoint's video rate.
 type SpeechInputModalitySupportedInputs3 struct {
 	References SpeechReferenceCount `json:"references"`
 }
@@ -59,7 +59,7 @@ func (e *SpeechInputModalityTypeVideo) UnmarshalJSON(data []byte) error {
 }
 
 type SpeechInputModalityVideo struct {
-	// `references` is how many `video_url` parts a request may send. A video reference is the only part of its request and bills at the endpoint's video rate.
+	// `references` is how many `video_url` parts a request may send. A video may come with `input_audio` clips, never with an image, but only on an endpoint that accepts both itself: the model lists each modality from any endpoint, so check the endpoint's own `audio` modality for its clip limit; and the request bills at the endpoint's video rate.
 	SupportedInputs SpeechInputModalitySupportedInputs3 `json:"supported_inputs"`
 	Type            SpeechInputModalityTypeVideo        `json:"type"`
 }
