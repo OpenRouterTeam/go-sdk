@@ -6,10 +6,35 @@ import (
 	"github.com/OpenRouterTeam/go-sdk/internal/utils"
 )
 
+// InputImageRole - How this endpoint uses input_references: edit transforms the input image; reference guides a new generation.
+type InputImageRole string
+
+const (
+	InputImageRoleEdit      InputImageRole = "edit"
+	InputImageRoleReference InputImageRole = "reference"
+)
+
+func (e InputImageRole) ToPointer() *InputImageRole {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *InputImageRole) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "edit", "reference":
+			return true
+		}
+	}
+	return false
+}
+
 // ImageEndpoint - An endpoint that serves a given image model.
 type ImageEndpoint struct {
 	// Provider-specific options accepted under provider.options[provider_slug].
 	AllowedPassthroughParameters []string `json:"allowed_passthrough_parameters"`
+	// How this endpoint uses input_references: edit transforms the input image; reference guides a new generation.
+	InputImageRole *InputImageRole `json:"input_image_role,omitzero"`
 	// Typed inputs the model accepts, following the Models API V2 document.
 	InputModalities []ModelInputModalityV2 `json:"input_modalities,omitzero"`
 	// Typed outputs with the request fields each accepts, following the Models API V2 document.
@@ -43,6 +68,13 @@ func (i *ImageEndpoint) GetAllowedPassthroughParameters() []string {
 		return []string{}
 	}
 	return i.AllowedPassthroughParameters
+}
+
+func (i *ImageEndpoint) GetInputImageRole() *InputImageRole {
+	if i == nil {
+		return nil
+	}
+	return i.InputImageRole
 }
 
 func (i *ImageEndpoint) GetInputModalities() []ModelInputModalityV2 {
