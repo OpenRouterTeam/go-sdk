@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 6a71622052d84f07ec4ab70b1135b0cb
+  docChecksum: 1171b286496b6ad4223abaf6dbe73573
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.169
-  configChecksum: 67d40e41dc6d2fbf97662209de3ad43b
+  releaseVersion: 0.9.170
+  configChecksum: 7e95b74a18a5977e544179e69ef26c94
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 2a8e0c77-5f86-4d1c-8bc2-8b1257150d8c
-  pristine_commit_hash: 159af6fa3ae374930a8e309a4c6468143e681daf
-  pristine_tree_hash: 76592f55ed560dc125a58679c9df8ab03d648a5a
+  generation_id: c1f1ec11-5196-4928-9210-f2adf0ae8486
+  pristine_commit_hash: 3b712d7157c5cc8a4b180241827b236e9cb3c337
+  pristine_tree_hash: 6806a05a3c07d07e0c0b730c9464d55b98754238
 features:
   go:
     acceptHeaders: 2.81.2
@@ -4589,8 +4589,8 @@ trackedFiles:
     pristine_git_object: d46a8e661e6031049bdda0d90d207d32759c9f04
   docs/models/components/imagegenerationrequest.mdx:
     id: 54ea21cfc58a
-    last_write_checksum: sha1:54493cfb77133f56e47efbd8937a3d82fcf9ed72
-    pristine_git_object: 15fbec034a72b5d9bc407a516a6a49160918279c
+    last_write_checksum: sha1:ae641ff51acbd03dbbe31ba9895f03fd8d935387
+    pristine_git_object: 5cc6c5d5bdb686e017bc0622ad29d07e86b988c7
   docs/models/components/imagegenerationrequestaspectratio.mdx:
     id: 57d69bdf90ec
     last_write_checksum: sha1:9e3085290501914f7e7821c0cc9c7d6c4dffb3d3
@@ -11681,8 +11681,8 @@ trackedFiles:
     pristine_git_object: db12e17ed36bca53a0f606338d187b7d037b28e6
   docs/sdks/images/README.mdx:
     id: 534a6c102c4f
-    last_write_checksum: sha1:bb19c8792729b245cbd916a5b679bf75a909e7cd
-    pristine_git_object: fd93c8147ac2bb94ab2be84d18ea0a898f7807ee
+    last_write_checksum: sha1:be672551f2d74d6798e73fd4efd5a533fe378c27
+    pristine_git_object: ff1995a202cffca98393a2b966169cdd5b0fc296
   docs/sdks/models/README.mdx:
     id: 58f1ca464e0b
     last_write_checksum: sha1:ceb79be8775b337d25f6b318e7eae7d93637f1e5
@@ -13801,8 +13801,8 @@ trackedFiles:
     pristine_git_object: e5a18e4ef8df03dddc4a56937ed5df1529a5f197
   models/components/imagegenerationrequest.go:
     id: 2a1c3242c506
-    last_write_checksum: sha1:01b379da05ec99ba861a886643f8661f92cec400
-    pristine_git_object: 75a33e55150432fb8921ba8a5ba4755e7295a6fb
+    last_write_checksum: sha1:ccbcfcf45bceb2371befc8bce9ea92df46024197
+    pristine_git_object: 75a9ca07680cc9ef04542c4e6ecbc13d939a9edc
   models/components/imagegenerationresponse.go:
     id: bfcc44d3ad67
     last_write_checksum: sha1:5fc5dd8e07c0943eadd3bf0fbef723c9ac058594
@@ -16729,8 +16729,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:3d0f0510f098535e58a116151ea1a2464d41de75
-    pristine_git_object: 2c3b044f3c842d7442ae68cf43fdf38e636472c4
+    last_write_checksum: sha1:edb50dc1e8ac91c13f183c4bedf0fe462194bced
+    pristine_git_object: 19bf3934d252faaca086b457e810b9ac96dd8a36
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -18510,7 +18510,7 @@ examples:
   createImages:
     speakeasy-default-create-images:
       requestBody:
-        application/json: {"model": "bytedance-seed/seedream-4.5", "prompt": "a red panda astronaut floating in space, studio lighting"}
+        application/json: {"model": "bytedance-seed/seedream-4.5"}
       responses:
         "200":
           application/json: {"created": 1748372400, "data": [{}]}
