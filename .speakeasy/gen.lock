@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: f1e97b636e745b14e18b560a208721fd
+  docChecksum: 6a71622052d84f07ec4ab70b1135b0cb
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.168
-  configChecksum: 71d9e51f9851011412a939e94cb269ba
+  releaseVersion: 0.9.169
+  configChecksum: 67d40e41dc6d2fbf97662209de3ad43b
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 692b18d1-76a6-4476-a13f-9a1cd53f31b2
-  pristine_commit_hash: bde62e6af81a79b4aebc3963b74373ccc6892ca5
-  pristine_tree_hash: ed679ec2f9b8de7285192579d0cea7ad32ea3d12
+  generation_id: 2a8e0c77-5f86-4d1c-8bc2-8b1257150d8c
+  pristine_commit_hash: 159af6fa3ae374930a8e309a4c6468143e681daf
+  pristine_tree_hash: 76592f55ed560dc125a58679c9df8ab03d648a5a
 features:
   go:
     acceptHeaders: 2.81.2
@@ -8733,8 +8733,8 @@ trackedFiles:
     pristine_git_object: cc1c09f07eea70401042deedf6ae808b93a5b232
   docs/models/components/speechinputmodalitysupportedinputs3.mdx:
     id: fd6a422ec759
-    last_write_checksum: sha1:f892ba08a1785a3b6d5ab78c315725246362c1c0
-    pristine_git_object: 6a1fe839072d280b2f87052fc78854b2e0800626
+    last_write_checksum: sha1:c9fcb99307301968ff4ed17054a47e34d3d4a335
+    pristine_git_object: 34d8ba39b30bb5108539a724a141cd997f1b262a
   docs/models/components/speechinputmodalitytext.mdx:
     id: c919513b7a2d
     last_write_checksum: sha1:a2d792da9bc15e943018fd2f906639ee68f8ff75
@@ -8757,8 +8757,8 @@ trackedFiles:
     pristine_git_object: e034a36713ffb549fe803920f6b7a62c2f16d481
   docs/models/components/speechinputmodalityvideo.mdx:
     id: 025101e0abfb
-    last_write_checksum: sha1:59709dd00c8bd9cec0e8b25be99f5e23bd8cc341
-    pristine_git_object: 99e2e82730809aef8cad79cd6594c70d90bd7fd6
+    last_write_checksum: sha1:3299bcd7114e7543b84cf288bf91a2a352d04717
+    pristine_git_object: e7854aa0ce71c5717ab039725d1ca3a5395b415b
   docs/models/components/speechinputreference.mdx:
     id: c9a45ff446df
     last_write_checksum: sha1:380592a9888b66a0f7bcaf7ba87a33a11e237012
@@ -8797,8 +8797,8 @@ trackedFiles:
     pristine_git_object: d11bcca08713060dd9e5b41ad311978fcabddfbf
   docs/models/components/speechinputreferencevideo.mdx:
     id: 3b81d4cd6d04
-    last_write_checksum: sha1:ae072a0d7bf3c4fcbbc46bdd301255d5fb2909cd
-    pristine_git_object: b183030bb89c323588f9d0372e4e586e4bcc1965
+    last_write_checksum: sha1:bc703f1796baf34a126e2286aedb13e73f03688f
+    pristine_git_object: ad5669bf9bfa67c35b2eb6fd2152522b5132e2c0
   docs/models/components/speechinputreferencevideoinput.mdx:
     id: a6dad4a234ea
     last_write_checksum: sha1:16deb512574dba2c1adb1b6efc70b43d29b22fbb
@@ -8845,8 +8845,8 @@ trackedFiles:
     pristine_git_object: 3828d9fa33d8ee6f1f791c21532eb3c3db82d52e
   docs/models/components/speechrequest.mdx:
     id: 572bb1b07290
-    last_write_checksum: sha1:8836060c082b2bf65cc0f8ef4f401433b1291c11
-    pristine_git_object: c217007633137b97e3bc57317a78ed5b4977d7e4
+    last_write_checksum: sha1:580138f7491cceaaa3cb8fd309e37681d7478de6
+    pristine_git_object: 0200c68322f0c4a38dd032cb5f51c24a33edb244
   docs/models/components/speechrequestdatacollection.mdx:
     id: 1f570d6a226b
     last_write_checksum: sha1:f20c151f90a4b462e1ae8911b96c41c72b4cbcb0
@@ -8869,8 +8869,8 @@ trackedFiles:
     pristine_git_object: d22f34efdbe1686fb67930962319bb765cade8ef
   docs/models/components/speechrequestresponseformat.mdx:
     id: 9109b6973bc4
-    last_write_checksum: sha1:53342b2348175910cc71701fecbc6e360a846f2b
-    pristine_git_object: f75b2831c63c9deedd86f4e2320ec891e56be65d
+    last_write_checksum: sha1:d00c6965a344c948ed28319cb85e26761aa46132
+    pristine_git_object: 8a9fd05e84b223e194cac3d2aa7cad0cdcd63fca
   docs/models/components/speechsupportedparameters.mdx:
     id: df7b06b3e515
     last_write_checksum: sha1:c69a18f449084767d05c54968a39c81881060607
@@ -15349,8 +15349,8 @@ trackedFiles:
     pristine_git_object: 026ce13fcc2b167b1bdbb3dd8b7ac6349468a472
   models/components/speechinputmodality.go:
     id: addf8ad73d15
-    last_write_checksum: sha1:2b93487c144aef03f7fb1ff834b806c194ac7f24
-    pristine_git_object: 6c3c93fe91d4d805103346b742ae51ed78fff068
+    last_write_checksum: sha1:8acf23f4dc0e0b7762411ac4111d80c83cf1e365
+    pristine_git_object: 1164f99b64e8cfe325f52c7c75797c02142aa0d3
   models/components/speechinputreference.go:
     id: 8b017b7a2135
     last_write_checksum: sha1:21ac6db4ca34784cdf9efd5fcd97542487689252
@@ -15377,8 +15377,8 @@ trackedFiles:
     pristine_git_object: 282892fcabc303c6f383535c88d640ecd1bf35be
   models/components/speechinputreferencevideo.go:
     id: dc7b86147318
-    last_write_checksum: sha1:e1e63ad5babaa9bea253f0222a0cad72790b1dcd
-    pristine_git_object: f0097b8fe9078db63fbd4fdf0ae171d7a260ad34
+    last_write_checksum: sha1:9fea49ffa24412ff27beb80ab57c73627739c4d2
+    pristine_git_object: 1b8faa7ecf9981da8b41176a06081d82da39ebe4
   models/components/speechinputreferencevideoinput.go:
     id: 9118e0116822
     last_write_checksum: sha1:2d232d6b2646a2f855ae29de6fa0f896b5f61d8b
@@ -15409,8 +15409,8 @@ trackedFiles:
     pristine_git_object: d431a225e6b860268d0883770b0056e33eed4851
   models/components/speechrequest.go:
     id: c5f83d3285eb
-    last_write_checksum: sha1:1ad28a73ff9b3f14af318b93728dc8b65614940c
-    pristine_git_object: ee93699b01c18d1539479ed98a6168fd1e341e56
+    last_write_checksum: sha1:fab381f23d3e2deb361924e76cb40f5a8e48777d
+    pristine_git_object: 7f43a9a4ba4051bf1ec499c222d47d9900725f54
   models/components/speechsupportedparameters.go:
     id: 297439c8d2ac
     last_write_checksum: sha1:2def06f7b9a34f50e956f17d533b568c6211b543
@@ -16729,8 +16729,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:b54a0662cd3e3117f93ac14f5da52a984ddb7aaa
-    pristine_git_object: 569a19da42b12233ffa099fad32935a303b0bee8
+    last_write_checksum: sha1:3d0f0510f098535e58a116151ea1a2464d41de75
+    pristine_git_object: 2c3b044f3c842d7442ae68cf43fdf38e636472c4
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -22257,4 +22257,3 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Batch.CreateBatches()`:  `response.Results[].Response.Body` **Changed** (Breaking ⚠️)\n* `OpenRouter.Batch.GetBatches()`:  `response.Results[].Response.Body` **Changed** (Breaking ⚠️)\n* `OpenRouter.Batch.Cancel()`:  `response.Results[].Response.Body` **Changed** (Breaking ⚠️)\n* `OpenRouter.Batch.GetResults()`:  `response.Data[].Response.Body` **Changed** (Breaking ⚠️)\n* `OpenRouter.Tts.CreateSpeech()`: \n  *  `request.Request.InputReferences[].union(video_url)` **Added**\n* `OpenRouter.Tts.ListModels()`:  `response.Data[].Endpoints[].InputModalities[].union(video)` **Added**\n* `OpenRouter.Tts.GetModel()`:  `response.Endpoints[].InputModalities[].union(video)` **Added**\n* `OpenRouter.Presets.CreatePresetsMessages()`: \n  *  `request.MessagesRequest.Messages[].Content.union(Array<>)[]` **Changed**\n"
