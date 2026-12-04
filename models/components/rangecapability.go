@@ -33,9 +33,13 @@ func (e *RangeCapabilityType) UnmarshalJSON(data []byte) error {
 
 // RangeCapability - A parameter that accepts any value within an inclusive numeric range.
 type RangeCapability struct {
-	Max  float64             `json:"max"`
-	Min  float64             `json:"min"`
-	Type RangeCapabilityType `json:"type"`
+	Max float64 `json:"max"`
+	// `input_references` only: largest accepted pixel count (width x height) of each reference image. Absent when none is declared.
+	MaxPixels *int64  `json:"max_pixels,omitzero"`
+	Min       float64 `json:"min"`
+	// `input_references` only: smallest accepted shorter side of each reference image, in pixels. Absent when none is declared.
+	MinEdge *int64              `json:"min_edge,omitzero"`
+	Type    RangeCapabilityType `json:"type"`
 }
 
 func (r RangeCapability) MarshalJSON() ([]byte, error) {
@@ -56,11 +60,25 @@ func (r *RangeCapability) GetMax() float64 {
 	return r.Max
 }
 
+func (r *RangeCapability) GetMaxPixels() *int64 {
+	if r == nil {
+		return nil
+	}
+	return r.MaxPixels
+}
+
 func (r *RangeCapability) GetMin() float64 {
 	if r == nil {
 		return 0.0
 	}
 	return r.Min
+}
+
+func (r *RangeCapability) GetMinEdge() *int64 {
+	if r == nil {
+		return nil
+	}
+	return r.MinEdge
 }
 
 func (r *RangeCapability) GetType() RangeCapabilityType {
