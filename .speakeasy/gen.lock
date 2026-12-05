@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: c3bc57d8f2cf649bc3b7237298285fa8
+  docChecksum: 293facb42e242a75b41b5ff281e7e58b
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.176
-  configChecksum: 725bc3c5555adbf3dd2019beafd21c26
+  releaseVersion: 0.9.177
+  configChecksum: 10be6f0b82d07ff39213d2f6b78174f0
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 11b5135c-f87d-4b49-8eb2-a0ceaa8f3c09
-  pristine_commit_hash: 80dad0d6d92951b16f8f3b832ca8b0d87a71559d
-  pristine_tree_hash: 6f769509f9a9ae22022436f1d7e6b4577aa2e296
+  generation_id: afcda07e-e003-4c65-8832-73b9b2ef17f2
+  pristine_commit_hash: 6b498216e4ad65e9750feed08b9521d175fe614c
+  pristine_tree_hash: 21c6fee37e33af61aa74b6ed54bd1978f7c9e5c6
 features:
   go:
     acceptHeaders: 2.81.2
@@ -11705,8 +11705,8 @@ trackedFiles:
     pristine_git_object: 7da135199aafc342568030bd2c52658f55b1babe
   docs/sdks/guardrailpolicies/README.mdx:
     id: 0e5ed6ce5965
-    last_write_checksum: sha1:f2dcd8858d55b407af787a6df8ab547145e7d8d4
-    pristine_git_object: 09e6a70585069a0353b6882136cc8e3ff995ee4d
+    last_write_checksum: sha1:ef64a6b11d429c869a83d8f6c56fbda4a371a2e8
+    pristine_git_object: e01d3795d1f1102c8faa8b9ce134c8f672d28015
   docs/sdks/guardrails/README.mdx:
     id: a0cd4218b8fa
     last_write_checksum: sha1:6b4b21486a0e6b327dd1872d125e88fc1343074e
@@ -11821,8 +11821,8 @@ trackedFiles:
     pristine_git_object: ddaa0f473074c6138a350f8fde2c2ffe523c960f
   guardrailpolicies.go:
     id: e71460fcc133
-    last_write_checksum: sha1:b7acc6114eff7e914f915641cac72757bdbe6627
-    pristine_git_object: adf0972ddaa4060af853c9a1560cf4ea09d3b0be
+    last_write_checksum: sha1:c0fbcd0cb0841fe0412e1e4b925b5b67834a67c9
+    pristine_git_object: 74af3f7fcdb3c68f9db1effad2a391dd70024188
   guardrails.go:
     id: eb364a316712
     last_write_checksum: sha1:e602ccdc037253f40b58480036105941086302d5
@@ -16761,8 +16761,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:8731c03c4ce8769311c980427608492ada38fe21
-    pristine_git_object: 96bf3ad09be75a4f0ff9c45abae67f7b60a788d0
+    last_write_checksum: sha1:d53eb988a9c72af9cd4e779af76d9cc38bc59887
+    pristine_git_object: c374b55340d701e36fe162822060691e62155e18
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -22289,4 +22289,3 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Analytics.QueryAnalytics()`: \n  *  `request.Request.ApiKeyTagKey` **Added**\n* `OpenRouter.ApiKeys.List()`: \n  *  `request.Tag` **Added**\n  *  `response.Data[].Tags` **Added**\n* `OpenRouter.ApiKeys.Create()`: \n  *  `request.Request.Tags` **Added**\n  *  `response.Data.Tags` **Added**\n* `OpenRouter.ApiKeys.Get()`:  `response.Data.Tags` **Added**\n* `OpenRouter.ApiKeys.Update()`: \n  *  `request.RequestBody.Tags` **Added**\n  *  `response.Data.Tags` **Added**\n"
