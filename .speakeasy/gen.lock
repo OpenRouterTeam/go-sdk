@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 293facb42e242a75b41b5ff281e7e58b
+  docChecksum: 4fe29bcaa5c759dc8d6daebbde96bdee
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.177
-  configChecksum: 10be6f0b82d07ff39213d2f6b78174f0
+  releaseVersion: 0.9.178
+  configChecksum: bd28567ace79c54bb3c9a9412455d786
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: afcda07e-e003-4c65-8832-73b9b2ef17f2
-  pristine_commit_hash: 6b498216e4ad65e9750feed08b9521d175fe614c
-  pristine_tree_hash: 21c6fee37e33af61aa74b6ed54bd1978f7c9e5c6
+  generation_id: bd378bc9-f4db-48e8-80f1-f0c21d081aa1
+  pristine_commit_hash: 6a9252a6b745c3b395ee9705f8bbd3aa2f24e082
+  pristine_tree_hash: d82aaac04fc7d313fbb66f66d2dd69a37b5e3777
 features:
   go:
     acceptHeaders: 2.81.2
@@ -85,8 +85,8 @@ trackedFiles:
     pristine_git_object: 877be72ea71f93f03ddc40e41fb1c0c5305f5d9d
   batch.go:
     id: f0580a64f821
-    last_write_checksum: sha1:191548afaa0e7ebbb2df68edce45dac41adfe782
-    pristine_git_object: 1b3bdb8121950ce65c0c0981b6a9532ad71175ce
+    last_write_checksum: sha1:65769529250950ed9c606466e8506a110063d818
+    pristine_git_object: 14e42a1d03ec8ebf9f77ef3eddb8277fd62170cb
   benchmarks.go:
     id: 645ff3c22b39
     last_write_checksum: sha1:3e0bb94c51784b8af9bea90637f7344a3a052bad
@@ -11641,8 +11641,8 @@ trackedFiles:
     pristine_git_object: 9300714d6f0ea6123b50b9df8daba20476d53637
   docs/sdks/batch/README.mdx:
     id: e367aa4f4295
-    last_write_checksum: sha1:58c8c6e40b4012d76f81535f0be41c62d34b1494
-    pristine_git_object: 76414bb06931c123a39bb902a2be152b9231db4b
+    last_write_checksum: sha1:e2fbb0d6cbea6f9e1d2917960a440d88f99fa254
+    pristine_git_object: faa3821d6e446dbb2a53a2b92bdfe233408c5240
   docs/sdks/benchmarks/README.mdx:
     id: 5b483a6770ba
     last_write_checksum: sha1:aa1d3a7575cc3f286b6a3b8ae8c16565354b3135
@@ -16761,8 +16761,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:d53eb988a9c72af9cd4e779af76d9cc38bc59887
-    pristine_git_object: c374b55340d701e36fe162822060691e62155e18
+    last_write_checksum: sha1:2990a6747b585336a44db218728633df7fab8204
+    pristine_git_object: 239fe1c9d3bcbd137c243527a55971a05a4e7dfe
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2

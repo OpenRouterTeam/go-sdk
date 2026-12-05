@@ -36,7 +36,7 @@ func newBatch(rootSDK *OpenRouter, sdkConfig config.SDKConfiguration, hooks *hoo
 }
 
 // List batches
-// Lists batches in the workspace of the authenticating API key, newest first. To fetch the next page, pass the previous page's `last_id` as `after`. List items omit `results`. Use `GET /batches/{id}` to get them. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).
+// Lists batches in the workspace of the authenticating API key, newest first. To fetch the next page, pass the previous page's `last_id` as `after`. In list items, `results` is always `null`. Use `GET /batches/{id}` to retrieve results. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).
 func (s *Batch) List(ctx context.Context, request *operations.ListBatchesRequest, opts ...operations.Option) (*operations.ListBatchesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
