@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 008088b5114844a6bc09c93bad032366
+  docChecksum: edddb650963b307231911ed4638ad00a
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.179
-  configChecksum: 50bd70d343ffbeba9a44279b028103ad
+  releaseVersion: 0.9.180
+  configChecksum: fd2222b06d00bec13b038b59fd881baf
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: c6133494-7a1b-4a4d-b322-f29d0e117205
-  pristine_commit_hash: bb994e9918bb5ef5d1c33b120bd6603e89ebdfe8
-  pristine_tree_hash: 49f6685213eb0bdf7449c95d057d480ddfb7197f
+  generation_id: 376ca30b-70e4-49f5-99a6-d7ca76a476b1
+  pristine_commit_hash: bc9f00d88c431b2ca2b3186ee7c7413f4ded58f6
+  pristine_tree_hash: d25b3ecbbefd6dd2b9987d40ea296e230270f99e
 features:
   go:
     acceptHeaders: 2.81.2
@@ -16761,8 +16761,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:79f985946327d3b0dab8deabc159ea5a42d25e79
-    pristine_git_object: 8568c88add1c46ed9936aec072be08aea79c3593
+    last_write_checksum: sha1:1519a6595f66bb276f5822fe8c0749003ac6ced0
+    pristine_git_object: 0f767e817e5bf8e9c00f4213b17b0771c219d910
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -22289,4 +22289,3 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.ApiKeys.Create()`: \n  *  `request.Request.External.ApiKey` **Removed** (Breaking ⚠️)\n"
