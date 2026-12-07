@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 6843744b855f99a10fa60e5dea6f09f0
+  docChecksum: 279fcc4be66bf2ccc1666dc76b4b70ff
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.182
-  configChecksum: 79eaeed9e2496717f3e972fa652ab3f8
+  releaseVersion: 0.9.183
+  configChecksum: c5464182df6fed2b571e1d494b4b511a
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 4f108b46-9e52-4c1d-ba36-776e8bdfc77d
-  pristine_commit_hash: 74a38acb959bcb3159410f781a16763ca7bbdb8c
-  pristine_tree_hash: 4a3263ddbfe1c0487d06be061b94a63292758b84
+  generation_id: 470fbb08-a04b-4884-9d25-d8e4ff6227b6
+  pristine_commit_hash: cd7a7fed48cd3c63caca7330f68182412e7de2de
+  pristine_tree_hash: 6eabf50ec1c4653ee942602b9e1a973832a061d4
 features:
   go:
     acceptHeaders: 2.81.2
@@ -8271,6 +8271,10 @@ trackedFiles:
     id: ce27fce32db4
     last_write_checksum: sha1:fc17b5d88a99dffafc810ad8fa713054aeb70af0
     pristine_git_object: 767f8b6fe4d6b462a1f54502c5046d41967d0d35
+  docs/models/components/requiredinputmodality.mdx:
+    id: 419b20ff6464
+    last_write_checksum: sha1:caa0b4fd5bd196bb683995846daa22a922f92fa3
+    pristine_git_object: e44a94827bcdf5d051bd904dfe880fb9a80a8548
   docs/models/components/rerank.mdx:
     id: c975baf40ce5
     last_write_checksum: sha1:63f4926c9581678d7ffa8f56355ecdafda9140ea
@@ -10089,8 +10093,8 @@ trackedFiles:
     pristine_git_object: 8afc1d1af33318c78ad8d88308bea849a55f722f
   docs/models/components/videomodel.mdx:
     id: 742a4ae53204
-    last_write_checksum: sha1:4560dc01e05ee0304c56511f217810247b7b8a32
-    pristine_git_object: a5972a175f72d5f61c40c4b11562b080b9009ff9
+    last_write_checksum: sha1:f50c2602979dc1fb47e3bd6031610de41ac7c329
+    pristine_git_object: 0cc66785b1c0707a832b554358bd99300948ebd0
   docs/models/components/videomodelslistresponse.mdx:
     id: 6cab1b9320ee
     last_write_checksum: sha1:ecd2bd1f5f2eeee2a10d5e98ed938a86ac000384
@@ -15893,8 +15897,8 @@ trackedFiles:
     pristine_git_object: 6e474bc3c0bd268de74c4acf2c050552fc423c79
   models/components/videomodel.go:
     id: 4e0a4cdffa61
-    last_write_checksum: sha1:a83e584dfe1ad546c1714fe417817ed35728a666
-    pristine_git_object: 08a172386f3ff6a4b8efbde3631d11af3b16309a
+    last_write_checksum: sha1:52b9679fb6ddbe011d9a1e195705dfd816274de3
+    pristine_git_object: 1b72a6f230dd5d2074a1d4d7de27e5aaece8cd6d
   models/components/videomodelslistresponse.go:
     id: a416eb7a98ab
     last_write_checksum: sha1:ac70816ce0bd21dd3730e111782e0f3bba8b5d29
@@ -16761,8 +16765,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:f2bba8d3842dd533ff42bb6c8b106c5aff4988ea
-    pristine_git_object: a401171c2e8e34ec8379c2ddb6181951eaf8d720
+    last_write_checksum: sha1:0b221f3695a56a27c5b58305140d10276f196a3c
+    pristine_git_object: ec7a605b10e80b3fa753c091be9607489169c1e4
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -17708,7 +17712,7 @@ examples:
     speakeasy-default-list-videos-models:
       responses:
         "200":
-          application/json: {"data": [{"allowed_passthrough_parameters": ["personGeneration", "aspectRatio", "negativePrompt", "conditioningScale", "enhancePrompt"], "canonical_slug": "google/veo-3.1-20260320", "created": 1774277148, "creativity": null, "generate_audio": true, "id": "google/veo-3.1", "name": "Google: Veo 3.1", "seed": true, "supported_aspect_ratios": ["16:9", "9:16"], "supported_durations": [4, 6, 8], "supported_frame_images": ["first_frame", "last_frame"], "supported_resolutions": ["720p", "1080p", "4K"], "supported_sizes": ["1280x720", "1080x1920", "1920x1080", "720x1280", "3840x2160", "2160x3840"], "upscale_factor": null}]}
+          application/json: {"data": [{"allowed_passthrough_parameters": ["personGeneration", "aspectRatio", "negativePrompt", "conditioningScale", "enhancePrompt"], "canonical_slug": "google/veo-3.1-20260320", "created": 1774277148, "creativity": null, "generate_audio": true, "id": "google/veo-3.1", "name": "Google: Veo 3.1", "required_input_modalities": ["text"], "seed": true, "supported_aspect_ratios": ["16:9", "9:16"], "supported_durations": [4, 6, 8], "supported_frame_images": ["first_frame", "last_frame"], "supported_resolutions": ["720p", "1080p", "4K"], "supported_sizes": ["1280x720", "1080x1920", "1920x1080", "720x1280", "3840x2160", "2160x3840"], "upscale_factor": null}]}
         "400":
           application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
         "500":
@@ -22289,3 +22293,6 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Go SDK Changes:
+  * `OpenRouter.VideoGeneration.ListVideosModels()`:  `response.Data[].RequiredInputModalities` **Added**
