@@ -42241,6 +42241,8 @@ components:
           duration_seconds_with_audio_4k: '0.60'
           duration_seconds_without_audio: '0.20'
           duration_seconds_without_audio_4k: '0.40'
+        required_input_modalities:
+          - 'text'
         seed: true
         supported_aspect_ratios:
           - '16:9'
@@ -42327,6 +42329,17 @@ components:
           type:
             - 'object'
             - 'null'
+        required_input_modalities:
+          description: 'Baseline input modalities required for requests to the model (union of model-declared and adapter-enforced requirements). Empty when none are required. Some models allow a provider passthrough option to substitute for a required modality at request time (for example, HeyGen Avatar IV accepts an allowed provider.options.heygen.voice_id in place of an audio reference).'
+          items:
+            enum:
+              - 'text'
+              - 'image'
+              - 'audio'
+              - 'video'
+            type: 'string'
+            x-speakeasy-unknown-values: allow
+          type: 'array'
         seed:
           description: 'Whether the model supports deterministic generation via seed parameter'
           type:
@@ -42514,6 +42527,7 @@ components:
         - 'generate_audio'
         - 'seed'
         - 'allowed_passthrough_parameters'
+        - 'required_input_modalities'
       type: 'object'
     VideoModelsListResponse:
       example:
@@ -42579,6 +42593,8 @@ components:
               duration_seconds_with_audio_4k: '0.60'
               duration_seconds_without_audio: '0.20'
               duration_seconds_without_audio_4k: '0.40'
+            required_input_modalities:
+              - 'text'
             seed: true
             supported_aspect_ratios:
               - '16:9'
@@ -67157,6 +67173,8 @@ paths:
                       duration_seconds_with_audio_4k: '0.60'
                       duration_seconds_without_audio: '0.20'
                       duration_seconds_without_audio_4k: '0.40'
+                    required_input_modalities:
+                      - 'text'
                     seed: true
                     supported_aspect_ratios:
                       - '16:9'
