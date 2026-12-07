@@ -7,6 +7,7 @@ on:
   pull_request:
     paths:
       - "scripts/guard-regen-prs*.sh"
+      - ".github/workflows/guard-regen-prs.yaml"
       - ".github/workflows/scripts-test.yaml"
 
 jobs:

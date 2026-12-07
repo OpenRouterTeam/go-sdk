@@ -29,22 +29,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # The generation action trusts any open pull request with its title prefix
-  # when choosing the branch to push to; see scripts/guard-regen-prs.sh.
   guard:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: write
-    steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
-        with:
-          persist-credentials: false
-          sparse-checkout: scripts
-      - name: Reject pull requests squatting the generation title
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: scripts/guard-regen-prs.sh "${{ github.repository }}"
+    uses: ./.github/workflows/guard-regen-prs.yaml
 
   generate:
     needs: guard

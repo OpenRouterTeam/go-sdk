@@ -51,11 +51,15 @@ run_case "fork pull request copying the regen branch name is closed" 0 "8" \
 	'[{"number":8,"title":"chore: 🐝 Update SDK - Generate SDK (spec change merged) 1.0.0","headRefName":"speakeasy-sdk-regen-1","isCrossRepository":true}]'
 run_case "legacy title without the emoji is closed" 0 "9" \
 	'[{"number":9,"title":"chore: Update SDK - Generate SDK","headRefName":"main","isCrossRepository":true}]'
-run_case "specs and suggestion titles are closed" 0 "10 11" \
-	'[{"number":10,"title":"chore: 🐝 Update Specs - Generate SDK","headRefName":"main","isCrossRepository":true},{"number":11,"title":"chore: 🐝 Suggest OpenAPI changes - Generate SDK","headRefName":"dev","isCrossRepository":true}]'
+run_case "specs titles are closed" 0 "10 11" \
+	'[{"number":10,"title":"chore: 🐝 Update Specs - Generate SDK","headRefName":"main","isCrossRepository":true},{"number":11,"title":"chore: Update Specs - Generate SDK","headRefName":"dev","isCrossRepository":true}]'
 run_case "fails when a fork pull request cannot be closed" 1 "12" \
 	'[{"number":12,"title":"chore: 🐝 Update SDK - Generate SDK","headRefName":"main","isCrossRepository":true}]' 1
 run_case "same-repository pull request on another branch fails without closing" 1 "" \
 	'[{"number":13,"title":"chore: 🐝 Update SDK - Generate SDK","headRefName":"some-feature","isCrossRepository":false}]'
+run_case "lookalike titles the action never matches are left alone" 0 "" \
+	'[{"number":14,"title":"chore: Update SDK dependencies","headRefName":"main","isCrossRepository":true},{"number":15,"title":"chore: Update SDK docs typo","headRefName":"docs-fix","isCrossRepository":false},{"number":16,"title":"chore: 🐝 Suggest OpenAPI changes - Generate SDK","headRefName":"main","isCrossRepository":true}]'
+run_case "fork and same-repository squatters are both handled in one run" 1 "17" \
+	'[{"number":17,"title":"chore: 🐝 Update SDK - Generate SDK","headRefName":"main","isCrossRepository":true},{"number":18,"title":"chore: Update SDK - Generate SDK","headRefName":"other","isCrossRepository":false}]'
 
 exit "$FAILED"
