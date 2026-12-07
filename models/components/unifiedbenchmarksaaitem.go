@@ -62,7 +62,7 @@ type UnifiedBenchmarksAAItem struct {
 	LegalIndex *float64 `json:"legal_index"`
 	// Stable OpenRouter model identifier.
 	ModelPermaslug string `json:"model_permaslug"`
-	// Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+	// Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 	MultilingualIndex *float64 `json:"multilingual_index"`
 	// Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 	OpennessIndex *float64 `json:"openness_index"`

@@ -28,7 +28,7 @@ type AABenchmarkEntry struct {
 	IntelligenceIndex *float64 `json:"intelligence_index"`
 	// Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
 	LegalIndex *float64 `json:"legal_index"`
-	// Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+	// Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 	MultilingualIndex *float64 `json:"multilingual_index"`
 	// Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 	OpennessIndex *float64 `json:"openness_index"`
