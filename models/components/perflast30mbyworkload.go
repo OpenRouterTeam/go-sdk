@@ -6,18 +6,19 @@ import (
 	"github.com/OpenRouterTeam/go-sdk/internal/utils"
 )
 
-// PerfLast30mByWorkload - Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. `text_generation`, `image_generation`). Additive to the legacy singular latency and throughput fields; image and video generation report end-to-end latency. Only visible when authenticated with an API key or cookie.
+// PerfLast30mByWorkload - Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. `text_generation`, `image_generation`). Additive to the legacy singular latency and throughput fields. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Only visible when authenticated with an API key or cookie.
 type PerfLast30mByWorkload struct {
-	Decisions       *Decisions       `json:"decisions,omitzero"`
-	Embeddings      *Embeddings      `json:"embeddings,omitzero"`
-	Extractions     *Extractions     `json:"extractions,omitzero"`
-	ImageGeneration *ImageGeneration `json:"image_generation,omitzero"`
-	Rerank          *Rerank          `json:"rerank,omitzero"`
-	STT             *STT             `json:"stt,omitzero"`
-	TextGeneration  *TextGeneration  `json:"text_generation,omitzero"`
-	TTS             *TTS             `json:"tts,omitzero"`
-	Unknown         *Unknown         `json:"unknown,omitzero"`
-	VideoGeneration *VideoGeneration `json:"video_generation,omitzero"`
+	ThreedGeneration *ThreeDGeneration `json:"3d_generation,omitzero"`
+	Decisions        *Decisions        `json:"decisions,omitzero"`
+	Embeddings       *Embeddings       `json:"embeddings,omitzero"`
+	Extractions      *Extractions      `json:"extractions,omitzero"`
+	ImageGeneration  *ImageGeneration  `json:"image_generation,omitzero"`
+	Rerank           *Rerank           `json:"rerank,omitzero"`
+	STT              *STT              `json:"stt,omitzero"`
+	TextGeneration   *TextGeneration   `json:"text_generation,omitzero"`
+	TTS              *TTS              `json:"tts,omitzero"`
+	Unknown          *Unknown          `json:"unknown,omitzero"`
+	VideoGeneration  *VideoGeneration  `json:"video_generation,omitzero"`
 }
 
 func (p PerfLast30mByWorkload) MarshalJSON() ([]byte, error) {
@@ -29,6 +30,13 @@ func (p *PerfLast30mByWorkload) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (p *PerfLast30mByWorkload) GetThreedGeneration() *ThreeDGeneration {
+	if p == nil {
+		return nil
+	}
+	return p.ThreedGeneration
 }
 
 func (p *PerfLast30mByWorkload) GetDecisions() *Decisions {
