@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 93f77960e5eaf3144c68d92a21f35130
+  docChecksum: d902aea2ed727dd1768ec07f62cc67e3
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.189
-  configChecksum: 663055f301d00d097d2d132366dcbfa4
+  releaseVersion: 0.9.190
+  configChecksum: 0c2eab50ba50979887de575eba724ae0
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 721a58ee-b5f7-44fb-ac7a-836c85ddb0eb
-  pristine_commit_hash: a6970ddaf3a078cc816f7bd707713a95466bcce5
-  pristine_tree_hash: 5e108a0008c0368bed802c77940a3c5a674b0b2f
+  generation_id: 2beb9d0c-fabb-4874-965a-16948a052d43
+  pristine_commit_hash: ab27a002842380135f343bcc2267b8a543616c83
+  pristine_tree_hash: 2d151622fde877cd24ab6a5ddd98437d066f0445
 features:
   go:
     acceptHeaders: 2.81.2
@@ -7741,8 +7741,8 @@ trackedFiles:
     pristine_git_object: 7a536ff3c452c0391a764cba451a195500f9ca71
   docs/models/components/perflast30mbyworkload.mdx:
     id: b3c9012eeeab
-    last_write_checksum: sha1:af1fb51b104e79998680ca13f627e8f2e43050be
-    pristine_git_object: 8b11dc519f8ab8cd76ea6b707a1aaa7469ec8df7
+    last_write_checksum: sha1:9743b07833baa11f6e4899801bb9e8d4463df3f9
+    pristine_git_object: 693a9dc9fb16a6032aeccaacfc8343aa3803e188
   docs/models/components/perrequestlimits.mdx:
     id: ad1bc39d07f7
     last_write_checksum: sha1:0193f85577f76b7d6a33e4952285dc30b566d421
@@ -8037,8 +8037,8 @@ trackedFiles:
     pristine_git_object: 8865186131e6ea3613a22ef1038cac8d083109e6
   docs/models/components/publicendpoint.mdx:
     id: 63d6ef18c590
-    last_write_checksum: sha1:5b78dd07726f12094d7591717e3e4d2c6f530a39
-    pristine_git_object: f5638e261e54dd6254aefb2ddf4f178cb1e82f3d
+    last_write_checksum: sha1:439925e28c7597b8f5b72ed2d22633eac10c84f1
+    pristine_git_object: ce800b8c86233fc447685065f26002297c557fcf
   docs/models/components/publicpricing.mdx:
     id: c23229563aba
     last_write_checksum: sha1:bef4bd13fd8a02a2ac759c10336c6b168aeff596
@@ -8049,8 +8049,8 @@ trackedFiles:
     pristine_git_object: a52c8f068a2bc75a79601afc44eb1a1733a553d7
   docs/models/components/publiczdrendpoint.mdx:
     id: 64ba3a536afc
-    last_write_checksum: sha1:3e8c07078d88b7732568ae63fbf690349f98c295
-    pristine_git_object: 123dce1a08503ea4e1e311d163deb767c5d9801e
+    last_write_checksum: sha1:4e3c1b5b72e6e7fb3a5e66b6ad92cc26a8df690c
+    pristine_git_object: 5b3e74e06fe311d10b1577567cf7468ddb54a630
   docs/models/components/purpose.mdx:
     id: be80088842c3
     last_write_checksum: sha1:462c268724e0a71d3140ba7289e12b7f2637789f
@@ -9299,6 +9299,10 @@ trackedFiles:
     id: 770db8cb1c50
     last_write_checksum: sha1:65d91c2496793449f2bef8fad87b4797d54edf6b
     pristine_git_object: fe3f819fb51291c7d69d180ebcdf708600216153
+  docs/models/components/threedgeneration.mdx:
+    id: 9c76f1b323ba
+    last_write_checksum: sha1:0645e4fa690ce3130ba882e6c326919025cbd633
+    pristine_git_object: e1b9987234f597f99801cf79239e339a02067086
   docs/models/components/timestampgranularity.mdx:
     id: 0872753cc45a
     last_write_checksum: sha1:717bfbb3d156f1183b623d2d07d93b63abf0b342
@@ -14909,8 +14913,8 @@ trackedFiles:
     pristine_git_object: b8e72a5156ce5a18b0f3bc9df95eb3b0627a92a4
   models/components/perflast30mbyworkload.go:
     id: 8454158a3d92
-    last_write_checksum: sha1:8a1a306f676c3ee07b3c3a3d25cec11ddf19e18c
-    pristine_git_object: 012568f699e79860f7ca7583656e34f62ad00717
+    last_write_checksum: sha1:5433784936178d4f340b563e82319f2a2960acfc
+    pristine_git_object: e9fd0c2ffd5e77736845632c0507ea7f4a82999a
   models/components/perrequestlimits.go:
     id: 1bb3a7374b22
     last_write_checksum: sha1:bb106e3b25a00a549908e0eddc8aa66a3db5ce46
@@ -15093,8 +15097,8 @@ trackedFiles:
     pristine_git_object: d913116c1e97092574832d3b377d2d1735055cd7
   models/components/publicendpoint.go:
     id: "32378212e204"
-    last_write_checksum: sha1:49b7121efd34a47cc67b1c082d1c46cb24fa20a0
-    pristine_git_object: e11815c074219d0fec526cb1cd292b867570470b
+    last_write_checksum: sha1:c5eb11f2fee9a4bcf84b4cf5a684a888d5664434
+    pristine_git_object: 191775f633dbd6b0415e4cd5c99abf3e5e393327
   models/components/publicpricing.go:
     id: 8596f6c62439
     last_write_checksum: sha1:da1f089ac79d6dcf85988c8c9448e5ca2dd39b4f
@@ -15105,8 +15109,8 @@ trackedFiles:
     pristine_git_object: fcb28029a39916c42eebe5dacf8a9f1bfd85c45b
   models/components/publiczdrendpoint.go:
     id: 66a6146f7c52
-    last_write_checksum: sha1:bbed0caab53db0e17914b5d2dc40d600df8bf4da
-    pristine_git_object: d83e49cc5330c59358f2f352ea6fd8a559b4b06b
+    last_write_checksum: sha1:4b558d71cb7b1d966b7d84b2d474be1c6c98e60a
+    pristine_git_object: ca053ff447688774fce59b0487f542a6a2e0ecde
   models/components/quantization.go:
     id: 601f1d07ead7
     last_write_checksum: sha1:76c98003bbce7230ac03ac94fbf4862831dd2e8b
@@ -15675,6 +15679,10 @@ trackedFiles:
     id: b6ad7850a6ff
     last_write_checksum: sha1:19590a32f16f768aba3d3a5b6378cabce91ed0f2
     pristine_git_object: 1582a7c9354e741e0752ce5b78016894ac7459e0
+  models/components/threedgeneration.go:
+    id: 85efd5a99579
+    last_write_checksum: sha1:fefa3c4f7e305e5d7650cd38dc262b26b205d227
+    pristine_git_object: ef9c9f3476978e3cedc1d4c17e167e43a7b42666
   models/components/tokenexchangerequest.go:
     id: 6ba10a45d47a
     last_write_checksum: sha1:8937cd19e1c060b6286ef2fc3141e15e1cd3acbe
@@ -16817,8 +16825,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:984b163f05daf0be27bc7377daa1962d8be93a3b
-    pristine_git_object: 3337da430230c900d581bdfebabea57161ddce41
+    last_write_checksum: sha1:282d37da6e9d51da1f2d04681835a7e816eaca96
+    pristine_git_object: fec8238aff6c623523d426aef38fc357807b8f8f
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -22390,4 +22398,7 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Images.CreateJob()`: **Added**\n* `OpenRouter.Images.GetJob()`: **Added**\n* `OpenRouter.Alpha.Decisions.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Alpha.Extractions.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Tts.CreateSpeech()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Stt.CreateTranscription()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Batch.CreateBatches()`: \n  *  `request.Request.Provider.Only[].union(ProviderName).Enum(fal)` **Added**\n* `OpenRouter.Byok.List()`: \n  *  `request.Provider` **Changed**\n  *  `response.Data[].Provider.Enum(fal)` **Added**\n* `OpenRouter.Byok.Create()`: \n  *  `request.Request.Provider.Enum(fal)` **Added**\n  *  `response.Data.Provider.Enum(fal)` **Added**\n* `OpenRouter.Byok.Get()`:  `response.Data.Provider.Enum(fal)` **Added**\n* `OpenRouter.Byok.Update()`:  `response.Data.Provider.Enum(fal)` **Added**\n* `OpenRouter.Embeddings.Generate()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Endpoints.ListZdrEndpoints()`:  `response.Data[].ProviderName.Enum(fal)` **Added**\n* `OpenRouter.Endpoints.List()`:  `response.Data.Endpoints[].ProviderName.Enum(fal)` **Added**\n* `OpenRouter.Generations.GetGeneration()`:  `response.Data.ProviderResponses[].ProviderName.Enum(fal)` **Added**\n* `OpenRouter.Presets.CreatePresetsChatCompletions()`: \n  *  `request.ChatRequest.Provider` **Changed**\n* `OpenRouter.Presets.CreatePresetsMessages()`: \n  *  `request.MessagesRequest.Provider` **Changed**\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.Provider` **Changed**\n* `OpenRouter.Rerank.Rerank()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.SystemOne.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.VideoGeneration.Generate()`: \n  *  `request.Request.Provider` **Changed**\n"
+releaseNotes: |
+  ## Go SDK Changes:
+  * `OpenRouter.Endpoints.ListZdrEndpoints()`:  `response.Data[].PerfLast30mByWorkload.3dGeneration` **Added**
+  * `OpenRouter.Endpoints.List()`:  `response.Data.Endpoints[].PerfLast30mByWorkload.3dGeneration` **Added**
