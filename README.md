@@ -13,7 +13,7 @@ To learn more, see the [API Reference](https://openrouter.ai/docs/sdks/go/api-re
 > This SDK is in **beta**. Pin to a specific version to avoid unexpected breaking changes:
 >
 > ```bash
-> go get github.com/OpenRouterTeam/go-sdk@v0.9.188
+> go get github.com/OpenRouterTeam/go-sdk@v0.9.189
 > ```
 
 <!-- No Summary [summary] -->
@@ -359,6 +359,8 @@ func main() {
 ### [Images](docs/sdks/images/README.md)
 
 * [Generate](docs/sdks/images/README.md#generate) - Generate an image
+* [CreateJob](docs/sdks/images/README.md#createjob) - Create an image generation job
+* [GetJob](docs/sdks/images/README.md#getjob) - Poll an image generation job
 * [ListModels](docs/sdks/images/README.md#listmodels) - List image generation models
 * [ListModelEndpoints](docs/sdks/images/README.md#listmodelendpoints) - List endpoints for an image model
 

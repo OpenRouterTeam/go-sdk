@@ -278,6 +278,7 @@ type ImageGenerationProviderPreferencesOptions struct {
 	Elevenlabs               map[string]any `json:"elevenlabs,omitzero"`
 	Enfer                    map[string]any `json:"enfer,omitzero"`
 	FakeProvider             map[string]any `json:"fake-provider,omitzero"`
+	Fal                      map[string]any `json:"fal,omitzero"`
 	Featherless              map[string]any `json:"featherless,omitzero"`
 	Fireworks                map[string]any `json:"fireworks,omitzero"`
 	FishAudio                map[string]any `json:"fish-audio,omitzero"`
@@ -743,6 +744,13 @@ func (i *ImageGenerationProviderPreferencesOptions) GetFakeProvider() map[string
 		return nil
 	}
 	return i.FakeProvider
+}
+
+func (i *ImageGenerationProviderPreferencesOptions) GetFal() map[string]any {
+	if i == nil {
+		return nil
+	}
+	return i.Fal
 }
 
 func (i *ImageGenerationProviderPreferencesOptions) GetFeatherless() map[string]any {

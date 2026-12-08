@@ -10,6 +10,8 @@ Images endpoints
 ### Available Operations
 
 * [Generate](#generate) - Generate an image
+* [CreateJob](#createjob) - Create an image generation job
+* [GetJob](#getjob) - Poll an image generation job
 * [ListModels](#listmodels) - List image generation models
 * [ListModelEndpoints](#listmodelendpoints) - List endpoints for an image model
 
@@ -85,6 +87,127 @@ func main() {
 | sdkerrors.EdgeNetworkTimeoutResponseError | 524                                       | application/json                          |
 | sdkerrors.ProviderOverloadedResponseError | 529                                       | application/json                          |
 | sdkerrors.APIError                        | 4XX, 5XX                                  | \*/\*                                     |
+
+## CreateJob
+
+Submits an asynchronous image generation job and returns `202` with a job (`ImageGenerationJobResponse`) as soon as it is accepted. Poll `GET /images/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. Outputs are always delivered as signed download URLs (`response_format` is treated as `url`), so the request is rejected with a 400 when URLs cannot be issued for the caller: `stream: true`, zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), stored URLs not being available for the account, or layer decomposition, whose layer metadata a job does not return. A job never routes to a zero-data-retention endpoint, and fails when no other endpoint is available or the outputs cannot be stored. At 15 minutes, cancellation is initiated and callers should keep polling until `status` is `completed` or `failed` (a run that already delivered while settling can still complete). Completed results stay readable until the earlier of 24 hours or `expires_at` (signed URL expiry); failed jobs stay readable for 24 hours.
+
+### Example Usage
+
+```go
+package main
+
+import(
+	"context"
+	"os"
+	openrouter "github.com/OpenRouterTeam/go-sdk"
+	"github.com/OpenRouterTeam/go-sdk/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := openrouter.New(
+        openrouter.WithSecurity(os.Getenv("OPENROUTER_API_KEY")),
+    )
+
+    res, err := s.Images.CreateJob(ctx, components.ImageGenerationRequest{
+        Model: "bytedance-seed/seedream-4.5",
+        Prompt: openrouter.Pointer("a red panda astronaut floating in space, studio lighting"),
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                              | Type                                                                                   | Required                                                                               | Description                                                                            |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `ctx`                                                                                  | [context.Context](https://pkg.go.dev/context#Context)                                  | ✔️                                                                     | The context to use for the request.                                                    |
+| `request`                                                                              | [components.ImageGenerationRequest](../../models/components/imagegenerationrequest.mdx) | ✔️                                                                     | The request object to use for the request.                                             |
+| `opts`                                                                                 | [][operations.Option](../../models/operations/option.mdx)                               | ➖                                                                     | The options for this request.                                                          |
+
+### Response
+
+**[*components.ImageGenerationJobResponse](../../models/components/imagegenerationjobresponse.mdx), error**
+
+### Errors
+
+| Error Type                                | Status Code                               | Content Type                              |
+| ----------------------------------------- | ----------------------------------------- | ----------------------------------------- |
+| sdkerrors.BadRequestResponseError         | 400                                       | application/json                          |
+| sdkerrors.UnauthorizedResponseError       | 401                                       | application/json                          |
+| sdkerrors.PaymentRequiredResponseError    | 402                                       | application/json                          |
+| sdkerrors.ForbiddenResponseError          | 403                                       | application/json                          |
+| sdkerrors.NotFoundResponseError           | 404                                       | application/json                          |
+| sdkerrors.PayloadTooLargeResponseError    | 413                                       | application/json                          |
+| sdkerrors.TooManyRequestsResponseError    | 429                                       | application/json                          |
+| sdkerrors.InternalServerResponseError     | 500                                       | application/json                          |
+| sdkerrors.BadGatewayResponseError         | 502                                       | application/json                          |
+| sdkerrors.EdgeNetworkTimeoutResponseError | 524                                       | application/json                          |
+| sdkerrors.ProviderOverloadedResponseError | 529                                       | application/json                          |
+| sdkerrors.APIError                        | 4XX, 5XX                                  | \*/\*                                     |
+
+## GetJob
+
+Returns the status of an asynchronous image generation job started via `POST /images/jobs`, and its signed download URLs once it has completed
+
+### Example Usage
+
+```go
+package main
+
+import(
+	"context"
+	"os"
+	openrouter "github.com/OpenRouterTeam/go-sdk"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := openrouter.New(
+        openrouter.WithSecurity(os.Getenv("OPENROUTER_API_KEY")),
+    )
+
+    res, err := s.Images.GetJob(ctx, "gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt")
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                | Type                                                     | Required                                                 | Description                                              | Example                                                  |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `ctx`                                                    | [context.Context](https://pkg.go.dev/context#Context)    | ✔️                                       | The context to use for the request.                      |                                                          |
+| `jobID`                                                  | `string`                                                 | ✔️                                       | N/A                                                      | gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt                  |
+| `opts`                                                   | [][operations.Option](../../models/operations/option.mdx) | ➖                                       | The options for this request.                            |                                                          |
+
+### Response
+
+**[*components.ImageGenerationJobResponse](../../models/components/imagegenerationjobresponse.mdx), error**
+
+### Errors
+
+| Error Type                            | Status Code                           | Content Type                          |
+| ------------------------------------- | ------------------------------------- | ------------------------------------- |
+| sdkerrors.UnauthorizedResponseError   | 401                                   | application/json                      |
+| sdkerrors.ForbiddenResponseError      | 403                                   | application/json                      |
+| sdkerrors.NotFoundResponseError       | 404                                   | application/json                      |
+| sdkerrors.InternalServerResponseError | 500                                   | application/json                      |
+| sdkerrors.APIError                    | 4XX, 5XX                              | \*/\*                                 |
 
 ## ListModels
 
