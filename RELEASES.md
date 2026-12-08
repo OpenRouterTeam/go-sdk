@@ -4369,3 +4369,13 @@ Based on:
 - [go v0.9.185] .
 ### Releases
 - [Go v0.9.185] https://github.com/OpenRouterTeam/go-sdk/releases/tag/v0.9.185 - .
+
+## 2026-12-08 01:40:57
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.803.2 (2.950.13) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [go v0.9.186] .
+### Releases
+- [Go v0.9.186] https://github.com/OpenRouterTeam/go-sdk/releases/tag/v0.9.186 - .

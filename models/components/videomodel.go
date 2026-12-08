@@ -219,6 +219,29 @@ func (e *SupportedSize) IsExact() bool {
 	return false
 }
 
+type SupportedTask string
+
+const (
+	SupportedTaskGenerate SupportedTask = "generate"
+	SupportedTaskEdit     SupportedTask = "edit"
+	SupportedTaskExtend   SupportedTask = "extend"
+)
+
+func (e SupportedTask) ToPointer() *SupportedTask {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *SupportedTask) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "generate", "edit", "extend":
+			return true
+		}
+	}
+	return false
+}
+
 // UpscaleFactor - Supported upscale factor range for video upscaling models
 type UpscaleFactor struct {
 	Max optionalnullable.OptionalNullable[float64] `json:"max,omitzero"`
@@ -278,6 +301,8 @@ type VideoModel struct {
 	SupportedResolutions []SupportedResolution `json:"supported_resolutions"`
 	// Supported output sizes (width x height)
 	SupportedSizes []SupportedSize `json:"supported_sizes"`
+	// Request task values the model accepts (generate, edit, extend). Null means generate only.
+	SupportedTasks []SupportedTask `json:"supported_tasks"`
 	// Supported upscale factor range for video upscaling models
 	UpscaleFactor *UpscaleFactor `json:"upscale_factor"`
 }
@@ -424,6 +449,13 @@ func (v *VideoModel) GetSupportedSizes() []SupportedSize {
 		return nil
 	}
 	return v.SupportedSizes
+}
+
+func (v *VideoModel) GetSupportedTasks() []SupportedTask {
+	if v == nil {
+		return nil
+	}
+	return v.SupportedTasks
 }
 
 func (v *VideoModel) GetUpscaleFactor() *UpscaleFactor {
