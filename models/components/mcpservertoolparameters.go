@@ -434,6 +434,8 @@ type McpServerToolParameters struct {
 	AllowedTools optionalnullable.OptionalNullable[McpServerToolParametersAllowedToolsUnion] `json:"allowed_tools,omitzero"`
 	// OAuth access token sent as the Authorization bearer to the server.
 	Authorization *string `json:"authorization,omitzero"`
+	// ID (a UUID) of an MCP connection stored in the caller's workspace, used instead of server_url, authorization and headers. OpenRouter reaches the connection's server with its stored credential, which never leaves OpenRouter's vault. Needs deferred_tools. Not yet available: a request naming one is refused until stored connections are enabled.
+	ConnectionID optionalnullable.OptionalNullable[string] `json:"connection_id,omitzero"`
 	// Provider-defined connector identifier, forwarded as written to providers that run MCP themselves.
 	ConnectorID *string `json:"connector_id,omitzero"`
 	// Extra headers sent on every request to the server.
@@ -471,6 +473,13 @@ func (m *McpServerToolParameters) GetAuthorization() *string {
 		return nil
 	}
 	return m.Authorization
+}
+
+func (m *McpServerToolParameters) GetConnectionID() optionalnullable.OptionalNullable[string] {
+	if m == nil {
+		return nil
+	}
+	return m.ConnectionID
 }
 
 func (m *McpServerToolParameters) GetConnectorID() *string {

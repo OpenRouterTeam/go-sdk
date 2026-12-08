@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 279fcc4be66bf2ccc1666dc76b4b70ff
+  docChecksum: 3feeda95e9af7d219fe0b96460b6602f
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.183
-  configChecksum: c5464182df6fed2b571e1d494b4b511a
+  releaseVersion: 0.9.184
+  configChecksum: c134c2ffeccaebd37c5e3293047092f4
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 470fbb08-a04b-4884-9d25-d8e4ff6227b6
-  pristine_commit_hash: cd7a7fed48cd3c63caca7330f68182412e7de2de
-  pristine_tree_hash: 6eabf50ec1c4653ee942602b9e1a973832a061d4
+  generation_id: 7d96169d-7b19-4f75-afe8-6ffae51b2fd9
+  pristine_commit_hash: 0b38579cd59c8467baa1c7d517e625249291c77d
+  pristine_tree_hash: 70f839ddba07b486a4333364ba80a0ee77113914
 features:
   go:
     acceptHeaders: 2.81.2
@@ -5453,8 +5453,8 @@ trackedFiles:
     pristine_git_object: e627c5096e596562f2af32a7290a1e46649bceaf
   docs/models/components/mcpservertool.mdx:
     id: c72df844b5a8
-    last_write_checksum: sha1:da4868b8c665315aecaea1f1365b3ac0302d4e10
-    pristine_git_object: 5c7edbd8598f23c1b2aaf65923b4185b1c4ef1f0
+    last_write_checksum: sha1:054b4b250d5ee52a28037e1be19e4cc242bb3487
+    pristine_git_object: 6fb6495b284ea9bea831f5decc7fa190c84cc89a
   docs/models/components/mcpservertoolallowedtools.mdx:
     id: d5b3bd97e530
     last_write_checksum: sha1:a2ed636be2768df46f73d7d2036120e2ad7949b9
@@ -5481,8 +5481,8 @@ trackedFiles:
     pristine_git_object: 33303b90ee9f7da064b93c61537f54f0db879aa5
   docs/models/components/mcpservertoolparameters.mdx:
     id: 532f5512a52b
-    last_write_checksum: sha1:121fefb66e3cfbd4f39c8f95dd0f2d3133a4f181
-    pristine_git_object: 0e60b5fa35138c0922db17d775cc535ac47c98a3
+    last_write_checksum: sha1:74e4e1677d220c42021deb1d69d59524a6773193
+    pristine_git_object: 52e707abe3df0e58ac859bef1950600f8315f535
   docs/models/components/mcpservertoolparametersallowedtools.mdx:
     id: d02ec31f46b1
     last_write_checksum: sha1:7c1be4cf3cc3bb3fad6e30715a0cf2f1fe482924
@@ -5587,6 +5587,14 @@ trackedFiles:
     id: 193a9583510b
     last_write_checksum: sha1:63b92853519ac859eac32de3e2c0aaa0da7958f2
     pristine_git_object: ff050c4a29c0b1f6289f37550b53d4e5c9bdecbb
+  docs/models/components/messagesmcpserver.mdx:
+    id: bc0490b89e6d
+    last_write_checksum: sha1:f8e53b5db9b1e1505e32d1eb6cab0024556f8b09
+    pristine_git_object: 95895979a74c455a133b3e3eb351e500894a9a53
+  docs/models/components/messagesmcpservertype.mdx:
+    id: 8f2fae4b0849
+    last_write_checksum: sha1:6d5b85894cd328dd9305be309da15112d1732fcd
+    pristine_git_object: 2438b6718413cba1438838ce0939eec0c8cfd8c7
   docs/models/components/messagesmcptoolresultblock.mdx:
     id: b42972ace67f
     last_write_checksum: sha1:ba9e998334bed43425c069c7fecbdb509b93089d
@@ -5689,8 +5697,8 @@ trackedFiles:
     pristine_git_object: 730d8d574561102ad20065f7b265e3787077ef64
   docs/models/components/messagesrequest.mdx:
     id: d87b0a463f5d
-    last_write_checksum: sha1:3abc91fa52597fb0caa52875bc92a9ac22ee953c
-    pristine_git_object: 50e0e18db0eed0d83f690fed500a1f0c18894f6f
+    last_write_checksum: sha1:9076579ad68244c7271dc59d2c1a3bccb0c575d4
+    pristine_git_object: 7e2644fd20b550b419b1de8b71503a0bdf10f7f9
   docs/models/components/messagesrequestcontextmanagement.mdx:
     id: aed755a7ec2f
     last_write_checksum: sha1:3310a1149e8710daa246a67c08edf7a43c582b40
@@ -9359,6 +9367,10 @@ trackedFiles:
     id: e6cbea0daa62
     last_write_checksum: sha1:a6eadb38967f7738a298174747e756bc1fce6762
     pristine_git_object: 01dfccfd48d9e3448ec83fa445a8ec8c39d113d3
+  docs/models/components/toolconfiguration.mdx:
+    id: eb7c004dbdfd
+    last_write_checksum: sha1:aca76c858447b9a9cf148cd596d27c76370841d4
+    pristine_git_object: 748460ddb2a2381902bf12a276031eb0ebc0c784
   docs/models/components/toolcustom.mdx:
     id: 779bb3b87588
     last_write_checksum: sha1:3ad365f3946cceb10f795684c9556c520fff50c8
@@ -14157,16 +14169,16 @@ trackedFiles:
     pristine_git_object: fef237f43cfc5968461af29ee4e7992f39fb288f
   models/components/mcpservertool.go:
     id: cea9c758dcf3
-    last_write_checksum: sha1:97eca480d25c957e253ee559015ed06feb8bd716
-    pristine_git_object: c9ace5be93cd72f8562c7eefa187fdeea2ce169d
+    last_write_checksum: sha1:b0a7a50024a3117e70c48c0d285c19c9bab6b4b0
+    pristine_git_object: 93f5edcaea7cd363b3939dfe7e5e4a61dcbe294d
   models/components/mcpservertoolopenrouter.go:
     id: 48c57a119bba
     last_write_checksum: sha1:38c53d25d887cbef235abfbd4a47817de80f244f
     pristine_git_object: 7bf62a4484580d22547f38e4a5a544226aa8707f
   models/components/mcpservertoolparameters.go:
     id: f0a6444defbb
-    last_write_checksum: sha1:368616226716132929c01d9f9ef8d6b82dc456c6
-    pristine_git_object: 95e1af811f7d87de55777c7774d64a71e662b892
+    last_write_checksum: sha1:e4912c2b3f1f5a81b2a938305ae0e9afad27a295
+    pristine_git_object: 3902580a654182cc93bd8af7fab5b8628c26f5b5
   models/components/mcptoolcallerror.go:
     id: d647aadbd442
     last_write_checksum: sha1:5adb58a4d3771ca42615f76d8fbad3bacbc7b0d3
@@ -14191,6 +14203,10 @@ trackedFiles:
     id: 07d8551f6032
     last_write_checksum: sha1:8c1dbb33dc4da0f3618d22c81725f7b39cfd36d6
     pristine_git_object: 42269c455a159a109bd218f5d93297cb5be68db9
+  models/components/messagesmcpserver.go:
+    id: ea38b269ab37
+    last_write_checksum: sha1:949ba4ccb55d2c64e41f6fe134fd7f2a18053440
+    pristine_git_object: 21f393ef28b02a626f2a0223837adb55d4e5c5fe
   models/components/messagesmcptoolresultblock.go:
     id: c653ab034c5e
     last_write_checksum: sha1:295cfce62c087b0a539474436012a7e652185c78
@@ -14209,8 +14225,8 @@ trackedFiles:
     pristine_git_object: e06eae5ce6d393fe7f279ee8af0509beb2d7c028
   models/components/messagesrequest.go:
     id: c3efb31bbd81
-    last_write_checksum: sha1:91b8efa41f73bb863f274e50fab47f16fcf52a51
-    pristine_git_object: 13acb1cee62327ab8413ae3128edc0549e993756
+    last_write_checksum: sha1:28626145947546c7202e69791214ea9da2b203f6
+    pristine_git_object: 38231906e6d3ce133b9da0fcb1a5d5554fbb0121
   models/components/messagessearchmodelsservertool.go:
     id: 9a49a7fdac1c
     last_write_checksum: sha1:ac494d0af2f12cc10ee527bd4d28494092015111
@@ -16765,8 +16781,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:0b221f3695a56a27c5b58305140d10276f196a3c
-    pristine_git_object: ec7a605b10e80b3fa753c091be9607489169c1e4
+    last_write_checksum: sha1:3d55947bce79240ee2b5400e2c9597cb0a3aec26
+    pristine_git_object: 5a92defb2d1b77b1cb642b2db02adaf1bf2e6a9e
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -22293,6 +22309,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Go SDK Changes:
-  * `OpenRouter.VideoGeneration.ListVideosModels()`:  `response.Data[].RequiredInputModalities` **Added**
+releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Batch.CreateBatches()`:  `response.Results[].Response.Body.union(OpenResponsesResult).Tools[].union(mcp).ConnectionId` **Added**\n* `OpenRouter.Batch.GetBatches()`:  `response.Results[].Response.Body.union(OpenResponsesResult).Tools[].union(mcp).ConnectionId` **Added**\n* `OpenRouter.Batch.Cancel()`:  `response.Results[].Response.Body.union(OpenResponsesResult).Tools[].union(mcp).ConnectionId` **Added**\n* `OpenRouter.Batch.GetResults()`:  `response.Data[].Response.Body.union(OpenResponsesResult).Tools[].union(mcp).ConnectionId` **Added**\n* `OpenRouter.Presets.CreatePresetsMessages()`: \n  *  `request.MessagesRequest.McpServers` **Added**\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.Input.union(Array<>)[].union(AdditionalToolsItem).Tools[]` **Changed**\n"
