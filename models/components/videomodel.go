@@ -273,7 +273,7 @@ type VideoModel struct {
 	Creativity []int64 `json:"creativity"`
 	// Description of the model
 	Description *string `json:"description,omitzero"`
-	// Whether the model supports generating audio alongside video
+	// Whether the model generates audio alongside video by default (models with always-on audio report true here and omit generate_audio from output_modalities supported_parameters)
 	GenerateAudio *bool `json:"generate_audio"`
 	// Hugging Face model identifier, if applicable
 	HuggingFaceID optionalnullable.OptionalNullable[string] `json:"hugging_face_id,omitzero"`
