@@ -1,0 +1,30 @@
+---
+title: "OpenResponsesResultSafeguardResult"
+---
+
+## Supported Types
+
+### AnthropicSafeguardResult
+
+```go
+openResponsesResultSafeguardResult := components.CreateOpenResponsesResultSafeguardResultAnthropicSafeguardResult(components.AnthropicSafeguardResult{/* values here */})
+```
+
+### ArmorSafeguardResult
+
+```go
+openResponsesResultSafeguardResult := components.CreateOpenResponsesResultSafeguardResultArmorSafeguardResult(components.ArmorSafeguardResult{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch openResponsesResultSafeguardResult.Type {
+	case components.OpenResponsesResultSafeguardResultTypeAnthropicSafeguardResult:
+		// openResponsesResultSafeguardResult.AnthropicSafeguardResult is populated
+	case components.OpenResponsesResultSafeguardResultTypeArmorSafeguardResult:
+		// openResponsesResultSafeguardResult.ArmorSafeguardResult is populated
+}
+```

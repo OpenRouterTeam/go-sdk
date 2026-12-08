@@ -1,0 +1,30 @@
+---
+title: "BatchResultSafeguardResult"
+---
+
+## Supported Types
+
+### AnthropicSafeguardResult
+
+```go
+batchResultSafeguardResult := components.CreateBatchResultSafeguardResultAnthropicSafeguardResult(components.AnthropicSafeguardResult{/* values here */})
+```
+
+### ArmorSafeguardResult
+
+```go
+batchResultSafeguardResult := components.CreateBatchResultSafeguardResultArmorSafeguardResult(components.ArmorSafeguardResult{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch batchResultSafeguardResult.Type {
+	case components.BatchResultSafeguardResultTypeAnthropicSafeguardResult:
+		// batchResultSafeguardResult.AnthropicSafeguardResult is populated
+	case components.BatchResultSafeguardResultTypeArmorSafeguardResult:
+		// batchResultSafeguardResult.ArmorSafeguardResult is populated
+}
+```

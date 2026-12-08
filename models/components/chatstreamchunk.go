@@ -4,6 +4,7 @@ package components
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"github.com/OpenRouterTeam/go-sdk/internal/utils"
 	"github.com/OpenRouterTeam/go-sdk/optionalnullable"
@@ -96,6 +97,102 @@ func (e *ChatStreamChunkObject) UnmarshalJSON(data []byte) error {
 	}
 }
 
+type ChatStreamChunkSafeguardResultType string
+
+const (
+	ChatStreamChunkSafeguardResultTypeAnthropicSafeguardResult ChatStreamChunkSafeguardResultType = "AnthropicSafeguardResult"
+	ChatStreamChunkSafeguardResultTypeArmorSafeguardResult     ChatStreamChunkSafeguardResultType = "ArmorSafeguardResult"
+)
+
+type ChatStreamChunkSafeguardResult struct {
+	AnthropicSafeguardResult *AnthropicSafeguardResult `queryParam:"inline" union:"member"`
+	ArmorSafeguardResult     *ArmorSafeguardResult     `queryParam:"inline" union:"member"`
+
+	Type ChatStreamChunkSafeguardResultType
+}
+
+func CreateChatStreamChunkSafeguardResultAnthropicSafeguardResult(anthropicSafeguardResult AnthropicSafeguardResult) ChatStreamChunkSafeguardResult {
+	typ := ChatStreamChunkSafeguardResultTypeAnthropicSafeguardResult
+
+	return ChatStreamChunkSafeguardResult{
+		AnthropicSafeguardResult: &anthropicSafeguardResult,
+		Type:                     typ,
+	}
+}
+
+func CreateChatStreamChunkSafeguardResultArmorSafeguardResult(armorSafeguardResult ArmorSafeguardResult) ChatStreamChunkSafeguardResult {
+	typ := ChatStreamChunkSafeguardResultTypeArmorSafeguardResult
+
+	return ChatStreamChunkSafeguardResult{
+		ArmorSafeguardResult: &armorSafeguardResult,
+		Type:                 typ,
+	}
+}
+
+func (u *ChatStreamChunkSafeguardResult) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = ChatStreamChunkSafeguardResult{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var candidates []utils.UnionCandidate
+
+	// Collect all valid candidates
+	var anthropicSafeguardResult AnthropicSafeguardResult = AnthropicSafeguardResult{}
+	if err := utils.UnmarshalJSON(data, &anthropicSafeguardResult, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  ChatStreamChunkSafeguardResultTypeAnthropicSafeguardResult,
+			Value: &anthropicSafeguardResult,
+		})
+	}
+
+	var armorSafeguardResult ArmorSafeguardResult = ArmorSafeguardResult{}
+	if err := utils.UnmarshalJSON(data, &armorSafeguardResult, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  ChatStreamChunkSafeguardResultTypeArmorSafeguardResult,
+			Value: &armorSafeguardResult,
+		})
+	}
+
+	if len(candidates) == 0 {
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for ChatStreamChunkSafeguardResult", string(data))
+	}
+
+	// Pick the best candidate using multi-stage filtering
+	best := utils.PickBestUnionCandidate(candidates, data)
+	if best == nil {
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for ChatStreamChunkSafeguardResult", string(data))
+	}
+
+	// Set the union type and value based on the best candidate
+	u.Type = best.Type.(ChatStreamChunkSafeguardResultType)
+	switch best.Type {
+	case ChatStreamChunkSafeguardResultTypeAnthropicSafeguardResult:
+		u.AnthropicSafeguardResult = best.Value.(*AnthropicSafeguardResult)
+		return nil
+	case ChatStreamChunkSafeguardResultTypeArmorSafeguardResult:
+		u.ArmorSafeguardResult = best.Value.(*ArmorSafeguardResult)
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ChatStreamChunkSafeguardResult", string(data))
+}
+
+func (u ChatStreamChunkSafeguardResult) MarshalJSON() ([]byte, error) {
+	if u.AnthropicSafeguardResult != nil {
+		return utils.MarshalJSON(u.AnthropicSafeguardResult, "", true)
+	}
+
+	if u.ArmorSafeguardResult != nil {
+		return utils.MarshalJSON(u.ArmorSafeguardResult, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type ChatStreamChunkSafeguardResult: all fields are null")
+}
+
 // ChatStreamChunk - Streaming chat completion chunk
 type ChatStreamChunk struct {
 	Alignment *Alignment `json:"alignment,omitzero"`
@@ -111,8 +208,8 @@ type ChatStreamChunk struct {
 	Model              string                `json:"model"`
 	Object             ChatStreamChunkObject `json:"object"`
 	OpenrouterMetadata *OpenRouterMetadata   `json:"openrouter_metadata,omitzero"`
-	// OpenRouter Armor's verdict for each client tool call of this response, present whenever Armor evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
-	SafeguardResults []ArmorSafeguardResult `json:"safeguard_results,omitzero"`
+	// The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
+	SafeguardResults []ChatStreamChunkSafeguardResult `json:"safeguard_results,omitzero"`
 	// The service tier used by the upstream provider for this request
 	ServiceTier optionalnullable.OptionalNullable[string] `json:"service_tier,omitzero"`
 	// System fingerprint
@@ -188,7 +285,7 @@ func (c *ChatStreamChunk) GetOpenrouterMetadata() *OpenRouterMetadata {
 	return c.OpenrouterMetadata
 }
 
-func (c *ChatStreamChunk) GetSafeguardResults() []ArmorSafeguardResult {
+func (c *ChatStreamChunk) GetSafeguardResults() []ChatStreamChunkSafeguardResult {
 	if c == nil {
 		return nil
 	}
