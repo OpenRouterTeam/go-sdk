@@ -470,6 +470,8 @@ func main() {
 ### [TTS](docs/sdks/tts/README.md)
 
 * [CreateSpeech](docs/sdks/tts/README.md#createspeech) - Create speech
+* [CreateSpeechJob](docs/sdks/tts/README.md#createspeechjob) - Create a speech generation job
+* [GetSpeechJob](docs/sdks/tts/README.md#getspeechjob) - Poll a speech generation job
 * [ListModels](docs/sdks/tts/README.md#listmodels) - List text-to-speech models
 * [GetModel](docs/sdks/tts/README.md#getmodel) - Get a text-to-speech model
 
