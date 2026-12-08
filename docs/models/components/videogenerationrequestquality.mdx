@@ -1,0 +1,26 @@
+---
+title: "VideoGenerationRequestQuality"
+---
+
+Rendering quality tier for models that support speed vs. quality modes (e.g. low = fast, high = quality). Only accepted by models that advertise supported_qualities.
+
+## Example Usage
+
+```go
+import (
+	"github.com/OpenRouterTeam/go-sdk/models/components"
+)
+
+value := components.VideoGenerationRequestQualityLow
+
+// Open enum: custom values can be created with a direct type cast
+custom := components.VideoGenerationRequestQuality("custom_value")
+```
+
+
+## Values
+
+| Name                                | Value                               |
+| ----------------------------------- | ----------------------------------- |
+| `VideoGenerationRequestQualityLow`  | low                                 |
+| `VideoGenerationRequestQualityHigh` | high                                |
