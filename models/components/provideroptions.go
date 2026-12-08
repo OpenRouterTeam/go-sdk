@@ -57,6 +57,7 @@ type ProviderOptions struct {
 	Elevenlabs               map[string]any `json:"elevenlabs,omitzero"`
 	Enfer                    map[string]any `json:"enfer,omitzero"`
 	FakeProvider             map[string]any `json:"fake-provider,omitzero"`
+	Fal                      map[string]any `json:"fal,omitzero"`
 	Featherless              map[string]any `json:"featherless,omitzero"`
 	Fireworks                map[string]any `json:"fireworks,omitzero"`
 	FishAudio                map[string]any `json:"fish-audio,omitzero"`
@@ -522,6 +523,13 @@ func (p *ProviderOptions) GetFakeProvider() map[string]any {
 		return nil
 	}
 	return p.FakeProvider
+}
+
+func (p *ProviderOptions) GetFal() map[string]any {
+	if p == nil {
+		return nil
+	}
+	return p.Fal
 }
 
 func (p *ProviderOptions) GetFeatherless() map[string]any {

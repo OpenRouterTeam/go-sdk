@@ -359,6 +359,8 @@ func main() {
 ### [Images](docs/sdks/images/README.md)
 
 * [Generate](docs/sdks/images/README.md#generate) - Generate an image
+* [CreateJob](docs/sdks/images/README.md#createjob) - Create an image generation job
+* [GetJob](docs/sdks/images/README.md#getjob) - Poll an image generation job
 * [ListModels](docs/sdks/images/README.md#listmodels) - List image generation models
 * [ListModelEndpoints](docs/sdks/images/README.md#listmodelendpoints) - List endpoints for an image model
 
