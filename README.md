@@ -13,7 +13,7 @@ To learn more, see the [API Reference](https://openrouter.ai/docs/sdks/go/api-re
 > This SDK is in **beta**. Pin to a specific version to avoid unexpected breaking changes:
 >
 > ```bash
-> go get github.com/OpenRouterTeam/go-sdk@v0.9.191
+> go get github.com/OpenRouterTeam/go-sdk@v0.9.192
 > ```
 
 <!-- No Summary [summary] -->
@@ -470,6 +470,8 @@ func main() {
 ### [TTS](docs/sdks/tts/README.md)
 
 * [CreateSpeech](docs/sdks/tts/README.md#createspeech) - Create speech
+* [CreateSpeechJob](docs/sdks/tts/README.md#createspeechjob) - Create a speech generation job
+* [GetSpeechJob](docs/sdks/tts/README.md#getspeechjob) - Poll a speech generation job
 * [ListModels](docs/sdks/tts/README.md#listmodels) - List text-to-speech models
 * [GetModel](docs/sdks/tts/README.md#getmodel) - Get a text-to-speech model
 

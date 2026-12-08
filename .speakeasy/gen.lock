@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 83bbc7010eb8f4906375b7681358e8f3
+  docChecksum: 0e914de640a1ff8cee4d22d5a412f3a8
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.191
-  configChecksum: 036eca3a80068d3add5f1e2a2bac7a94
+  releaseVersion: 0.9.192
+  configChecksum: 5ca540d7310aa4d917bbf5d17101a7d8
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 5ab041ab-fff1-4af8-a39f-8b9ce6bb2e56
-  pristine_commit_hash: 07860f40656484d8bc8eedb3c12f37b287468072
-  pristine_tree_hash: f6db652c4baa3973e7589208a6241b4b8c9ffc51
+  generation_id: 069b32f6-6e82-48b2-affe-a0de22dde084
+  pristine_commit_hash: b9a8d80f2804a1f8753e2a6ea4ced4690b6eb26d
+  pristine_tree_hash: 130a7e0e54c7c36cd74792c2b4f1e4c05d589b7f
 features:
   go:
     acceptHeaders: 2.81.2
@@ -8731,6 +8731,14 @@ trackedFiles:
     id: ad92646d18d6
     last_write_checksum: sha1:17b26d229c76d49f124d1fa05649f4f62a73d63f
     pristine_git_object: 89e543d7f3adaf4485cd0fac5bcfeb549903988e
+  docs/models/components/speechgenerationjobresponse.mdx:
+    id: 2f2d5c1519b8
+    last_write_checksum: sha1:bbf6898d9619599b56f505a76cbd88291f1d7351
+    pristine_git_object: e9193454537537cfad6263e0b7a9d0f893e5e992
+  docs/models/components/speechgenerationjobresponsestatus.mdx:
+    id: 5d1ff0068b67
+    last_write_checksum: sha1:b78bee806940d03f79537a4eb13294fa5e0f89bb
+    pristine_git_object: 061141a05f1f41087d8050ae4618d538fa23c931
   docs/models/components/speechinput.mdx:
     id: b3494c1d6e77
     last_write_checksum: sha1:828f28194808f3f7e66feccd7b1558f5d965fd2c
@@ -10983,6 +10991,10 @@ trackedFiles:
     id: bd30571753f9
     last_write_checksum: sha1:060b44af86520c537bb4cec66861014ada015093
     pristine_git_object: 1520de74a7890e1a14cbad4cf1a926a47c869e64
+  docs/models/operations/listaudiospeechjobsrequest.mdx:
+    id: 3acffcbc5bc7
+    last_write_checksum: sha1:936515c01623b419eb9fe4e64c460cf995ceb620
+    pristine_git_object: 5352e06638c88ee98061a78e9a0ceeb881ba25a4
   docs/models/operations/listbatchesrequest.mdx:
     id: 3bef8c195310
     last_write_checksum: sha1:bd20824ed11296e06d39efb787528ec8ee88968e
@@ -11821,8 +11833,8 @@ trackedFiles:
     pristine_git_object: 7f4dbd79c9c2d530d3e0023024072308a5ffce5f
   docs/sdks/tts/README.mdx:
     id: cd1132543884
-    last_write_checksum: sha1:88abdf3d1ea1d3c673289de3354f30610f51bcc0
-    pristine_git_object: cdd31816b46bbe1a89d0ed5c4681f523c6aa0b71
+    last_write_checksum: sha1:722e38d6ae912d0147eadd94ce82de8582919f38
+    pristine_git_object: 3d655e5bc4473eabc0e3e62fe1253c894f75233e
   docs/sdks/vault/README.mdx:
     id: 3738c6722acd
     last_write_checksum: sha1:4999aa63bef7cfc1ac20b726b263c03dccc55b4d
@@ -15431,6 +15443,10 @@ trackedFiles:
     id: 268cf64bfc3a
     last_write_checksum: sha1:422395a8c2fde2ec5881b98c4e66c866cb586ab0
     pristine_git_object: 93db642e3f57eedc8c7537f8d779fc670513a9e5
+  models/components/speechgenerationjobresponse.go:
+    id: 830fade478c2
+    last_write_checksum: sha1:cc13818c9181ecf6948757051da0bb08ed978355
+    pristine_git_object: 67e2a864540694e5390dec4e077a3976c0af637e
   models/components/speechinput.go:
     id: f06a6ad93262
     last_write_checksum: sha1:eedee93575c994ca9053a97336cdc20e05c7bf13
@@ -16443,6 +16459,10 @@ trackedFiles:
     id: 2e54833e84fe
     last_write_checksum: sha1:4f0bf0928eca9bb9b0b0be35b025c87f259e2a6c
     pristine_git_object: 296f60c37a9563f95b63f647adfc73b58773ce89
+  models/operations/listaudiospeechjobs.go:
+    id: 03968fa43516
+    last_write_checksum: sha1:65dfdc5602dcd9502b01dada2ae788d145999543
+    pristine_git_object: 9673f50ab72db22de8e680e3a4a4c024df67fcba
   models/operations/listbatches.go:
     id: eb63754972df
     last_write_checksum: sha1:aece649645b8a7693971860f89b6901d94702f3a
@@ -16825,8 +16845,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:1554d6ebe003d22fbc7e485ceaccea2003f6cf5a
-    pristine_git_object: ea3befd45b14281a92a0745221c99800a99b4bf3
+    last_write_checksum: sha1:9589d01bdda6b0f038028025be3144b0b6ccb052
+    pristine_git_object: 3725a34ef35947c803b787422bffa38e4cff12eb
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -16885,8 +16905,8 @@ trackedFiles:
     pristine_git_object: 1dc5824aefb3d149bcc473a8ebf373ebe6195d51
   tts.go:
     id: 9feb76579e2d
-    last_write_checksum: sha1:6de43995c8e201c76169b1d01569c01b24398a77
-    pristine_git_object: 2adef16f11704f9e34ecd0dc2ef09c46b53230b6
+    last_write_checksum: sha1:b8d525c4e92bff3c4afd96f08123c0808d63fb5e
+    pristine_git_object: 4668bd5fc4ff7523876e676527ff47fea497ccb3
   types/bigint.go:
     id: 6f911e1a03c3
     last_write_checksum: sha1:49b004005d0461fb04b846eca062b070b0360b31
@@ -22397,5 +22417,43 @@ examples:
           application/json: {"error": {"code": 404, "message": "Resource not found"}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  createAudioSpeechJobs:
+    speakeasy-default-create-audio-speech-jobs:
+      requestBody:
+        application/json: {"input": "Hello world", "model": "mistralai/voxtral-mini-tts-2603"}
+      responses:
+        "202":
+          application/json: {"generation_id": "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt", "id": "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt", "polling_url": "https://openrouter.ai/api/v1/audio/speech/jobs/gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt", "status": "pending"}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "402":
+          application/json: {"error": {"code": 402, "message": "Insufficient credits. Add more using https://openrouter.ai/credits"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  listAudioSpeechJobs:
+    speakeasy-default-list-audio-speech-jobs:
+      parameters:
+        path:
+          jobId: "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt"
+      responses:
+        "200":
+          application/json: {"generation_id": "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt", "id": "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt", "polling_url": "https://openrouter.ai/api/v1/audio/speech/jobs/gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt", "status": "pending"}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Alpha.Decisions.Create()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName).Enum(anyScale)` **Added**\n* `OpenRouter.Alpha.Extractions.Create()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName).Enum(anyScale)` **Added**\n* `OpenRouter.Tts.CreateSpeech()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName).Enum(anyScale)` **Added**\n* `OpenRouter.Stt.CreateTranscription()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName).Enum(anyScale)` **Added**\n* `OpenRouter.Batch.CreateBatches()`: \n  *  `request.Request.Provider.Only[].union(ProviderName).Enum(anyScale)` **Added**\n* `OpenRouter.Byok.List()`: \n  *  `request.Provider` **Changed**\n  *  `response.Data[].Provider.Enum(anyscale)` **Added**\n* `OpenRouter.Byok.Create()`: \n  *  `request.Request.Provider.Enum(anyscale)` **Added**\n  *  `response.Data.Provider.Enum(anyscale)` **Added**\n* `OpenRouter.Byok.Get()`:  `response.Data.Provider.Enum(anyscale)` **Added**\n* `OpenRouter.Byok.Update()`:  `response.Data.Provider.Enum(anyscale)` **Added**\n* `OpenRouter.Embeddings.Generate()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName).Enum(anyScale)` **Added**\n* `OpenRouter.Endpoints.ListZdrEndpoints()`:  `response.Data[].ProviderName.Enum(anyScale)` **Added**\n* `OpenRouter.Endpoints.List()`:  `response.Data.Endpoints[].ProviderName.Enum(anyScale)` **Added**\n* `OpenRouter.Images.CreateJob()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName).Enum(anyScale)` **Added**\n* `OpenRouter.Presets.CreatePresetsChatCompletions()`: \n  *  `request.ChatRequest.Provider.Ignore[].union(ProviderName).Enum(anyScale)` **Added**\n* `OpenRouter.Presets.CreatePresetsMessages()`: \n  *  `request.MessagesRequest.Provider.Ignore[].union(ProviderName).Enum(anyScale)` **Added**\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.Provider.Ignore[].union(ProviderName).Enum(anyScale)` **Added**\n* `OpenRouter.Rerank.Rerank()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName).Enum(anyScale)` **Added**\n* `OpenRouter.SystemOne.Create()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName).Enum(anyScale)` **Added**\n* `OpenRouter.VideoGeneration.Generate()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName).Enum(anyScale)` **Added**\n"
+releaseNotes: |
+  ## Go SDK Changes:
+  * `OpenRouter.Tts.CreateSpeechJob()`: **Added**
+  * `OpenRouter.Tts.GetSpeechJob()`: **Added**
