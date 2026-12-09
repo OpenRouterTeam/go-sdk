@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: a4636c75a4a2a6b3338911b07b69a053
+  docChecksum: 596b5cb2776b8b3c7783e3c904b9022a
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.196
-  configChecksum: b035d3b63f9e83ef8e3c58412b0444c3
+  releaseVersion: 0.9.197
+  configChecksum: dd3435bc40d29cd841d37c9fca1e1cd0
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 907530d6-76d9-489f-a2a2-154ff85e5a08
-  pristine_commit_hash: 4c86ea8987d9e81a7a5e85c46e8651688848f758
-  pristine_tree_hash: 8ac9786f8199c617414e119bc01aa091a14e1dd9
+  generation_id: ee2c3f4e-b383-46a5-9a6e-4960cdd67548
+  pristine_commit_hash: cfd953e080203584487df0fd64d5fd209bba9f91
+  pristine_tree_hash: b3cfeffdca1642c37aef94523b8effd3f55491df
 features:
   go:
     acceptHeaders: 2.81.2
@@ -11209,8 +11209,8 @@ trackedFiles:
     pristine_git_object: 763ec754379884b13d8a3e5e0e723526f0e1c947
   docs/models/operations/listorganizationmembersdata.mdx:
     id: dba24c47b854
-    last_write_checksum: sha1:dbdc5d220a00e11d44c9f9ef5f328f956008af52
-    pristine_git_object: e0086631fc4a2d02d3e3fddd101e4673cdea1512
+    last_write_checksum: sha1:93936b42974a707e38bf322f24b9bae761d3f9cb
+    pristine_git_object: b07a688baea41df185cb5d9802d32e79eeddd8d6
   docs/models/operations/listorganizationmembersrequest.mdx:
     id: 47edeb29e5b8
     last_write_checksum: sha1:df38509f669389e9e7fcd23284b7d9c514e51661
@@ -16593,8 +16593,8 @@ trackedFiles:
     pristine_git_object: 90711c8a94173e1bd4b0d645df27e3ea9cc388ea
   models/operations/listorganizationmembers.go:
     id: c16eeed2ad6f
-    last_write_checksum: sha1:60b36d450f24f89d6009294966b9f67db141b12e
-    pristine_git_object: a817e98be204056697d79aef746a03dba984fd5e
+    last_write_checksum: sha1:e8d6c79662a77eecdf6ccbbedbdd1ee701f6bbbe
+    pristine_git_object: 950323cab393f409f0f7080e82b5e0543d5a525b
   models/operations/listpresets.go:
     id: 436c26ebe332
     last_write_checksum: sha1:9dfb14a1e7fe3da7a3a5e2e2b762713746ce85ea
@@ -16869,8 +16869,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:3e8ba5abe6bb25b0c5e7540cbf757b822c661caf
-    pristine_git_object: f4ffa7efc29ff15c3d79966e377cd1b3929d093d
+    last_write_checksum: sha1:68f56ae895f14ee13fa5102e91cdf1b0f6fd3fb4
+    pristine_git_object: 58c4323dfb5dddf4b880b8d8bdd823bbb94602be
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -22479,4 +22479,3 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Alpha.Decisions.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Alpha.Extractions.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Tts.CreateSpeech()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Tts.CreateSpeechJob()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Stt.CreateTranscription()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Batch.CreateBatches()`: \n  *  `request.Request.Provider.Only[].union(ProviderName).Enum(nscale)` **Added**\n* `OpenRouter.Byok.List()`: \n  *  `request.Provider` **Changed**\n  *  `response.Data[].Provider.Enum(nscale)` **Added**\n* `OpenRouter.Byok.Create()`: \n  *  `request.Request.Provider.Enum(nscale)` **Added**\n  *  `response.Data.Provider.Enum(nscale)` **Added**\n* `OpenRouter.Byok.Get()`:  `response.Data.Provider.Enum(nscale)` **Added**\n* `OpenRouter.Byok.Update()`:  `response.Data.Provider.Enum(nscale)` **Added**\n* `OpenRouter.Embeddings.Generate()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Endpoints.ListZdrEndpoints()`:  `response.Data[].ProviderName.Enum(nscale)` **Added**\n* `OpenRouter.Endpoints.List()`:  `response.Data.Endpoints[].ProviderName.Enum(nscale)` **Added**\n* `OpenRouter.Generations.GetGeneration()`:  `response.Data.ProviderResponses[].ProviderName.Enum(nscale)` **Added**\n* `OpenRouter.Images.CreateJob()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Presets.CreatePresetsChatCompletions()`: \n  *  `request.ChatRequest.Provider` **Changed**\n* `OpenRouter.Presets.CreatePresetsMessages()`: \n  *  `request.MessagesRequest.Provider` **Changed**\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.Provider` **Changed**\n* `OpenRouter.Rerank.Rerank()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.SystemOne.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.VideoGeneration.Generate()`: \n  *  `request.Request.Provider` **Changed**\n"
