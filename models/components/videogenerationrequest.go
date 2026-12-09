@@ -1658,8 +1658,10 @@ func (u VideoGenerationRequestOrder) MarshalJSON() ([]byte, error) {
 	return nil, errors.New("could not marshal union type VideoGenerationRequestOrder: all fields are null")
 }
 
-// VideoGenerationRequestProvider - Provider routing preferences (order, only, ignore), request-level data policy (zdr, data_collection) and provider-specific passthrough configuration. Sorting by price, latency, or throughput and automatic provider fallbacks are not supported. No video endpoint currently offers Zero Data Retention, so `zdr: true` fails routing.
+// VideoGenerationRequestProvider - Provider routing preferences (order, allow_fallbacks, only, ignore), request-level data policy (zdr, data_collection) and provider-specific passthrough configuration. Sorting by price, latency, or throughput and automatic retry fallbacks are not supported. No video endpoint currently offers Zero Data Retention, so `zdr: true` fails routing.
 type VideoGenerationRequestProvider struct {
+	// Whether to allow routing to providers outside `provider.order` when none of the listed providers is eligible. Video generation submits to one endpoint and is not retried on a backup provider if submission fails. Setting `false` with `provider.order` fails with a routing 404 if none of the listed providers can serve the request.
+	AllowFallbacks optionalnullable.OptionalNullable[bool] `json:"allow_fallbacks,omitzero"`
 	// Data collection setting. If no available model provider meets the requirement, your request will return an error.
 	// - allow: (default) allow providers that may train on user data
 	//
@@ -1685,6 +1687,13 @@ func (v *VideoGenerationRequestProvider) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (v *VideoGenerationRequestProvider) GetAllowFallbacks() optionalnullable.OptionalNullable[bool] {
+	if v == nil {
+		return nil
+	}
+	return v.AllowFallbacks
 }
 
 func (v *VideoGenerationRequestProvider) GetDataCollection() optionalnullable.OptionalNullable[VideoGenerationRequestDataCollection] {
@@ -1825,7 +1834,7 @@ type VideoGenerationRequest struct {
 	PreviousJobID *string `json:"previous_job_id,omitzero"`
 	// Text prompt describing the video to generate. Optional for models that support generating a video from image input alone; required by all other models.
 	Prompt *string `json:"prompt,omitzero"`
-	// Provider routing preferences (order, only, ignore), request-level data policy (zdr, data_collection) and provider-specific passthrough configuration. Sorting by price, latency, or throughput and automatic provider fallbacks are not supported. No video endpoint currently offers Zero Data Retention, so `zdr: true` fails routing.
+	// Provider routing preferences (order, allow_fallbacks, only, ignore), request-level data policy (zdr, data_collection) and provider-specific passthrough configuration. Sorting by price, latency, or throughput and automatic retry fallbacks are not supported. No video endpoint currently offers Zero Data Retention, so `zdr: true` fails routing.
 	Provider *VideoGenerationRequestProvider `json:"provider,omitzero"`
 	// Rendering quality tier for models that support speed vs. quality modes (e.g. low = fast, high = quality). Only accepted by models that advertise supported_qualities.
 	Quality *VideoGenerationRequestQuality `json:"quality,omitzero"`
