@@ -1,0 +1,14 @@
+---
+title: "SpeechGenerationUsage"
+---
+
+Usage and cost information for the speech generation. Present once `status` is `completed` when available.
+
+
+## Fields
+
+| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `Cost`                                                                 | optionalnullable.OptionalNullable[`float64`]                           | ➖                                                     | The cost of the speech generation in USD.                              |
+| `InputCharacters`                                                      | `*int64`                                                               | ➖                                                     | The number of input characters synthesized.                            |
+| `IsBYOK`                                                               | `*bool`                                                                | ➖                                                     | Whether the request was made using a Bring Your Own Key configuration. |
