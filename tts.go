@@ -518,7 +518,7 @@ func (s *TTS) CreateSpeech(ctx context.Context, request components.SpeechRequest
 }
 
 // CreateSpeechJob - Create a speech generation job
-// Submits an asynchronous speech generation job and returns `202` with a job (`SpeechGenerationJobResponse`) as soon as it is accepted. Poll `GET /audio/speech/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. The body is the `POST /audio/speech` body. The audio is always delivered as a signed download URL (`output_delivery` is treated as `url`), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. `stream_format: "sse"`, `timestamp_granularities` and `separate_tracks` are also rejected, since a job returns one audio URL only. A job never routes to a zero-data-retention endpoint, and fails when no other endpoint is available or the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours.
+// Submits an asynchronous speech generation job and returns `202` with a job (`SpeechGenerationJobResponse`) as soon as it is accepted. Poll `GET /audio/speech/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. The body is the `POST /audio/speech` body. The audio is always delivered as a signed download URL (`output_delivery` is treated as `url`), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. `stream_format: "sse"`, `timestamp_granularities` and `separate_tracks` are also rejected, since a job returns one audio URL only. A job fails if the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours.
 func (s *TTS) CreateSpeechJob(ctx context.Context, request components.SpeechRequest, opts ...operations.Option) (*components.SpeechGenerationJobResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -789,6 +789,27 @@ func (s *TTS) CreateSpeechJob(ctx context.Context, request components.SpeechRequ
 			}
 			return nil, sdkerrors.NewAPIError(fmt.Sprintf("unknown content-type received: %s", httpRes.Header.Get("Content-Type")), httpRes.StatusCode, string(rawBody), httpRes)
 		}
+	case httpRes.StatusCode == 404:
+		switch {
+		case utils.MatchContentType(httpRes.Header.Get("Content-Type"), `application/json`):
+			rawBody, err := utils.ConsumeRawBody(httpRes)
+			if err != nil {
+				return nil, err
+			}
+
+			var out sdkerrors.NotFoundResponseError
+			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
+				return nil, sdkerrors.NewResponseValidationError("response did not match the declared error schema", httpRes.StatusCode, string(rawBody), httpRes, err)
+			}
+
+			return nil, &out
+		default:
+			rawBody, err := utils.ConsumeRawBody(httpRes)
+			if err != nil {
+				return nil, err
+			}
+			return nil, sdkerrors.NewAPIError(fmt.Sprintf("unknown content-type received: %s", httpRes.Header.Get("Content-Type")), httpRes.StatusCode, string(rawBody), httpRes)
+		}
 	case httpRes.StatusCode == 429:
 		switch {
 		case utils.MatchContentType(httpRes.Header.Get("Content-Type"), `application/json`):
@@ -856,7 +877,7 @@ func (s *TTS) CreateSpeechJob(ctx context.Context, request components.SpeechRequ
 }
 
 // GetSpeechJob - Poll a speech generation job
-// Returns the status of an asynchronous speech generation job started via `POST /audio/speech/jobs`, and its signed download URL once it has completed
+// Returns the status of an asynchronous speech generation job started via `POST /audio/speech/jobs`, and its signed download URL once completed when the caller is authorized to read the job’s generated audio content. Management keys and workspace members without content access receive status only (without `url` or `expires_at`); downloading audio requires an authorized inference key or session.
 func (s *TTS) GetSpeechJob(ctx context.Context, jobID string, opts ...operations.Option) (*components.SpeechGenerationJobResponse, error) {
 	request := operations.ListAudioSpeechJobsRequest{
 		JobID: jobID,

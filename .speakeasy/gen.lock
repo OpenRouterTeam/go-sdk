@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: f9195eae4972e10bbde12fb99ac82dec
+  docChecksum: 0f354a71c4cee5c79756e0c4153cd4ea
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.193
-  configChecksum: fa7c67f0306e74efb53f7f4428a67e6b
+  releaseVersion: 0.9.194
+  configChecksum: 4e53d388cf470b9e041f9e2366122f3e
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: ab6df0a7-eddd-4650-9efb-0f6c5043a92a
-  pristine_commit_hash: 2b938207e94aa6bf6744d556aecb3621e0500b93
-  pristine_tree_hash: bd5430868f72e1ee3c64e49d3d70cc79f87ca392
+  generation_id: 17935123-a942-4abc-b0ef-74f57f2963d0
+  pristine_commit_hash: d66cdb70d6a96a51cbbc3d6f048e7b4235e2c652
+  pristine_tree_hash: 773231b8093e0e2cab6367317ceb5886d0fd7174
 features:
   go:
     acceptHeaders: 2.81.2
@@ -8749,12 +8749,16 @@ trackedFiles:
     pristine_git_object: 89e543d7f3adaf4485cd0fac5bcfeb549903988e
   docs/models/components/speechgenerationjobresponse.mdx:
     id: 2f2d5c1519b8
-    last_write_checksum: sha1:bbf6898d9619599b56f505a76cbd88291f1d7351
-    pristine_git_object: e9193454537537cfad6263e0b7a9d0f893e5e992
+    last_write_checksum: sha1:136ec8d25705a6590b3db2bd3ad3d9666569f712
+    pristine_git_object: cfffdd8077ff60698c08abfb99e9dea42cb479e7
   docs/models/components/speechgenerationjobresponsestatus.mdx:
     id: 5d1ff0068b67
     last_write_checksum: sha1:b78bee806940d03f79537a4eb13294fa5e0f89bb
     pristine_git_object: 061141a05f1f41087d8050ae4618d538fa23c931
+  docs/models/components/speechgenerationusage.mdx:
+    id: 35e4395a5757
+    last_write_checksum: sha1:37a8bc3e6be85ca63d9393c94f94549414429eaf
+    pristine_git_object: f328acda696b78dbbb3c405fd0696bbe8d4feb8c
   docs/models/components/speechinput.mdx:
     id: b3494c1d6e77
     last_write_checksum: sha1:828f28194808f3f7e66feccd7b1558f5d965fd2c
@@ -11789,8 +11793,8 @@ trackedFiles:
     pristine_git_object: db12e17ed36bca53a0f606338d187b7d037b28e6
   docs/sdks/images/README.mdx:
     id: 534a6c102c4f
-    last_write_checksum: sha1:5c167be32d86387e5ecf5b758580719cb4e205e3
-    pristine_git_object: e3551a570a6165535ec050b3f121acd50a808b01
+    last_write_checksum: sha1:7c1107c5a3761aedbb2053f3c45d4303356edbae
+    pristine_git_object: fb0909c4836bf0cada63b6cb1572a9497f1e1019
   docs/sdks/models/README.mdx:
     id: 58f1ca464e0b
     last_write_checksum: sha1:ceb79be8775b337d25f6b318e7eae7d93637f1e5
@@ -11849,8 +11853,8 @@ trackedFiles:
     pristine_git_object: 7f4dbd79c9c2d530d3e0023024072308a5ffce5f
   docs/sdks/tts/README.mdx:
     id: cd1132543884
-    last_write_checksum: sha1:722e38d6ae912d0147eadd94ce82de8582919f38
-    pristine_git_object: 3d655e5bc4473eabc0e3e62fe1253c894f75233e
+    last_write_checksum: sha1:f8f3ef19e1b0b32586122f8e411f58b3a5c89a9d
+    pristine_git_object: 0120a0f345bf47d9c33235f1b65aa1b3e556858c
   docs/sdks/vault/README.mdx:
     id: 3738c6722acd
     last_write_checksum: sha1:4999aa63bef7cfc1ac20b726b263c03dccc55b4d
@@ -11905,8 +11909,8 @@ trackedFiles:
     pristine_git_object: 3514df89404a406d5f7ef79d1242fcaa785334e7
   images.go:
     id: d0bc8e6fab7e
-    last_write_checksum: sha1:61845f5699663f61ba730890b6bd276eef1d6656
-    pristine_git_object: bd48c6ce20e63ae5314eca1cda3eb7fdcbf95338
+    last_write_checksum: sha1:68d8273158fa8c2295903264fa65c3cee6b41cae
+    pristine_git_object: f1ee5d7f5f037e3a28606e8e827829cb9f641a0d
   internal/config/sdkconfiguration.go:
     id: 33b8bfac5265
     last_write_checksum: sha1:a5bf1673c1d6e6151a7aea6cee2e962ea3a3bb86
@@ -15461,8 +15465,12 @@ trackedFiles:
     pristine_git_object: 93db642e3f57eedc8c7537f8d779fc670513a9e5
   models/components/speechgenerationjobresponse.go:
     id: 830fade478c2
-    last_write_checksum: sha1:cc13818c9181ecf6948757051da0bb08ed978355
-    pristine_git_object: 67e2a864540694e5390dec4e077a3976c0af637e
+    last_write_checksum: sha1:43495c994a4e5f3b644490ee8a2830b452d12d00
+    pristine_git_object: 532b16c749d92bfd43b64b1d976c2d4025bb9810
+  models/components/speechgenerationusage.go:
+    id: 2257ad5b8149
+    last_write_checksum: sha1:2dd3c458b0c35e323585a10d937e6302065e6f6d
+    pristine_git_object: cc6164a1b2a3fb251ab3422fa57f0b9625507ff4
   models/components/speechinput.go:
     id: f06a6ad93262
     last_write_checksum: sha1:eedee93575c994ca9053a97336cdc20e05c7bf13
@@ -16861,8 +16869,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:16c4e18e323ae0e0b16fec7fb6bed62b3fd25eae
-    pristine_git_object: ad5db7b211d9f04cc6d19d7e9ed09dd02f1a62e4
+    last_write_checksum: sha1:70f50a5c1364ee902ac0cdaf4de6526783fe92f8
+    pristine_git_object: 40fc41b5d61e8cec0df87cf0c81f5ef5d661c0f8
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -16921,8 +16929,8 @@ trackedFiles:
     pristine_git_object: 1dc5824aefb3d149bcc473a8ebf373ebe6195d51
   tts.go:
     id: 9feb76579e2d
-    last_write_checksum: sha1:b8d525c4e92bff3c4afd96f08123c0808d63fb5e
-    pristine_git_object: 4668bd5fc4ff7523876e676527ff47fea497ccb3
+    last_write_checksum: sha1:dadaeb1831606682a5e79093ca70b5fdafa0f3c7
+    pristine_git_object: 5daaa3e94eac7ce32184a3aab69be9b96e9185af
   types/bigint.go:
     id: 6f911e1a03c3
     last_write_checksum: sha1:49b004005d0461fb04b846eca062b070b0360b31
@@ -22452,6 +22460,8 @@ examples:
           application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
   listAudioSpeechJobs:
     speakeasy-default-list-audio-speech-jobs:
       parameters:
@@ -22469,9 +22479,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Go SDK Changes:
-  * `OpenRouter.Batch.CreateBatches()`:  `response.Results[].Response.Body` **Changed** (Breaking ⚠️)
-  * `OpenRouter.Batch.GetBatches()`:  `response.Results[].Response.Body` **Changed** (Breaking ⚠️)
-  * `OpenRouter.Batch.Cancel()`:  `response.Results[].Response.Body` **Changed** (Breaking ⚠️)
-  * `OpenRouter.Batch.GetResults()`:  `response.Data[].Response.Body` **Changed** (Breaking ⚠️)
+releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Tts.CreateSpeechJob()`: \n  *  `response.Usage` **Added**\n  *  `error.status[404]` **Added**\n* `OpenRouter.Tts.GetSpeechJob()`:  `response.Usage` **Added**\n"

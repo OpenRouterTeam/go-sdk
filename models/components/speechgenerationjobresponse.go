@@ -2,6 +2,10 @@
 
 package components
 
+import (
+	"github.com/OpenRouterTeam/go-sdk/internal/utils"
+)
+
 type SpeechGenerationJobResponseStatus string
 
 const (
@@ -30,7 +34,7 @@ func (e *SpeechGenerationJobResponseStatus) IsExact() bool {
 type SpeechGenerationJobResponse struct {
 	// Why the job failed. Present once `status` is `failed`.
 	Error *string `json:"error,omitzero"`
-	// Unix timestamp in seconds when `url` expires. Present once `status` is `completed`.
+	// Unix timestamp in seconds when `url` expires. Present alongside `url` once `status` is `completed` for callers authorized to read the job’s audio content.
 	ExpiresAt *int64 `json:"expires_at,omitzero"`
 	// The generation ID of the speech request the job runs; the same value as `id`. Look up its cost with `GET /generation`.
 	GenerationID string `json:"generation_id"`
@@ -41,8 +45,21 @@ type SpeechGenerationJobResponse struct {
 	// Absolute URL on the job’s OpenRouter regional host. Use it as returned to poll the job with your API key.
 	PollingURL string                            `json:"polling_url"`
 	Status     SpeechGenerationJobResponseStatus `json:"status"`
-	// Signed download URL for OpenRouter's stored copy of the audio, usable without an API key until `expires_at`. Anyone holding it can download the audio until it expires, so treat it like a secret. Present once `status` is `completed`.
+	// Signed download URL for OpenRouter's stored copy of the audio, usable without an API key until `expires_at`. Anyone holding it can download the audio until it expires, so treat it like a secret. Present once `status` is `completed` for callers authorized to read the job's audio content; omitted for status-only callers such as management keys.
 	URL *string `json:"url,omitzero"`
+	// Usage and cost information for the speech generation. Present once `status` is `completed` when available.
+	Usage *SpeechGenerationUsage `json:"usage,omitzero"`
+}
+
+func (s SpeechGenerationJobResponse) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *SpeechGenerationJobResponse) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (s *SpeechGenerationJobResponse) GetError() *string {
@@ -99,4 +116,11 @@ func (s *SpeechGenerationJobResponse) GetURL() *string {
 		return nil
 	}
 	return s.URL
+}
+
+func (s *SpeechGenerationJobResponse) GetUsage() *SpeechGenerationUsage {
+	if s == nil {
+		return nil
+	}
+	return s.Usage
 }
