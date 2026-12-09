@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 0f354a71c4cee5c79756e0c4153cd4ea
+  docChecksum: ee31e30612c3f70f77e983e5143c89f0
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.194
-  configChecksum: 4e53d388cf470b9e041f9e2366122f3e
+  releaseVersion: 0.9.195
+  configChecksum: 3c6ed700640b07d9a0710c056decde7c
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 17935123-a942-4abc-b0ef-74f57f2963d0
-  pristine_commit_hash: d66cdb70d6a96a51cbbc3d6f048e7b4235e2c652
-  pristine_tree_hash: 773231b8093e0e2cab6367317ceb5886d0fd7174
+  generation_id: 2a1073b4-9fcd-42c1-99bf-35b6869ae72a
+  pristine_commit_hash: d11898a02edada8a530e8f15abdbeccfdf9555b0
+  pristine_tree_hash: 47e86332902493e9ad8b6727ff67fe210d87de68
 features:
   go:
     acceptHeaders: 2.81.2
@@ -10109,8 +10109,8 @@ trackedFiles:
     pristine_git_object: 596ba721418978f10059f344647aad630496a172
   docs/models/components/videogenerationrequest.mdx:
     id: cd475ed04a42
-    last_write_checksum: sha1:819d8a095fbb868d73537911c56e08aebcb6def0
-    pristine_git_object: fde6c591966849dac0268772da24a69a0386241f
+    last_write_checksum: sha1:d3f9318cdeca5de20b457493aac23a721c4293f2
+    pristine_git_object: d2f23eaff6ab04c885ca5511b2026a0c318f6bbc
   docs/models/components/videogenerationrequestaspectratio.mdx:
     id: 828b3d2d4e1a
     last_write_checksum: sha1:c202a115d3b75fc44efb6b518afea6d6409378a0
@@ -10137,8 +10137,8 @@ trackedFiles:
     pristine_git_object: 959f9e0ae1d7dc4d0b259f9f454321c33d8332f3
   docs/models/components/videogenerationrequestprovider.mdx:
     id: ad830be2196e
-    last_write_checksum: sha1:9d1d0270d8f70ebb7035629ca9840fc3a307bcb0
-    pristine_git_object: 513d0493b86c5c90108c55aa31333e9dbfcc2261
+    last_write_checksum: sha1:865f5d612ae32218d822763885dd65a970fb6a3b
+    pristine_git_object: 1ee9428fd6961b167578f4ebc5f07021fc0c1d45
   docs/models/components/videogenerationrequestquality.mdx:
     id: 96dbdad9d7c7
     last_write_checksum: sha1:5103ad3488d36e01e1075cb6f4877eb71fe3ed73
@@ -15981,8 +15981,8 @@ trackedFiles:
     pristine_git_object: 3c344f6030b9dda2bc7a9f7c97594f76cbd8f286
   models/components/videogenerationrequest.go:
     id: 11162ee57e53
-    last_write_checksum: sha1:fccf2d97c89fe718b5f62ef21325fb22d953ef42
-    pristine_git_object: b35b5d511610a350d25ad370018242ce754be88f
+    last_write_checksum: sha1:de3cb8488290122638121a256a7003cfb543e091
+    pristine_git_object: 72b71a8feefdcc392d79a49bc62554cd584a3ef2
   models/components/videogenerationresponse.go:
     id: 5841b7ef3de9
     last_write_checksum: sha1:bd2056597adfbf3191446791838c9b7178132181
@@ -16869,8 +16869,8 @@ trackedFiles:
     pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:70f50a5c1364ee902ac0cdaf4de6526783fe92f8
-    pristine_git_object: 40fc41b5d61e8cec0df87cf0c81f5ef5d661c0f8
+    last_write_checksum: sha1:3e1a6d47bee817a1c2897251663962e193a485be
+    pristine_git_object: acec2770e05e5c91a9c6267fa4351c24b31b27a7
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -22479,4 +22479,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Tts.CreateSpeechJob()`: \n  *  `response.Usage` **Added**\n  *  `error.status[404]` **Added**\n* `OpenRouter.Tts.GetSpeechJob()`:  `response.Usage` **Added**\n"
+releaseNotes: "## Go SDK Changes:\n* `OpenRouter.VideoGeneration.Generate()`: \n  *  `request.Request.Provider.AllowFallbacks` **Added**\n"
