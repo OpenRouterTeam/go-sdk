@@ -108,6 +108,7 @@ type ProviderOptions struct {
 	Nextbit                  map[string]any `json:"nextbit,omitzero"`
 	Nineteen                 map[string]any `json:"nineteen,omitzero"`
 	Novita                   map[string]any `json:"novita,omitzero"`
+	Nscale                   map[string]any `json:"nscale,omitzero"`
 	Nvidia                   map[string]any `json:"nvidia,omitzero"`
 	Octoai                   map[string]any `json:"octoai,omitzero"`
 	Ollama                   map[string]any `json:"ollama,omitzero"`
@@ -880,6 +881,13 @@ func (p *ProviderOptions) GetNovita() map[string]any {
 		return nil
 	}
 	return p.Novita
+}
+
+func (p *ProviderOptions) GetNscale() map[string]any {
+	if p == nil {
+		return nil
+	}
+	return p.Nscale
 }
 
 func (p *ProviderOptions) GetNvidia() map[string]any {

@@ -7808,6 +7808,7 @@ components:
         - 'nex-agi'
         - 'nextbit'
         - 'novita'
+        - 'nscale'
         - 'nvidia'
         - 'ollama'
         - 'open-inference'
@@ -22609,6 +22610,7 @@ components:
                 - 'Nebius'
                 - 'Nex AGI'
                 - 'NextBit'
+                - 'Nscale'
                 - 'Novita'
                 - 'Nvidia'
                 - 'Ollama'
@@ -33023,6 +33025,7 @@ components:
         - 'Nebius'
         - 'Nex AGI'
         - 'NextBit'
+        - 'Nscale'
         - 'Novita'
         - 'Nvidia'
         - 'Ollama'
@@ -33381,6 +33384,9 @@ components:
           additionalProperties: {}
           type: 'object'
         novita:
+          additionalProperties: {}
+          type: 'object'
+        nscale:
           additionalProperties: {}
           type: 'object'
         nvidia:
@@ -33871,6 +33877,7 @@ components:
             - 'Nebius'
             - 'Nex AGI'
             - 'NextBit'
+            - 'Nscale'
             - 'Novita'
             - 'Nvidia'
             - 'Ollama'
@@ -46925,6 +46932,7 @@ paths:
               - 'nex-agi'
               - 'nextbit'
               - 'novita'
+              - 'nscale'
               - 'nvidia'
               - 'ollama'
               - 'open-inference'

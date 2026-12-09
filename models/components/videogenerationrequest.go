@@ -361,6 +361,7 @@ type VideoGenerationRequestOptions struct {
 	Nextbit                  map[string]any `json:"nextbit,omitzero"`
 	Nineteen                 map[string]any `json:"nineteen,omitzero"`
 	Novita                   map[string]any `json:"novita,omitzero"`
+	Nscale                   map[string]any `json:"nscale,omitzero"`
 	Nvidia                   map[string]any `json:"nvidia,omitzero"`
 	Octoai                   map[string]any `json:"octoai,omitzero"`
 	Ollama                   map[string]any `json:"ollama,omitzero"`
@@ -1133,6 +1134,13 @@ func (v *VideoGenerationRequestOptions) GetNovita() map[string]any {
 		return nil
 	}
 	return v.Novita
+}
+
+func (v *VideoGenerationRequestOptions) GetNscale() map[string]any {
+	if v == nil {
+		return nil
+	}
+	return v.Nscale
 }
 
 func (v *VideoGenerationRequestOptions) GetNvidia() map[string]any {
