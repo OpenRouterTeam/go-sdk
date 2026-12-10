@@ -13,7 +13,7 @@ To learn more, see the [API Reference](https://openrouter.ai/docs/sdks/go/api-re
 > This SDK is in **beta**. Pin to a specific version to avoid unexpected breaking changes:
 >
 > ```bash
-> go get github.com/OpenRouterTeam/go-sdk@v0.9.199
+> go get github.com/OpenRouterTeam/go-sdk@v0.9.200
 > ```
 
 <!-- No Summary [summary] -->
@@ -423,6 +423,13 @@ func main() {
 * [Delete](docs/sdks/privateproviders/README.md#delete) - Delete a private provider
 * [Get](docs/sdks/privateproviders/README.md#get) - Get a private provider
 * [Update](docs/sdks/privateproviders/README.md#update) - Update a private provider
+
+### [ProviderRouting](docs/sdks/providerrouting/README.md)
+
+* [List](docs/sdks/providerrouting/README.md#list) - List provider routing configurations
+* [Delete](docs/sdks/providerrouting/README.md#delete) - Delete a workspace provider routing configuration
+* [Get](docs/sdks/providerrouting/README.md#get) - Get a workspace provider routing configuration
+* [Update](docs/sdks/providerrouting/README.md#update) - Create or update a workspace provider routing configuration
 
 ### [Providers](docs/sdks/providers/README.md)
 

@@ -1,0 +1,30 @@
+---
+title: "ProviderRoutingConfigSummaryDefaultUnion"
+---
+
+## Supported Types
+
+### ProviderRoutingConfigSummaryDefault1
+
+```go
+providerRoutingConfigSummaryDefaultUnion := components.CreateProviderRoutingConfigSummaryDefaultUnionProviderRoutingConfigSummaryDefault1(components.ProviderRoutingConfigSummaryDefault1{/* values here */})
+```
+
+### ProviderRoutingConfigSummaryDefault2
+
+```go
+providerRoutingConfigSummaryDefaultUnion := components.CreateProviderRoutingConfigSummaryDefaultUnionProviderRoutingConfigSummaryDefault2(components.ProviderRoutingConfigSummaryDefault2{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch providerRoutingConfigSummaryDefaultUnion.Type {
+	case components.ProviderRoutingConfigSummaryDefaultUnionTypeProviderRoutingConfigSummaryDefault1:
+		// providerRoutingConfigSummaryDefaultUnion.ProviderRoutingConfigSummaryDefault1 is populated
+	case components.ProviderRoutingConfigSummaryDefaultUnionTypeProviderRoutingConfigSummaryDefault2:
+		// providerRoutingConfigSummaryDefaultUnion.ProviderRoutingConfigSummaryDefault2 is populated
+}
+```

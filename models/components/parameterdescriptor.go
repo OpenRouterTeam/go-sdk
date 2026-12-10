@@ -8,52 +8,52 @@ import (
 	"github.com/OpenRouterTeam/go-sdk/internal/utils"
 )
 
-type DefaultType string
+type ParameterDescriptorDefaultType string
 
 const (
-	DefaultTypeStr     DefaultType = "str"
-	DefaultTypeNumber  DefaultType = "number"
-	DefaultTypeBoolean DefaultType = "boolean"
+	ParameterDescriptorDefaultTypeStr     ParameterDescriptorDefaultType = "str"
+	ParameterDescriptorDefaultTypeNumber  ParameterDescriptorDefaultType = "number"
+	ParameterDescriptorDefaultTypeBoolean ParameterDescriptorDefaultType = "boolean"
 )
 
-type Default struct {
+type ParameterDescriptorDefault struct {
 	Str     *string  `queryParam:"inline" union:"member"`
 	Number  *float64 `queryParam:"inline" union:"member"`
 	Boolean *bool    `queryParam:"inline" union:"member"`
 
-	Type DefaultType
+	Type ParameterDescriptorDefaultType
 }
 
-func CreateDefaultStr(str string) Default {
-	typ := DefaultTypeStr
+func CreateParameterDescriptorDefaultStr(str string) ParameterDescriptorDefault {
+	typ := ParameterDescriptorDefaultTypeStr
 
-	return Default{
+	return ParameterDescriptorDefault{
 		Str:  &str,
 		Type: typ,
 	}
 }
 
-func CreateDefaultNumber(number float64) Default {
-	typ := DefaultTypeNumber
+func CreateParameterDescriptorDefaultNumber(number float64) ParameterDescriptorDefault {
+	typ := ParameterDescriptorDefaultTypeNumber
 
-	return Default{
+	return ParameterDescriptorDefault{
 		Number: &number,
 		Type:   typ,
 	}
 }
 
-func CreateDefaultBoolean(boolean bool) Default {
-	typ := DefaultTypeBoolean
+func CreateParameterDescriptorDefaultBoolean(boolean bool) ParameterDescriptorDefault {
+	typ := ParameterDescriptorDefaultTypeBoolean
 
-	return Default{
+	return ParameterDescriptorDefault{
 		Boolean: &boolean,
 		Type:    typ,
 	}
 }
 
-func (u *Default) UnmarshalJSON(data []byte) (err error) {
+func (u *ParameterDescriptorDefault) UnmarshalJSON(data []byte) (err error) {
 	previous := *u
-	*u = Default{}
+	*u = ParameterDescriptorDefault{}
 	defer func() {
 		if err != nil {
 			*u = previous
@@ -66,7 +66,7 @@ func (u *Default) UnmarshalJSON(data []byte) (err error) {
 	var str string = ""
 	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
-			Type:  DefaultTypeStr,
+			Type:  ParameterDescriptorDefaultTypeStr,
 			Value: &str,
 		})
 	}
@@ -74,7 +74,7 @@ func (u *Default) UnmarshalJSON(data []byte) (err error) {
 	var number float64 = float64(0)
 	if err := utils.UnmarshalJSON(data, &number, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
-			Type:  DefaultTypeNumber,
+			Type:  ParameterDescriptorDefaultTypeNumber,
 			Value: &number,
 		})
 	}
@@ -82,39 +82,39 @@ func (u *Default) UnmarshalJSON(data []byte) (err error) {
 	var boolean bool = false
 	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
-			Type:  DefaultTypeBoolean,
+			Type:  ParameterDescriptorDefaultTypeBoolean,
 			Value: &boolean,
 		})
 	}
 
 	if len(candidates) == 0 {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for Default", string(data))
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for ParameterDescriptorDefault", string(data))
 	}
 
 	// Pick the best candidate using multi-stage filtering
 	best := utils.PickBestUnionCandidate(candidates, data)
 	if best == nil {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for Default", string(data))
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for ParameterDescriptorDefault", string(data))
 	}
 
 	// Set the union type and value based on the best candidate
-	u.Type = best.Type.(DefaultType)
+	u.Type = best.Type.(ParameterDescriptorDefaultType)
 	switch best.Type {
-	case DefaultTypeStr:
+	case ParameterDescriptorDefaultTypeStr:
 		u.Str = best.Value.(*string)
 		return nil
-	case DefaultTypeNumber:
+	case ParameterDescriptorDefaultTypeNumber:
 		u.Number = best.Value.(*float64)
 		return nil
-	case DefaultTypeBoolean:
+	case ParameterDescriptorDefaultTypeBoolean:
 		u.Boolean = best.Value.(*bool)
 		return nil
 	}
 
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for Default", string(data))
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ParameterDescriptorDefault", string(data))
 }
 
-func (u Default) MarshalJSON() ([]byte, error) {
+func (u ParameterDescriptorDefault) MarshalJSON() ([]byte, error) {
 	if u.Str != nil {
 		return utils.MarshalJSON(u.Str, "", true)
 	}
@@ -127,7 +127,7 @@ func (u Default) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.Boolean, "", true)
 	}
 
-	return nil, errors.New("could not marshal union type Default: all fields are null")
+	return nil, errors.New("could not marshal union type ParameterDescriptorDefault: all fields are null")
 }
 
 type ParameterDescriptorType string
@@ -280,7 +280,7 @@ func (u ParameterDescriptorValue) MarshalJSON() ([]byte, error) {
 
 // ParameterDescriptor - A request parameter descriptor: `type` is range, integer, boolean, enum, array, object or unknown, with the constraint fields of that type.
 type ParameterDescriptor struct {
-	Default *Default `json:"default,omitzero"`
+	Default *ParameterDescriptorDefault `json:"default,omitzero"`
 	// A request parameter descriptor: `type` is range, integer, boolean, enum, array, object or unknown, with the constraint fields of that type.
 	Items      *ParameterDescriptor           `json:"items,omitzero"`
 	Max        *float64                       `json:"max,omitzero"`
@@ -303,7 +303,7 @@ func (p *ParameterDescriptor) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (p *ParameterDescriptor) GetDefault() *Default {
+func (p *ParameterDescriptor) GetDefault() *ParameterDescriptorDefault {
 	if p == nil {
 		return nil
 	}

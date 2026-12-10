@@ -40,6 +40,7 @@ type ProviderOptions struct {
 	ClaudeOnAws              map[string]any `json:"claude-on-aws,omitzero"`
 	Cloudflare               map[string]any `json:"cloudflare,omitzero"`
 	Cohere                   map[string]any `json:"cohere,omitzero"`
+	ConfidentialAi           map[string]any `json:"confidential-ai,omitzero"`
 	Coreweave                map[string]any `json:"coreweave,omitzero"`
 	Cosine                   map[string]any `json:"cosine,omitzero"`
 	Crofai                   map[string]any `json:"crofai,omitzero"`
@@ -405,6 +406,13 @@ func (p *ProviderOptions) GetCohere() map[string]any {
 		return nil
 	}
 	return p.Cohere
+}
+
+func (p *ProviderOptions) GetConfidentialAi() map[string]any {
+	if p == nil {
+		return nil
+	}
+	return p.ConfidentialAi
 }
 
 func (p *ProviderOptions) GetCoreweave() map[string]any {

@@ -34,6 +34,12 @@ body := components.CreateBodyBodyList(components.BodyList{/* values here */})
 body := components.CreateBodyBodyAudioSpeech(components.BodyAudioSpeech{/* values here */})
 ```
 
+### STTResponse
+
+```go
+body := components.CreateBodySTTResponse(components.STTResponse{/* values here */})
+```
+
 ### BatchImageGenerationResponse
 
 ```go
@@ -56,6 +62,8 @@ switch body.Type {
 		// body.BodyList is populated
 	case components.BodyTypeBodyAudioSpeech:
 		// body.BodyAudioSpeech is populated
+	case components.BodyTypeSTTResponse:
+		// body.STTResponse is populated
 	case components.BodyTypeBatchImageGenerationResponse:
 		// body.BatchImageGenerationResponse is populated
 }

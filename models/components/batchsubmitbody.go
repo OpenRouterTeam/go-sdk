@@ -35,12 +35,13 @@ func (e *BatchSubmitBodyCompletionWindow) UnmarshalJSON(data []byte) error {
 type Endpoint string
 
 const (
-	EndpointRootV1ChatCompletions   Endpoint = "/v1/chat/completions"
-	EndpointRootV1Responses         Endpoint = "/v1/responses"
-	EndpointRootV1Messages          Endpoint = "/v1/messages"
-	EndpointRootV1Embeddings        Endpoint = "/v1/embeddings"
-	EndpointRootV1AudioSpeech       Endpoint = "/v1/audio/speech"
-	EndpointRootV1ImagesGenerations Endpoint = "/v1/images/generations"
+	EndpointRootV1ChatCompletions     Endpoint = "/v1/chat/completions"
+	EndpointRootV1Responses           Endpoint = "/v1/responses"
+	EndpointRootV1Messages            Endpoint = "/v1/messages"
+	EndpointRootV1Embeddings          Endpoint = "/v1/embeddings"
+	EndpointRootV1AudioSpeech         Endpoint = "/v1/audio/speech"
+	EndpointRootV1AudioTranscriptions Endpoint = "/v1/audio/transcriptions"
+	EndpointRootV1ImagesGenerations   Endpoint = "/v1/images/generations"
 )
 
 func (e Endpoint) ToPointer() *Endpoint {
@@ -51,7 +52,7 @@ func (e Endpoint) ToPointer() *Endpoint {
 func (e *Endpoint) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "/v1/chat/completions", "/v1/responses", "/v1/messages", "/v1/embeddings", "/v1/audio/speech", "/v1/images/generations":
+		case "/v1/chat/completions", "/v1/responses", "/v1/messages", "/v1/embeddings", "/v1/audio/speech", "/v1/audio/transcriptions", "/v1/images/generations":
 			return true
 		}
 	}

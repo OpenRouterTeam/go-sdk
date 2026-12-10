@@ -1,0 +1,32 @@
+---
+title: "ProviderRoutingListRef"
+---
+
+## Supported Types
+
+### ProviderRoutingListRefDefault
+
+```go
+providerRoutingListRef := components.CreateProviderRoutingListRefDefault(components.ProviderRoutingListRefDefault{/* values here */})
+```
+
+### ProviderRoutingListRefModel
+
+```go
+providerRoutingListRef := components.CreateProviderRoutingListRefModel(components.ProviderRoutingListRefModel{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch providerRoutingListRef.Type {
+	case components.ProviderRoutingListRefTypeDefault:
+		// providerRoutingListRef.ProviderRoutingListRefDefault is populated
+	case components.ProviderRoutingListRefTypeModel:
+		// providerRoutingListRef.ProviderRoutingListRefModel is populated
+	default:
+		// Unknown type - use providerRoutingListRef.GetUnknownRaw() for raw JSON
+}
+```

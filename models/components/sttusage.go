@@ -2,6 +2,10 @@
 
 package components
 
+import (
+	"github.com/OpenRouterTeam/go-sdk/internal/utils"
+)
+
 // STTUsage - Aggregated usage statistics for the request
 type STTUsage struct {
 	// Total cost of the request in USD
@@ -14,6 +18,17 @@ type STTUsage struct {
 	Seconds *float64 `json:"seconds,omitzero"`
 	// Total number of tokens used (input + output)
 	TotalTokens *int64 `json:"total_tokens,omitzero"`
+}
+
+func (s STTUsage) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *STTUsage) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (s *STTUsage) GetCost() *float64 {

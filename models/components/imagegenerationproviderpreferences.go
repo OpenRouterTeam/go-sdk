@@ -261,6 +261,7 @@ type ImageGenerationProviderPreferencesOptions struct {
 	ClaudeOnAws              map[string]any `json:"claude-on-aws,omitzero"`
 	Cloudflare               map[string]any `json:"cloudflare,omitzero"`
 	Cohere                   map[string]any `json:"cohere,omitzero"`
+	ConfidentialAi           map[string]any `json:"confidential-ai,omitzero"`
 	Coreweave                map[string]any `json:"coreweave,omitzero"`
 	Cosine                   map[string]any `json:"cosine,omitzero"`
 	Crofai                   map[string]any `json:"crofai,omitzero"`
@@ -626,6 +627,13 @@ func (i *ImageGenerationProviderPreferencesOptions) GetCohere() map[string]any {
 		return nil
 	}
 	return i.Cohere
+}
+
+func (i *ImageGenerationProviderPreferencesOptions) GetConfidentialAi() map[string]any {
+	if i == nil {
+		return nil
+	}
+	return i.ConfidentialAi
 }
 
 func (i *ImageGenerationProviderPreferencesOptions) GetCoreweave() map[string]any {
