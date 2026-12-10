@@ -1,0 +1,30 @@
+---
+title: "UpdateProviderRoutingConfigRequestDefaultUnion"
+---
+
+## Supported Types
+
+### UpdateProviderRoutingConfigRequestDefault1
+
+```go
+updateProviderRoutingConfigRequestDefaultUnion := components.CreateUpdateProviderRoutingConfigRequestDefaultUnionUpdateProviderRoutingConfigRequestDefault1(components.UpdateProviderRoutingConfigRequestDefault1{/* values here */})
+```
+
+### UpdateProviderRoutingConfigRequestDefault2
+
+```go
+updateProviderRoutingConfigRequestDefaultUnion := components.CreateUpdateProviderRoutingConfigRequestDefaultUnionUpdateProviderRoutingConfigRequestDefault2(components.UpdateProviderRoutingConfigRequestDefault2{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch updateProviderRoutingConfigRequestDefaultUnion.Type {
+	case components.UpdateProviderRoutingConfigRequestDefaultUnionTypeUpdateProviderRoutingConfigRequestDefault1:
+		// updateProviderRoutingConfigRequestDefaultUnion.UpdateProviderRoutingConfigRequestDefault1 is populated
+	case components.UpdateProviderRoutingConfigRequestDefaultUnionTypeUpdateProviderRoutingConfigRequestDefault2:
+		// updateProviderRoutingConfigRequestDefaultUnion.UpdateProviderRoutingConfigRequestDefault2 is populated
+}
+```

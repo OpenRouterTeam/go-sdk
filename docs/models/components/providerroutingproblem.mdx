@@ -1,0 +1,56 @@
+---
+title: "ProviderRoutingProblem"
+---
+
+## Supported Types
+
+### ProviderRoutingProblemProviderNotFound
+
+```go
+providerRoutingProblem := components.CreateProviderRoutingProblemProviderNotFound(components.ProviderRoutingProblemProviderNotFound{/* values here */})
+```
+
+### ProviderRoutingProblemEndpointNotFound
+
+```go
+providerRoutingProblem := components.CreateProviderRoutingProblemEndpointNotFound(components.ProviderRoutingProblemEndpointNotFound{/* values here */})
+```
+
+### ProviderRoutingProblemTypeNotSupported
+
+```go
+providerRoutingProblem := components.CreateProviderRoutingProblemTypeNotSupported(components.ProviderRoutingProblemTypeNotSupported{/* values here */})
+```
+
+### ProviderRoutingProblemModelNotFound
+
+```go
+providerRoutingProblem := components.CreateProviderRoutingProblemModelNotFound(components.ProviderRoutingProblemModelNotFound{/* values here */})
+```
+
+### ProviderRoutingProblemModelNotServed
+
+```go
+providerRoutingProblem := components.CreateProviderRoutingProblemModelNotServed(components.ProviderRoutingProblemModelNotServed{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch providerRoutingProblem.Type {
+	case components.ProviderRoutingProblemTypeProviderNotFound:
+		// providerRoutingProblem.ProviderRoutingProblemProviderNotFound is populated
+	case components.ProviderRoutingProblemTypeEndpointNotFound:
+		// providerRoutingProblem.ProviderRoutingProblemEndpointNotFound is populated
+	case components.ProviderRoutingProblemTypeTypeNotSupported:
+		// providerRoutingProblem.ProviderRoutingProblemTypeNotSupported is populated
+	case components.ProviderRoutingProblemTypeModelNotFound:
+		// providerRoutingProblem.ProviderRoutingProblemModelNotFound is populated
+	case components.ProviderRoutingProblemTypeModelNotServed:
+		// providerRoutingProblem.ProviderRoutingProblemModelNotServed is populated
+	default:
+		// Unknown type - use providerRoutingProblem.GetUnknownRaw() for raw JSON
+}
+```

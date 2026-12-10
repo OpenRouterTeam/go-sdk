@@ -2,6 +2,10 @@
 
 package components
 
+import (
+	"github.com/OpenRouterTeam/go-sdk/internal/utils"
+)
+
 // STTWordType - Kind of entry; omitted or "word" for spoken words, "audio_event" for non-speech sounds the provider tags with timestamps
 type STTWordType string
 
@@ -43,6 +47,17 @@ type STTWord struct {
 	Type *STTWordType `json:"type,omitzero"`
 	// The transcribed word, or the event tag such as "(laughter)" when type is audio_event
 	Word string `json:"word"`
+}
+
+func (s STTWord) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *STTWord) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (s *STTWord) GetChannel() *int64 {

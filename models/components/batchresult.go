@@ -2550,6 +2550,7 @@ const (
 	BodyTypeBodyMessage                  BodyType = "body_Message"
 	BodyTypeBodyList                     BodyType = "body_List"
 	BodyTypeBodyAudioSpeech              BodyType = "body_AudioSpeech"
+	BodyTypeSTTResponse                  BodyType = "STTResponse"
 	BodyTypeBatchImageGenerationResponse BodyType = "BatchImageGenerationResponse"
 )
 
@@ -2559,6 +2560,7 @@ type Body struct {
 	BodyMessage                  *BodyMessage                  `queryParam:"inline" union:"member"`
 	BodyList                     *BodyList                     `queryParam:"inline" union:"member"`
 	BodyAudioSpeech              *BodyAudioSpeech              `queryParam:"inline" union:"member"`
+	STTResponse                  *STTResponse                  `queryParam:"inline" union:"member"`
 	BatchImageGenerationResponse *BatchImageGenerationResponse `queryParam:"inline" union:"member"`
 
 	Type BodyType
@@ -2606,6 +2608,15 @@ func CreateBodyBodyAudioSpeech(bodyAudioSpeech BodyAudioSpeech) Body {
 	return Body{
 		BodyAudioSpeech: &bodyAudioSpeech,
 		Type:            typ,
+	}
+}
+
+func CreateBodySTTResponse(sttResponse STTResponse) Body {
+	typ := BodyTypeSTTResponse
+
+	return Body{
+		STTResponse: &sttResponse,
+		Type:        typ,
 	}
 }
 
@@ -2670,6 +2681,14 @@ func (u *Body) UnmarshalJSON(data []byte) (err error) {
 		})
 	}
 
+	var sttResponse STTResponse = STTResponse{}
+	if err := utils.UnmarshalJSON(data, &sttResponse, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  BodyTypeSTTResponse,
+			Value: &sttResponse,
+		})
+	}
+
 	var batchImageGenerationResponse BatchImageGenerationResponse = BatchImageGenerationResponse{}
 	if err := utils.UnmarshalJSON(data, &batchImageGenerationResponse, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
@@ -2706,6 +2725,9 @@ func (u *Body) UnmarshalJSON(data []byte) (err error) {
 	case BodyTypeBodyAudioSpeech:
 		u.BodyAudioSpeech = best.Value.(*BodyAudioSpeech)
 		return nil
+	case BodyTypeSTTResponse:
+		u.STTResponse = best.Value.(*STTResponse)
+		return nil
 	case BodyTypeBatchImageGenerationResponse:
 		u.BatchImageGenerationResponse = best.Value.(*BatchImageGenerationResponse)
 		return nil
@@ -2733,6 +2755,10 @@ func (u Body) MarshalJSON() ([]byte, error) {
 
 	if u.BodyAudioSpeech != nil {
 		return utils.MarshalJSON(u.BodyAudioSpeech, "", true)
+	}
+
+	if u.STTResponse != nil {
+		return utils.MarshalJSON(u.STTResponse, "", true)
 	}
 
 	if u.BatchImageGenerationResponse != nil {

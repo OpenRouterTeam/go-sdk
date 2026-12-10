@@ -424,6 +424,13 @@ func main() {
 * [Get](docs/sdks/privateproviders/README.md#get) - Get a private provider
 * [Update](docs/sdks/privateproviders/README.md#update) - Update a private provider
 
+### [ProviderRouting](docs/sdks/providerrouting/README.md)
+
+* [List](docs/sdks/providerrouting/README.md#list) - List provider routing configurations
+* [Delete](docs/sdks/providerrouting/README.md#delete) - Delete a workspace provider routing configuration
+* [Get](docs/sdks/providerrouting/README.md#get) - Get a workspace provider routing configuration
+* [Update](docs/sdks/providerrouting/README.md#update) - Create or update a workspace provider routing configuration
+
 ### [Providers](docs/sdks/providers/README.md)
 
 * [List](docs/sdks/providers/README.md#list) - List all providers

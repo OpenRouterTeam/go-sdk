@@ -1,0 +1,38 @@
+---
+title: "ParameterDescriptorDefault"
+---
+
+## Supported Types
+
+### 
+
+```go
+parameterDescriptorDefault := components.CreateParameterDescriptorDefaultStr(string{/* values here */})
+```
+
+### 
+
+```go
+parameterDescriptorDefault := components.CreateParameterDescriptorDefaultNumber(float64{/* values here */})
+```
+
+### 
+
+```go
+parameterDescriptorDefault := components.CreateParameterDescriptorDefaultBoolean(bool{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch parameterDescriptorDefault.Type {
+	case components.ParameterDescriptorDefaultTypeStr:
+		// parameterDescriptorDefault.Str is populated
+	case components.ParameterDescriptorDefaultTypeNumber:
+		// parameterDescriptorDefault.Number is populated
+	case components.ParameterDescriptorDefaultTypeBoolean:
+		// parameterDescriptorDefault.Boolean is populated
+}
+```

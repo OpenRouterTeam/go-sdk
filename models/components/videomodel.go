@@ -7,6 +7,35 @@ import (
 	"github.com/OpenRouterTeam/go-sdk/optionalnullable"
 )
 
+// DefaultResolution - Resolution the model renders and bills at when the request omits resolution. Omitted when the model does not publish one.
+type DefaultResolution string
+
+const (
+	DefaultResolutionThreeHundredAndSixtyp      DefaultResolution = "360p"
+	DefaultResolutionFourHundredAndEightyp      DefaultResolution = "480p"
+	DefaultResolutionSevenHundredAndTwentyp     DefaultResolution = "720p"
+	DefaultResolutionSevenHundredAndSixtyEightp DefaultResolution = "768p"
+	DefaultResolutionOneThousandAndEightyp      DefaultResolution = "1080p"
+	DefaultResolutionOneK                       DefaultResolution = "1K"
+	DefaultResolutionTwoK                       DefaultResolution = "2K"
+	DefaultResolutionFourK                      DefaultResolution = "4K"
+)
+
+func (e DefaultResolution) ToPointer() *DefaultResolution {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *DefaultResolution) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "360p", "480p", "720p", "768p", "1080p", "1K", "2K", "4K":
+			return true
+		}
+	}
+	return false
+}
+
 type RequiredInputModality string
 
 const (
@@ -293,6 +322,8 @@ type VideoModel struct {
 	Created int64 `json:"created"`
 	// Supported creativity levels for video upscaling models
 	Creativity []int64 `json:"creativity"`
+	// Resolution the model renders and bills at when the request omits resolution. Omitted when the model does not publish one.
+	DefaultResolution *DefaultResolution `json:"default_resolution,omitzero"`
 	// Description of the model
 	Description *string `json:"description,omitzero"`
 	// Whether the model generates audio alongside video by default (models with always-on audio report true here and omit generate_audio from output_modalities supported_parameters)
@@ -368,6 +399,13 @@ func (v *VideoModel) GetCreativity() []int64 {
 		return nil
 	}
 	return v.Creativity
+}
+
+func (v *VideoModel) GetDefaultResolution() *DefaultResolution {
+	if v == nil {
+		return nil
+	}
+	return v.DefaultResolution
 }
 
 func (v *VideoModel) GetDescription() *string {

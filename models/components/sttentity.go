@@ -2,6 +2,10 @@
 
 package components
 
+import (
+	"github.com/OpenRouterTeam/go-sdk/internal/utils"
+)
+
 // STTEntity - A detected entity, returned when the provider runs entity detection
 type STTEntity struct {
 	// Zero-based exclusive character offset of the entity end within the response-level text (not seconds)
@@ -12,6 +16,17 @@ type STTEntity struct {
 	Text string `json:"text"`
 	// Provider entity type label
 	Type string `json:"type"`
+}
+
+func (s STTEntity) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *STTEntity) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (s *STTEntity) GetEndChar() int64 {
