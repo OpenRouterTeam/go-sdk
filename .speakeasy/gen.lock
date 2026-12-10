@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 596b5cb2776b8b3c7783e3c904b9022a
+  docChecksum: 8f23c29f3dadd5f16517fd5a9ac90772
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.197
-  configChecksum: dd3435bc40d29cd841d37c9fca1e1cd0
+  releaseVersion: 0.9.198
+  configChecksum: 349d05c467774ade775bfef5caea4f53
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: ee2c3f4e-b383-46a5-9a6e-4960cdd67548
-  pristine_commit_hash: cfd953e080203584487df0fd64d5fd209bba9f91
-  pristine_tree_hash: b3cfeffdca1642c37aef94523b8effd3f55491df
+  generation_id: 0a60c365-5657-43b6-8826-7fdd614361e7
+  pristine_commit_hash: 234305ea14609c8e621943cde592a1b3131561b7
+  pristine_tree_hash: e24ebd3730d8578d47f1e605943dc085df2698e9
 features:
   go:
     acceptHeaders: 2.81.2
@@ -11805,8 +11805,8 @@ trackedFiles:
     pristine_git_object: bb729512f4a53ad0c69e96be01a5a832f276cbf6
   docs/sdks/observability/README.mdx:
     id: 75811527e651
-    last_write_checksum: sha1:aa985c683eb6fd854c2f0dac2d79c796a18355a3
-    pristine_git_object: 9316a2196d79d702e384f3cec94f473d0aa867fe
+    last_write_checksum: sha1:552f3dac8e79f55d6854f7096060a75b00e98ba7
+    pristine_git_object: 27ce43ec594c7c934765fe8972e8e63f101916e6
   docs/sdks/organization/README.mdx:
     id: f41b85542db0
     last_write_checksum: sha1:a2e52d3abe1e89200a289b8e6e0749696640e98f
@@ -16865,12 +16865,12 @@ trackedFiles:
     pristine_git_object: 0a0ba79f06f9d0f06eb341045f10dfc70148caae
   observability.go:
     id: 38f7e1f491fb
-    last_write_checksum: sha1:e122009ad3016dff38b20586e833c17a3af4853b
-    pristine_git_object: e30881a55ed9ce2be98ec84daaaf27d53bf1f14a
+    last_write_checksum: sha1:ac3fdc4e8391d2bcd948562b4d2000d9954f3022
+    pristine_git_object: b927b9d945a8c59fc3a226a594c2c1f531811705
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:68f56ae895f14ee13fa5102e91cdf1b0f6fd3fb4
-    pristine_git_object: 58c4323dfb5dddf4b880b8d8bdd823bbb94602be
+    last_write_checksum: sha1:b73e953cfacfc5a65afdcb6f9d8fe727dc56e904
+    pristine_git_object: 6e9f087f68260b821a534310e08d050c43d4c885
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
