@@ -52,7 +52,7 @@ type UpdateBYOKKeyRequest struct {
 	IsFallback *bool `json:"is_fallback,omitzero"`
 	// Whether OpenRouter's shared endpoints on this provider are removed for the models this credential applies to (its `allowed_models`, or every model when `null`). Requests for those models run only on your keys; models outside the allowlist may still fall back to shared capacity on this provider. Omit to leave the stored value unchanged.
 	IsRequired *bool `json:"is_required,omitzero"`
-	// A new raw provider API key to rotate the credential in-place. The previous key material is overwritten and the masked label is regenerated. Encrypted at rest and never returned in API responses.
+	// A new raw provider API key to rotate the credential in-place. The previous key material is overwritten and the masked label is regenerated. Encrypted at rest and never returned in API responses. Amazon Bedrock key JSON with an `authMode` field (IAM role keys) can only be added in the OpenRouter dashboard, which generates their external ID; this endpoint rejects it with a 400.
 	Key *string `json:"key,omitzero"`
 	// Optional human-readable name for the credential.
 	Name optionalnullable.OptionalNullable[string] `json:"name,omitzero"`

@@ -18,7 +18,7 @@ type UpdateObservabilityDestinationRequest struct {
 	BroadcastGenerationIdentity *bool `json:"broadcast_generation_identity,omitzero"`
 	// Whether to include request-context generation metadata.
 	BroadcastGenerationRequestContext *bool `json:"broadcast_generation_request_context,omitzero"`
-	// Provider-specific configuration fields to update. Masked values are ignored; unset fields keep their current value.
+	// Provider-specific configuration fields to update. Masked values are ignored; unset fields keep their current value; `null` clears a field so its default applies.
 	Config map[string]any `json:"config,omitzero"`
 	// Whether the destination is enabled.
 	Enabled     *bool                                                                     `json:"enabled,omitzero"`
