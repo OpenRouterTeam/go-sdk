@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: cac51a7835f96b56ff06637838501f05
+  docChecksum: 5711db27feaa65bb1177163955548295
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.201
-  configChecksum: 746bba8cad9d67dec68a19382886b804
+  releaseVersion: 0.9.202
+  configChecksum: b43a0ecc8a1095a8b752a7ac922e9de4
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: dee03e48-6543-400d-b956-343f7ddda9e6
-  pristine_commit_hash: 663dec6262dc8adfb986ad3c25634f296bd23824
-  pristine_tree_hash: 7bd3e72854eb33a3c93beda1c2d1454c666f05d7
+  generation_id: 21f6e754-6cc9-423b-ad88-a8b6e9d9c4d1
+  pristine_commit_hash: 8a856d75a9ae14ff355041379abfc2176d4b9bb3
+  pristine_tree_hash: e0d8fc1811ceafe9e68f229e5d7d30207a4e43c1
 features:
   go:
     acceptHeaders: 2.81.2
@@ -10953,8 +10953,8 @@ trackedFiles:
     pristine_git_object: 15924536fae4417af1956c3b724205c6d0c5684e
   docs/models/operations/deletekeysresponse.mdx:
     id: d41d980d4486
-    last_write_checksum: sha1:131e8c91af843bde44d0dc077362f2753a3aa9d8
-    pristine_git_object: aa61e6bfd6055e24338d5bda721f6585b451e269
+    last_write_checksum: sha1:5004f4886999c095b5e9a816f3b6ff4ab329d536
+    pristine_git_object: e5a94bad3d793ba165bd88c578724364e34f55f8
   docs/models/operations/deletemodelavailabilitypolicyrequest.mdx:
     id: 71a1182e027f
     last_write_checksum: sha1:0692ca5c2f2b2456e2506334be187fc0b637ca83
@@ -11889,8 +11889,8 @@ trackedFiles:
     pristine_git_object: 80ef5339473b0c7dce20856f157c9265ee968103
   docs/models/operations/updatekeysresponse.mdx:
     id: 3d4ab9b1b401
-    last_write_checksum: sha1:218754cbae249e84fb9a75f8c54cdd8fb2eb286f
-    pristine_git_object: d79548da9bce0f6426a3c46b3014a0e39593c5ea
+    last_write_checksum: sha1:7d887211dc663c5a18a526e70c35c42b66c96d3d
+    pristine_git_object: 3e055552aaebcd1deba0874935ea35a3af462980
   docs/models/operations/updatekeystagrequest.mdx:
     id: 5efbdf4b7884
     last_write_checksum: sha1:63003a42aac3c618062bc4977a173389d75726a0
@@ -12173,8 +12173,8 @@ trackedFiles:
     pristine_git_object: fb0909c4836bf0cada63b6cb1572a9497f1e1019
   docs/sdks/models/README.mdx:
     id: 58f1ca464e0b
-    last_write_checksum: sha1:ceb79be8775b337d25f6b318e7eae7d93637f1e5
-    pristine_git_object: 8ad0e1456c0377089497ce584b4bbf871f1e626f
+    last_write_checksum: sha1:9af6d40fc37d1cb916c5c5d1db3666c8a9adcd8b
+    pristine_git_object: 5cceeb30560063eb97e27bba6de5dc36142e8bca
   docs/sdks/oauth/README.mdx:
     id: 42b5079343d2
     last_write_checksum: sha1:3c6c69888c73d3093743e97883e68fcf0686d008
@@ -12357,8 +12357,8 @@ trackedFiles:
     pristine_git_object: 7bd3a6588032f3be35c7dc8bc7d07ce62b190868
   models.go:
     id: 3af78faf181b
-    last_write_checksum: sha1:07330873048fe8e3ce08c951972f13dbcbd73f28
-    pristine_git_object: addeb05efd3a1e66fefd70fe5f87f5bbddf74bc6
+    last_write_checksum: sha1:29e43e3d246936f8fcc5bfdd4af9f61092478b63
+    pristine_git_object: 16a2378a2523637bbd2263dbaf547221e07f8c20
   models/components/aabenchmarkentry.go:
     id: 4c2460857b24
     last_write_checksum: sha1:75fd52d225ca7be81f03231f05adae42a9c8a81a
@@ -16653,8 +16653,8 @@ trackedFiles:
     pristine_git_object: 7031104432901e0b157b65bcc225ca81dfa2d167
   models/operations/deletekeys.go:
     id: 46ce5eed1bdf
-    last_write_checksum: sha1:712b09428206c69249618439b3a78dd314572b14
-    pristine_git_object: 7402272fce2b28393af4679521df3a304197f665
+    last_write_checksum: sha1:f6781256a7a08241aff2495d0c720a7dcf76f8b6
+    pristine_git_object: 3053b9542da50fd173057cba285d5a010e989edb
   models/operations/deletemodelavailabilitypolicy.go:
     id: e4b82b0965ef
     last_write_checksum: sha1:5e5412b536aa4739db11d54ad66f2ca630bfdd1f
@@ -17125,8 +17125,8 @@ trackedFiles:
     pristine_git_object: f8f63e281cae454928a3c851603903bfc23023f3
   models/operations/updatekeys.go:
     id: b9d605aa7df2
-    last_write_checksum: sha1:95e57ff72773c6a8cf90776fd65ebf10e4524c2f
-    pristine_git_object: 8490968855b77299f0aa6be73363c993dd1c888f
+    last_write_checksum: sha1:96feb444d646d2924efd9aca5deecbf29e6fea9d
+    pristine_git_object: 15f8fcf620ec32dd6aa7df988fd04b4d76b6a686
   models/operations/updatemodelavailabilitypolicy.go:
     id: e5dc9dad1d31
     last_write_checksum: sha1:2fbaf3fde3b41a963ad768bd936947f5c30d4ea2
@@ -17293,8 +17293,8 @@ trackedFiles:
     pristine_git_object: b927b9d945a8c59fc3a226a594c2c1f531811705
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:317f3cab5e05d55888e75bf96b91cf2adda134d8
-    pristine_git_object: 755a5831b5c75b1229c1fd1f7be14e8dedcc91fc
+    last_write_checksum: sha1:481afef8eebc4cb286dd7e753789600d2a4922a3
+    pristine_git_object: 502fe62435e4dc9effa066856dd25acc1742127b
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -17584,6 +17584,16 @@ examples:
           application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
         "403":
           application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "408":
+          application/json: {"error": {"code": 408, "message": "Operation timed out. Please try again later."}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
+        "503":
+          application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
   getModels:
     speakeasy-default-get-models:
       parameters:
@@ -17758,7 +17768,7 @@ examples:
           hash: "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943"
       responses:
         "200":
-          application/json: {"deleted": true}
+          application/json: {"deleted": true, "propagation_seconds": 300}
         "401":
           application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
         "404":
@@ -22980,4 +22990,8 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Guardrails.List()`:  `response.Data[].ContentFilters[].Name` **Added**\n* `OpenRouter.Guardrails.Create()`: \n  *  `request.Request.ContentFilters[].Name` **Added**\n  *  `response.Data.ContentFilters[].Name` **Added**\n* `OpenRouter.Guardrails.Get()`:  `response.Data.ContentFilters[].Name` **Added**\n* `OpenRouter.Guardrails.Update()`: \n  *  `request.UpdateGuardrailRequest.ContentFilters[].Name` **Added**\n  *  `response.Data.ContentFilters[].Name` **Added**\n* `OpenRouter.GuardrailPolicies.ListAccountPolicies()`:  `response.Data[].union(moderation).Config.ContentFilters[].Name` **Added**\n* `OpenRouter.GuardrailPolicies.CreateAccountPolicy()`: \n  *  `request.Request.union(moderation).Config.ContentFilters[].Name` **Added**\n  *  `response.Data.union(moderation).Config.ContentFilters[].Name` **Added**\n* `OpenRouter.GuardrailPolicies.UpdateAccountPolicy()`: \n  *  `request.AccountGuardrailPolicyRequest.union(moderation).Config.ContentFilters[].Name` **Added**\n  *  `response.Data.union(moderation).Config.ContentFilters[].Name` **Added**\n* `OpenRouter.GuardrailPolicies.ListModerationPolicies()`:  `response.Data[].Config.ContentFilters[].Name` **Added**\n* `OpenRouter.GuardrailPolicies.CreateModerationPolicy()`: \n  *  `request.Request.Config.ContentFilters[].Name` **Added**\n  *  `response.Data.Config.ContentFilters[].Name` **Added**\n* `OpenRouter.GuardrailPolicies.GetModerationPolicy()`:  `response.Data.Config.ContentFilters[].Name` **Added**\n* `OpenRouter.GuardrailPolicies.UpdateModerationPolicy()`: \n  *  `request.UpdateModerationGuardrailPolicyRequest.Config.ContentFilters[].Name` **Added**\n  *  `response.Data.Config.ContentFilters[].Name` **Added**\n"
+releaseNotes: |
+  ## Go SDK Changes:
+  * `OpenRouter.ApiKeys.Delete()`:  `response.PropagationSeconds` **Added**
+  * `OpenRouter.ApiKeys.Update()`:  `response.PropagationSeconds` **Added**
+  * `OpenRouter.Models.Count()`:  `error` **Changed**

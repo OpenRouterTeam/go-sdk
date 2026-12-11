@@ -404,6 +404,8 @@ func (u *UpdateKeysData) GetWorkspaceID() string {
 type UpdateKeysResponse struct {
 	// The updated API key information
 	Data UpdateKeysData `json:"data"`
+	// Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+	PropagationSeconds *float64 `json:"propagation_seconds,omitzero"`
 }
 
 func (u *UpdateKeysResponse) GetData() UpdateKeysData {
@@ -411,4 +413,11 @@ func (u *UpdateKeysResponse) GetData() UpdateKeysData {
 		return UpdateKeysData{}
 	}
 	return u.Data
+}
+
+func (u *UpdateKeysResponse) GetPropagationSeconds() *float64 {
+	if u == nil {
+		return nil
+	}
+	return u.PropagationSeconds
 }
