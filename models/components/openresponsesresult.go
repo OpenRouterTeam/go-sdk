@@ -702,6 +702,8 @@ type UsageCostDetails struct {
 	UpstreamInferenceCost       optionalnullable.OptionalNullable[float64] `json:"upstream_inference_cost,omitzero"`
 	UpstreamInferenceInputCost  float64                                    `json:"upstream_inference_input_cost"`
 	UpstreamInferenceOutputCost float64                                    `json:"upstream_inference_output_cost"`
+	// Flat per-request fee charged by the endpoint for this request, in USD. Absent when the endpoint has no per-request fee.
+	UpstreamInferenceRequestCost *float64 `json:"upstream_inference_request_cost,omitzero"`
 }
 
 func (u UsageCostDetails) MarshalJSON() ([]byte, error) {
@@ -741,6 +743,13 @@ func (u *UsageCostDetails) GetUpstreamInferenceOutputCost() float64 {
 		return 0.0
 	}
 	return u.UpstreamInferenceOutputCost
+}
+
+func (u *UsageCostDetails) GetUpstreamInferenceRequestCost() *float64 {
+	if u == nil {
+		return nil
+	}
+	return u.UpstreamInferenceRequestCost
 }
 
 type Usage struct {
