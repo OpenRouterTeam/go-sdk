@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 5711db27feaa65bb1177163955548295
+  docChecksum: 6fc7255675543116529c6a8fe42d20b9
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.202
-  configChecksum: b43a0ecc8a1095a8b752a7ac922e9de4
+  releaseVersion: 0.9.203
+  configChecksum: f546b4fb964729e5ebccbb94af8f073e
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 21f6e754-6cc9-423b-ad88-a8b6e9d9c4d1
-  pristine_commit_hash: 8a856d75a9ae14ff355041379abfc2176d4b9bb3
-  pristine_tree_hash: e0d8fc1811ceafe9e68f229e5d7d30207a4e43c1
+  generation_id: ad7543ec-f9d0-4d52-9c24-4f4d0db6a83d
+  pristine_commit_hash: c41f3c7e1624a729243916e793a95703b162ef3c
+  pristine_tree_hash: 212279ddd886ab6733e7c20be779606d3c9f5e0d
 features:
   go:
     acceptHeaders: 2.81.2
@@ -2977,8 +2977,8 @@ trackedFiles:
     pristine_git_object: 4b1a156f8bb8cca621ac633e87c1782309e28bdb
   docs/models/components/createbyokkeyrequest.mdx:
     id: 6bc6a480b411
-    last_write_checksum: sha1:7fd973c70e6e0f1cc8b80b64780ad41b638e71bc
-    pristine_git_object: cc21ed8c9dd77b3915777b60e73087c9c4bf49fe
+    last_write_checksum: sha1:505b85f4f6457ddfb6b033d82b78c37ce514d8f6
+    pristine_git_object: c7ac4af4dc2854a2d9cd6d5a4322b6ffe6758c82
   docs/models/components/createbyokkeyrequestdeclaredregion.mdx:
     id: c40f8b2a3758
     last_write_checksum: sha1:7ba3f3ff7f11f87e510a3ad34346891e3e1c4f43
@@ -10121,8 +10121,8 @@ trackedFiles:
     pristine_git_object: 7838ff7ecaa1fbe5ec160483cd2b52ea6c5fb2b8
   docs/models/components/updatebyokkeyrequest.mdx:
     id: 22d61487092f
-    last_write_checksum: sha1:c4def20698c651d113b6e853ba043ec34968b4f5
-    pristine_git_object: c32376a9f241201d314ac8dfa6b0b93bf0a946de
+    last_write_checksum: sha1:50cf42393dd4ab88d86af1358a9345c08fab750f
+    pristine_git_object: 95258174e9367662fbeeec29d080cd137b631ce2
   docs/models/components/updatebyokkeyrequestdeclaredregion.mdx:
     id: 44a53a33c5dd
     last_write_checksum: sha1:6c28660fdddc22f3dc200d884c62c1f8b9f463f0
@@ -10157,8 +10157,8 @@ trackedFiles:
     pristine_git_object: a84400e1565879f383cc5699dfdc08b8be13ef63
   docs/models/components/updateobservabilitydestinationrequest.mdx:
     id: 3b906c4d9086
-    last_write_checksum: sha1:711560729eec0ae20e870d12a0062375e2815d34
-    pristine_git_object: ab5542ab5c767d1e68e0504130b29e807fcd497e
+    last_write_checksum: sha1:4b01b3ac3285c357a93a9d67468cd7689b5f3169
+    pristine_git_object: 2720ee57de7b0277b8f1111d24bf145556b94f40
   docs/models/components/updateobservabilitydestinationresponse.mdx:
     id: f661d6a375d5
     last_write_checksum: sha1:227e42899019c00f2962b41d2840cec26ea9fa5b
@@ -13581,8 +13581,8 @@ trackedFiles:
     pristine_git_object: 4a9ab08931f656548ce0612fb446408c4b9202e2
   models/components/createbyokkeyrequest.go:
     id: 43a54e33e674
-    last_write_checksum: sha1:ef2aba12380bc941b8b2e8ba82c6e4468ee5408d
-    pristine_git_object: 6e168c66df6fad9725a05ee5a1e3f864355977ce
+    last_write_checksum: sha1:c1537cd5e2bc46dc905c26243c039048a55a7ee8
+    pristine_git_object: 2c358e7ba19af2562ce4146b7906ab040d8b732d
   models/components/createbyokkeyresponse.go:
     id: d4498c3bef86
     last_write_checksum: sha1:59e90514adc995e655194adfc5b509c057de39b2
@@ -16253,8 +16253,8 @@ trackedFiles:
     pristine_git_object: 536f41b910eaf1e914217c37ad85579e5bf7cbd9
   models/components/updatebyokkeyrequest.go:
     id: ee4b2a330801
-    last_write_checksum: sha1:da1e2400993467070ed1e9ec2d85effdd4056e9d
-    pristine_git_object: b60ab2d3fe6cb620ef0adda38947bed5bf86be21
+    last_write_checksum: sha1:2a614311aa47c314e0849945499c14d0064e76f4
+    pristine_git_object: 249a93c56d7df2e47f7d5511ef116309e0c2e036
   models/components/updatebyokkeyresponse.go:
     id: 13fca4036cb2
     last_write_checksum: sha1:274b66cd5e9faaf66cb1f2bfa2d4f2b1f0415cfb
@@ -16285,8 +16285,8 @@ trackedFiles:
     pristine_git_object: 6cea4bd607b3f7eb3653e4bffe180821858d4a45
   models/components/updateobservabilitydestinationrequest.go:
     id: 8539c3368b29
-    last_write_checksum: sha1:615f463a842332352ceb2d1c20e32d16407c52c7
-    pristine_git_object: a5c01143ffd9d644e1dd8d8c7a108ecd505dcb21
+    last_write_checksum: sha1:870a9daef39f23c6f84502ca1819e3e7e87cce7a
+    pristine_git_object: 997163e9ad05cf524783653a0b8d970fa0f8f97e
   models/components/updateobservabilitydestinationresponse.go:
     id: f4487a08e3af
     last_write_checksum: sha1:251cb54f2643537c0e13f0914604887e3fbeb58c
@@ -17293,8 +17293,8 @@ trackedFiles:
     pristine_git_object: b927b9d945a8c59fc3a226a594c2c1f531811705
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:481afef8eebc4cb286dd7e753789600d2a4922a3
-    pristine_git_object: 502fe62435e4dc9effa066856dd25acc1742127b
+    last_write_checksum: sha1:8750a957ddfb512f375c5424f866c53a83de25f2
+    pristine_git_object: 48725b814c3d691d26487bda74153284db91a8ad
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -22990,8 +22990,3 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Go SDK Changes:
-  * `OpenRouter.ApiKeys.Delete()`:  `response.PropagationSeconds` **Added**
-  * `OpenRouter.ApiKeys.Update()`:  `response.PropagationSeconds` **Added**
-  * `OpenRouter.Models.Count()`:  `error` **Changed**
