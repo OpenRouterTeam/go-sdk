@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: e2eaa8d2b44e79d1f1095901131fe136
+  docChecksum: cac51a7835f96b56ff06637838501f05
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.200
-  configChecksum: dc6318359c2aaa31e6c0dbfed9153da3
+  releaseVersion: 0.9.201
+  configChecksum: 746bba8cad9d67dec68a19382886b804
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: a80f55f3-efb4-4021-8299-3d8e4ccbde3c
-  pristine_commit_hash: ae3f338f9b6ead13bc8bdc929590cd76e5fa394a
-  pristine_tree_hash: 89fff92339edfff93e555053c037acdaedd371bb
+  generation_id: dee03e48-6543-400d-b956-343f7ddda9e6
+  pristine_commit_hash: 663dec6262dc8adfb986ad3c25634f296bd23824
+  pristine_tree_hash: 7bd3e72854eb33a3c93beda1c2d1454c666f05d7
 features:
   go:
     acceptHeaders: 2.81.2
@@ -2781,8 +2781,8 @@ trackedFiles:
     pristine_git_object: 0198970e2dabd6249a9452d6a9e25663da706cfc
   docs/models/components/contentfilter.mdx:
     id: 979829d8e661
-    last_write_checksum: sha1:b696c2fb2b583bb299e0cd17cd9bf90550f275c1
-    pristine_git_object: b2c2d964dc3d1ed6b5dd4b2d2ec9cd4b60e63b96
+    last_write_checksum: sha1:4c3d2c07ecf53300e4cdbd16a48c310a7a5a9388
+    pristine_git_object: 58ec06d0b42f27b78da8f3d2b2c70c55937d1496
   docs/models/components/contentfilteraction.mdx:
     id: 4e253cb4979f
     last_write_checksum: sha1:a7bfd136ae8bfe7520bbf6d685ddc9ef65f39323
@@ -2809,12 +2809,12 @@ trackedFiles:
     pristine_git_object: f2773f1381d0d4d4a88b67ff94ae129a3c570d98
   docs/models/components/contentfilterentry.mdx:
     id: 61e4d4639e58
-    last_write_checksum: sha1:3132033534aa60e2b461a959db12db709f86994f
-    pristine_git_object: b244206b9ab5baa86b4f82aedc75639328a65c95
+    last_write_checksum: sha1:bf364313319b04f3d116c5f38e8907c0c0d6e0a7
+    pristine_git_object: 9a145c663ac64a992608aed0f037aaf24aa83c23
   docs/models/components/contentfilterreadentry.mdx:
     id: 01b71e99fd40
-    last_write_checksum: sha1:10b5b5be2480ed7e8a6dd36cbe02e6c708485c9a
-    pristine_git_object: 2f008f314081a7714bbacf23cf22d863a2b22eb9
+    last_write_checksum: sha1:8d35589f9bb1e2fd3c9a8c53b218360eff6cec58
+    pristine_git_object: a1575d2f6d00073443f120d30f0a44d64380dde3
   docs/models/components/contentimageurl.mdx:
     id: 2be5893bc636
     last_write_checksum: sha1:e1cd25bc665fe60c63f0d68d4d87b44fab93df99
@@ -13521,12 +13521,12 @@ trackedFiles:
     pristine_git_object: 4a5ae184bb05664ace342b1a1c2c857ddebb5100
   models/components/contentfilterentry.go:
     id: 848c6f11ddcf
-    last_write_checksum: sha1:e39f44da7bea3a801ec8404fef5ab7efa1a2872c
-    pristine_git_object: f99162a0d89eac929a65e5483afd6184aa2a2c61
+    last_write_checksum: sha1:667163eaf86d37729c2edbeb78625e0e6135e70c
+    pristine_git_object: 88b17fbd3d74e0ba7797520bc3941dbe84399eaa
   models/components/contentfilterreadentry.go:
     id: 8e870fa4b069
-    last_write_checksum: sha1:8027ed52c8d43ff2a955a876bdca69ac79473589
-    pristine_git_object: 1db89b89b1c47fc8788db154a7b0ec889f86cbcf
+    last_write_checksum: sha1:777f640524b86b70cc2807a3f7ed9a07158073fc
+    pristine_git_object: ee9d51968cf1ca53e59404bf840972f164117eaf
   models/components/contentpartaddedevent.go:
     id: 4d9d6aebfe41
     last_write_checksum: sha1:4db86c3c26c5cb8b39f7df39b57c66447da35e53
@@ -14233,8 +14233,8 @@ trackedFiles:
     pristine_git_object: 5ba05f811a2a0144201431415023db894e785560
   models/components/guardrailmoderationpolicyconfig.go:
     id: d951ca459064
-    last_write_checksum: sha1:dba2f27d5e2c909dd447ce43be2d894ee8c17d79
-    pristine_git_object: a1cedd4630a3feae9132a475c1cba02238c02fed
+    last_write_checksum: sha1:0882a144a514e76ece6eb4d0b5f14266c055a2a7
+    pristine_git_object: 391ea7ed38dd57b6cf39f01a819765addc1e86a8
   models/components/guardrailpolicyassignmentresponse.go:
     id: 8eff2d636f33
     last_write_checksum: sha1:3d041c36e372eed56e7e3d587ed523af8ab76857
@@ -17293,8 +17293,8 @@ trackedFiles:
     pristine_git_object: b927b9d945a8c59fc3a226a594c2c1f531811705
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:3fdd77c73a41412ab99b3a06aa594184910f700c
-    pristine_git_object: da8dd47d7dfb29ca0a16be7fb1365e0144750e73
+    last_write_checksum: sha1:317f3cab5e05d55888e75bf96b91cf2adda134d8
+    pristine_git_object: 755a5831b5c75b1229c1fd1f7be14e8dedcc91fc
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -22980,4 +22980,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Batch.CreateBatches()`: \n  *  `request.Request` **Changed**\n  *  `response.Results[].Response.Body.union(STTResponse)` **Added** (Breaking ⚠️)\n* `OpenRouter.Batch.GetResults()`:  `response.Data[].Response.Body.union(STTResponse)` **Added** (Breaking ⚠️)\n* `OpenRouter.Batch.Cancel()`:  `response.Results[].Response.Body.union(STTResponse)` **Added** (Breaking ⚠️)\n* `OpenRouter.Batch.GetBatches()`:  `response.Results[].Response.Body.union(STTResponse)` **Added** (Breaking ⚠️)\n* `OpenRouter.Byok.Create()`: \n  *  `request.Request.Provider.Enum(confidentialAi)` **Added**\n  *  `response.Data.Provider.Enum(confidentialAi)` **Added**\n* `OpenRouter.Embeddings.Generate()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Tts.CreateSpeech()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Tts.CreateSpeechJob()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Stt.CreateTranscription()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Alpha.Decisions.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.ProviderRouting.Update()`: **Added**\n* `OpenRouter.ProviderRouting.Get()`: **Added**\n* `OpenRouter.ProviderRouting.Delete()`: **Added**\n* `OpenRouter.Byok.List()`: \n  *  `request.Provider` **Changed**\n  *  `response.Data[].Provider.Enum(confidentialAi)` **Added**\n* `OpenRouter.ProviderRouting.List()`: **Added**\n* `OpenRouter.Byok.Get()`:  `response.Data.Provider.Enum(confidentialAi)` **Added**\n* `OpenRouter.Byok.Update()`:  `response.Data.Provider.Enum(confidentialAi)` **Added**\n* `OpenRouter.Alpha.Extractions.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Endpoints.ListZdrEndpoints()`:  `response.Data[].ProviderName.Enum(confidentialAi)` **Added**\n* `OpenRouter.Endpoints.List()`:  `response.Data.Endpoints[].ProviderName.Enum(confidentialAi)` **Added**\n* `OpenRouter.Generations.GetGeneration()`:  `response.Data.ProviderResponses[].ProviderName.Enum(confidentialAi)` **Added**\n* `OpenRouter.Images.CreateJob()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Presets.CreatePresetsChatCompletions()`: \n  *  `request.ChatRequest.Provider` **Changed**\n* `OpenRouter.Presets.CreatePresetsMessages()`: \n  *  `request.MessagesRequest.Provider` **Changed**\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.Provider` **Changed**\n* `OpenRouter.Rerank.Rerank()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.SystemOne.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.VideoGeneration.Generate()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.VideoGeneration.ListVideosModels()`:  `response.Data[].DefaultResolution` **Added**\n"
+releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Guardrails.List()`:  `response.Data[].ContentFilters[].Name` **Added**\n* `OpenRouter.Guardrails.Create()`: \n  *  `request.Request.ContentFilters[].Name` **Added**\n  *  `response.Data.ContentFilters[].Name` **Added**\n* `OpenRouter.Guardrails.Get()`:  `response.Data.ContentFilters[].Name` **Added**\n* `OpenRouter.Guardrails.Update()`: \n  *  `request.UpdateGuardrailRequest.ContentFilters[].Name` **Added**\n  *  `response.Data.ContentFilters[].Name` **Added**\n* `OpenRouter.GuardrailPolicies.ListAccountPolicies()`:  `response.Data[].union(moderation).Config.ContentFilters[].Name` **Added**\n* `OpenRouter.GuardrailPolicies.CreateAccountPolicy()`: \n  *  `request.Request.union(moderation).Config.ContentFilters[].Name` **Added**\n  *  `response.Data.union(moderation).Config.ContentFilters[].Name` **Added**\n* `OpenRouter.GuardrailPolicies.UpdateAccountPolicy()`: \n  *  `request.AccountGuardrailPolicyRequest.union(moderation).Config.ContentFilters[].Name` **Added**\n  *  `response.Data.union(moderation).Config.ContentFilters[].Name` **Added**\n* `OpenRouter.GuardrailPolicies.ListModerationPolicies()`:  `response.Data[].Config.ContentFilters[].Name` **Added**\n* `OpenRouter.GuardrailPolicies.CreateModerationPolicy()`: \n  *  `request.Request.Config.ContentFilters[].Name` **Added**\n  *  `response.Data.Config.ContentFilters[].Name` **Added**\n* `OpenRouter.GuardrailPolicies.GetModerationPolicy()`:  `response.Data.Config.ContentFilters[].Name` **Added**\n* `OpenRouter.GuardrailPolicies.UpdateModerationPolicy()`: \n  *  `request.UpdateModerationGuardrailPolicyRequest.Config.ContentFilters[].Name` **Added**\n  *  `response.Data.Config.ContentFilters[].Name` **Added**\n"

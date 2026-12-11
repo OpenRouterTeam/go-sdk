@@ -249,6 +249,7 @@ func (e *GuardrailModerationPolicyConfigContentFilterAction) IsExact() bool {
 type ContentFilter struct {
 	Action  GuardrailModerationPolicyConfigContentFilterAction `json:"action"`
 	Label   optionalnullable.OptionalNullable[string]          `json:"label,omitzero"`
+	Name    optionalnullable.OptionalNullable[string]          `json:"name,omitzero"`
 	Pattern string                                             `json:"pattern"`
 }
 
@@ -275,6 +276,13 @@ func (c *ContentFilter) GetLabel() optionalnullable.OptionalNullable[string] {
 		return nil
 	}
 	return c.Label
+}
+
+func (c *ContentFilter) GetName() optionalnullable.OptionalNullable[string] {
+	if c == nil {
+		return nil
+	}
+	return c.Name
 }
 
 func (c *ContentFilter) GetPattern() string {

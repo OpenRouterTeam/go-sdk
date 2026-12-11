@@ -12,6 +12,8 @@ type ContentFilterEntry struct {
 	Action ContentFilterAction `json:"action"`
 	// Optional label used in redaction placeholders or error messages
 	Label optionalnullable.OptionalNullable[string] `json:"label,omitzero"`
+	// Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+	Name optionalnullable.OptionalNullable[string] `json:"name,omitzero"`
 	// A regex pattern to match against request content
 	Pattern string `json:"pattern"`
 }
@@ -28,6 +30,13 @@ func (c *ContentFilterEntry) GetLabel() optionalnullable.OptionalNullable[string
 		return nil
 	}
 	return c.Label
+}
+
+func (c *ContentFilterEntry) GetName() optionalnullable.OptionalNullable[string] {
+	if c == nil {
+		return nil
+	}
+	return c.Name
 }
 
 func (c *ContentFilterEntry) GetPattern() string {
