@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 6fc7255675543116529c6a8fe42d20b9
+  docChecksum: e912bcf037f3e293ebc85555b33e8552
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.203
-  configChecksum: f546b4fb964729e5ebccbb94af8f073e
+  releaseVersion: 0.9.204
+  configChecksum: 6309017b60d0c05171aa2688ffdd207d
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: ad7543ec-f9d0-4d52-9c24-4f4d0db6a83d
-  pristine_commit_hash: c41f3c7e1624a729243916e793a95703b162ef3c
-  pristine_tree_hash: 212279ddd886ab6733e7c20be779606d3c9f5e0d
+  generation_id: e3512417-ed6e-40c0-aa40-ea221300c328
+  pristine_commit_hash: f51d4913a340ed05f7c75fbc6e49a115f8371d54
+  pristine_tree_hash: 0e904505c0df875c06ee0612d466f68d9b002dd0
 features:
   go:
     acceptHeaders: 2.81.2
@@ -7961,8 +7961,8 @@ trackedFiles:
     pristine_git_object: d2a30dcdc487e00815638337d26357d656397387
   docs/models/components/privateendpointpromptcaching.mdx:
     id: 16fdae995a07
-    last_write_checksum: sha1:8e034090804054a13d495ca7de9df676811c9620
-    pristine_git_object: be21ea5480b2fbe95d3d30837a8f3f8783827669
+    last_write_checksum: sha1:804797fd757acce8a47105aac48a08b5d7a6665d
+    pristine_git_object: a9b983695cfcd9bf39fbe153fa219f2c59b89ea6
   docs/models/components/privateendpointquantization.mdx:
     id: d74a46166784
     last_write_checksum: sha1:33d69b2beda95e7d99aa6a759de2908eab5dda9f
@@ -10169,8 +10169,8 @@ trackedFiles:
     pristine_git_object: 1b2833a85c36b1c5d28e71b762f6ffc692b5427f
   docs/models/components/updateprivateendpointpromptcaching.mdx:
     id: 5076ec42fb3b
-    last_write_checksum: sha1:67f6779915bfae70a74530cf9fc0dc57e51c7511
-    pristine_git_object: 5ed3a41b89a295fa750f5ee848f593f5c0fd5a04
+    last_write_checksum: sha1:8d0f1fd71390360a375e2838f4a695cabfd103c5
+    pristine_git_object: 2cf7e7ad04ce617609df66956a9037f1b09c6bb8
   docs/models/components/updateprivateendpointrequest.mdx:
     id: 8ba8a306a90c
     last_write_checksum: sha1:2fe8af42534b1d6d9343504116ce4e344627b418
@@ -15433,8 +15433,8 @@ trackedFiles:
     pristine_git_object: a0effc643879a3345b6b5f56f778ab260ba4fd94
   models/components/privateendpointpromptcaching.go:
     id: 019d46924db8
-    last_write_checksum: sha1:85891f5b9316b8f894c720240493ca3203996d3d
-    pristine_git_object: c67c74beebd053a553949d8c4013fd8779aad53b
+    last_write_checksum: sha1:d62446cf4dea94bd538e2999e5a3c16c9c9bcc4f
+    pristine_git_object: 4150122882c50bb33c216b87dc534e687d948cb6
   models/components/privateendpointquantization.go:
     id: 7bbc1091ea7b
     last_write_checksum: sha1:4408e7a38cf252dfd2499b0a0e81c4714a7a5953
@@ -16297,8 +16297,8 @@ trackedFiles:
     pristine_git_object: e5d3a044a65ecb34f1376d4c393ae06bedbcb16f
   models/components/updateprivateendpointpromptcaching.go:
     id: 3209b0e821a3
-    last_write_checksum: sha1:b9975c01fbbc6db8d07732fa4632737719a03881
-    pristine_git_object: 356b766769a74e85a65c057e3df6b3461ad5b10f
+    last_write_checksum: sha1:2da945afd92f16b978e42df8430d1975309e804f
+    pristine_git_object: b4852cd2fb69eb4a2f1439da26a74847b952fe25
   models/components/updateprivateendpointrequest.go:
     id: c4b2388389e9
     last_write_checksum: sha1:7c43f81ef986ac5089415a5b3f756139c80afaa9
@@ -17293,8 +17293,8 @@ trackedFiles:
     pristine_git_object: b927b9d945a8c59fc3a226a594c2c1f531811705
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:8750a957ddfb512f375c5424f866c53a83de25f2
-    pristine_git_object: 48725b814c3d691d26487bda74153284db91a8ad
+    last_write_checksum: sha1:d751bb7e9f27109616bb5bd925d163d804d8ef65
+    pristine_git_object: 32af2a34c2b19d5e38b9c25c4e0196f4a10acfe8
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
