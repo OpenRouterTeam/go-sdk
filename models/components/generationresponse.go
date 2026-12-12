@@ -146,8 +146,14 @@ type GenerationResponseData struct {
 	TotalCost float64 `json:"total_cost"`
 	// Upstream provider's identifier for this generation
 	UpstreamID *string `json:"upstream_id"`
-	// Cost charged by the upstream provider
+	// Billed cost of the completion tokens in USD, after any discount, or null if not recorded. Not a breakdown of upstream_inference_cost
+	UpstreamInferenceCompletionsCost optionalnullable.OptionalNullable[float64] `json:"upstream_inference_completions_cost,omitzero"`
+	// Cost the upstream provider charged on your own provider key (BYOK only; null or 0 otherwise). Not the sum of the upstream_inference_*_cost lines
 	UpstreamInferenceCost *float64 `json:"upstream_inference_cost"`
+	// Billed cost of the prompt tokens in USD, after any discount, or null if not recorded. Not a breakdown of upstream_inference_cost
+	UpstreamInferencePromptCost optionalnullable.OptionalNullable[float64] `json:"upstream_inference_prompt_cost,omitzero"`
+	// Flat per-request fee the endpoint charged for this generation in USD, or null if the endpoint has no per-request fee or the fee was not recorded (generations stored before this field existed). Never discounted. Not a breakdown of upstream_inference_cost
+	UpstreamInferenceRequestCost optionalnullable.OptionalNullable[float64] `json:"upstream_inference_request_cost,omitzero"`
 	// Usage amount in USD
 	Usage float64 `json:"usage"`
 	// User-Agent header from the request
@@ -445,11 +451,32 @@ func (g *GenerationResponseData) GetUpstreamID() *string {
 	return g.UpstreamID
 }
 
+func (g *GenerationResponseData) GetUpstreamInferenceCompletionsCost() optionalnullable.OptionalNullable[float64] {
+	if g == nil {
+		return nil
+	}
+	return g.UpstreamInferenceCompletionsCost
+}
+
 func (g *GenerationResponseData) GetUpstreamInferenceCost() *float64 {
 	if g == nil {
 		return nil
 	}
 	return g.UpstreamInferenceCost
+}
+
+func (g *GenerationResponseData) GetUpstreamInferencePromptCost() optionalnullable.OptionalNullable[float64] {
+	if g == nil {
+		return nil
+	}
+	return g.UpstreamInferencePromptCost
+}
+
+func (g *GenerationResponseData) GetUpstreamInferenceRequestCost() optionalnullable.OptionalNullable[float64] {
+	if g == nil {
+		return nil
+	}
+	return g.UpstreamInferenceRequestCost
 }
 
 func (g *GenerationResponseData) GetUsage() float64 {
