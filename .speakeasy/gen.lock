@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: a13b55521ea0099920f8c44bc574b324
+  docChecksum: 9b4d94a89296f0138f54f920d39d5ed3
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.205
-  configChecksum: 67e95c3d2ecd5710bb1c4187e7c7a80a
+  releaseVersion: 0.9.206
+  configChecksum: 0ff7cd4573523ae694401f8c46ac66e9
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: e07f18dd-5656-46d4-a23e-1e791070e28c
-  pristine_commit_hash: dcab7f4be5b6f0e8ccceba6d28813370d107fdd8
-  pristine_tree_hash: 564ee6761fb5707ba45eed16b7bb1a5acc94b4e2
+  generation_id: bee0e26c-eb93-4ecf-b743-4bf137cd7920
+  pristine_commit_hash: e2fe6328dd060e9e0f0cd7ecc7a3586a0c475899
+  pristine_tree_hash: fb736563587ed45a2d81e5fe6aa0f794df683637
 features:
   go:
     acceptHeaders: 2.81.2
@@ -4393,8 +4393,8 @@ trackedFiles:
     pristine_git_object: 29a2d26d50f144bf6e1e04263d58613a768cb8c2
   docs/models/components/generationresponsedata.mdx:
     id: a263f499e0b9
-    last_write_checksum: sha1:e180c36a7082a25cb11aee1aa611264b6b909666
-    pristine_git_object: 511452892a2635f7d72b1f5db2ba46cd02fc9299
+    last_write_checksum: sha1:a12aaab5885fbf2636a388720a47ae4325813494
+    pristine_git_object: 64e4bf7f5455624d760eaefdd60b6af525e44fa1
   docs/models/components/generationresponsedataregion.mdx:
     id: 35fc9233928d
     last_write_checksum: sha1:297ddc32e91e67a3a45b5e0d8bb98ba4ab5c97c0
@@ -4837,8 +4837,8 @@ trackedFiles:
     pristine_git_object: 8e6c323b6957db9391e13862fe1e195fb8845b4c
   docs/models/components/inputaudio.mdx:
     id: cbc7ba014b26
-    last_write_checksum: sha1:f3ccd50a01c8ba9431c126a763633d8cf4a02edb
-    pristine_git_object: 1535b883a4a223bfb6991dbe24a9604116c44056
+    last_write_checksum: sha1:b991c4104102f6a5c2950163e76941064e9a3610
+    pristine_git_object: ea7b7f03c75279434a481d055b3a90b31934ca05
   docs/models/components/inputaudioformat.mdx:
     id: 2dfd1826fb9a
     last_write_checksum: sha1:2bffef7e353f6bf362c0da17681f3680ff9b9136
@@ -14149,8 +14149,8 @@ trackedFiles:
     pristine_git_object: 9fa4e66f1b9e1a0882870f2633e90ffec3e2f698
   models/components/generationresponse.go:
     id: 89ce21b091ac
-    last_write_checksum: sha1:e6da01a3cc8b539ffd58d85710d9db3a3866f6d7
-    pristine_git_object: d5760bba7fc75d29b7142c56e5ec242b93609d62
+    last_write_checksum: sha1:a442c11f2b54a7130f305ff3bcf8207984c28a04
+    pristine_git_object: 06b8292ee0a87abf424e3ba30e27aabdf068b26e
   models/components/getbyokkeyresponse.go:
     id: 7a2bc074b2e0
     last_write_checksum: sha1:2c730a305b0f4628e664405f1a4f9e23a2285cf4
@@ -14381,8 +14381,8 @@ trackedFiles:
     pristine_git_object: 43b41d82021c9a9ee9dc57c05229d92b74543a00
   models/components/inputaudio.go:
     id: 0ddaedc09155
-    last_write_checksum: sha1:2870743823b9f1ec2aa89699bb52223a7621a901
-    pristine_git_object: 00711e0a1e5a99671e8f4319f607bf6084263b30
+    last_write_checksum: sha1:8f69b738b3db8baa5d11462fb373ce7638df3956
+    pristine_git_object: ddd9d0ead31b0ff95f979ec6fef35c48b397505b
   models/components/inputfile.go:
     id: 66f96e0c51f9
     last_write_checksum: sha1:cacd0d0eb5075ef56c37a1dc27b9d2845f1d12ab
@@ -17293,8 +17293,8 @@ trackedFiles:
     pristine_git_object: b927b9d945a8c59fc3a226a594c2c1f531811705
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:d2395c8e02410361412186cb63bda29f1052e24e
-    pristine_git_object: 457a035ec404bd8116699c040d1e39480b1cda6c
+    last_write_checksum: sha1:1fafbdb027417a79404d300a4821ec120e5a29ce
+    pristine_git_object: 3d30b400bb932b8d6382294d40104dda9f3f3b4e
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -22990,4 +22990,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Alpha.Decisions.Create()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName).Enum(reflection)` **Added**\n  *  `response.Usage.CostDetails.UpstreamInferenceRequestCost` **Added**\n* `OpenRouter.Alpha.Extractions.Create()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName).Enum(reflection)` **Added**\n* `OpenRouter.Tts.CreateSpeech()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName).Enum(reflection)` **Added**\n* `OpenRouter.Tts.CreateSpeechJob()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName).Enum(reflection)` **Added**\n* `OpenRouter.Stt.CreateTranscription()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName).Enum(reflection)` **Added**\n* `OpenRouter.Batch.List()`:  `response.Data[].Usage.CostDetails.UpstreamInferenceRequestCost` **Added**\n* `OpenRouter.Batch.CreateBatches()`: \n  *  `request.Request.Provider.Only[].union(ProviderName).Enum(reflection)` **Added**\n  *  `response.Results[].Response.Body` **Changed**\n* `OpenRouter.Batch.GetBatches()`: \n  *  `response.Results[].Response.Body` **Changed**\n  *  `error.Usage.CostDetails.UpstreamInferenceRequestCost` **Added**\n* `OpenRouter.Batch.Cancel()`:  `response.Results[].Response.Body` **Changed**\n* `OpenRouter.Batch.GetResults()`: \n  *  `response.Data[].Response.Body` **Changed**\n  *  `error.Usage.CostDetails.UpstreamInferenceRequestCost` **Added**\n* `OpenRouter.Byok.List()`: \n  *  `request.Provider` **Changed**\n  *  `response.Data[].Provider.Enum(reflection)` **Added**\n* `OpenRouter.Byok.Create()`: \n  *  `request.Request.Provider.Enum(reflection)` **Added**\n  *  `response.Data.Provider.Enum(reflection)` **Added**\n* `OpenRouter.Byok.Get()`:  `response.Data.Provider.Enum(reflection)` **Added**\n* `OpenRouter.Byok.Update()`:  `response.Data.Provider.Enum(reflection)` **Added**\n* `OpenRouter.Embeddings.Generate()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName).Enum(reflection)` **Added**\n  *  `response.Usage.CostDetails.UpstreamInferenceRequestCost` **Added**\n* `OpenRouter.Endpoints.ListZdrEndpoints()`:  `response.Data[].ProviderName.Enum(reflection)` **Added**\n* `OpenRouter.Endpoints.List()`:  `response.Data.Endpoints[].ProviderName.Enum(reflection)` **Added**\n* `OpenRouter.Images.CreateJob()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName).Enum(reflection)` **Added**\n  *  `response.Usage.CostDetails.UpstreamInferenceRequestCost` **Added**\n* `OpenRouter.Images.GetJob()`:  `response.Usage.CostDetails.UpstreamInferenceRequestCost` **Added**\n* `OpenRouter.Presets.CreatePresetsChatCompletions()`: \n  *  `request.ChatRequest.Provider.Ignore[].union(ProviderName).Enum(reflection)` **Added**\n* `OpenRouter.Presets.CreatePresetsMessages()`: \n  *  `request.MessagesRequest.Provider.Ignore[].union(ProviderName).Enum(reflection)` **Added**\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.Provider.Ignore[].union(ProviderName).Enum(reflection)` **Added**\n* `OpenRouter.Rerank.Rerank()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName).Enum(reflection)` **Added**\n* `OpenRouter.SystemOne.Create()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName).Enum(reflection)` **Added**\n  *  `response.Usage.CostDetails.UpstreamInferenceRequestCost` **Added**\n* `OpenRouter.VideoGeneration.Generate()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName).Enum(reflection)` **Added**\n"
+releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Batch.CreateBatches()`:  `response.Results[].Response.Body.union(OpenResponsesResult).Instructions.union(Array<>)[].union(class (0)).Content.union(Array<>)[].union(input_audio)` **Changed**\n* `OpenRouter.Batch.GetBatches()`:  `response.Results[].Response.Body.union(OpenResponsesResult).Instructions.union(Array<>)[].union(class (0)).Content.union(Array<>)[].union(input_audio)` **Changed**\n* `OpenRouter.Batch.Cancel()`:  `response.Results[].Response.Body.union(OpenResponsesResult).Instructions.union(Array<>)[].union(OpenAIResponseInputMessageItem).Content[].union(input_audio)` **Changed**\n* `OpenRouter.Batch.GetResults()`:  `response.Data[].Response.Body.union(OpenResponsesResult).Instructions.union(Array<>)[].union(class (0)).Content.union(Array<>)[].union(input_audio)` **Changed**\n* `OpenRouter.Generations.GetGeneration()`:  `response.Data` **Changed**\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.Input.union(Array<>)[].union(InputMessageItem).Content[].union(input_audio)` **Changed**\n"
