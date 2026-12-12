@@ -94,6 +94,12 @@ openResponsesResultToolUnion := components.CreateOpenResponsesResultToolUnionCus
 openResponsesResultToolUnion := components.CreateOpenResponsesResultToolUnionNamespace(components.NamespaceTool{/* values here */})
 ```
 
+### ClockTool
+
+```go
+openResponsesResultToolUnion := components.CreateOpenResponsesResultToolUnionClock(components.ClockTool{/* values here */})
+```
+
 ## Union Discrimination
 
 Use the `Type` field to determine which variant is active, then access the corresponding field:
@@ -130,6 +136,8 @@ switch openResponsesResultToolUnion.Type {
 		// openResponsesResultToolUnion.CustomTool is populated
 	case components.OpenResponsesResultToolUnionTypeNamespace:
 		// openResponsesResultToolUnion.NamespaceTool is populated
+	case components.OpenResponsesResultToolUnionTypeClock:
+		// openResponsesResultToolUnion.ClockTool is populated
 	default:
 		// Unknown type - use openResponsesResultToolUnion.GetUnknownRaw() for raw JSON
 }

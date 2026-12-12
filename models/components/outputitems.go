@@ -13,9 +13,12 @@ type OutputItemsType string
 
 const (
 	OutputItemsTypeApplyPatchCall                     OutputItemsType = "apply_patch_call"
+	OutputItemsTypeClockCall                          OutputItemsType = "clock_call"
+	OutputItemsTypeClockCallOutput                    OutputItemsType = "clock_call_output"
 	OutputItemsTypeCodeInterpreterCall                OutputItemsType = "code_interpreter_call"
 	OutputItemsTypeCompaction                         OutputItemsType = "compaction"
 	OutputItemsTypeComputerCall                       OutputItemsType = "computer_call"
+	OutputItemsTypeCurrentTimeReminder                OutputItemsType = "current_time_reminder"
 	OutputItemsTypeCustomToolCall                     OutputItemsType = "custom_tool_call"
 	OutputItemsTypeFileSearchCall                     OutputItemsType = "file_search_call"
 	OutputItemsTypeFunctionCall                       OutputItemsType = "function_call"
@@ -44,6 +47,7 @@ const (
 	OutputItemsTypeOpenrouterWebFetch                 OutputItemsType = "openrouter:web_fetch"
 	OutputItemsTypeOpenrouterWebSearch                OutputItemsType = "openrouter:web_search"
 	OutputItemsTypeReasoning                          OutputItemsType = "reasoning"
+	OutputItemsTypeReasoningDeadline                  OutputItemsType = "reasoning_deadline"
 	OutputItemsTypeShellCall                          OutputItemsType = "shell_call"
 	OutputItemsTypeShellCallOutput                    OutputItemsType = "shell_call_output"
 	OutputItemsTypeToolSearchCall                     OutputItemsType = "tool_search_call"
@@ -72,6 +76,10 @@ type OutputItems struct {
 	OutputApplyPatchServerToolItem      *OutputApplyPatchServerToolItem      `queryParam:"inline" union:"member"`
 	OutputApplyPatchCallItem            *OutputApplyPatchCallItem            `queryParam:"inline" union:"member"`
 	OutputCompactionItem                *OutputCompactionItem                `queryParam:"inline" union:"member"`
+	ReasoningDeadlineItem               *ReasoningDeadlineItem               `queryParam:"inline" union:"member"`
+	CurrentTimeReminderItem             *CurrentTimeReminderItem             `queryParam:"inline" union:"member"`
+	ClockCallItem                       *ClockCallItem                       `queryParam:"inline" union:"member"`
+	ClockCallOutputItem                 *ClockCallOutputItem                 `queryParam:"inline" union:"member"`
 	OutputShellCallItem                 *OutputShellCallItem                 `queryParam:"inline" union:"member"`
 	OutputShellCallOutputItem           *OutputShellCallOutputItem           `queryParam:"inline" union:"member"`
 	OutputShellServerToolItem           *OutputShellServerToolItem           `queryParam:"inline" union:"member"`
@@ -103,6 +111,30 @@ func CreateOutputItemsApplyPatchCall(applyPatchCall OutputApplyPatchCallItem) Ou
 	return OutputItems{
 		OutputApplyPatchCallItem: &applyPatchCall,
 		Type:                     typ,
+	}
+}
+
+func CreateOutputItemsClockCall(clockCall ClockCallItem) OutputItems {
+	typ := OutputItemsTypeClockCall
+
+	typStr := ClockCallItemType(typ)
+	clockCall.Type = typStr
+
+	return OutputItems{
+		ClockCallItem: &clockCall,
+		Type:          typ,
+	}
+}
+
+func CreateOutputItemsClockCallOutput(clockCallOutput ClockCallOutputItem) OutputItems {
+	typ := OutputItemsTypeClockCallOutput
+
+	typStr := ClockCallOutputItemType(typ)
+	clockCallOutput.Type = typStr
+
+	return OutputItems{
+		ClockCallOutputItem: &clockCallOutput,
+		Type:                typ,
 	}
 }
 
@@ -139,6 +171,18 @@ func CreateOutputItemsComputerCall(computerCall OutputComputerCallItem) OutputIt
 	return OutputItems{
 		OutputComputerCallItem: &computerCall,
 		Type:                   typ,
+	}
+}
+
+func CreateOutputItemsCurrentTimeReminder(currentTimeReminder CurrentTimeReminderItem) OutputItems {
+	typ := OutputItemsTypeCurrentTimeReminder
+
+	typStr := CurrentTimeReminderItemType(typ)
+	currentTimeReminder.Type = typStr
+
+	return OutputItems{
+		CurrentTimeReminderItem: &currentTimeReminder,
+		Type:                    typ,
 	}
 }
 
@@ -478,6 +522,18 @@ func CreateOutputItemsReasoning(reasoning OutputReasoningItem) OutputItems {
 	}
 }
 
+func CreateOutputItemsReasoningDeadline(reasoningDeadline ReasoningDeadlineItem) OutputItems {
+	typ := OutputItemsTypeReasoningDeadline
+
+	typStr := ReasoningDeadlineItemType(typ)
+	reasoningDeadline.Type = typStr
+
+	return OutputItems{
+		ReasoningDeadlineItem: &reasoningDeadline,
+		Type:                  typ,
+	}
+}
+
 func CreateOutputItemsShellCall(shellCall OutputShellCallItem) OutputItems {
 	typ := OutputItemsTypeShellCall
 
@@ -580,6 +636,24 @@ func (u *OutputItems) UnmarshalJSON(data []byte) (err error) {
 		u.OutputApplyPatchCallItem = outputApplyPatchCallItem
 		u.Type = OutputItemsTypeApplyPatchCall
 		return nil
+	case "clock_call":
+		clockCallItem := new(ClockCallItem)
+		if err := utils.UnmarshalJSON(data, &clockCallItem, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == clock_call) type ClockCallItem within OutputItems: %w", string(data), err)
+		}
+
+		u.ClockCallItem = clockCallItem
+		u.Type = OutputItemsTypeClockCall
+		return nil
+	case "clock_call_output":
+		clockCallOutputItem := new(ClockCallOutputItem)
+		if err := utils.UnmarshalJSON(data, &clockCallOutputItem, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == clock_call_output) type ClockCallOutputItem within OutputItems: %w", string(data), err)
+		}
+
+		u.ClockCallOutputItem = clockCallOutputItem
+		u.Type = OutputItemsTypeClockCallOutput
+		return nil
 	case "code_interpreter_call":
 		outputCodeInterpreterCallItem := new(OutputCodeInterpreterCallItem)
 		if err := utils.UnmarshalJSON(data, &outputCodeInterpreterCallItem, "", true, nil); err != nil {
@@ -606,6 +680,15 @@ func (u *OutputItems) UnmarshalJSON(data []byte) (err error) {
 
 		u.OutputComputerCallItem = outputComputerCallItem
 		u.Type = OutputItemsTypeComputerCall
+		return nil
+	case "current_time_reminder":
+		currentTimeReminderItem := new(CurrentTimeReminderItem)
+		if err := utils.UnmarshalJSON(data, &currentTimeReminderItem, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == current_time_reminder) type CurrentTimeReminderItem within OutputItems: %w", string(data), err)
+		}
+
+		u.CurrentTimeReminderItem = currentTimeReminderItem
+		u.Type = OutputItemsTypeCurrentTimeReminder
 		return nil
 	case "custom_tool_call":
 		outputCustomToolCallItem := new(OutputCustomToolCallItem)
@@ -859,6 +942,15 @@ func (u *OutputItems) UnmarshalJSON(data []byte) (err error) {
 		u.OutputReasoningItem = outputReasoningItem
 		u.Type = OutputItemsTypeReasoning
 		return nil
+	case "reasoning_deadline":
+		reasoningDeadlineItem := new(ReasoningDeadlineItem)
+		if err := utils.UnmarshalJSON(data, &reasoningDeadlineItem, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == reasoning_deadline) type ReasoningDeadlineItem within OutputItems: %w", string(data), err)
+		}
+
+		u.ReasoningDeadlineItem = reasoningDeadlineItem
+		u.Type = OutputItemsTypeReasoningDeadline
+		return nil
 	case "shell_call":
 		outputShellCallItem := new(OutputShellCallItem)
 		if err := utils.UnmarshalJSON(data, &outputShellCallItem, "", true, nil); err != nil {
@@ -978,6 +1070,22 @@ func (u OutputItems) MarshalJSON() ([]byte, error) {
 
 	if u.OutputCompactionItem != nil {
 		return utils.MarshalJSON(u.OutputCompactionItem, "", true)
+	}
+
+	if u.ReasoningDeadlineItem != nil {
+		return utils.MarshalJSON(u.ReasoningDeadlineItem, "", true)
+	}
+
+	if u.CurrentTimeReminderItem != nil {
+		return utils.MarshalJSON(u.CurrentTimeReminderItem, "", true)
+	}
+
+	if u.ClockCallItem != nil {
+		return utils.MarshalJSON(u.ClockCallItem, "", true)
+	}
+
+	if u.ClockCallOutputItem != nil {
+		return utils.MarshalJSON(u.ClockCallOutputItem, "", true)
 	}
 
 	if u.OutputShellCallItem != nil {

@@ -184,6 +184,12 @@ toolSearchOutputItemToolUnion := components.CreateToolSearchOutputItemToolUnionT
 toolSearchOutputItemToolUnion := components.CreateToolSearchOutputItemToolUnionMcpServerToolOpenRouter(components.McpServerToolOpenRouter{/* values here */})
 ```
 
+### ClockTool
+
+```go
+toolSearchOutputItemToolUnion := components.CreateToolSearchOutputItemToolUnionClockTool(components.ClockTool{/* values here */})
+```
+
 ## Union Discrimination
 
 Use the `Type` field to determine which variant is active, then access the corresponding field:
@@ -250,5 +256,7 @@ switch toolSearchOutputItemToolUnion.Type {
 		// toolSearchOutputItemToolUnion.ToolSearchOutputItemTool is populated
 	case components.ToolSearchOutputItemToolUnionTypeMcpServerToolOpenRouter:
 		// toolSearchOutputItemToolUnion.McpServerToolOpenRouter is populated
+	case components.ToolSearchOutputItemToolUnionTypeClockTool:
+		// toolSearchOutputItemToolUnion.ClockTool is populated
 }
 ```
