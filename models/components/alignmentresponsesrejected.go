@@ -13,8 +13,11 @@ type AlignmentResponsesRejectedType string
 
 const (
 	AlignmentResponsesRejectedTypeApplyPatchCall      AlignmentResponsesRejectedType = "apply_patch_call"
+	AlignmentResponsesRejectedTypeClockCall           AlignmentResponsesRejectedType = "clock_call"
+	AlignmentResponsesRejectedTypeClockCallOutput     AlignmentResponsesRejectedType = "clock_call_output"
 	AlignmentResponsesRejectedTypeCodeInterpreterCall AlignmentResponsesRejectedType = "code_interpreter_call"
 	AlignmentResponsesRejectedTypeCompaction          AlignmentResponsesRejectedType = "compaction"
+	AlignmentResponsesRejectedTypeCurrentTimeReminder AlignmentResponsesRejectedType = "current_time_reminder"
 	AlignmentResponsesRejectedTypeCustomToolCall      AlignmentResponsesRejectedType = "custom_tool_call"
 	AlignmentResponsesRejectedTypeFileSearchCall      AlignmentResponsesRejectedType = "file_search_call"
 	AlignmentResponsesRejectedTypeFunctionCall        AlignmentResponsesRejectedType = "function_call"
@@ -24,6 +27,7 @@ const (
 	AlignmentResponsesRejectedTypeMcpListTools        AlignmentResponsesRejectedType = "mcp_list_tools"
 	AlignmentResponsesRejectedTypeMessage             AlignmentResponsesRejectedType = "message"
 	AlignmentResponsesRejectedTypeReasoning           AlignmentResponsesRejectedType = "reasoning"
+	AlignmentResponsesRejectedTypeReasoningDeadline   AlignmentResponsesRejectedType = "reasoning_deadline"
 	AlignmentResponsesRejectedTypeToolSearchCall      AlignmentResponsesRejectedType = "tool_search_call"
 	AlignmentResponsesRejectedTypeWebSearchCall       AlignmentResponsesRejectedType = "web_search_call"
 	AlignmentResponsesRejectedTypeUnknown             AlignmentResponsesRejectedType = "UNKNOWN"
@@ -40,6 +44,10 @@ type AlignmentResponsesRejected struct {
 	OutputItemApplyPatchCall      *OutputItemApplyPatchCall      `queryParam:"inline" union:"member"`
 	OutputItemCodeInterpreterCall *OutputItemCodeInterpreterCall `queryParam:"inline" union:"member"`
 	OutputItemCompaction          *OutputItemCompaction          `queryParam:"inline" union:"member"`
+	ReasoningDeadlineItem         *ReasoningDeadlineItem         `queryParam:"inline" union:"member"`
+	CurrentTimeReminderItem       *CurrentTimeReminderItem       `queryParam:"inline" union:"member"`
+	ClockCallItem                 *ClockCallItem                 `queryParam:"inline" union:"member"`
+	ClockCallOutputItem           *ClockCallOutputItem           `queryParam:"inline" union:"member"`
 	OutputItemMcpListTools        *OutputItemMcpListTools        `queryParam:"inline" union:"member"`
 	OutputItemMcpCall             *OutputItemMcpCall             `queryParam:"inline" union:"member"`
 	OutputItemMcpApprovalRequest  *OutputItemMcpApprovalRequest  `queryParam:"inline" union:"member"`
@@ -58,6 +66,30 @@ func CreateAlignmentResponsesRejectedApplyPatchCall(applyPatchCall OutputItemApp
 	return AlignmentResponsesRejected{
 		OutputItemApplyPatchCall: &applyPatchCall,
 		Type:                     typ,
+	}
+}
+
+func CreateAlignmentResponsesRejectedClockCall(clockCall ClockCallItem) AlignmentResponsesRejected {
+	typ := AlignmentResponsesRejectedTypeClockCall
+
+	typStr := ClockCallItemType(typ)
+	clockCall.Type = typStr
+
+	return AlignmentResponsesRejected{
+		ClockCallItem: &clockCall,
+		Type:          typ,
+	}
+}
+
+func CreateAlignmentResponsesRejectedClockCallOutput(clockCallOutput ClockCallOutputItem) AlignmentResponsesRejected {
+	typ := AlignmentResponsesRejectedTypeClockCallOutput
+
+	typStr := ClockCallOutputItemType(typ)
+	clockCallOutput.Type = typStr
+
+	return AlignmentResponsesRejected{
+		ClockCallOutputItem: &clockCallOutput,
+		Type:                typ,
 	}
 }
 
@@ -82,6 +114,18 @@ func CreateAlignmentResponsesRejectedCompaction(compaction OutputItemCompaction)
 	return AlignmentResponsesRejected{
 		OutputItemCompaction: &compaction,
 		Type:                 typ,
+	}
+}
+
+func CreateAlignmentResponsesRejectedCurrentTimeReminder(currentTimeReminder CurrentTimeReminderItem) AlignmentResponsesRejected {
+	typ := AlignmentResponsesRejectedTypeCurrentTimeReminder
+
+	typStr := CurrentTimeReminderItemType(typ)
+	currentTimeReminder.Type = typStr
+
+	return AlignmentResponsesRejected{
+		CurrentTimeReminderItem: &currentTimeReminder,
+		Type:                    typ,
 	}
 }
 
@@ -193,6 +237,18 @@ func CreateAlignmentResponsesRejectedReasoning(reasoning OutputItemReasoning) Al
 	}
 }
 
+func CreateAlignmentResponsesRejectedReasoningDeadline(reasoningDeadline ReasoningDeadlineItem) AlignmentResponsesRejected {
+	typ := AlignmentResponsesRejectedTypeReasoningDeadline
+
+	typStr := ReasoningDeadlineItemType(typ)
+	reasoningDeadline.Type = typStr
+
+	return AlignmentResponsesRejected{
+		ReasoningDeadlineItem: &reasoningDeadline,
+		Type:                  typ,
+	}
+}
+
 func CreateAlignmentResponsesRejectedToolSearchCall(toolSearchCall OutputItemToolSearchCall) AlignmentResponsesRejected {
 	typ := AlignmentResponsesRejectedTypeToolSearchCall
 
@@ -271,6 +327,24 @@ func (u *AlignmentResponsesRejected) UnmarshalJSON(data []byte) (err error) {
 		u.OutputItemApplyPatchCall = outputItemApplyPatchCall
 		u.Type = AlignmentResponsesRejectedTypeApplyPatchCall
 		return nil
+	case "clock_call":
+		clockCallItem := new(ClockCallItem)
+		if err := utils.UnmarshalJSON(data, &clockCallItem, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == clock_call) type ClockCallItem within AlignmentResponsesRejected: %w", string(data), err)
+		}
+
+		u.ClockCallItem = clockCallItem
+		u.Type = AlignmentResponsesRejectedTypeClockCall
+		return nil
+	case "clock_call_output":
+		clockCallOutputItem := new(ClockCallOutputItem)
+		if err := utils.UnmarshalJSON(data, &clockCallOutputItem, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == clock_call_output) type ClockCallOutputItem within AlignmentResponsesRejected: %w", string(data), err)
+		}
+
+		u.ClockCallOutputItem = clockCallOutputItem
+		u.Type = AlignmentResponsesRejectedTypeClockCallOutput
+		return nil
 	case "code_interpreter_call":
 		outputItemCodeInterpreterCall := new(OutputItemCodeInterpreterCall)
 		if err := utils.UnmarshalJSON(data, &outputItemCodeInterpreterCall, "", true, nil); err != nil {
@@ -288,6 +362,15 @@ func (u *AlignmentResponsesRejected) UnmarshalJSON(data []byte) (err error) {
 
 		u.OutputItemCompaction = outputItemCompaction
 		u.Type = AlignmentResponsesRejectedTypeCompaction
+		return nil
+	case "current_time_reminder":
+		currentTimeReminderItem := new(CurrentTimeReminderItem)
+		if err := utils.UnmarshalJSON(data, &currentTimeReminderItem, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == current_time_reminder) type CurrentTimeReminderItem within AlignmentResponsesRejected: %w", string(data), err)
+		}
+
+		u.CurrentTimeReminderItem = currentTimeReminderItem
+		u.Type = AlignmentResponsesRejectedTypeCurrentTimeReminder
 		return nil
 	case "custom_tool_call":
 		outputItemCustomToolCall := new(OutputItemCustomToolCall)
@@ -370,6 +453,15 @@ func (u *AlignmentResponsesRejected) UnmarshalJSON(data []byte) (err error) {
 		u.OutputItemReasoning = outputItemReasoning
 		u.Type = AlignmentResponsesRejectedTypeReasoning
 		return nil
+	case "reasoning_deadline":
+		reasoningDeadlineItem := new(ReasoningDeadlineItem)
+		if err := utils.UnmarshalJSON(data, &reasoningDeadlineItem, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == reasoning_deadline) type ReasoningDeadlineItem within AlignmentResponsesRejected: %w", string(data), err)
+		}
+
+		u.ReasoningDeadlineItem = reasoningDeadlineItem
+		u.Type = AlignmentResponsesRejectedTypeReasoningDeadline
+		return nil
 	case "tool_search_call":
 		outputItemToolSearchCall := new(OutputItemToolSearchCall)
 		if err := utils.UnmarshalJSON(data, &outputItemToolSearchCall, "", true, nil); err != nil {
@@ -435,6 +527,22 @@ func (u AlignmentResponsesRejected) MarshalJSON() ([]byte, error) {
 
 	if u.OutputItemCompaction != nil {
 		return utils.MarshalJSON(u.OutputItemCompaction, "", true)
+	}
+
+	if u.ReasoningDeadlineItem != nil {
+		return utils.MarshalJSON(u.ReasoningDeadlineItem, "", true)
+	}
+
+	if u.CurrentTimeReminderItem != nil {
+		return utils.MarshalJSON(u.CurrentTimeReminderItem, "", true)
+	}
+
+	if u.ClockCallItem != nil {
+		return utils.MarshalJSON(u.ClockCallItem, "", true)
+	}
+
+	if u.ClockCallOutputItem != nil {
+		return utils.MarshalJSON(u.ClockCallOutputItem, "", true)
 	}
 
 	if u.OutputItemMcpListTools != nil {

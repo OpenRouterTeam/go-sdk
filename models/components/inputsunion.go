@@ -990,6 +990,11 @@ const (
 	InputsUnion1TypeAdditionalToolsItem                 InputsUnion1Type = "AdditionalToolsItem"
 	InputsUnion1TypeAgentMessageItem                    InputsUnion1Type = "AgentMessageItem"
 	InputsUnion1TypeConfigurationUpdateItem             InputsUnion1Type = "ConfigurationUpdateItem"
+	InputsUnion1TypePersistentConfigurationUpdateItem   InputsUnion1Type = "PersistentConfigurationUpdateItem"
+	InputsUnion1TypeReasoningDeadlineItem               InputsUnion1Type = "ReasoningDeadlineItem"
+	InputsUnion1TypeCurrentTimeReminderItem             InputsUnion1Type = "CurrentTimeReminderItem"
+	InputsUnion1TypeClockCallItem                       InputsUnion1Type = "ClockCallItem"
+	InputsUnion1TypeClockCallOutputItem                 InputsUnion1Type = "ClockCallOutputItem"
 	InputsUnion1TypeToolSearchCallItem                  InputsUnion1Type = "ToolSearchCallItem"
 	InputsUnion1TypeToolSearchOutputItem                InputsUnion1Type = "ToolSearchOutputItem"
 )
@@ -1045,6 +1050,11 @@ type InputsUnion1 struct {
 	AdditionalToolsItem                 *AdditionalToolsItem                 `queryParam:"inline" union:"member"`
 	AgentMessageItem                    *AgentMessageItem                    `queryParam:"inline" union:"member"`
 	ConfigurationUpdateItem             *ConfigurationUpdateItem             `queryParam:"inline" union:"member"`
+	PersistentConfigurationUpdateItem   *PersistentConfigurationUpdateItem   `queryParam:"inline" union:"member"`
+	ReasoningDeadlineItem               *ReasoningDeadlineItem               `queryParam:"inline" union:"member"`
+	CurrentTimeReminderItem             *CurrentTimeReminderItem             `queryParam:"inline" union:"member"`
+	ClockCallItem                       *ClockCallItem                       `queryParam:"inline" union:"member"`
+	ClockCallOutputItem                 *ClockCallOutputItem                 `queryParam:"inline" union:"member"`
 	ToolSearchCallItem                  *ToolSearchCallItem                  `queryParam:"inline" union:"member"`
 	ToolSearchOutputItem                *ToolSearchOutputItem                `queryParam:"inline" union:"member"`
 
@@ -1501,6 +1511,51 @@ func CreateInputsUnion1ConfigurationUpdateItem(configurationUpdateItem Configura
 	}
 }
 
+func CreateInputsUnion1PersistentConfigurationUpdateItem(persistentConfigurationUpdateItem PersistentConfigurationUpdateItem) InputsUnion1 {
+	typ := InputsUnion1TypePersistentConfigurationUpdateItem
+
+	return InputsUnion1{
+		PersistentConfigurationUpdateItem: &persistentConfigurationUpdateItem,
+		Type:                              typ,
+	}
+}
+
+func CreateInputsUnion1ReasoningDeadlineItem(reasoningDeadlineItem ReasoningDeadlineItem) InputsUnion1 {
+	typ := InputsUnion1TypeReasoningDeadlineItem
+
+	return InputsUnion1{
+		ReasoningDeadlineItem: &reasoningDeadlineItem,
+		Type:                  typ,
+	}
+}
+
+func CreateInputsUnion1CurrentTimeReminderItem(currentTimeReminderItem CurrentTimeReminderItem) InputsUnion1 {
+	typ := InputsUnion1TypeCurrentTimeReminderItem
+
+	return InputsUnion1{
+		CurrentTimeReminderItem: &currentTimeReminderItem,
+		Type:                    typ,
+	}
+}
+
+func CreateInputsUnion1ClockCallItem(clockCallItem ClockCallItem) InputsUnion1 {
+	typ := InputsUnion1TypeClockCallItem
+
+	return InputsUnion1{
+		ClockCallItem: &clockCallItem,
+		Type:          typ,
+	}
+}
+
+func CreateInputsUnion1ClockCallOutputItem(clockCallOutputItem ClockCallOutputItem) InputsUnion1 {
+	typ := InputsUnion1TypeClockCallOutputItem
+
+	return InputsUnion1{
+		ClockCallOutputItem: &clockCallOutputItem,
+		Type:                typ,
+	}
+}
+
 func CreateInputsUnion1ToolSearchCallItem(toolSearchCallItem ToolSearchCallItem) InputsUnion1 {
 	typ := InputsUnion1TypeToolSearchCallItem
 
@@ -1931,6 +1986,46 @@ func (u *InputsUnion1) UnmarshalJSON(data []byte) (err error) {
 		})
 	}
 
+	var persistentConfigurationUpdateItem PersistentConfigurationUpdateItem = PersistentConfigurationUpdateItem{}
+	if err := utils.UnmarshalJSON(data, &persistentConfigurationUpdateItem, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  InputsUnion1TypePersistentConfigurationUpdateItem,
+			Value: &persistentConfigurationUpdateItem,
+		})
+	}
+
+	var reasoningDeadlineItem ReasoningDeadlineItem = ReasoningDeadlineItem{}
+	if err := utils.UnmarshalJSON(data, &reasoningDeadlineItem, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  InputsUnion1TypeReasoningDeadlineItem,
+			Value: &reasoningDeadlineItem,
+		})
+	}
+
+	var currentTimeReminderItem CurrentTimeReminderItem = CurrentTimeReminderItem{}
+	if err := utils.UnmarshalJSON(data, &currentTimeReminderItem, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  InputsUnion1TypeCurrentTimeReminderItem,
+			Value: &currentTimeReminderItem,
+		})
+	}
+
+	var clockCallItem ClockCallItem = ClockCallItem{}
+	if err := utils.UnmarshalJSON(data, &clockCallItem, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  InputsUnion1TypeClockCallItem,
+			Value: &clockCallItem,
+		})
+	}
+
+	var clockCallOutputItem ClockCallOutputItem = ClockCallOutputItem{}
+	if err := utils.UnmarshalJSON(data, &clockCallOutputItem, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  InputsUnion1TypeClockCallOutputItem,
+			Value: &clockCallOutputItem,
+		})
+	}
+
 	var toolSearchCallItem ToolSearchCallItem = ToolSearchCallItem{}
 	if err := utils.UnmarshalJSON(data, &toolSearchCallItem, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
@@ -2109,6 +2204,21 @@ func (u *InputsUnion1) UnmarshalJSON(data []byte) (err error) {
 		return nil
 	case InputsUnion1TypeConfigurationUpdateItem:
 		u.ConfigurationUpdateItem = best.Value.(*ConfigurationUpdateItem)
+		return nil
+	case InputsUnion1TypePersistentConfigurationUpdateItem:
+		u.PersistentConfigurationUpdateItem = best.Value.(*PersistentConfigurationUpdateItem)
+		return nil
+	case InputsUnion1TypeReasoningDeadlineItem:
+		u.ReasoningDeadlineItem = best.Value.(*ReasoningDeadlineItem)
+		return nil
+	case InputsUnion1TypeCurrentTimeReminderItem:
+		u.CurrentTimeReminderItem = best.Value.(*CurrentTimeReminderItem)
+		return nil
+	case InputsUnion1TypeClockCallItem:
+		u.ClockCallItem = best.Value.(*ClockCallItem)
+		return nil
+	case InputsUnion1TypeClockCallOutputItem:
+		u.ClockCallOutputItem = best.Value.(*ClockCallOutputItem)
 		return nil
 	case InputsUnion1TypeToolSearchCallItem:
 		u.ToolSearchCallItem = best.Value.(*ToolSearchCallItem)
@@ -2320,6 +2430,26 @@ func (u InputsUnion1) MarshalJSON() ([]byte, error) {
 
 	if u.ConfigurationUpdateItem != nil {
 		return utils.MarshalJSON(u.ConfigurationUpdateItem, "", true)
+	}
+
+	if u.PersistentConfigurationUpdateItem != nil {
+		return utils.MarshalJSON(u.PersistentConfigurationUpdateItem, "", true)
+	}
+
+	if u.ReasoningDeadlineItem != nil {
+		return utils.MarshalJSON(u.ReasoningDeadlineItem, "", true)
+	}
+
+	if u.CurrentTimeReminderItem != nil {
+		return utils.MarshalJSON(u.CurrentTimeReminderItem, "", true)
+	}
+
+	if u.ClockCallItem != nil {
+		return utils.MarshalJSON(u.ClockCallItem, "", true)
+	}
+
+	if u.ClockCallOutputItem != nil {
+		return utils.MarshalJSON(u.ClockCallOutputItem, "", true)
 	}
 
 	if u.ToolSearchCallItem != nil {

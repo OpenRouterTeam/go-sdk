@@ -304,6 +304,36 @@ inputsUnion1 := components.CreateInputsUnion1AgentMessageItem(components.AgentMe
 inputsUnion1 := components.CreateInputsUnion1ConfigurationUpdateItem(components.ConfigurationUpdateItem{/* values here */})
 ```
 
+### PersistentConfigurationUpdateItem
+
+```go
+inputsUnion1 := components.CreateInputsUnion1PersistentConfigurationUpdateItem(components.PersistentConfigurationUpdateItem{/* values here */})
+```
+
+### ReasoningDeadlineItem
+
+```go
+inputsUnion1 := components.CreateInputsUnion1ReasoningDeadlineItem(components.ReasoningDeadlineItem{/* values here */})
+```
+
+### CurrentTimeReminderItem
+
+```go
+inputsUnion1 := components.CreateInputsUnion1CurrentTimeReminderItem(components.CurrentTimeReminderItem{/* values here */})
+```
+
+### ClockCallItem
+
+```go
+inputsUnion1 := components.CreateInputsUnion1ClockCallItem(components.ClockCallItem{/* values here */})
+```
+
+### ClockCallOutputItem
+
+```go
+inputsUnion1 := components.CreateInputsUnion1ClockCallOutputItem(components.ClockCallOutputItem{/* values here */})
+```
+
 ### ToolSearchCallItem
 
 ```go
@@ -422,6 +452,16 @@ switch inputsUnion1.Type {
 		// inputsUnion1.AgentMessageItem is populated
 	case components.InputsUnion1TypeConfigurationUpdateItem:
 		// inputsUnion1.ConfigurationUpdateItem is populated
+	case components.InputsUnion1TypePersistentConfigurationUpdateItem:
+		// inputsUnion1.PersistentConfigurationUpdateItem is populated
+	case components.InputsUnion1TypeReasoningDeadlineItem:
+		// inputsUnion1.ReasoningDeadlineItem is populated
+	case components.InputsUnion1TypeCurrentTimeReminderItem:
+		// inputsUnion1.CurrentTimeReminderItem is populated
+	case components.InputsUnion1TypeClockCallItem:
+		// inputsUnion1.ClockCallItem is populated
+	case components.InputsUnion1TypeClockCallOutputItem:
+		// inputsUnion1.ClockCallOutputItem is populated
 	case components.InputsUnion1TypeToolSearchCallItem:
 		// inputsUnion1.ToolSearchCallItem is populated
 	case components.InputsUnion1TypeToolSearchOutputItem:

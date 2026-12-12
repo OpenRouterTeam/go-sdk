@@ -466,11 +466,24 @@ type ReasoningConfig struct {
 	// Controls which reasoning is available to the model. `auto` uses the model default (same as omitting); `all_turns` includes reasoning from earlier turns passed in input; `current_turn` limits to the current turn only. Only supported by OpenAI GPT-5.6 and newer.
 	Context optionalnullable.OptionalNullable[ReasoningContext] `json:"context,omitzero"`
 	Effort  optionalnullable.OptionalNullable[ReasoningEffort]  `json:"effort,omitzero"`
+	// Responses-only persistent reasoning. Replay all output items in order, including encrypted reasoning.
+	Experimental optionalnullable.OptionalNullable[ExperimentalReasoning] `json:"experimental,omitzero"`
 	// Selects the reasoning mode. `standard` is the default; `pro` engages deeper reasoning on models that support it, billed at standard token rates. Only supported by OpenAI GPT-5.6 and newer.
 	Mode      optionalnullable.OptionalNullable[ReasoningMode]             `json:"mode,omitzero"`
 	Summary   optionalnullable.OptionalNullable[ReasoningSummaryVerbosity] `json:"summary,omitzero"`
 	Enabled   optionalnullable.OptionalNullable[bool]                      `json:"enabled,omitzero"`
 	MaxTokens optionalnullable.OptionalNullable[int64]                     `json:"max_tokens,omitzero"`
+}
+
+func (r ReasoningConfig) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(r, "", false)
+}
+
+func (r *ReasoningConfig) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &r, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (r *ReasoningConfig) GetContext() optionalnullable.OptionalNullable[ReasoningContext] {
@@ -485,6 +498,13 @@ func (r *ReasoningConfig) GetEffort() optionalnullable.OptionalNullable[Reasonin
 		return nil
 	}
 	return r.Effort
+}
+
+func (r *ReasoningConfig) GetExperimental() optionalnullable.OptionalNullable[ExperimentalReasoning] {
+	if r == nil {
+		return nil
+	}
+	return r.Experimental
 }
 
 func (r *ReasoningConfig) GetMode() optionalnullable.OptionalNullable[ReasoningMode] {
@@ -806,6 +826,7 @@ const (
 	ResponsesRequestToolUnionTypeOpenrouterShell                    ResponsesRequestToolUnionType = "openrouter:shell"
 	ResponsesRequestToolUnionTypeOpenrouterToolSearch               ResponsesRequestToolUnionType = "openrouter:tool_search"
 	ResponsesRequestToolUnionTypeOpenrouterMcp                      ResponsesRequestToolUnionType = "openrouter:mcp"
+	ResponsesRequestToolUnionTypeClock                              ResponsesRequestToolUnionType = "clock"
 )
 
 type ResponsesRequestToolUnion struct {
@@ -838,6 +859,7 @@ type ResponsesRequestToolUnion struct {
 	ShellServerToolOpenRouter           *ShellServerToolOpenRouter           `queryParam:"inline" union:"member"`
 	ToolSearchServerTool                *ToolSearchServerTool                `queryParam:"inline" union:"member"`
 	McpServerToolOpenRouter             *McpServerToolOpenRouter             `queryParam:"inline" union:"member"`
+	ClockTool                           *ClockTool                           `queryParam:"inline" union:"member"`
 
 	Type ResponsesRequestToolUnionType
 }
@@ -1190,6 +1212,18 @@ func CreateResponsesRequestToolUnionOpenrouterMcp(openrouterMcp McpServerToolOpe
 	}
 }
 
+func CreateResponsesRequestToolUnionClock(clock ClockTool) ResponsesRequestToolUnion {
+	typ := ResponsesRequestToolUnionTypeClock
+
+	typStr := ClockToolType(typ)
+	clock.Type = typStr
+
+	return ResponsesRequestToolUnion{
+		ClockTool: &clock,
+		Type:      typ,
+	}
+}
+
 func (u *ResponsesRequestToolUnion) UnmarshalJSON(data []byte) (err error) {
 	previous := *u
 	*u = ResponsesRequestToolUnion{}
@@ -1470,6 +1504,15 @@ func (u *ResponsesRequestToolUnion) UnmarshalJSON(data []byte) (err error) {
 		u.McpServerToolOpenRouter = mcpServerToolOpenRouter
 		u.Type = ResponsesRequestToolUnionTypeOpenrouterMcp
 		return nil
+	case "clock":
+		clockTool := new(ClockTool)
+		if err := utils.UnmarshalJSON(data, &clockTool, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == clock) type ClockTool within ResponsesRequestToolUnion: %w", string(data), err)
+		}
+
+		u.ClockTool = clockTool
+		u.Type = ResponsesRequestToolUnionTypeClock
+		return nil
 	}
 
 	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ResponsesRequestToolUnion", string(data))
@@ -1590,6 +1633,10 @@ func (u ResponsesRequestToolUnion) MarshalJSON() ([]byte, error) {
 
 	if u.McpServerToolOpenRouter != nil {
 		return utils.MarshalJSON(u.McpServerToolOpenRouter, "", true)
+	}
+
+	if u.ClockTool != nil {
+		return utils.MarshalJSON(u.ClockTool, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type ResponsesRequestToolUnion: all fields are null")

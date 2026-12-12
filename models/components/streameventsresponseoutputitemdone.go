@@ -62,6 +62,14 @@ func (s *StreamEventsResponseOutputItemDone) GetItemApplyPatchCall() *OutputAppl
 	return s.GetItem().OutputApplyPatchCallItem
 }
 
+func (s *StreamEventsResponseOutputItemDone) GetItemClockCall() *ClockCallItem {
+	return s.GetItem().ClockCallItem
+}
+
+func (s *StreamEventsResponseOutputItemDone) GetItemClockCallOutput() *ClockCallOutputItem {
+	return s.GetItem().ClockCallOutputItem
+}
+
 func (s *StreamEventsResponseOutputItemDone) GetItemCodeInterpreterCall() *OutputCodeInterpreterCallItem {
 	return s.GetItem().OutputCodeInterpreterCallItem
 }
@@ -72,6 +80,10 @@ func (s *StreamEventsResponseOutputItemDone) GetItemCompaction() *OutputCompacti
 
 func (s *StreamEventsResponseOutputItemDone) GetItemComputerCall() *OutputComputerCallItem {
 	return s.GetItem().OutputComputerCallItem
+}
+
+func (s *StreamEventsResponseOutputItemDone) GetItemCurrentTimeReminder() *CurrentTimeReminderItem {
+	return s.GetItem().CurrentTimeReminderItem
 }
 
 func (s *StreamEventsResponseOutputItemDone) GetItemCustomToolCall() *OutputCustomToolCallItem {
@@ -184,6 +196,10 @@ func (s *StreamEventsResponseOutputItemDone) GetItemOpenrouterWebSearch() *Outpu
 
 func (s *StreamEventsResponseOutputItemDone) GetItemReasoning() *OutputReasoningItem {
 	return s.GetItem().OutputReasoningItem
+}
+
+func (s *StreamEventsResponseOutputItemDone) GetItemReasoningDeadline() *ReasoningDeadlineItem {
+	return s.GetItem().ReasoningDeadlineItem
 }
 
 func (s *StreamEventsResponseOutputItemDone) GetItemShellCall() *OutputShellCallItem {

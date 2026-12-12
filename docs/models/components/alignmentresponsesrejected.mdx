@@ -10,6 +10,18 @@ title: "AlignmentResponsesRejected"
 alignmentResponsesRejected := components.CreateAlignmentResponsesRejectedApplyPatchCall(components.OutputItemApplyPatchCall{/* values here */})
 ```
 
+### ClockCallItem
+
+```go
+alignmentResponsesRejected := components.CreateAlignmentResponsesRejectedClockCall(components.ClockCallItem{/* values here */})
+```
+
+### ClockCallOutputItem
+
+```go
+alignmentResponsesRejected := components.CreateAlignmentResponsesRejectedClockCallOutput(components.ClockCallOutputItem{/* values here */})
+```
+
 ### OutputItemCodeInterpreterCall
 
 ```go
@@ -20,6 +32,12 @@ alignmentResponsesRejected := components.CreateAlignmentResponsesRejectedCodeInt
 
 ```go
 alignmentResponsesRejected := components.CreateAlignmentResponsesRejectedCompaction(components.OutputItemCompaction{/* values here */})
+```
+
+### CurrentTimeReminderItem
+
+```go
+alignmentResponsesRejected := components.CreateAlignmentResponsesRejectedCurrentTimeReminder(components.CurrentTimeReminderItem{/* values here */})
 ```
 
 ### OutputItemCustomToolCall
@@ -76,6 +94,12 @@ alignmentResponsesRejected := components.CreateAlignmentResponsesRejectedMessage
 alignmentResponsesRejected := components.CreateAlignmentResponsesRejectedReasoning(components.OutputItemReasoning{/* values here */})
 ```
 
+### ReasoningDeadlineItem
+
+```go
+alignmentResponsesRejected := components.CreateAlignmentResponsesRejectedReasoningDeadline(components.ReasoningDeadlineItem{/* values here */})
+```
+
 ### OutputItemToolSearchCall
 
 ```go
@@ -96,10 +120,16 @@ Use the `Type` field to determine which variant is active, then access the corre
 switch alignmentResponsesRejected.Type {
 	case components.AlignmentResponsesRejectedTypeApplyPatchCall:
 		// alignmentResponsesRejected.OutputItemApplyPatchCall is populated
+	case components.AlignmentResponsesRejectedTypeClockCall:
+		// alignmentResponsesRejected.ClockCallItem is populated
+	case components.AlignmentResponsesRejectedTypeClockCallOutput:
+		// alignmentResponsesRejected.ClockCallOutputItem is populated
 	case components.AlignmentResponsesRejectedTypeCodeInterpreterCall:
 		// alignmentResponsesRejected.OutputItemCodeInterpreterCall is populated
 	case components.AlignmentResponsesRejectedTypeCompaction:
 		// alignmentResponsesRejected.OutputItemCompaction is populated
+	case components.AlignmentResponsesRejectedTypeCurrentTimeReminder:
+		// alignmentResponsesRejected.CurrentTimeReminderItem is populated
 	case components.AlignmentResponsesRejectedTypeCustomToolCall:
 		// alignmentResponsesRejected.OutputItemCustomToolCall is populated
 	case components.AlignmentResponsesRejectedTypeFileSearchCall:
@@ -118,6 +148,8 @@ switch alignmentResponsesRejected.Type {
 		// alignmentResponsesRejected.OutputMessage is populated
 	case components.AlignmentResponsesRejectedTypeReasoning:
 		// alignmentResponsesRejected.OutputItemReasoning is populated
+	case components.AlignmentResponsesRejectedTypeReasoningDeadline:
+		// alignmentResponsesRejected.ReasoningDeadlineItem is populated
 	case components.AlignmentResponsesRejectedTypeToolSearchCall:
 		// alignmentResponsesRejected.OutputItemToolSearchCall is populated
 	case components.AlignmentResponsesRejectedTypeWebSearchCall:

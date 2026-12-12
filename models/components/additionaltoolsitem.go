@@ -235,6 +235,7 @@ const (
 	AdditionalToolsItemToolUnionTypeToolSearchServerTool                AdditionalToolsItemToolUnionType = "ToolSearchServerTool"
 	AdditionalToolsItemToolUnionTypeAdditionalToolsItemTool             AdditionalToolsItemToolUnionType = "AdditionalToolsItem_tool"
 	AdditionalToolsItemToolUnionTypeMcpServerToolOpenRouter             AdditionalToolsItemToolUnionType = "McpServerTool_OpenRouter"
+	AdditionalToolsItemToolUnionTypeClockTool                           AdditionalToolsItemToolUnionType = "ClockTool"
 )
 
 type AdditionalToolsItemToolUnion struct {
@@ -268,6 +269,7 @@ type AdditionalToolsItemToolUnion struct {
 	ToolSearchServerTool                *ToolSearchServerTool                `queryParam:"inline" union:"member"`
 	AdditionalToolsItemTool             *AdditionalToolsItemTool             `queryParam:"inline" union:"member"`
 	McpServerToolOpenRouter             *McpServerToolOpenRouter             `queryParam:"inline" union:"member"`
+	ClockTool                           *ClockTool                           `queryParam:"inline" union:"member"`
 
 	Type AdditionalToolsItemToolUnionType
 }
@@ -542,6 +544,15 @@ func CreateAdditionalToolsItemToolUnionMcpServerToolOpenRouter(mcpServerToolOpen
 	}
 }
 
+func CreateAdditionalToolsItemToolUnionClockTool(clockTool ClockTool) AdditionalToolsItemToolUnion {
+	typ := AdditionalToolsItemToolUnionTypeClockTool
+
+	return AdditionalToolsItemToolUnion{
+		ClockTool: &clockTool,
+		Type:      typ,
+	}
+}
+
 func (u *AdditionalToolsItemToolUnion) UnmarshalJSON(data []byte) (err error) {
 	previous := *u
 	*u = AdditionalToolsItemToolUnion{}
@@ -794,6 +805,14 @@ func (u *AdditionalToolsItemToolUnion) UnmarshalJSON(data []byte) (err error) {
 		})
 	}
 
+	var clockTool ClockTool = ClockTool{}
+	if err := utils.UnmarshalJSON(data, &clockTool, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  AdditionalToolsItemToolUnionTypeClockTool,
+			Value: &clockTool,
+		})
+	}
+
 	if len(candidates) == 0 {
 		return fmt.Errorf("could not unmarshal `%s` into any supported union types for AdditionalToolsItemToolUnion", string(data))
 	}
@@ -896,6 +915,9 @@ func (u *AdditionalToolsItemToolUnion) UnmarshalJSON(data []byte) (err error) {
 		return nil
 	case AdditionalToolsItemToolUnionTypeMcpServerToolOpenRouter:
 		u.McpServerToolOpenRouter = best.Value.(*McpServerToolOpenRouter)
+		return nil
+	case AdditionalToolsItemToolUnionTypeClockTool:
+		u.ClockTool = best.Value.(*ClockTool)
 		return nil
 	}
 
@@ -1021,6 +1043,10 @@ func (u AdditionalToolsItemToolUnion) MarshalJSON() ([]byte, error) {
 
 	if u.McpServerToolOpenRouter != nil {
 		return utils.MarshalJSON(u.McpServerToolOpenRouter, "", true)
+	}
+
+	if u.ClockTool != nil {
+		return utils.MarshalJSON(u.ClockTool, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type AdditionalToolsItemToolUnion: all fields are null")

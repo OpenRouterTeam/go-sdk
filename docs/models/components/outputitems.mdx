@@ -13,6 +13,18 @@ An output item from the response
 outputItems := components.CreateOutputItemsApplyPatchCall(components.OutputApplyPatchCallItem{/* values here */})
 ```
 
+### ClockCallItem
+
+```go
+outputItems := components.CreateOutputItemsClockCall(components.ClockCallItem{/* values here */})
+```
+
+### ClockCallOutputItem
+
+```go
+outputItems := components.CreateOutputItemsClockCallOutput(components.ClockCallOutputItem{/* values here */})
+```
+
 ### OutputCodeInterpreterCallItem
 
 ```go
@@ -29,6 +41,12 @@ outputItems := components.CreateOutputItemsCompaction(components.OutputCompactio
 
 ```go
 outputItems := components.CreateOutputItemsComputerCall(components.OutputComputerCallItem{/* values here */})
+```
+
+### CurrentTimeReminderItem
+
+```go
+outputItems := components.CreateOutputItemsCurrentTimeReminder(components.CurrentTimeReminderItem{/* values here */})
 ```
 
 ### OutputCustomToolCallItem
@@ -199,6 +217,12 @@ outputItems := components.CreateOutputItemsOpenrouterWebSearch(components.Output
 outputItems := components.CreateOutputItemsReasoning(components.OutputReasoningItem{/* values here */})
 ```
 
+### ReasoningDeadlineItem
+
+```go
+outputItems := components.CreateOutputItemsReasoningDeadline(components.ReasoningDeadlineItem{/* values here */})
+```
+
 ### OutputShellCallItem
 
 ```go
@@ -231,12 +255,18 @@ Use the `Type` field to determine which variant is active, then access the corre
 switch outputItems.Type {
 	case components.OutputItemsTypeApplyPatchCall:
 		// outputItems.OutputApplyPatchCallItem is populated
+	case components.OutputItemsTypeClockCall:
+		// outputItems.ClockCallItem is populated
+	case components.OutputItemsTypeClockCallOutput:
+		// outputItems.ClockCallOutputItem is populated
 	case components.OutputItemsTypeCodeInterpreterCall:
 		// outputItems.OutputCodeInterpreterCallItem is populated
 	case components.OutputItemsTypeCompaction:
 		// outputItems.OutputCompactionItem is populated
 	case components.OutputItemsTypeComputerCall:
 		// outputItems.OutputComputerCallItem is populated
+	case components.OutputItemsTypeCurrentTimeReminder:
+		// outputItems.CurrentTimeReminderItem is populated
 	case components.OutputItemsTypeCustomToolCall:
 		// outputItems.OutputCustomToolCallItem is populated
 	case components.OutputItemsTypeFileSearchCall:
@@ -293,6 +323,8 @@ switch outputItems.Type {
 		// outputItems.OutputWebSearchServerToolItem is populated
 	case components.OutputItemsTypeReasoning:
 		// outputItems.OutputReasoningItem is populated
+	case components.OutputItemsTypeReasoningDeadline:
+		// outputItems.ReasoningDeadlineItem is populated
 	case components.OutputItemsTypeShellCall:
 		// outputItems.OutputShellCallItem is populated
 	case components.OutputItemsTypeShellCallOutput:

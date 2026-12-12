@@ -9,8 +9,9 @@ import (
 type IncompleteDetailsReason string
 
 const (
-	IncompleteDetailsReasonMaxOutputTokens IncompleteDetailsReason = "max_output_tokens"
-	IncompleteDetailsReasonContentFilter   IncompleteDetailsReason = "content_filter"
+	IncompleteDetailsReasonMaxOutputTokens           IncompleteDetailsReason = "max_output_tokens"
+	IncompleteDetailsReasonReasoningDeadlineExceeded IncompleteDetailsReason = "reasoning_deadline_exceeded"
+	IncompleteDetailsReasonContentFilter             IncompleteDetailsReason = "content_filter"
 )
 
 func (e IncompleteDetailsReason) ToPointer() *IncompleteDetailsReason {
@@ -21,7 +22,7 @@ func (e IncompleteDetailsReason) ToPointer() *IncompleteDetailsReason {
 func (e *IncompleteDetailsReason) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "max_output_tokens", "content_filter":
+		case "max_output_tokens", "reasoning_deadline_exceeded", "content_filter":
 			return true
 		}
 	}

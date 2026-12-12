@@ -185,6 +185,7 @@ const (
 	OpenResponsesResultToolUnionTypeApplyPatch               OpenResponsesResultToolUnionType = "apply_patch"
 	OpenResponsesResultToolUnionTypeCustom                   OpenResponsesResultToolUnionType = "custom"
 	OpenResponsesResultToolUnionTypeNamespace                OpenResponsesResultToolUnionType = "namespace"
+	OpenResponsesResultToolUnionTypeClock                    OpenResponsesResultToolUnionType = "clock"
 	OpenResponsesResultToolUnionTypeUnknown                  OpenResponsesResultToolUnionType = "UNKNOWN"
 )
 
@@ -204,6 +205,7 @@ type OpenResponsesResultToolUnion struct {
 	ApplyPatchServerTool               *ApplyPatchServerTool               `queryParam:"inline" union:"member"`
 	CustomTool                         *CustomTool                         `queryParam:"inline" union:"member"`
 	NamespaceTool                      *NamespaceTool                      `queryParam:"inline" union:"member"`
+	ClockTool                          *ClockTool                          `queryParam:"inline" union:"member"`
 	UnknownRaw                         json.RawMessage                     `json:"-" union:"unknown"`
 
 	Type OpenResponsesResultToolUnionType
@@ -389,6 +391,18 @@ func CreateOpenResponsesResultToolUnionNamespace(namespace NamespaceTool) OpenRe
 	}
 }
 
+func CreateOpenResponsesResultToolUnionClock(clock ClockTool) OpenResponsesResultToolUnion {
+	typ := OpenResponsesResultToolUnionTypeClock
+
+	typStr := ClockToolType(typ)
+	clock.Type = typStr
+
+	return OpenResponsesResultToolUnion{
+		ClockTool: &clock,
+		Type:      typ,
+	}
+}
+
 func CreateOpenResponsesResultToolUnionUnknown(raw json.RawMessage) OpenResponsesResultToolUnion {
 	return OpenResponsesResultToolUnion{
 		UnknownRaw: raw,
@@ -569,6 +583,15 @@ func (u *OpenResponsesResultToolUnion) UnmarshalJSON(data []byte) (err error) {
 		u.NamespaceTool = namespaceTool
 		u.Type = OpenResponsesResultToolUnionTypeNamespace
 		return nil
+	case "clock":
+		clockTool := new(ClockTool)
+		if err := utils.UnmarshalJSON(data, &clockTool, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == clock) type ClockTool within OpenResponsesResultToolUnion: %w", string(data), err)
+		}
+
+		u.ClockTool = clockTool
+		u.Type = OpenResponsesResultToolUnionTypeClock
+		return nil
 	default:
 		u.UnknownRaw = json.RawMessage(data)
 		u.Type = OpenResponsesResultToolUnionTypeUnknown
@@ -636,6 +659,10 @@ func (u OpenResponsesResultToolUnion) MarshalJSON() ([]byte, error) {
 
 	if u.NamespaceTool != nil {
 		return utils.MarshalJSON(u.NamespaceTool, "", true)
+	}
+
+	if u.ClockTool != nil {
+		return utils.MarshalJSON(u.ClockTool, "", true)
 	}
 
 	if u.UnknownRaw != nil {
