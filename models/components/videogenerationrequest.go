@@ -334,6 +334,7 @@ type VideoGenerationRequestOptions struct {
 	Inocloud                 map[string]any `json:"inocloud,omitzero"`
 	IoNet                    map[string]any `json:"io-net,omitzero"`
 	Ionstream                map[string]any `json:"ionstream,omitzero"`
+	Juice                    map[string]any `json:"juice,omitzero"`
 	Klusterai                map[string]any `json:"klusterai,omitzero"`
 	Krea                     map[string]any `json:"krea,omitzero"`
 	Kt                       map[string]any `json:"kt,omitzero"`
@@ -946,6 +947,13 @@ func (v *VideoGenerationRequestOptions) GetIonstream() map[string]any {
 		return nil
 	}
 	return v.Ionstream
+}
+
+func (v *VideoGenerationRequestOptions) GetJuice() map[string]any {
+	if v == nil {
+		return nil
+	}
+	return v.Juice
 }
 
 func (v *VideoGenerationRequestOptions) GetKlusterai() map[string]any {
