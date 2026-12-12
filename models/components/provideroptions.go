@@ -81,6 +81,7 @@ type ProviderOptions struct {
 	Inocloud                 map[string]any `json:"inocloud,omitzero"`
 	IoNet                    map[string]any `json:"io-net,omitzero"`
 	Ionstream                map[string]any `json:"ionstream,omitzero"`
+	Juice                    map[string]any `json:"juice,omitzero"`
 	Klusterai                map[string]any `json:"klusterai,omitzero"`
 	Krea                     map[string]any `json:"krea,omitzero"`
 	Kt                       map[string]any `json:"kt,omitzero"`
@@ -693,6 +694,13 @@ func (p *ProviderOptions) GetIonstream() map[string]any {
 		return nil
 	}
 	return p.Ionstream
+}
+
+func (p *ProviderOptions) GetJuice() map[string]any {
+	if p == nil {
+		return nil
+	}
+	return p.Juice
 }
 
 func (p *ProviderOptions) GetKlusterai() map[string]any {

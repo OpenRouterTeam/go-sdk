@@ -302,6 +302,7 @@ type ImageGenerationProviderPreferencesOptions struct {
 	Inocloud                 map[string]any `json:"inocloud,omitzero"`
 	IoNet                    map[string]any `json:"io-net,omitzero"`
 	Ionstream                map[string]any `json:"ionstream,omitzero"`
+	Juice                    map[string]any `json:"juice,omitzero"`
 	Klusterai                map[string]any `json:"klusterai,omitzero"`
 	Krea                     map[string]any `json:"krea,omitzero"`
 	Kt                       map[string]any `json:"kt,omitzero"`
@@ -914,6 +915,13 @@ func (i *ImageGenerationProviderPreferencesOptions) GetIonstream() map[string]an
 		return nil
 	}
 	return i.Ionstream
+}
+
+func (i *ImageGenerationProviderPreferencesOptions) GetJuice() map[string]any {
+	if i == nil {
+		return nil
+	}
+	return i.Juice
 }
 
 func (i *ImageGenerationProviderPreferencesOptions) GetKlusterai() map[string]any {
