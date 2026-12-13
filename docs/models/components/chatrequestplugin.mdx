@@ -22,12 +22,6 @@ chatRequestPlugin := components.CreateChatRequestPluginArmor(components.ArmorPlu
 chatRequestPlugin := components.CreateChatRequestPluginAutoBetaRouter(components.AutoBetaRouterPlugin{/* values here */})
 ```
 
-### AutoParetoRouterPlugin
-
-```go
-chatRequestPlugin := components.CreateChatRequestPluginAutoParetoRouter(components.AutoParetoRouterPlugin{/* values here */})
-```
-
 ### AutoRouterPlugin
 
 ```go
@@ -106,8 +100,6 @@ switch chatRequestPlugin.Type {
 		// chatRequestPlugin.ArmorPlugin is populated
 	case components.ChatRequestPluginTypeAutoBetaRouter:
 		// chatRequestPlugin.AutoBetaRouterPlugin is populated
-	case components.ChatRequestPluginTypeAutoParetoRouter:
-		// chatRequestPlugin.AutoParetoRouterPlugin is populated
 	case components.ChatRequestPluginTypeAutoRouter:
 		// chatRequestPlugin.AutoRouterPlugin is populated
 	case components.ChatRequestPluginTypeContextCompression:

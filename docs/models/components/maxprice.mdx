@@ -2,32 +2,15 @@
 title: "MaxPrice"
 ---
 
-Maximum input price in USD per million tokens. The router considers the 20 highest-scoring models on the benchmark and picks the best of them at or below this price, falling back through cheaper models. A value of 0 is a real cap. `"auto"` (the default) picks the price from the perceived task difficulty. Returns 404 when no model satisfies the cap. Once the router picks a model, the cap also applies to every provider on the request, including other models you name.
+The object specifying the maximum price you want to pay for this request. USD price per million tokens, for prompt and completion.
 
 
-## Supported Types
+## Fields
 
-### 
-
-```go
-maxPrice := components.CreateMaxPriceNumber(float64{/* values here */})
-```
-
-### MaxPriceEnum
-
-```go
-maxPrice := components.CreateMaxPriceMaxPriceEnum(components.MaxPriceEnum{/* values here */})
-```
-
-## Union Discrimination
-
-Use the `Type` field to determine which variant is active, then access the corresponding field:
-
-```go
-switch maxPrice.Type {
-	case components.MaxPriceTypeNumber:
-		// maxPrice.Number is populated
-	case components.MaxPriceTypeMaxPriceEnum:
-		// maxPrice.MaxPriceEnum is populated
-}
-```
+| Field                                              | Type                                               | Required                                           | Description                                        |
+| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
+| `Audio`                                            | `*string`                                          | ➖                                 | Maximum price in USD per audio unit                |
+| `Completion`                                       | `*string`                                          | ➖                                 | Maximum price in USD per million completion tokens |
+| `Image`                                            | `*string`                                          | ➖                                 | Maximum price in USD per image                     |
+| `Prompt`                                           | `*string`                                          | ➖                                 | Maximum price in USD per million prompt tokens     |
+| `Request`                                          | `*string`                                          | ➖                                 | Maximum price in USD per request                   |

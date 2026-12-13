@@ -22,12 +22,6 @@ responsesRequestPlugin := components.CreateResponsesRequestPluginArmor(component
 responsesRequestPlugin := components.CreateResponsesRequestPluginAutoBetaRouter(components.AutoBetaRouterPlugin{/* values here */})
 ```
 
-### AutoParetoRouterPlugin
-
-```go
-responsesRequestPlugin := components.CreateResponsesRequestPluginAutoParetoRouter(components.AutoParetoRouterPlugin{/* values here */})
-```
-
 ### AutoRouterPlugin
 
 ```go
@@ -106,8 +100,6 @@ switch responsesRequestPlugin.Type {
 		// responsesRequestPlugin.ArmorPlugin is populated
 	case components.ResponsesRequestPluginTypeAutoBetaRouter:
 		// responsesRequestPlugin.AutoBetaRouterPlugin is populated
-	case components.ResponsesRequestPluginTypeAutoParetoRouter:
-		// responsesRequestPlugin.AutoParetoRouterPlugin is populated
 	case components.ResponsesRequestPluginTypeAutoRouter:
 		// responsesRequestPlugin.AutoRouterPlugin is populated
 	case components.ResponsesRequestPluginTypeContextCompression:

@@ -131,8 +131,8 @@ func (u ProviderPreferencesIgnore) MarshalJSON() ([]byte, error) {
 	return nil, errors.New("could not marshal union type ProviderPreferencesIgnore: all fields are null")
 }
 
-// ProviderPreferencesMaxPrice - The object specifying the maximum price you want to pay for this request. USD price per million tokens, for prompt and completion.
-type ProviderPreferencesMaxPrice struct {
+// MaxPrice - The object specifying the maximum price you want to pay for this request. USD price per million tokens, for prompt and completion.
+type MaxPrice struct {
 	// Maximum price in USD per audio unit
 	Audio *string `json:"audio,omitzero"`
 	// Maximum price in USD per million completion tokens
@@ -145,39 +145,39 @@ type ProviderPreferencesMaxPrice struct {
 	Request *string `json:"request,omitzero"`
 }
 
-func (p *ProviderPreferencesMaxPrice) GetAudio() *string {
-	if p == nil {
+func (m *MaxPrice) GetAudio() *string {
+	if m == nil {
 		return nil
 	}
-	return p.Audio
+	return m.Audio
 }
 
-func (p *ProviderPreferencesMaxPrice) GetCompletion() *string {
-	if p == nil {
+func (m *MaxPrice) GetCompletion() *string {
+	if m == nil {
 		return nil
 	}
-	return p.Completion
+	return m.Completion
 }
 
-func (p *ProviderPreferencesMaxPrice) GetImage() *string {
-	if p == nil {
+func (m *MaxPrice) GetImage() *string {
+	if m == nil {
 		return nil
 	}
-	return p.Image
+	return m.Image
 }
 
-func (p *ProviderPreferencesMaxPrice) GetPrompt() *string {
-	if p == nil {
+func (m *MaxPrice) GetPrompt() *string {
+	if m == nil {
 		return nil
 	}
-	return p.Prompt
+	return m.Prompt
 }
 
-func (p *ProviderPreferencesMaxPrice) GetRequest() *string {
-	if p == nil {
+func (m *MaxPrice) GetRequest() *string {
+	if m == nil {
 		return nil
 	}
-	return p.Request
+	return m.Request
 }
 
 type ProviderPreferencesOnlyType string
@@ -486,7 +486,7 @@ type ProviderPreferences struct {
 	// List of provider slugs to ignore. If provided, this list is merged with your account-wide ignored provider settings for this request.
 	Ignore optionalnullable.OptionalNullable[[]ProviderPreferencesIgnore] `json:"ignore,omitzero"`
 	// The object specifying the maximum price you want to pay for this request. USD price per million tokens, for prompt and completion.
-	MaxPrice *ProviderPreferencesMaxPrice `json:"max_price,omitzero"`
+	MaxPrice *MaxPrice `json:"max_price,omitzero"`
 	// List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request.
 	Only optionalnullable.OptionalNullable[[]ProviderPreferencesOnly] `json:"only,omitzero"`
 	// Provider-specific options keyed by provider slug. The provider segment is case-insensitive; an endpoint tag after `/` must match the endpoint slug exactly. Only options for the matched provider are forwarded; the rest are ignored. Unrecognized keys are silently dropped.
@@ -548,7 +548,7 @@ func (p *ProviderPreferences) GetIgnore() optionalnullable.OptionalNullable[[]Pr
 	return p.Ignore
 }
 
-func (p *ProviderPreferences) GetMaxPrice() *ProviderPreferencesMaxPrice {
+func (p *ProviderPreferences) GetMaxPrice() *MaxPrice {
 	if p == nil {
 		return nil
 	}
