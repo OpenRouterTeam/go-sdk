@@ -16,6 +16,7 @@ const (
 	APITypeDecisions   APIType = "decisions"
 	APITypeExtractions APIType = "extractions"
 	APITypeVideo       APIType = "video"
+	APITypeThreed      APIType = "3d"
 	APITypeTTS         APIType = "tts"
 	APITypeSTT         APIType = "stt"
 	APITypeImage       APIType = "image"
@@ -31,7 +32,7 @@ func (e APIType) ToPointer() *APIType {
 func (e *APIType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "completions", "embeddings", "rerank", "decisions", "extractions", "video", "tts", "stt", "image", "tools_invoke", "realtime":
+		case "completions", "embeddings", "rerank", "decisions", "extractions", "video", "3d", "tts", "stt", "image", "tools_invoke", "realtime":
 			return true
 		}
 	}
