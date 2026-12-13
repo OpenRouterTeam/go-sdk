@@ -1,0 +1,26 @@
+---
+title: "AutoParetoRouterPluginPriceSource"
+---
+
+Price used for ranking and for max_price. "prompt" uses the catalog input price; "weighted_avg" ranks on the traffic-weighted effective input price, falling back to the catalog price for models without traffic. Under either source, every provider that serves the request must also have a catalog input price at or below max_price. Defaults to "prompt".
+
+## Example Usage
+
+```go
+import (
+	"github.com/OpenRouterTeam/go-sdk/models/components"
+)
+
+value := components.AutoParetoRouterPluginPriceSourcePrompt
+
+// Open enum: custom values can be created with a direct type cast
+custom := components.AutoParetoRouterPluginPriceSource("custom_value")
+```
+
+
+## Values
+
+| Name                                           | Value                                          |
+| ---------------------------------------------- | ---------------------------------------------- |
+| `AutoParetoRouterPluginPriceSourcePrompt`      | prompt                                         |
+| `AutoParetoRouterPluginPriceSourceWeightedAvg` | weighted_avg                                   |
