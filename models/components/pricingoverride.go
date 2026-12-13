@@ -33,7 +33,7 @@ func (e *UtcDay) IsExact() bool {
 	return false
 }
 
-// PricingOverride - A conditional override of the base pricing. An entry applies only when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per price key; price keys absent from an entry inherit the base price.
+// PricingOverride - A conditional override of the base pricing. An entry applies only when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price.
 type PricingOverride struct {
 	// Overridden price in USD per audio input token
 	Audio *string `json:"audio,omitzero"`
