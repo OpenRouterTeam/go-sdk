@@ -8,6 +8,7 @@ import (
 	"github.com/OpenRouterTeam/go-sdk/internal/utils"
 )
 
+// DecisionsV1MultiExtractNumberQuestionCriteria - Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
 type DecisionsV1MultiExtractNumberQuestionCriteria struct {
 	// Decimal places kept in `value`.
 	Decimals *int64 `json:"decimals,omitzero"`
@@ -86,6 +87,7 @@ func (e *DecisionsV1MultiExtractNumberQuestionType) UnmarshalJSON(data []byte) e
 
 // DecisionsV1MultiExtractNumberQuestion - A list of numbers. No current provider reads `criteria.null_threshold` on a list; setting it returns 400.
 type DecisionsV1MultiExtractNumberQuestion struct {
+	// Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
 	Criteria *DecisionsV1MultiExtractNumberQuestionCriteria `json:"criteria,omitzero"`
 	// What the answer should contain.
 	Instructions *string                                   `json:"instructions,omitzero"`

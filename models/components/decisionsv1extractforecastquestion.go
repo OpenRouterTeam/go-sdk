@@ -419,6 +419,7 @@ func (u DecisionsV1ExtractForecastQuestionStepUnion) MarshalJSON() ([]byte, erro
 	return nil, errors.New("could not marshal union type DecisionsV1ExtractForecastQuestionStepUnion: all fields are null")
 }
 
+// DecisionsV1ExtractForecastQuestionCriteria - Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
 type DecisionsV1ExtractForecastQuestionCriteria struct {
 	// Number of forecast steps.
 	Horizon  int64                                      `json:"horizon"`
@@ -528,6 +529,7 @@ func (e *DecisionsV1ExtractForecastQuestionType) UnmarshalJSON(data []byte) erro
 
 // DecisionsV1ExtractForecastQuestion - A forecast: one estimate per step, `criteria.horizon` steps of `criteria.interval`.
 type DecisionsV1ExtractForecastQuestion struct {
+	// Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
 	Criteria DecisionsV1ExtractForecastQuestionCriteria `json:"criteria"`
 	// What the answer should contain.
 	Instructions *string                                `json:"instructions,omitzero"`

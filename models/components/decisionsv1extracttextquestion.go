@@ -8,6 +8,7 @@ import (
 	"github.com/OpenRouterTeam/go-sdk/internal/utils"
 )
 
+// DecisionsV1ExtractTextQuestionCriteria - Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
 type DecisionsV1ExtractTextQuestionCriteria struct {
 	// Probability of null above which `value` is null. Default 0.5.
 	NullThreshold *float64 `json:"null_threshold,omitzero"`
@@ -68,6 +69,7 @@ func (e *DecisionsV1ExtractTextQuestionType) UnmarshalJSON(data []byte) error {
 
 // DecisionsV1ExtractTextQuestion - A string read from the state.
 type DecisionsV1ExtractTextQuestion struct {
+	// Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
 	Criteria *DecisionsV1ExtractTextQuestionCriteria `json:"criteria,omitzero"`
 	// What the answer should contain.
 	Instructions *string                            `json:"instructions,omitzero"`
