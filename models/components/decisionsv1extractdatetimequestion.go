@@ -8,6 +8,7 @@ import (
 	"github.com/OpenRouterTeam/go-sdk/internal/utils"
 )
 
+// DecisionsV1ExtractDatetimeQuestionCriteria - Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
 type DecisionsV1ExtractDatetimeQuestionCriteria struct {
 	// Probability of null above which `value` is null. Default 0.5.
 	NullThreshold *float64 `json:"null_threshold,omitzero"`
@@ -68,6 +69,7 @@ func (e *DecisionsV1ExtractDatetimeQuestionType) UnmarshalJSON(data []byte) erro
 
 // DecisionsV1ExtractDatetimeQuestion - An ISO date and time.
 type DecisionsV1ExtractDatetimeQuestion struct {
+	// Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
 	Criteria *DecisionsV1ExtractDatetimeQuestionCriteria `json:"criteria,omitzero"`
 	// What the answer should contain.
 	Instructions *string                                `json:"instructions,omitzero"`

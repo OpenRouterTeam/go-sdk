@@ -8,6 +8,7 @@ import (
 	"github.com/OpenRouterTeam/go-sdk/internal/utils"
 )
 
+// DecisionsV1ExtractDurationQuestionCriteria - Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
 type DecisionsV1ExtractDurationQuestionCriteria struct {
 	// Decimal places kept in `value`.
 	Decimals *int64 `json:"decimals,omitzero"`
@@ -86,6 +87,7 @@ func (e *DecisionsV1ExtractDurationQuestionType) UnmarshalJSON(data []byte) erro
 
 // DecisionsV1ExtractDurationQuestion - A length of time.
 type DecisionsV1ExtractDurationQuestion struct {
+	// Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
 	Criteria *DecisionsV1ExtractDurationQuestionCriteria `json:"criteria,omitzero"`
 	// What the answer should contain.
 	Instructions *string                                `json:"instructions,omitzero"`
