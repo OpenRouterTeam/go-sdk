@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 485d2c2450888bbed8789c7522abb5d8
+  docChecksum: af7548eee6fdc0daa8c457e812974b0c
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.215
-  configChecksum: 55cd1ac80097c2f11f7c1a47a83bacc3
+  releaseVersion: 0.9.216
+  configChecksum: 284b73fae4e5c7c7bbca5f32ac074704
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 5ac1a979-ea69-463e-99b8-520cc398cdc0
-  pristine_commit_hash: 0348c4643451f28b6eb55e6eddc279085d707711
-  pristine_tree_hash: fb2306133ba8c34025c3c59eff83f15fc0bdc6ea
+  generation_id: 447da7e8-f3ad-4208-85ce-c110d19fcb45
+  pristine_commit_hash: db1049745c922d20bc475e57c97ffb3d8381e1dc
+  pristine_tree_hash: 8c9e089e0345718ecdec7d8e4141f7ea16cab728
 features:
   go:
     acceptHeaders: 2.81.2
@@ -17937,8 +17937,8 @@ trackedFiles:
     pristine_git_object: b927b9d945a8c59fc3a226a594c2c1f531811705
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:9acbe39165fd9b403fcde896163b1b69a53d5522
-    pristine_git_object: a7257a441bcf61228a8eb3277a56e566e52b22c4
+    last_write_checksum: sha1:26cc3b5799bd06332b487a2c367f2411eb429960
+    pristine_git_object: 10fcae5dc151f62ca5f0d1e4d0f7150cd38e7452
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -18029,8 +18029,8 @@ trackedFiles:
     pristine_git_object: f4d29cc34af86119083e4d79f64492035067ca4c
   videogeneration.go:
     id: cb32a6d68bf0
-    last_write_checksum: sha1:395d9571ffa5ba77682dc79b76724043293fd35f
-    pristine_git_object: 2e6353f3b6c6d2be49b0f25ab53af352a21d865c
+    last_write_checksum: sha1:558ce5675790f54811d243db1ef97aa8bf7e8b45
+    pristine_git_object: ba593bf642df57ef1961d0f333e8d771c2a3c82f
   workspaces.go:
     id: 643517773c6f
     last_write_checksum: sha1:c58a16aec5347f5735e27c0dd1466bc493243af5
@@ -23694,3 +23694,6 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Go SDK Changes:
+  * `OpenRouter.VideoGeneration.GetVideoContent()`:  `error.status[416]` **Added**
