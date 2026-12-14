@@ -301,6 +301,7 @@ func main() {
 * [Delete](docs/sdks/files/README.md#delete) - Delete a file
 * [Retrieve](docs/sdks/files/README.md#retrieve) - Get file metadata
 * [Download](docs/sdks/files/README.md#download) - Download file content
+* [Usage](docs/sdks/files/README.md#usage) - Get storage usage
 
 ### [Generations](docs/sdks/generations/README.md)
 
