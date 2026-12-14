@@ -9,6 +9,7 @@ const (
 	ErrorEnumInvalidGrant           ErrorEnum = "invalid_grant"
 	ErrorEnumUnsupportedGrantType   ErrorEnum = "unsupported_grant_type"
 	ErrorEnumInvalidScope           ErrorEnum = "invalid_scope"
+	ErrorEnumInvalidTarget          ErrorEnum = "invalid_target"
 	ErrorEnumServerError            ErrorEnum = "server_error"
 	ErrorEnumTemporarilyUnavailable ErrorEnum = "temporarily_unavailable"
 )
@@ -21,7 +22,7 @@ func (e ErrorEnum) ToPointer() *ErrorEnum {
 func (e *ErrorEnum) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "invalid_request", "invalid_grant", "unsupported_grant_type", "invalid_scope", "server_error", "temporarily_unavailable":
+		case "invalid_request", "invalid_grant", "unsupported_grant_type", "invalid_scope", "invalid_target", "server_error", "temporarily_unavailable":
 			return true
 		}
 	}

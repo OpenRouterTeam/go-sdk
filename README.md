@@ -13,7 +13,7 @@ To learn more, see the [API Reference](https://openrouter.ai/docs/sdks/go/api-re
 > This SDK is in **beta**. Pin to a specific version to avoid unexpected breaking changes:
 >
 > ```bash
-> go get github.com/OpenRouterTeam/go-sdk@v0.9.213
+> go get github.com/OpenRouterTeam/go-sdk@v0.9.214
 > ```
 
 <!-- No Summary [summary] -->
@@ -301,6 +301,7 @@ func main() {
 * [Delete](docs/sdks/files/README.md#delete) - Delete a file
 * [Retrieve](docs/sdks/files/README.md#retrieve) - Get file metadata
 * [Download](docs/sdks/files/README.md#download) - Download file content
+* [Usage](docs/sdks/files/README.md#usage) - Get storage usage
 
 ### [Generations](docs/sdks/generations/README.md)
 

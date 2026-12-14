@@ -213,7 +213,6 @@ func main() {
     )
 
     res, err := s.OAuth.CreateOauthToken(ctx, components.TokenExchangeRequest{
-        FederationPolicyID: "4b2f7d1e-8c3a-4e5f-9a6b-1c2d3e4f5a6b",
         GrantType: components.GrantTypeUrnIetfParamsOauthGrantTypeTokenExchange,
         SubjectToken: "<jwt from your identity provider>",
         SubjectTokenType: components.SubjectTokenTypeUrnIetfParamsOauthTokenTypeJwt,

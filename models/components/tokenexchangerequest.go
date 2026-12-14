@@ -104,12 +104,14 @@ func (e *SubjectTokenType) UnmarshalJSON(data []byte) error {
 
 // TokenExchangeRequest - RFC 8693 token exchange request body (application/x-www-form-urlencoded).
 type TokenExchangeRequest struct {
-	// The federation policy to evaluate, from Settings → Workload identity. Binds the exchange to one organization.
-	FederationPolicyID string `form:"name=federation_policy_id"`
+	// The federation policy to evaluate, from Settings → Workload identity. Binds the exchange to one organization. Required unless `resource` is sent.
+	FederationPolicyID *string `form:"name=federation_policy_id"`
 	// Must be `urn:ietf:params:oauth:grant-type:token-exchange`.
 	GrantType GrantType `form:"name=grant_type"`
 	// Optional; when present must be `urn:ietf:params:oauth:token-type:access_token`.
 	RequestedTokenType *RequestedTokenType `form:"name=requested_token_type"`
+	// Optional RFC 8707 resource indicator: the workspace to issue for, as `https://openrouter.ai/workspaces/<workspace id>`. When sent without `federation_policy_id` it must be sent once and in exactly that form. Ignored when `federation_policy_id` names a policy that acts as an API key.
+	Resource *string `form:"name=resource"`
 	// Optional; when present must match the policy's key: `management` for a management key, `inference` otherwise.
 	Scope *TokenExchangeRequestScope `form:"name=scope"`
 	// The JWT issued by your identity provider.
@@ -118,9 +120,9 @@ type TokenExchangeRequest struct {
 	SubjectTokenType SubjectTokenType `form:"name=subject_token_type"`
 }
 
-func (t *TokenExchangeRequest) GetFederationPolicyID() string {
+func (t *TokenExchangeRequest) GetFederationPolicyID() *string {
 	if t == nil {
-		return ""
+		return nil
 	}
 	return t.FederationPolicyID
 }
@@ -137,6 +139,13 @@ func (t *TokenExchangeRequest) GetRequestedTokenType() *RequestedTokenType {
 		return nil
 	}
 	return t.RequestedTokenType
+}
+
+func (t *TokenExchangeRequest) GetResource() *string {
+	if t == nil {
+		return nil
+	}
+	return t.Resource
 }
 
 func (t *TokenExchangeRequest) GetScope() *TokenExchangeRequestScope {
