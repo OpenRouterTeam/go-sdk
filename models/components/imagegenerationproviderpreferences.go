@@ -379,6 +379,7 @@ type ImageGenerationProviderPreferencesOptions struct {
 	Tencent                  map[string]any `json:"tencent,omitzero"`
 	Tenstorrent              map[string]any `json:"tenstorrent,omitzero"`
 	Thinkingmachines         map[string]any `json:"thinkingmachines,omitzero"`
+	Tinfoil                  map[string]any `json:"tinfoil,omitzero"`
 	Together                 map[string]any `json:"together,omitzero"`
 	TogetherLite             map[string]any `json:"together-lite,omitzero"`
 	Typesafe                 map[string]any `json:"typesafe,omitzero"`
@@ -1454,6 +1455,13 @@ func (i *ImageGenerationProviderPreferencesOptions) GetThinkingmachines() map[st
 		return nil
 	}
 	return i.Thinkingmachines
+}
+
+func (i *ImageGenerationProviderPreferencesOptions) GetTinfoil() map[string]any {
+	if i == nil {
+		return nil
+	}
+	return i.Tinfoil
 }
 
 func (i *ImageGenerationProviderPreferencesOptions) GetTogether() map[string]any {

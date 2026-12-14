@@ -158,6 +158,7 @@ type ProviderOptions struct {
 	Tencent                  map[string]any `json:"tencent,omitzero"`
 	Tenstorrent              map[string]any `json:"tenstorrent,omitzero"`
 	Thinkingmachines         map[string]any `json:"thinkingmachines,omitzero"`
+	Tinfoil                  map[string]any `json:"tinfoil,omitzero"`
 	Together                 map[string]any `json:"together,omitzero"`
 	TogetherLite             map[string]any `json:"together-lite,omitzero"`
 	Typesafe                 map[string]any `json:"typesafe,omitzero"`
@@ -1233,6 +1234,13 @@ func (p *ProviderOptions) GetThinkingmachines() map[string]any {
 		return nil
 	}
 	return p.Thinkingmachines
+}
+
+func (p *ProviderOptions) GetTinfoil() map[string]any {
+	if p == nil {
+		return nil
+	}
+	return p.Tinfoil
 }
 
 func (p *ProviderOptions) GetTogether() map[string]any {

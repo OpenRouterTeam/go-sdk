@@ -411,6 +411,7 @@ type VideoGenerationRequestOptions struct {
 	Tencent                  map[string]any `json:"tencent,omitzero"`
 	Tenstorrent              map[string]any `json:"tenstorrent,omitzero"`
 	Thinkingmachines         map[string]any `json:"thinkingmachines,omitzero"`
+	Tinfoil                  map[string]any `json:"tinfoil,omitzero"`
 	Together                 map[string]any `json:"together,omitzero"`
 	TogetherLite             map[string]any `json:"together-lite,omitzero"`
 	Typesafe                 map[string]any `json:"typesafe,omitzero"`
@@ -1486,6 +1487,13 @@ func (v *VideoGenerationRequestOptions) GetThinkingmachines() map[string]any {
 		return nil
 	}
 	return v.Thinkingmachines
+}
+
+func (v *VideoGenerationRequestOptions) GetTinfoil() map[string]any {
+	if v == nil {
+		return nil
+	}
+	return v.Tinfoil
 }
 
 func (v *VideoGenerationRequestOptions) GetTogether() map[string]any {
