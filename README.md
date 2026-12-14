@@ -13,7 +13,7 @@ To learn more, see the [API Reference](https://openrouter.ai/docs/sdks/go/api-re
 > This SDK is in **beta**. Pin to a specific version to avoid unexpected breaking changes:
 >
 > ```bash
-> go get github.com/OpenRouterTeam/go-sdk@v0.9.212
+> go get github.com/OpenRouterTeam/go-sdk@v0.9.213
 > ```
 
 <!-- No Summary [summary] -->
@@ -199,9 +199,9 @@ func main() {
 <details open>
 <summary>Available methods</summary>
 
-### [Alpha.Decisions](docs/sdks/decisions/README.md)
+### [Alpha.Decisions](docs/sdks/alphadecisions/README.md)
 
-* [Create](docs/sdks/decisions/README.md#create) - Submit a Decisions request
+* [Create](docs/sdks/alphadecisions/README.md#create) - Submit a Decisions request
 
 ### [Alpha.Extractions](docs/sdks/extractions/README.md)
 
@@ -271,6 +271,10 @@ func main() {
 * [GetAppRankings](docs/sdks/datasets/README.md#getapprankings) - Top apps by token usage
 * [GetRankingsDaily](docs/sdks/datasets/README.md#getrankingsdaily) - Daily token totals for top 50 models
 * [GetSessionCost](docs/sdks/datasets/README.md#getsessioncost) - Cost per session by harness and model
+
+### [Decisions](docs/sdks/decisions/README.md)
+
+* [Create](docs/sdks/decisions/README.md#create) - Submit a Decisions request
 
 ### [Embeddings](docs/sdks/embeddings/README.md)
 
@@ -889,14 +893,14 @@ func main() {
 
 	res, err := s.Alpha.Decisions.Create(ctx, components.DecisionsRequest{
 		Model: "typesafe/jev-1.13",
-		Questions: map[string]components.Questions{
-			"is_bug": components.CreateQuestionsNoul(
+		Questions: map[string]components.DecisionsRequestQuestions{
+			"is_bug": components.CreateDecisionsRequestQuestionsNoul(
 				components.DecisionsNoulQuestion{
 					Criteria: &components.DecisionsNoulQuestionCriteria{
-						False: optionalnullable.From(openrouter.Pointer(components.CreateFalseStr(
+						False: optionalnullable.From(openrouter.Pointer(components.CreateDecisionsNoulQuestionFalseStr(
 							"The customer is asking a question or requesting a feature.",
 						))),
-						True: optionalnullable.From(openrouter.Pointer(components.CreateTrueStr(
+						True: optionalnullable.From(openrouter.Pointer(components.CreateDecisionsNoulQuestionTrueStr(
 							"The customer describes broken or unexpected product behavior.",
 						))),
 					},
@@ -906,7 +910,7 @@ func main() {
 					Type: components.DecisionsNoulQuestionTypeNoul,
 				},
 			),
-			"team": components.CreateQuestionsChoice(
+			"team": components.CreateDecisionsRequestQuestionsChoice(
 				components.DecisionsChoiceQuestion{
 					Criteria: map[string]*components.Criteria{
 						"account": openrouter.Pointer(components.CreateCriteriaStr(
@@ -925,7 +929,7 @@ func main() {
 					Type: components.DecisionsChoiceQuestionTypeChoice,
 				},
 			),
-			"urgency": components.CreateQuestionsScore(
+			"urgency": components.CreateDecisionsRequestQuestionsScore(
 				components.DecisionsScoreQuestion{
 					Criteria: []components.Criterion{
 						components.CreateCriterionStr(
@@ -945,7 +949,7 @@ func main() {
 				},
 			),
 		},
-		State: components.CreateStateMapOfAny(
+		State: components.CreateDecisionsRequestStateMapOfAny(
 			map[string]any{
 				"customer_tier": "enterprise",
 				"ticket":        "My checkout page shows a blank screen after I click Pay. I have tried two browsers.",

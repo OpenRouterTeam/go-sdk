@@ -1,0 +1,30 @@
+---
+title: "DecisionsV1ExtractForecastAnswerP90"
+---
+
+## Supported Types
+
+### 
+
+```go
+decisionsV1ExtractForecastAnswerP90 := components.CreateDecisionsV1ExtractForecastAnswerP90Number(float64{/* values here */})
+```
+
+### 
+
+```go
+decisionsV1ExtractForecastAnswerP90 := components.CreateDecisionsV1ExtractForecastAnswerP90Str(string{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch decisionsV1ExtractForecastAnswerP90.Type {
+	case components.DecisionsV1ExtractForecastAnswerP90TypeNumber:
+		// decisionsV1ExtractForecastAnswerP90.Number is populated
+	case components.DecisionsV1ExtractForecastAnswerP90TypeStr:
+		// decisionsV1ExtractForecastAnswerP90.Str is populated
+}
+```

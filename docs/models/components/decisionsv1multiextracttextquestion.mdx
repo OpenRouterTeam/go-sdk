@@ -1,0 +1,14 @@
+---
+title: "DecisionsV1MultiExtractTextQuestion"
+---
+
+A list of strings. Of the current providers only Mercury reads `criteria.null_threshold` on a list; the others return 400 when it is set.
+
+
+## Fields
+
+| Field                                                                                                                             | Type                                                                                                                              | Required                                                                                                                          | Description                                                                                                                       |
+| --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `Criteria`                                                                                                                        | [*components.DecisionsV1MultiExtractTextQuestionCriteria](../../models/components/decisionsv1multiextracttextquestioncriteria.mdx) | ➖                                                                                                                | N/A                                                                                                                               |
+| `Instructions`                                                                                                                    | `*string`                                                                                                                         | ➖                                                                                                                | What the answer should contain.                                                                                                   |
+| `Type`                                                                                                                            | [components.DecisionsV1MultiExtractTextQuestionType](../../models/components/decisionsv1multiextracttextquestiontype.mdx)          | ✔️                                                                                                                | N/A                                                                                                                               |

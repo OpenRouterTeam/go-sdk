@@ -1,0 +1,27 @@
+---
+title: "DecisionsV1ExtractNumberAnswerSource"
+---
+
+Set to `image` or `document` when the answer was read from an image or a PDF rather than the state text.
+
+## Example Usage
+
+```go
+import (
+	"github.com/OpenRouterTeam/go-sdk/models/components"
+)
+
+value := components.DecisionsV1ExtractNumberAnswerSourceState
+
+// Open enum: custom values can be created with a direct type cast
+custom := components.DecisionsV1ExtractNumberAnswerSource("custom_value")
+```
+
+
+## Values
+
+| Name                                           | Value                                          |
+| ---------------------------------------------- | ---------------------------------------------- |
+| `DecisionsV1ExtractNumberAnswerSourceState`    | state                                          |
+| `DecisionsV1ExtractNumberAnswerSourceImage`    | image                                          |
+| `DecisionsV1ExtractNumberAnswerSourceDocument` | document                                       |

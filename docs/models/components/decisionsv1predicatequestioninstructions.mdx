@@ -1,0 +1,41 @@
+---
+title: "DecisionsV1PredicateQuestionInstructions"
+---
+
+A plain string, or a JSON object or array of structured guidance.
+
+
+## Supported Types
+
+### 
+
+```go
+decisionsV1PredicateQuestionInstructions := components.CreateDecisionsV1PredicateQuestionInstructionsStr(string{/* values here */})
+```
+
+### 
+
+```go
+decisionsV1PredicateQuestionInstructions := components.CreateDecisionsV1PredicateQuestionInstructionsMapOfAny(map[string]any{/* values here */})
+```
+
+### 
+
+```go
+decisionsV1PredicateQuestionInstructions := components.CreateDecisionsV1PredicateQuestionInstructionsArrayOfAny([]any{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch decisionsV1PredicateQuestionInstructions.Type {
+	case components.DecisionsV1PredicateQuestionInstructionsTypeStr:
+		// decisionsV1PredicateQuestionInstructions.Str is populated
+	case components.DecisionsV1PredicateQuestionInstructionsTypeMapOfAny:
+		// decisionsV1PredicateQuestionInstructions.MapOfAny is populated
+	case components.DecisionsV1PredicateQuestionInstructionsTypeArrayOfAny:
+		// decisionsV1PredicateQuestionInstructions.ArrayOfAny is populated
+}
+```

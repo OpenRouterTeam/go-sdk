@@ -1,0 +1,145 @@
+---
+title: "DecisionsV1RequestQuestions"
+---
+
+A typed question. `noul`, `choice`, `score` and `box` are the alpha Decisions questions, unchanged, and `predicate` is another name for `noul`. The value types (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`) take their settings in `criteria`. `multi_extract_text`, `multi_extract_number` and `multi_extract_date` answer with several values.
+
+
+## Supported Types
+
+### DecisionsBoxQuestion
+
+```go
+decisionsV1RequestQuestions := components.CreateDecisionsV1RequestQuestionsBox(components.DecisionsBoxQuestion{/* values here */})
+```
+
+### DecisionsChoiceQuestion
+
+```go
+decisionsV1RequestQuestions := components.CreateDecisionsV1RequestQuestionsChoice(components.DecisionsChoiceQuestion{/* values here */})
+```
+
+### DecisionsV1ExtractDateQuestion
+
+```go
+decisionsV1RequestQuestions := components.CreateDecisionsV1RequestQuestionsExtractDate(components.DecisionsV1ExtractDateQuestion{/* values here */})
+```
+
+### DecisionsV1ExtractDatetimeQuestion
+
+```go
+decisionsV1RequestQuestions := components.CreateDecisionsV1RequestQuestionsExtractDatetime(components.DecisionsV1ExtractDatetimeQuestion{/* values here */})
+```
+
+### DecisionsV1ExtractDurationQuestion
+
+```go
+decisionsV1RequestQuestions := components.CreateDecisionsV1RequestQuestionsExtractDuration(components.DecisionsV1ExtractDurationQuestion{/* values here */})
+```
+
+### DecisionsV1ExtractEstimateQuestion
+
+```go
+decisionsV1RequestQuestions := components.CreateDecisionsV1RequestQuestionsExtractEstimate(components.DecisionsV1ExtractEstimateQuestion{/* values here */})
+```
+
+### DecisionsV1ExtractForecastQuestion
+
+```go
+decisionsV1RequestQuestions := components.CreateDecisionsV1RequestQuestionsExtractForecast(components.DecisionsV1ExtractForecastQuestion{/* values here */})
+```
+
+### DecisionsV1ExtractNumberQuestion
+
+```go
+decisionsV1RequestQuestions := components.CreateDecisionsV1RequestQuestionsExtractNumber(components.DecisionsV1ExtractNumberQuestion{/* values here */})
+```
+
+### DecisionsV1ExtractTextQuestion
+
+```go
+decisionsV1RequestQuestions := components.CreateDecisionsV1RequestQuestionsExtractText(components.DecisionsV1ExtractTextQuestion{/* values here */})
+```
+
+### DecisionsV1ExtractTimeQuestion
+
+```go
+decisionsV1RequestQuestions := components.CreateDecisionsV1RequestQuestionsExtractTime(components.DecisionsV1ExtractTimeQuestion{/* values here */})
+```
+
+### DecisionsV1MultiExtractDateQuestion
+
+```go
+decisionsV1RequestQuestions := components.CreateDecisionsV1RequestQuestionsMultiExtractDate(components.DecisionsV1MultiExtractDateQuestion{/* values here */})
+```
+
+### DecisionsV1MultiExtractNumberQuestion
+
+```go
+decisionsV1RequestQuestions := components.CreateDecisionsV1RequestQuestionsMultiExtractNumber(components.DecisionsV1MultiExtractNumberQuestion{/* values here */})
+```
+
+### DecisionsV1MultiExtractTextQuestion
+
+```go
+decisionsV1RequestQuestions := components.CreateDecisionsV1RequestQuestionsMultiExtractText(components.DecisionsV1MultiExtractTextQuestion{/* values here */})
+```
+
+### DecisionsNoulQuestion
+
+```go
+decisionsV1RequestQuestions := components.CreateDecisionsV1RequestQuestionsNoul(components.DecisionsNoulQuestion{/* values here */})
+```
+
+### DecisionsV1PredicateQuestion
+
+```go
+decisionsV1RequestQuestions := components.CreateDecisionsV1RequestQuestionsPredicate(components.DecisionsV1PredicateQuestion{/* values here */})
+```
+
+### DecisionsScoreQuestion
+
+```go
+decisionsV1RequestQuestions := components.CreateDecisionsV1RequestQuestionsScore(components.DecisionsScoreQuestion{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch decisionsV1RequestQuestions.Type {
+	case components.DecisionsV1RequestQuestionsTypeBox:
+		// decisionsV1RequestQuestions.DecisionsBoxQuestion is populated
+	case components.DecisionsV1RequestQuestionsTypeChoice:
+		// decisionsV1RequestQuestions.DecisionsChoiceQuestion is populated
+	case components.DecisionsV1RequestQuestionsTypeExtractDate:
+		// decisionsV1RequestQuestions.DecisionsV1ExtractDateQuestion is populated
+	case components.DecisionsV1RequestQuestionsTypeExtractDatetime:
+		// decisionsV1RequestQuestions.DecisionsV1ExtractDatetimeQuestion is populated
+	case components.DecisionsV1RequestQuestionsTypeExtractDuration:
+		// decisionsV1RequestQuestions.DecisionsV1ExtractDurationQuestion is populated
+	case components.DecisionsV1RequestQuestionsTypeExtractEstimate:
+		// decisionsV1RequestQuestions.DecisionsV1ExtractEstimateQuestion is populated
+	case components.DecisionsV1RequestQuestionsTypeExtractForecast:
+		// decisionsV1RequestQuestions.DecisionsV1ExtractForecastQuestion is populated
+	case components.DecisionsV1RequestQuestionsTypeExtractNumber:
+		// decisionsV1RequestQuestions.DecisionsV1ExtractNumberQuestion is populated
+	case components.DecisionsV1RequestQuestionsTypeExtractText:
+		// decisionsV1RequestQuestions.DecisionsV1ExtractTextQuestion is populated
+	case components.DecisionsV1RequestQuestionsTypeExtractTime:
+		// decisionsV1RequestQuestions.DecisionsV1ExtractTimeQuestion is populated
+	case components.DecisionsV1RequestQuestionsTypeMultiExtractDate:
+		// decisionsV1RequestQuestions.DecisionsV1MultiExtractDateQuestion is populated
+	case components.DecisionsV1RequestQuestionsTypeMultiExtractNumber:
+		// decisionsV1RequestQuestions.DecisionsV1MultiExtractNumberQuestion is populated
+	case components.DecisionsV1RequestQuestionsTypeMultiExtractText:
+		// decisionsV1RequestQuestions.DecisionsV1MultiExtractTextQuestion is populated
+	case components.DecisionsV1RequestQuestionsTypeNoul:
+		// decisionsV1RequestQuestions.DecisionsNoulQuestion is populated
+	case components.DecisionsV1RequestQuestionsTypePredicate:
+		// decisionsV1RequestQuestions.DecisionsV1PredicateQuestion is populated
+	case components.DecisionsV1RequestQuestionsTypeScore:
+		// decisionsV1RequestQuestions.DecisionsScoreQuestion is populated
+}
+```

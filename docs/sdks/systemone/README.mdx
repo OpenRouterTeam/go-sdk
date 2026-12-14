@@ -38,14 +38,14 @@ func main() {
 
     res, err := s.SystemOne.Create(ctx, components.DecisionsRequest{
         Model: "typesafe/jev-1.13",
-        Questions: map[string]components.Questions{
-            "is_bug": components.CreateQuestionsNoul(
+        Questions: map[string]components.DecisionsRequestQuestions{
+            "is_bug": components.CreateDecisionsRequestQuestionsNoul(
                 components.DecisionsNoulQuestion{
                     Criteria: &components.DecisionsNoulQuestionCriteria{
-                        False: optionalnullable.From(openrouter.Pointer(components.CreateFalseStr(
+                        False: optionalnullable.From(openrouter.Pointer(components.CreateDecisionsNoulQuestionFalseStr(
                             "The customer is asking a question or requesting a feature.",
                         ))),
-                        True: optionalnullable.From(openrouter.Pointer(components.CreateTrueStr(
+                        True: optionalnullable.From(openrouter.Pointer(components.CreateDecisionsNoulQuestionTrueStr(
                             "The customer describes broken or unexpected product behavior.",
                         ))),
                     },
@@ -55,7 +55,7 @@ func main() {
                     Type: components.DecisionsNoulQuestionTypeNoul,
                 },
             ),
-            "team": components.CreateQuestionsChoice(
+            "team": components.CreateDecisionsRequestQuestionsChoice(
                 components.DecisionsChoiceQuestion{
                     Criteria: map[string]*components.Criteria{
                         "account": openrouter.Pointer(components.CreateCriteriaStr(
@@ -74,7 +74,7 @@ func main() {
                     Type: components.DecisionsChoiceQuestionTypeChoice,
                 },
             ),
-            "urgency": components.CreateQuestionsScore(
+            "urgency": components.CreateDecisionsRequestQuestionsScore(
                 components.DecisionsScoreQuestion{
                     Criteria: []components.Criterion{
                         components.CreateCriterionStr(
@@ -94,7 +94,7 @@ func main() {
                 },
             ),
         },
-        State: components.CreateStateMapOfAny(
+        State: components.CreateDecisionsRequestStateMapOfAny(
             map[string]any{
                 "customer_tier": "enterprise",
                 "ticket": "My checkout page shows a blank screen after I click Pay. I have tried two browsers.",

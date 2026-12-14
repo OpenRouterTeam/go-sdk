@@ -1,0 +1,41 @@
+---
+title: "DecisionsRequestState"
+---
+
+The content to evaluate: a plain string, or a JSON object or array of related context.
+
+
+## Supported Types
+
+### 
+
+```go
+decisionsRequestState := components.CreateDecisionsRequestStateStr(string{/* values here */})
+```
+
+### 
+
+```go
+decisionsRequestState := components.CreateDecisionsRequestStateMapOfAny(map[string]any{/* values here */})
+```
+
+### 
+
+```go
+decisionsRequestState := components.CreateDecisionsRequestStateArrayOfAny([]any{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch decisionsRequestState.Type {
+	case components.DecisionsRequestStateTypeStr:
+		// decisionsRequestState.Str is populated
+	case components.DecisionsRequestStateTypeMapOfAny:
+		// decisionsRequestState.MapOfAny is populated
+	case components.DecisionsRequestStateTypeArrayOfAny:
+		// decisionsRequestState.ArrayOfAny is populated
+}
+```

@@ -1,0 +1,41 @@
+---
+title: "DecisionsNoulQuestionTrue"
+---
+
+A plain string, or a JSON object or array of structured guidance.
+
+
+## Supported Types
+
+### 
+
+```go
+decisionsNoulQuestionTrue := components.CreateDecisionsNoulQuestionTrueStr(string{/* values here */})
+```
+
+### 
+
+```go
+decisionsNoulQuestionTrue := components.CreateDecisionsNoulQuestionTrueMapOfAny(map[string]any{/* values here */})
+```
+
+### 
+
+```go
+decisionsNoulQuestionTrue := components.CreateDecisionsNoulQuestionTrueArrayOfAny([]any{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch decisionsNoulQuestionTrue.Type {
+	case components.DecisionsNoulQuestionTrueTypeStr:
+		// decisionsNoulQuestionTrue.Str is populated
+	case components.DecisionsNoulQuestionTrueTypeMapOfAny:
+		// decisionsNoulQuestionTrue.MapOfAny is populated
+	case components.DecisionsNoulQuestionTrueTypeArrayOfAny:
+		// decisionsNoulQuestionTrue.ArrayOfAny is populated
+}
+```

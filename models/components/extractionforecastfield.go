@@ -9,25 +9,25 @@ import (
 	"github.com/OpenRouterTeam/go-sdk/internal/utils"
 )
 
-type Interval string
+type ExtractionForecastFieldInterval string
 
 const (
-	IntervalStep    Interval = "step"
-	IntervalMinute  Interval = "minute"
-	IntervalHour    Interval = "hour"
-	IntervalDay     Interval = "day"
-	IntervalWeek    Interval = "week"
-	IntervalMonth   Interval = "month"
-	IntervalQuarter Interval = "quarter"
-	IntervalYear    Interval = "year"
+	ExtractionForecastFieldIntervalStep    ExtractionForecastFieldInterval = "step"
+	ExtractionForecastFieldIntervalMinute  ExtractionForecastFieldInterval = "minute"
+	ExtractionForecastFieldIntervalHour    ExtractionForecastFieldInterval = "hour"
+	ExtractionForecastFieldIntervalDay     ExtractionForecastFieldInterval = "day"
+	ExtractionForecastFieldIntervalWeek    ExtractionForecastFieldInterval = "week"
+	ExtractionForecastFieldIntervalMonth   ExtractionForecastFieldInterval = "month"
+	ExtractionForecastFieldIntervalQuarter ExtractionForecastFieldInterval = "quarter"
+	ExtractionForecastFieldIntervalYear    ExtractionForecastFieldInterval = "year"
 )
 
-func (e Interval) ToPointer() *Interval {
+func (e ExtractionForecastFieldInterval) ToPointer() *ExtractionForecastFieldInterval {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *Interval) IsExact() bool {
+func (e *ExtractionForecastFieldInterval) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "step", "minute", "hour", "day", "week", "month", "quarter", "year":
@@ -446,10 +446,10 @@ type ExtractionForecastField struct {
 	// Number of forecast steps.
 	Horizon int64 `json:"horizon"`
 	// What the field should contain.
-	Instructions *string                    `json:"instructions,omitzero"`
-	Interval     Interval                   `json:"interval"`
-	Max          ExtractionForecastFieldMax `json:"max"`
-	Min          ExtractionForecastFieldMin `json:"min"`
+	Instructions *string                         `json:"instructions,omitzero"`
+	Interval     ExtractionForecastFieldInterval `json:"interval"`
+	Max          ExtractionForecastFieldMax      `json:"max"`
+	Min          ExtractionForecastFieldMin      `json:"min"`
 	// Not read on this field type: no model takes a null threshold here, and a request that sets it fails with a 400.
 	NullThreshold *float64                          `json:"null_threshold,omitzero"`
 	Scale         *ExtractionForecastFieldScale     `json:"scale,omitzero"`
@@ -484,9 +484,9 @@ func (e *ExtractionForecastField) GetInstructions() *string {
 	return e.Instructions
 }
 
-func (e *ExtractionForecastField) GetInterval() Interval {
+func (e *ExtractionForecastField) GetInterval() ExtractionForecastFieldInterval {
 	if e == nil {
-		return Interval("")
+		return ExtractionForecastFieldInterval("")
 	}
 	return e.Interval
 }

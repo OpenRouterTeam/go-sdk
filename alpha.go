@@ -9,7 +9,7 @@ import (
 
 type Alpha struct {
 	// Alpha feature endpoints for Decisions requests
-	Decisions *Decisions
+	Decisions *AlphaDecisions
 	// Alpha feature endpoints for Extractions requests
 	Extractions *Extractions
 
@@ -23,7 +23,7 @@ func newAlpha(rootSDK *OpenRouter, sdkConfig config.SDKConfiguration, hooks *hoo
 		rootSDK:          rootSDK,
 		sdkConfiguration: sdkConfig,
 		hooks:            hooks,
-		Decisions:        newDecisions(rootSDK, sdkConfig, hooks),
+		Decisions:        newAlphaDecisions(rootSDK, sdkConfig, hooks),
 		Extractions:      newExtractions(rootSDK, sdkConfig, hooks),
 	}
 }

@@ -1,0 +1,147 @@
+---
+title: "DecisionsV1ResponseAnswers"
+---
+
+The answer to one question, typed like the question, or a refusal of that question.
+
+
+## Supported Types
+
+### DecisionsBoxAnswer
+
+```go
+decisionsV1ResponseAnswers := components.CreateDecisionsV1ResponseAnswersBox(components.DecisionsBoxAnswer{/* values here */})
+```
+
+### DecisionsChoiceAnswer
+
+```go
+decisionsV1ResponseAnswers := components.CreateDecisionsV1ResponseAnswersChoice(components.DecisionsChoiceAnswer{/* values here */})
+```
+
+### DecisionsV1ExtractDateAnswer
+
+```go
+decisionsV1ResponseAnswers := components.CreateDecisionsV1ResponseAnswersExtractDate(components.DecisionsV1ExtractDateAnswer{/* values here */})
+```
+
+### DecisionsV1ExtractDatetimeAnswer
+
+```go
+decisionsV1ResponseAnswers := components.CreateDecisionsV1ResponseAnswersExtractDatetime(components.DecisionsV1ExtractDatetimeAnswer{/* values here */})
+```
+
+### DecisionsV1ExtractDurationAnswer
+
+```go
+decisionsV1ResponseAnswers := components.CreateDecisionsV1ResponseAnswersExtractDuration(components.DecisionsV1ExtractDurationAnswer{/* values here */})
+```
+
+### DecisionsV1ExtractEstimateAnswer
+
+```go
+decisionsV1ResponseAnswers := components.CreateDecisionsV1ResponseAnswersExtractEstimate(components.DecisionsV1ExtractEstimateAnswer{/* values here */})
+```
+
+### DecisionsV1ExtractForecastAnswer
+
+```go
+decisionsV1ResponseAnswers := components.CreateDecisionsV1ResponseAnswersExtractForecast(components.DecisionsV1ExtractForecastAnswer{/* values here */})
+```
+
+### DecisionsV1ExtractNumberAnswer
+
+```go
+decisionsV1ResponseAnswers := components.CreateDecisionsV1ResponseAnswersExtractNumber(components.DecisionsV1ExtractNumberAnswer{/* values here */})
+```
+
+### DecisionsV1ExtractTextAnswer
+
+```go
+decisionsV1ResponseAnswers := components.CreateDecisionsV1ResponseAnswersExtractText(components.DecisionsV1ExtractTextAnswer{/* values here */})
+```
+
+### DecisionsV1ExtractTimeAnswer
+
+```go
+decisionsV1ResponseAnswers := components.CreateDecisionsV1ResponseAnswersExtractTime(components.DecisionsV1ExtractTimeAnswer{/* values here */})
+```
+
+### DecisionsV1MultiExtractDateAnswer
+
+```go
+decisionsV1ResponseAnswers := components.CreateDecisionsV1ResponseAnswersMultiExtractDate(components.DecisionsV1MultiExtractDateAnswer{/* values here */})
+```
+
+### DecisionsV1MultiExtractNumberAnswer
+
+```go
+decisionsV1ResponseAnswers := components.CreateDecisionsV1ResponseAnswersMultiExtractNumber(components.DecisionsV1MultiExtractNumberAnswer{/* values here */})
+```
+
+### DecisionsV1MultiExtractTextAnswer
+
+```go
+decisionsV1ResponseAnswers := components.CreateDecisionsV1ResponseAnswersMultiExtractText(components.DecisionsV1MultiExtractTextAnswer{/* values here */})
+```
+
+### DecisionsNoulAnswer
+
+```go
+decisionsV1ResponseAnswers := components.CreateDecisionsV1ResponseAnswersNoul(components.DecisionsNoulAnswer{/* values here */})
+```
+
+### DecisionsRefusalAnswer
+
+```go
+decisionsV1ResponseAnswers := components.CreateDecisionsV1ResponseAnswersRefusal(components.DecisionsRefusalAnswer{/* values here */})
+```
+
+### DecisionsScoreAnswer
+
+```go
+decisionsV1ResponseAnswers := components.CreateDecisionsV1ResponseAnswersScore(components.DecisionsScoreAnswer{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch decisionsV1ResponseAnswers.Type {
+	case components.DecisionsV1ResponseAnswersTypeBox:
+		// decisionsV1ResponseAnswers.DecisionsBoxAnswer is populated
+	case components.DecisionsV1ResponseAnswersTypeChoice:
+		// decisionsV1ResponseAnswers.DecisionsChoiceAnswer is populated
+	case components.DecisionsV1ResponseAnswersTypeExtractDate:
+		// decisionsV1ResponseAnswers.DecisionsV1ExtractDateAnswer is populated
+	case components.DecisionsV1ResponseAnswersTypeExtractDatetime:
+		// decisionsV1ResponseAnswers.DecisionsV1ExtractDatetimeAnswer is populated
+	case components.DecisionsV1ResponseAnswersTypeExtractDuration:
+		// decisionsV1ResponseAnswers.DecisionsV1ExtractDurationAnswer is populated
+	case components.DecisionsV1ResponseAnswersTypeExtractEstimate:
+		// decisionsV1ResponseAnswers.DecisionsV1ExtractEstimateAnswer is populated
+	case components.DecisionsV1ResponseAnswersTypeExtractForecast:
+		// decisionsV1ResponseAnswers.DecisionsV1ExtractForecastAnswer is populated
+	case components.DecisionsV1ResponseAnswersTypeExtractNumber:
+		// decisionsV1ResponseAnswers.DecisionsV1ExtractNumberAnswer is populated
+	case components.DecisionsV1ResponseAnswersTypeExtractText:
+		// decisionsV1ResponseAnswers.DecisionsV1ExtractTextAnswer is populated
+	case components.DecisionsV1ResponseAnswersTypeExtractTime:
+		// decisionsV1ResponseAnswers.DecisionsV1ExtractTimeAnswer is populated
+	case components.DecisionsV1ResponseAnswersTypeMultiExtractDate:
+		// decisionsV1ResponseAnswers.DecisionsV1MultiExtractDateAnswer is populated
+	case components.DecisionsV1ResponseAnswersTypeMultiExtractNumber:
+		// decisionsV1ResponseAnswers.DecisionsV1MultiExtractNumberAnswer is populated
+	case components.DecisionsV1ResponseAnswersTypeMultiExtractText:
+		// decisionsV1ResponseAnswers.DecisionsV1MultiExtractTextAnswer is populated
+	case components.DecisionsV1ResponseAnswersTypeNoul:
+		// decisionsV1ResponseAnswers.DecisionsNoulAnswer is populated
+	case components.DecisionsV1ResponseAnswersTypeRefusal:
+		// decisionsV1ResponseAnswers.DecisionsRefusalAnswer is populated
+	case components.DecisionsV1ResponseAnswersTypeScore:
+		// decisionsV1ResponseAnswers.DecisionsScoreAnswer is populated
+	default:
+		// Unknown type - use decisionsV1ResponseAnswers.GetUnknownRaw() for raw JSON
+}
+```

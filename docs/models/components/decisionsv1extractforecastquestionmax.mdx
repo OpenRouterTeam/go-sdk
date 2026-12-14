@@ -1,0 +1,30 @@
+---
+title: "DecisionsV1ExtractForecastQuestionMax"
+---
+
+## Supported Types
+
+### 
+
+```go
+decisionsV1ExtractForecastQuestionMax := components.CreateDecisionsV1ExtractForecastQuestionMaxNumber(float64{/* values here */})
+```
+
+### 
+
+```go
+decisionsV1ExtractForecastQuestionMax := components.CreateDecisionsV1ExtractForecastQuestionMaxStr(string{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch decisionsV1ExtractForecastQuestionMax.Type {
+	case components.DecisionsV1ExtractForecastQuestionMaxTypeNumber:
+		// decisionsV1ExtractForecastQuestionMax.Number is populated
+	case components.DecisionsV1ExtractForecastQuestionMaxTypeStr:
+		// decisionsV1ExtractForecastQuestionMax.Str is populated
+}
+```

@@ -1,0 +1,30 @@
+---
+title: "DecisionsV1ExtractEstimateQuestionMin"
+---
+
+## Supported Types
+
+### 
+
+```go
+decisionsV1ExtractEstimateQuestionMin := components.CreateDecisionsV1ExtractEstimateQuestionMinNumber(float64{/* values here */})
+```
+
+### 
+
+```go
+decisionsV1ExtractEstimateQuestionMin := components.CreateDecisionsV1ExtractEstimateQuestionMinStr(string{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch decisionsV1ExtractEstimateQuestionMin.Type {
+	case components.DecisionsV1ExtractEstimateQuestionMinTypeNumber:
+		// decisionsV1ExtractEstimateQuestionMin.Number is populated
+	case components.DecisionsV1ExtractEstimateQuestionMinTypeStr:
+		// decisionsV1ExtractEstimateQuestionMin.Str is populated
+}
+```

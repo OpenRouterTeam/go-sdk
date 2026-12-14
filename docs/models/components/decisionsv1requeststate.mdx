@@ -1,0 +1,41 @@
+---
+title: "DecisionsV1RequestState"
+---
+
+The content to evaluate: a plain string, or a JSON object or array of related context. Required when any question is `noul`, `choice`, `score` or `box`: omitting it then returns 400. A request whose questions are all value questions may omit it when it carries assets. Value questions read an object or array `state` as its JSON serialization, so their span offsets index that string, not the original field values; inline `image_url`, `input_audio` and `video_url` parts are not read by value questions and are rejected with 400.
+
+
+## Supported Types
+
+### 
+
+```go
+decisionsV1RequestState := components.CreateDecisionsV1RequestStateStr(string{/* values here */})
+```
+
+### 
+
+```go
+decisionsV1RequestState := components.CreateDecisionsV1RequestStateMapOfAny(map[string]any{/* values here */})
+```
+
+### 
+
+```go
+decisionsV1RequestState := components.CreateDecisionsV1RequestStateArrayOfAny([]any{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch decisionsV1RequestState.Type {
+	case components.DecisionsV1RequestStateTypeStr:
+		// decisionsV1RequestState.Str is populated
+	case components.DecisionsV1RequestStateTypeMapOfAny:
+		// decisionsV1RequestState.MapOfAny is populated
+	case components.DecisionsV1RequestStateTypeArrayOfAny:
+		// decisionsV1RequestState.ArrayOfAny is populated
+}
+```

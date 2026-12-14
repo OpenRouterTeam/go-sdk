@@ -1,0 +1,49 @@
+---
+title: "DecisionsRequestQuestions"
+---
+
+A Decisions question using a boolean, choice, ordered score, or image bounding-box evaluation.
+
+
+## Supported Types
+
+### DecisionsBoxQuestion
+
+```go
+decisionsRequestQuestions := components.CreateDecisionsRequestQuestionsBox(components.DecisionsBoxQuestion{/* values here */})
+```
+
+### DecisionsChoiceQuestion
+
+```go
+decisionsRequestQuestions := components.CreateDecisionsRequestQuestionsChoice(components.DecisionsChoiceQuestion{/* values here */})
+```
+
+### DecisionsNoulQuestion
+
+```go
+decisionsRequestQuestions := components.CreateDecisionsRequestQuestionsNoul(components.DecisionsNoulQuestion{/* values here */})
+```
+
+### DecisionsScoreQuestion
+
+```go
+decisionsRequestQuestions := components.CreateDecisionsRequestQuestionsScore(components.DecisionsScoreQuestion{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch decisionsRequestQuestions.Type {
+	case components.DecisionsRequestQuestionsTypeBox:
+		// decisionsRequestQuestions.DecisionsBoxQuestion is populated
+	case components.DecisionsRequestQuestionsTypeChoice:
+		// decisionsRequestQuestions.DecisionsChoiceQuestion is populated
+	case components.DecisionsRequestQuestionsTypeNoul:
+		// decisionsRequestQuestions.DecisionsNoulQuestion is populated
+	case components.DecisionsRequestQuestionsTypeScore:
+		// decisionsRequestQuestions.DecisionsScoreQuestion is populated
+}
+```
