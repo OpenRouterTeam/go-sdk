@@ -33,7 +33,7 @@ func newDecisions(rootSDK *OpenRouter, sdkConfig config.SDKConfiguration, hooks 
 }
 
 // Create - Submit a Decisions request
-// Asks a Decisions model typed questions about the content in `state` and returns one typed answer per question. Every `/api/alpha/decisions` body works here unchanged; the [Decisions v1 guide](/docs/guides/features/decisions-v1) walks through each question type.
+// Asks a Decisions model typed questions about the content in `state` and returns one typed answer per question. Every `/api/alpha/decisions` body works here unchanged; the [Decisions guide](/docs/guides/features/decisions) walks through each question type.
 //
 // ### Question types
 //
@@ -60,11 +60,11 @@ func newDecisions(rootSDK *OpenRouter, sdkConfig config.SDKConfiguration, hooks 
 //
 // ### Mixed requests
 //
-// A request that mixes value questions with `noul`, `predicate`, `choice`, `score` or `box` runs as one generation on an endpoint that serves both. The answers are merged, usage is summed, and the request succeeds or fails as a whole. See [Mixed requests](/docs/guides/features/decisions-v1#mixed-requests).
+// A request that mixes value questions with `noul`, `predicate`, `choice`, `score` or `box` runs as one generation on an endpoint that serves both. The answers are merged, usage is summed, and the request succeeds or fails as a whole. See [Mixed requests](/docs/guides/features/decisions#mixed-requests).
 //
 // ### Errors
 //
-// A question type, setting or asset the endpoint cannot serve fails with `400` before anything is sent upstream. A failed request is not billed. See [Capability errors](/docs/guides/features/decisions-v1#capability-errors).
+// A question type, setting or asset the endpoint cannot serve fails with `400` before anything is sent upstream. A failed request is not billed. See [Capability errors](/docs/guides/features/decisions#capability-errors).
 func (s *Decisions) Create(ctx context.Context, request components.DecisionsV1Request, opts ...operations.Option) (*components.DecisionsV1Response, error) {
 	o := operations.Options{}
 	supportedOptions := []string{

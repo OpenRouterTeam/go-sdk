@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 34ba6991191dab0417c4bded267d05c4
+  docChecksum: 733929a804462bf283f0d1ea9795c7e9
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.217
-  configChecksum: 994d6c13a3e8289ddca4159956e30f7d
+  releaseVersion: 0.9.218
+  configChecksum: 0508791b24292ac475897ef6ff7923c0
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 7a08ae3e-a93f-4d93-b202-141f7a117825
-  pristine_commit_hash: 6bb90a5b35148ab3e0297ff0cb1be9bbeabace1e
-  pristine_tree_hash: 5953ee33feef8960cb3de74c2cf7acd8c011731f
+  generation_id: ebf2bc40-9c3c-4b3e-9575-8faf2be42e0d
+  pristine_commit_hash: ca9ee44b3469f5a55ca873310a0b627b882abb85
+  pristine_tree_hash: 2610e6a3226709067bc44263410ab077c35d3f1e
 features:
   go:
     acceptHeaders: 2.81.2
@@ -129,8 +129,8 @@ trackedFiles:
     pristine_git_object: 6fcd201195d4b0e1c6f7b52848756c384a731ebe
   decisions.go:
     id: 7c70c218b6f0
-    last_write_checksum: sha1:a64045798d7ba4cc848d6f6b523d1e1302bfa78a
-    pristine_git_object: fdf8f0e56bb3f0538fcc5c3e814e7e50a6b2afe6
+    last_write_checksum: sha1:706a07e4bf979467ce450b023dfbfce299867947
+    pristine_git_object: b80e5455369d39dd40d59398e55e5341c256ab46
   docs/models/components/aabenchmarkentry.mdx:
     id: 4fbde2a0a74e
     last_write_checksum: sha1:8af59786800121b18ec5e45e97cc9ab21e450557
@@ -12637,8 +12637,8 @@ trackedFiles:
     pristine_git_object: 50b8d32ade7618930b09094c37aa50f23f164f57
   docs/sdks/decisions/README.mdx:
     id: a52a116ee1f3
-    last_write_checksum: sha1:de7b3d1f772fac6c8aebbdb93569d636eaccbc0d
-    pristine_git_object: ef265681c5d9dffd33975afca299b7fd4dfee9c1
+    last_write_checksum: sha1:42d37834639fb6060e10ed6fd065010db3d88f23
+    pristine_git_object: ae9822918c4b41cb43d6c08c96e34852d016e07a
   docs/sdks/embeddings/README.mdx:
     id: cd71581df291
     last_write_checksum: sha1:27b39d6b0761a9fd73356453d1cd4560af4ef6db
@@ -12657,8 +12657,8 @@ trackedFiles:
     pristine_git_object: d55b5db7a29e2e8e5f020e2835741774df25543d
   docs/sdks/files/README.mdx:
     id: 1a0c257e330c
-    last_write_checksum: sha1:0c4f5a787314b4e3e1a714dcd43258f31e56856e
-    pristine_git_object: 0daf9d1be0d2a9f7ea7a15d93f6211b2e10f5f24
+    last_write_checksum: sha1:7074bcfbc7e646719a81f2b1eaf8abcd1cabd0ea
+    pristine_git_object: c35596af30f26b3e00531f05aacada01d7e3cb0d
   docs/sdks/generations/README.mdx:
     id: a754fecc8514
     last_write_checksum: sha1:4305622acf2e0dd20198a2df3fb42f284dd3e3a1
@@ -12773,8 +12773,8 @@ trackedFiles:
     pristine_git_object: b918504bacb488365323d63e7079b58695b9f600
   files.go:
     id: 2321d71bc458
-    last_write_checksum: sha1:75c8a31ef398a00f28abc737cc134986e189cee3
-    pristine_git_object: 7cbcee3f878eec424fe77f8d68260c28a808aac4
+    last_write_checksum: sha1:c1b9223e72c6ac14f859c6e7d36233227e560333
+    pristine_git_object: b6904be88ab8006d914c3315f5047c9498be1438
   generations.go:
     id: ad539e13a3f6
     last_write_checksum: sha1:5361e02fd7d0888fbfb8ca157b3cadc436f25591
@@ -17937,8 +17937,8 @@ trackedFiles:
     pristine_git_object: b927b9d945a8c59fc3a226a594c2c1f531811705
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:5af391532c24f561fbc6560eeeb48eae09067d98
-    pristine_git_object: 486182482761f475946b18864239c1357baea8ab
+    last_write_checksum: sha1:8f6c8ad6fb78f01db3585ecc232349ac374ea741
+    pristine_git_object: 4432c97368bbc776f1ed8c7d648cf0f156b774c5
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -23694,4 +23694,3 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Alpha.Decisions.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Alpha.Extractions.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Tts.CreateSpeech()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Tts.CreateSpeechJob()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Stt.CreateTranscription()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Batch.CreateBatches()`: \n  *  `request.Request.Provider.Only[].union(ProviderName).Enum(tinfoil)` **Added**\n* `OpenRouter.Byok.List()`: \n  *  `request.Provider` **Changed**\n  *  `response.Data[].Provider.Enum(tinfoil)` **Added**\n* `OpenRouter.Byok.Create()`: \n  *  `request.Request.Provider.Enum(tinfoil)` **Added**\n  *  `response.Data.Provider.Enum(tinfoil)` **Added**\n* `OpenRouter.Byok.Get()`:  `response.Data.Provider.Enum(tinfoil)` **Added**\n* `OpenRouter.Byok.Update()`:  `response.Data.Provider.Enum(tinfoil)` **Added**\n* `OpenRouter.Decisions.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Embeddings.Generate()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Endpoints.ListZdrEndpoints()`:  `response.Data[].ProviderName.Enum(tinfoil)` **Added**\n* `OpenRouter.Endpoints.List()`:  `response.Data.Endpoints[].ProviderName.Enum(tinfoil)` **Added**\n* `OpenRouter.Generations.GetGeneration()`:  `response.Data.ProviderResponses[].ProviderName.Enum(tinfoil)` **Added**\n* `OpenRouter.Images.CreateJob()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Presets.CreatePresetsChatCompletions()`: \n  *  `request.ChatRequest.Provider` **Changed**\n* `OpenRouter.Presets.CreatePresetsMessages()`: \n  *  `request.MessagesRequest.Provider` **Changed**\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.Provider` **Changed**\n* `OpenRouter.Rerank.Rerank()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.SystemOne.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.VideoGeneration.Generate()`: \n  *  `request.Request.Provider` **Changed**\n"
