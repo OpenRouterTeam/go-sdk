@@ -1,0 +1,38 @@
+---
+title: "DecisionsV1ExtractEstimateQuestionStepUnion"
+---
+
+## Supported Types
+
+### 
+
+```go
+decisionsV1ExtractEstimateQuestionStepUnion := components.CreateDecisionsV1ExtractEstimateQuestionStepUnionNumber(float64{/* values here */})
+```
+
+### DecisionsV1ExtractEstimateQuestionStepMonth
+
+```go
+decisionsV1ExtractEstimateQuestionStepUnion := components.CreateDecisionsV1ExtractEstimateQuestionStepUnionDecisionsV1ExtractEstimateQuestionStepMonth(components.DecisionsV1ExtractEstimateQuestionStepMonth{/* values here */})
+```
+
+### DecisionsV1ExtractEstimateQuestionStepYear
+
+```go
+decisionsV1ExtractEstimateQuestionStepUnion := components.CreateDecisionsV1ExtractEstimateQuestionStepUnionDecisionsV1ExtractEstimateQuestionStepYear(components.DecisionsV1ExtractEstimateQuestionStepYear{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch decisionsV1ExtractEstimateQuestionStepUnion.Type {
+	case components.DecisionsV1ExtractEstimateQuestionStepUnionTypeNumber:
+		// decisionsV1ExtractEstimateQuestionStepUnion.Number is populated
+	case components.DecisionsV1ExtractEstimateQuestionStepUnionTypeDecisionsV1ExtractEstimateQuestionStepMonth:
+		// decisionsV1ExtractEstimateQuestionStepUnion.DecisionsV1ExtractEstimateQuestionStepMonth is populated
+	case components.DecisionsV1ExtractEstimateQuestionStepUnionTypeDecisionsV1ExtractEstimateQuestionStepYear:
+		// decisionsV1ExtractEstimateQuestionStepUnion.DecisionsV1ExtractEstimateQuestionStepYear is populated
+}
+```

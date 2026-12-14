@@ -1,0 +1,33 @@
+---
+title: "DecisionsV1ExtractEstimateAnswerGuess"
+---
+
+The most likely value even when `value` is null because `p_null` crossed the threshold.
+
+
+## Supported Types
+
+### 
+
+```go
+decisionsV1ExtractEstimateAnswerGuess := components.CreateDecisionsV1ExtractEstimateAnswerGuessNumber(float64{/* values here */})
+```
+
+### 
+
+```go
+decisionsV1ExtractEstimateAnswerGuess := components.CreateDecisionsV1ExtractEstimateAnswerGuessStr(string{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch decisionsV1ExtractEstimateAnswerGuess.Type {
+	case components.DecisionsV1ExtractEstimateAnswerGuessTypeNumber:
+		// decisionsV1ExtractEstimateAnswerGuess.Number is populated
+	case components.DecisionsV1ExtractEstimateAnswerGuessTypeStr:
+		// decisionsV1ExtractEstimateAnswerGuess.Str is populated
+}
+```

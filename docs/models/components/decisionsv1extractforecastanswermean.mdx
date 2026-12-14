@@ -1,0 +1,30 @@
+---
+title: "DecisionsV1ExtractForecastAnswerMean"
+---
+
+## Supported Types
+
+### 
+
+```go
+decisionsV1ExtractForecastAnswerMean := components.CreateDecisionsV1ExtractForecastAnswerMeanNumber(float64{/* values here */})
+```
+
+### 
+
+```go
+decisionsV1ExtractForecastAnswerMean := components.CreateDecisionsV1ExtractForecastAnswerMeanStr(string{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch decisionsV1ExtractForecastAnswerMean.Type {
+	case components.DecisionsV1ExtractForecastAnswerMeanTypeNumber:
+		// decisionsV1ExtractForecastAnswerMean.Number is populated
+	case components.DecisionsV1ExtractForecastAnswerMeanTypeStr:
+		// decisionsV1ExtractForecastAnswerMean.Str is populated
+}
+```

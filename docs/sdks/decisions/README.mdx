@@ -1,11 +1,11 @@
 ---
-title: "Alpha.Decisions"
-description: "Alpha feature endpoints for Decisions requests"
+title: "Decisions"
+description: "Decisions endpoints"
 ---
 
 ## Overview
 
-Alpha feature endpoints for Decisions requests
+Decisions endpoints
 
 ### Available Operations
 
@@ -13,7 +13,7 @@ Alpha feature endpoints for Decisions requests
 
 ## Create
 
-Asks a Decisions model typed questions (`noul`, `choice`, `score`, `box`) about the content in `state` and returns one typed answer per question with its probabilities. Images, audio and video go in `state` as `image_url`, `input_audio` and `video_url` parts; PNG and JPEG images can instead go once in `assets` and be referenced by key. Which question types, media parts and asset references an endpoint accepts depends on the provider; a request an endpoint cannot serve fails with `400` before anything is sent upstream. See the [Multimodal Decisions guide](/docs/guides/community/multimodal-decisions) for the per-provider table. Typed fields (text, numbers, dates, lists, estimates, forecasts) come from [`POST /api/alpha/extractions`](/docs/guides/community/extractions), which takes the same envelope with `fields` in place of `questions` (text `state` only; images and PDFs go in `assets`). Alpha: the shape may change.
+Asks a Decisions model typed questions about the content in `state` and returns one typed answer per question. Every `/api/alpha/decisions` body works here unchanged. On top of `noul` (also accepted as `predicate`), `choice`, `score` and `box`, a question can ask for a value (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`), with its settings in `criteria`, and `multi_extract_text`, `multi_extract_number` and `multi_extract_date` return lists. An optional top-level `reference_date` anchors dates written without a year. `state` is a string, object or array for every question type, and may be omitted when every question is a value question and the request carries assets; value questions read images and PDFs from `assets`. A request that mixes value questions with `noul`, `choice`, `score` or `box` runs as one generation on an endpoint that serves both, and merges the answers, with summed usage. A type, setting or asset an endpoint cannot serve fails with `400` before anything is sent upstream. A mixed request succeeds or fails as a whole, and a failed request is not billed. Generated SDKs retry this operation only on `429`, never on `5xx` or connection errors.
 
 ### Example Usage
 
@@ -36,16 +36,16 @@ func main() {
         openrouter.WithSecurity(os.Getenv("OPENROUTER_API_KEY")),
     )
 
-    res, err := s.Alpha.Decisions.Create(ctx, components.DecisionsRequest{
+    res, err := s.Decisions.Create(ctx, components.DecisionsV1Request{
         Model: "typesafe/jev-1.13",
-        Questions: map[string]components.Questions{
-            "is_bug": components.CreateQuestionsNoul(
+        Questions: map[string]components.DecisionsV1RequestQuestions{
+            "is_bug": components.CreateDecisionsV1RequestQuestionsNoul(
                 components.DecisionsNoulQuestion{
                     Criteria: &components.DecisionsNoulQuestionCriteria{
-                        False: optionalnullable.From(openrouter.Pointer(components.CreateFalseStr(
+                        False: optionalnullable.From(openrouter.Pointer(components.CreateDecisionsNoulQuestionFalseStr(
                             "The customer is asking a question or requesting a feature.",
                         ))),
-                        True: optionalnullable.From(openrouter.Pointer(components.CreateTrueStr(
+                        True: optionalnullable.From(openrouter.Pointer(components.CreateDecisionsNoulQuestionTrueStr(
                             "The customer describes broken or unexpected product behavior.",
                         ))),
                     },
@@ -55,7 +55,7 @@ func main() {
                     Type: components.DecisionsNoulQuestionTypeNoul,
                 },
             ),
-            "team": components.CreateQuestionsChoice(
+            "team": components.CreateDecisionsV1RequestQuestionsChoice(
                 components.DecisionsChoiceQuestion{
                     Criteria: map[string]*components.Criteria{
                         "account": openrouter.Pointer(components.CreateCriteriaStr(
@@ -74,7 +74,7 @@ func main() {
                     Type: components.DecisionsChoiceQuestionTypeChoice,
                 },
             ),
-            "urgency": components.CreateQuestionsScore(
+            "urgency": components.CreateDecisionsV1RequestQuestionsScore(
                 components.DecisionsScoreQuestion{
                     Criteria: []components.Criterion{
                         components.CreateCriterionStr(
@@ -94,12 +94,12 @@ func main() {
                 },
             ),
         },
-        State: components.CreateStateMapOfAny(
+        State: openrouter.Pointer(components.CreateDecisionsV1RequestStateMapOfAny(
             map[string]any{
                 "customer_tier": "enterprise",
                 "ticket": "My checkout page shows a blank screen after I click Pay. I have tried two browsers.",
             },
-        ),
+        )),
     })
     if err != nil {
         log.Fatal(err)
@@ -112,15 +112,15 @@ func main() {
 
 ### Parameters
 
-| Parameter                                                                  | Type                                                                       | Required                                                                   | Description                                                                |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `ctx`                                                                      | [context.Context](https://pkg.go.dev/context#Context)                      | ✔️                                                         | The context to use for the request.                                        |
-| `request`                                                                  | [components.DecisionsRequest](../../models/components/decisionsrequest.mdx) | ✔️                                                         | The request object to use for the request.                                 |
-| `opts`                                                                     | [][operations.Option](../../models/operations/option.mdx)                   | ➖                                                         | The options for this request.                                              |
+| Parameter                                                                      | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `ctx`                                                                          | [context.Context](https://pkg.go.dev/context#Context)                          | ✔️                                                             | The context to use for the request.                                            |
+| `request`                                                                      | [components.DecisionsV1Request](../../models/components/decisionsv1request.mdx) | ✔️                                                             | The request object to use for the request.                                     |
+| `opts`                                                                         | [][operations.Option](../../models/operations/option.mdx)                       | ➖                                                             | The options for this request.                                                  |
 
 ### Response
 
-**[*components.DecisionsResponse](../../models/components/decisionsresponse.mdx), error**
+**[*components.DecisionsV1Response](../../models/components/decisionsv1response.mdx), error**
 
 ### Errors
 

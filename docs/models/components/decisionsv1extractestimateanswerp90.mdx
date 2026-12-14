@@ -1,0 +1,30 @@
+---
+title: "DecisionsV1ExtractEstimateAnswerP90"
+---
+
+## Supported Types
+
+### 
+
+```go
+decisionsV1ExtractEstimateAnswerP90 := components.CreateDecisionsV1ExtractEstimateAnswerP90Number(float64{/* values here */})
+```
+
+### 
+
+```go
+decisionsV1ExtractEstimateAnswerP90 := components.CreateDecisionsV1ExtractEstimateAnswerP90Str(string{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch decisionsV1ExtractEstimateAnswerP90.Type {
+	case components.DecisionsV1ExtractEstimateAnswerP90TypeNumber:
+		// decisionsV1ExtractEstimateAnswerP90.Number is populated
+	case components.DecisionsV1ExtractEstimateAnswerP90TypeStr:
+		// decisionsV1ExtractEstimateAnswerP90.Str is populated
+}
+```

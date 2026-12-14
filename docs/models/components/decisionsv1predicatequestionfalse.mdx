@@ -1,0 +1,41 @@
+---
+title: "DecisionsV1PredicateQuestionFalse"
+---
+
+A plain string, or a JSON object or array of structured guidance.
+
+
+## Supported Types
+
+### 
+
+```go
+decisionsV1PredicateQuestionFalse := components.CreateDecisionsV1PredicateQuestionFalseStr(string{/* values here */})
+```
+
+### 
+
+```go
+decisionsV1PredicateQuestionFalse := components.CreateDecisionsV1PredicateQuestionFalseMapOfAny(map[string]any{/* values here */})
+```
+
+### 
+
+```go
+decisionsV1PredicateQuestionFalse := components.CreateDecisionsV1PredicateQuestionFalseArrayOfAny([]any{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch decisionsV1PredicateQuestionFalse.Type {
+	case components.DecisionsV1PredicateQuestionFalseTypeStr:
+		// decisionsV1PredicateQuestionFalse.Str is populated
+	case components.DecisionsV1PredicateQuestionFalseTypeMapOfAny:
+		// decisionsV1PredicateQuestionFalse.MapOfAny is populated
+	case components.DecisionsV1PredicateQuestionFalseTypeArrayOfAny:
+		// decisionsV1PredicateQuestionFalse.ArrayOfAny is populated
+}
+```

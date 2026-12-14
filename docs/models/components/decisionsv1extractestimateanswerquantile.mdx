@@ -1,0 +1,30 @@
+---
+title: "DecisionsV1ExtractEstimateAnswerQuantile"
+---
+
+## Supported Types
+
+### 
+
+```go
+decisionsV1ExtractEstimateAnswerQuantile := components.CreateDecisionsV1ExtractEstimateAnswerQuantileNumber(float64{/* values here */})
+```
+
+### 
+
+```go
+decisionsV1ExtractEstimateAnswerQuantile := components.CreateDecisionsV1ExtractEstimateAnswerQuantileStr(string{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch decisionsV1ExtractEstimateAnswerQuantile.Type {
+	case components.DecisionsV1ExtractEstimateAnswerQuantileTypeNumber:
+		// decisionsV1ExtractEstimateAnswerQuantile.Number is populated
+	case components.DecisionsV1ExtractEstimateAnswerQuantileTypeStr:
+		// decisionsV1ExtractEstimateAnswerQuantile.Str is populated
+}
+```

@@ -17,7 +17,7 @@ import (
 	"net/url"
 )
 
-// Decisions - Alpha feature endpoints for Decisions requests
+// Decisions endpoints
 type Decisions struct {
 	rootSDK          *OpenRouter
 	sdkConfiguration config.SDKConfiguration
@@ -33,8 +33,8 @@ func newDecisions(rootSDK *OpenRouter, sdkConfig config.SDKConfiguration, hooks 
 }
 
 // Create - Submit a Decisions request
-// Asks a Decisions model typed questions (`noul`, `choice`, `score`, `box`) about the content in `state` and returns one typed answer per question with its probabilities. Images, audio and video go in `state` as `image_url`, `input_audio` and `video_url` parts; PNG and JPEG images can instead go once in `assets` and be referenced by key. Which question types, media parts and asset references an endpoint accepts depends on the provider; a request an endpoint cannot serve fails with `400` before anything is sent upstream. See the [Multimodal Decisions guide](/docs/guides/community/multimodal-decisions) for the per-provider table. Typed fields (text, numbers, dates, lists, estimates, forecasts) come from [`POST /api/alpha/extractions`](/docs/guides/community/extractions), which takes the same envelope with `fields` in place of `questions` (text `state` only; images and PDFs go in `assets`). Alpha: the shape may change.
-func (s *Decisions) Create(ctx context.Context, request components.DecisionsRequest, opts ...operations.Option) (*components.DecisionsResponse, error) {
+// Asks a Decisions model typed questions about the content in `state` and returns one typed answer per question. Every `/api/alpha/decisions` body works here unchanged. On top of `noul` (also accepted as `predicate`), `choice`, `score` and `box`, a question can ask for a value (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`), with its settings in `criteria`, and `multi_extract_text`, `multi_extract_number` and `multi_extract_date` return lists. An optional top-level `reference_date` anchors dates written without a year. `state` is a string, object or array for every question type, and may be omitted when every question is a value question and the request carries assets; value questions read images and PDFs from `assets`. A request that mixes value questions with `noul`, `choice`, `score` or `box` runs as one generation on an endpoint that serves both, and merges the answers, with summed usage. A type, setting or asset an endpoint cannot serve fails with `400` before anything is sent upstream. A mixed request succeeds or fails as a whole, and a failed request is not billed. Generated SDKs retry this operation only on `429`, never on `5xx` or connection errors.
+func (s *Decisions) Create(ctx context.Context, request components.DecisionsV1Request, opts ...operations.Option) (*components.DecisionsV1Response, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -47,12 +47,13 @@ func (s *Decisions) Create(ctx context.Context, request components.DecisionsRequ
 		}
 	}
 
-	baseURL := utils.ReplaceParameters(operations.CreateAPIAlphaDecisionsServerList[0], map[string]string{})
-	if o.ServerURL != nil {
+	var baseURL string
+	if o.ServerURL == nil {
+		baseURL = utils.ReplaceParameters(s.sdkConfiguration.GetServerDetails())
+	} else {
 		baseURL = *o.ServerURL
 	}
-
-	opURL, err := url.JoinPath(baseURL, "/api/alpha/decisions")
+	opURL, err := url.JoinPath(baseURL, "/decisions")
 	if err != nil {
 		return nil, fmt.Errorf("error generating URL: %w", err)
 	}
@@ -62,7 +63,7 @@ func (s *Decisions) Create(ctx context.Context, request components.DecisionsRequ
 		SDKConfiguration: s.sdkConfiguration,
 		BaseURL:          baseURL,
 		Context:          ctx,
-		OperationID:      "createApiAlphaDecisions",
+		OperationID:      "createDecisions",
 		OAuth2Scopes:     nil,
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
@@ -113,7 +114,7 @@ func (s *Decisions) Create(ctx context.Context, request components.DecisionsRequ
 					Exponent:        1.5,
 					MaxElapsedTime:  3600000,
 				},
-				RetryConnectionErrors: true,
+				RetryConnectionErrors: false,
 			}
 		}
 	}
@@ -123,7 +124,7 @@ func (s *Decisions) Create(ctx context.Context, request components.DecisionsRequ
 		httpRes, err = utils.Retry(ctx, utils.Retries{
 			Config: retryConfig,
 			StatusCodes: []string{
-				"5XX",
+				"429",
 			},
 		}, func() (*http.Response, error) {
 			if req.Body != nil && req.Body != http.NoBody && req.GetBody != nil {
@@ -206,7 +207,7 @@ func (s *Decisions) Create(ctx context.Context, request components.DecisionsRequ
 				return nil, err
 			}
 
-			var out components.DecisionsResponse
+			var out components.DecisionsV1Response
 			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
 				return nil, err
 			}
