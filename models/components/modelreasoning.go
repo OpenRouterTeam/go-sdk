@@ -42,6 +42,8 @@ type ModelReasoning struct {
 	DefaultEnabled *bool `json:"default_enabled,omitzero"`
 	// When true, reasoning cannot be disabled and effort "none" is rejected.
 	Mandatory bool `json:"mandatory"`
+	// Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
+	Persistent *bool `json:"persistent,omitzero"`
 	// Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted.
 	SupportedEfforts optionalnullable.OptionalNullable[[]*ReasoningEffort] `json:"supported_efforts,omitzero"`
 	// Present and `true` when the model accepts `reasoning.max_tokens` in requests (Anthropic-style) instead of or in addition to `reasoning.effort`. Omitted otherwise.
@@ -78,6 +80,13 @@ func (m *ModelReasoning) GetMandatory() bool {
 		return false
 	}
 	return m.Mandatory
+}
+
+func (m *ModelReasoning) GetPersistent() *bool {
+	if m == nil {
+		return nil
+	}
+	return m.Persistent
 }
 
 func (m *ModelReasoning) GetSupportedEfforts() optionalnullable.OptionalNullable[[]*ReasoningEffort] {
