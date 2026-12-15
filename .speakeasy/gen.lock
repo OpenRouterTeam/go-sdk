@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 37d98517c53a105778430ab2ec0a438b
+  docChecksum: 10f44b8106b4e152f679de50e32db182
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.229
-  configChecksum: e0cf615b712920cb4259088f103d4d26
+  releaseVersion: 0.9.230
+  configChecksum: c90904552b654de6317257333f030a38
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 95223bbd-76d8-41ed-8e3c-3ff6fcb414a1
-  pristine_commit_hash: 22bc5284105a3d791de79bd754f3751db76a99ff
-  pristine_tree_hash: eca71fb22b768c65fb2f6295c6fd21316dd0aff2
+  generation_id: e45d60a4-e5fc-459e-b6ef-57eebb0a88c6
+  pristine_commit_hash: cb8ee2825be6a5be724af44a4ab2d6c77c0c69f6
+  pristine_tree_hash: 5125bd3c8e98b8e474cfac874fbc21d6d91b71d6
 features:
   go:
     acceptHeaders: 2.81.2
@@ -8321,12 +8321,16 @@ trackedFiles:
     pristine_git_object: d4b69a159d00fa9376c375b79b772b2531af9db5
   docs/models/components/persistentconfigurationupdateitem.mdx:
     id: 5e34132b19bb
-    last_write_checksum: sha1:2b47288094d42a361d6c1bd65511eb9cb15b85da
-    pristine_git_object: c4dbee22d4302bfb1907de0ef5b1ef22c734a451
+    last_write_checksum: sha1:e0c98a65037f5d7dc3ba81b293cdefc63f5a1f22
+    pristine_git_object: 0cab2d3dba2c93d3d2e22f3592e68070f64067ae
   docs/models/components/persistentconfigurationupdateitemtype.mdx:
     id: 90a4a436ce77
     last_write_checksum: sha1:ca84b8917476a8bcba0c3703f6f277b1342b3775
     pristine_git_object: 21f8e1e4417aa4ff164c738b18808dbfbdb4d8d9
+  docs/models/components/persistentconfigurationupdatetools.mdx:
+    id: 93ed8eb3d083
+    last_write_checksum: sha1:32557976a114654e5bc6060019bb6cc4e97941ba
+    pristine_git_object: 8f3e90613f50746542fbf40f614277636691297b
   docs/models/components/persistentreasoning.mdx:
     id: 0af2f3bd5cff
     last_write_checksum: sha1:809a88d55e74ff5479e4dd6724fdc768c06c3d32
@@ -8335,6 +8339,18 @@ trackedFiles:
     id: 4ea527bae1b0
     last_write_checksum: sha1:46ae13602eb975e7906388a26c86343ead7e27cd
     pristine_git_object: bd3ea33b3d8e39845e93b5b403c8624420729266
+  docs/models/components/persistentupdateaddedtool.mdx:
+    id: fa617bc452ec
+    last_write_checksum: sha1:482fbda8916bfc968dc339bca5b7701e91510ea3
+    pristine_git_object: c67fcae931f09384ca770ea9f4fcccaac0e5d4c0
+  docs/models/components/persistentupdateclocktooldefinition.mdx:
+    id: 50f1dbd7a7f2
+    last_write_checksum: sha1:f431cc8e0140046ac94797fdd08cd87388b89398
+    pristine_git_object: 734046fd236bf3d95cef8145e71f3d5c8ac1ee8f
+  docs/models/components/persistentupdateclocktooldefinitiontype.mdx:
+    id: f01a7766ff1b
+    last_write_checksum: sha1:b6a20cb3d85ee7043e30383021e2bfbc3e1bdbdc
+    pristine_git_object: f9ca5c0ddae881cafb5031897152f655a87fe510
   docs/models/components/piifilter.mdx:
     id: cca334d0bdbd
     last_write_checksum: sha1:0cca3d55c6de33aa7b0c877f1df987080fb183b9
@@ -16057,8 +16073,12 @@ trackedFiles:
     pristine_git_object: 36d312482275dc1912ade39d47402395bb2a8ae4
   models/components/persistentconfigurationupdateitem.go:
     id: 21a11ec179a9
-    last_write_checksum: sha1:55e48c9a18d7e58ee67f4fee47a11a995362458c
-    pristine_git_object: dec351db344e2ec0a57febfeca6a42dbd1b6e7f0
+    last_write_checksum: sha1:d5d8377df6df4190de9436a981b9065c543b903a
+    pristine_git_object: f0bc565419d899d847d30847d379097602d7bd7a
+  models/components/persistentconfigurationupdatetools.go:
+    id: 4cb375e8d85e
+    last_write_checksum: sha1:a846f05e1ec146650232839e48978427b5829e62
+    pristine_git_object: dfacf9b5146f1550ea94e750c6f0fa787c32cdfe
   models/components/persistentreasoning.go:
     id: be074eec30d6
     last_write_checksum: sha1:f5658a7d96d5d9bd51ad85ff23fa29d585aadc5e
@@ -16067,6 +16087,14 @@ trackedFiles:
     id: 90863bc2a4da
     last_write_checksum: sha1:e09e5f5f5b04d82258af5264200517dd739d2f4a
     pristine_git_object: 59bf0486a4993fceda359b156fb448ff3d017f8a
+  models/components/persistentupdateaddedtool.go:
+    id: dfb529085581
+    last_write_checksum: sha1:30c0356cacd3ad3c27e1b574ab0538ac57b6cf0d
+    pristine_git_object: 516e1b1183a5c22619ae304a70c4e9ccadae3228
+  models/components/persistentupdateclocktooldefinition.go:
+    id: 7d26dadc167a
+    last_write_checksum: sha1:4d42f7c9a89262748637fba837420c457bea1f69
+    pristine_git_object: 667f18cfcad72f8ce643ca275a53194b99f51943
   models/components/pipelinestage.go:
     id: a504cfa05908
     last_write_checksum: sha1:a8a121f6d3114c84ffa96d99435010802106300b
@@ -18053,8 +18081,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:1a8526e3dcd3c1215dcea5ec9eff45d48e8ea5e8
-    pristine_git_object: c095497b833db37297e938bd27924d4312713da5
+    last_write_checksum: sha1:ee196d32757fd6519652fcefb51cd599aecc18d2
+    pristine_git_object: 46c9d20b418c26f1f4ae44b0ad019abfd31bc189
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -23896,4 +23924,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Alpha.Decisions.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Alpha.Extractions.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Tts.CreateSpeech()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Tts.CreateSpeechJob()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Stt.CreateTranscription()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Batch.CreateBatches()`: \n  *  `request.Request.Provider.Only[].union(ProviderName).Enum(subquadratic)` **Added**\n* `OpenRouter.Byok.List()`: \n  *  `request.Provider` **Changed**\n  *  `response.Data[].Provider.Enum(subquadratic)` **Added**\n* `OpenRouter.Byok.Create()`: \n  *  `request.Request.Provider.Enum(subquadratic)` **Added**\n  *  `response.Data.Provider.Enum(subquadratic)` **Added**\n* `OpenRouter.Byok.Get()`:  `response.Data.Provider.Enum(subquadratic)` **Added**\n* `OpenRouter.Byok.Update()`:  `response.Data.Provider.Enum(subquadratic)` **Added**\n* `OpenRouter.Datasets.GetAppRankings()`:  `request.Request` **Changed**\n* `OpenRouter.Decisions.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Embeddings.Generate()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Embeddings.ListModels()`:  `response.Data[].Reasoning.Persistent` **Added**\n* `OpenRouter.Endpoints.ListZdrEndpoints()`:  `response.Data[].ProviderName.Enum(subquadratic)` **Added**\n* `OpenRouter.Endpoints.List()`:  `response.Data.Endpoints[].ProviderName.Enum(subquadratic)` **Added**\n* `OpenRouter.Generations.GetGeneration()`:  `response.Data.ProviderResponses[].ProviderName.Enum(subquadratic)` **Added**\n* `OpenRouter.Images.CreateJob()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Models.Get()`:  `response.Data.Reasoning.Persistent` **Added**\n* `OpenRouter.Models.List()`:  `response.Data[].Reasoning.Persistent` **Added**\n* `OpenRouter.Models.ListForUser()`:  `response.Data[].Reasoning.Persistent` **Added**\n* `OpenRouter.Presets.CreatePresetsChatCompletions()`: \n  *  `request.ChatRequest.Provider` **Changed**\n* `OpenRouter.Presets.CreatePresetsMessages()`: \n  *  `request.MessagesRequest.Provider` **Changed**\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.Provider` **Changed**\n* `OpenRouter.Rerank.Rerank()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Rerank.ListModels()`:  `response.Data[].Reasoning.Persistent` **Added**\n* `OpenRouter.SystemOne.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.VideoGeneration.Generate()`: \n  *  `request.Request.Provider` **Changed**\n"
+releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.Input.union(Array<>)[].union(PersistentConfigurationUpdateItem).Tools` **Added**\n"

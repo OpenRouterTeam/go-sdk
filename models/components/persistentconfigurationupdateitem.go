@@ -36,8 +36,10 @@ func (e *PersistentConfigurationUpdateItemType) UnmarshalJSON(data []byte) error
 type PersistentConfigurationUpdateItem struct {
 	ID optionalnullable.OptionalNullable[string] `json:"id,omitzero"`
 	// Renew the deadline without changing the preceding conversation.
-	Reasoning PersistentReasoningUpdate             `json:"reasoning"`
-	Type      PersistentConfigurationUpdateItemType `json:"type"`
+	Reasoning PersistentReasoningUpdate `json:"reasoning"`
+	// Tool changes applied with a mid-session switch to persistent reasoning.
+	Tools *PersistentConfigurationUpdateTools   `json:"tools,omitzero"`
+	Type  PersistentConfigurationUpdateItemType `json:"type"`
 }
 
 func (p PersistentConfigurationUpdateItem) MarshalJSON() ([]byte, error) {
@@ -63,6 +65,13 @@ func (p *PersistentConfigurationUpdateItem) GetReasoning() PersistentReasoningUp
 		return PersistentReasoningUpdate{}
 	}
 	return p.Reasoning
+}
+
+func (p *PersistentConfigurationUpdateItem) GetTools() *PersistentConfigurationUpdateTools {
+	if p == nil {
+		return nil
+	}
+	return p.Tools
 }
 
 func (p *PersistentConfigurationUpdateItem) GetType() PersistentConfigurationUpdateItemType {
