@@ -9,6 +9,8 @@ import (
 
 // Workspace metadata. Configuration fields are omitted without permission to view workspace settings.
 type Workspace struct {
+	// This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
+	APIKeyTagPolicy *WorkspaceAPIKeyTagPolicy `json:"api_key_tag_policy,omitzero"`
 	// ISO 8601 timestamp of when the workspace was created
 	CreatedAt string `json:"created_at"`
 	// User ID of the workspace creator
@@ -56,6 +58,13 @@ func (w *Workspace) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (w *Workspace) GetAPIKeyTagPolicy() *WorkspaceAPIKeyTagPolicy {
+	if w == nil {
+		return nil
+	}
+	return w.APIKeyTagPolicy
 }
 
 func (w *Workspace) GetCreatedAt() string {

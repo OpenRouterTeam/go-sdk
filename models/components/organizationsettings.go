@@ -2,11 +2,35 @@
 
 package components
 
+import (
+	"github.com/OpenRouterTeam/go-sdk/internal/utils"
+)
+
 type OrganizationSettings struct {
+	// Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings.
+	APIKeyTagPolicy *APIKeyTagPolicy `json:"api_key_tag_policy,omitzero"`
 	// ID of the organization the settings belong to
 	ID string `json:"id"`
 	// When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.
 	IsFilteredModelCatalogEnabled bool `json:"is_filtered_model_catalog_enabled"`
+}
+
+func (o OrganizationSettings) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(o, "", false)
+}
+
+func (o *OrganizationSettings) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &o, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (o *OrganizationSettings) GetAPIKeyTagPolicy() *APIKeyTagPolicy {
+	if o == nil {
+		return nil
+	}
+	return o.APIKeyTagPolicy
 }
 
 func (o *OrganizationSettings) GetID() string {
