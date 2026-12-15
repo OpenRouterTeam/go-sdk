@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 1fadd72ee2bd7ad4f17d1b3d4570db7d
+  docChecksum: 8d6f5392e7a7f9776c1429c3e6181e67
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.224
-  configChecksum: 7630951e8cd1121c27ca4a6f9c4cacf1
+  releaseVersion: 0.9.225
+  configChecksum: 39df3254d2f01296ba046b83cb3d1dfe
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 89cf6f13-9134-4a63-9b6a-7922786c1a86
-  pristine_commit_hash: a63d913851bbffc6b2883dda3628caddc280a9ed
-  pristine_tree_hash: b45872fe509345ff88e3750e0a6d7c69ac4db396
+  generation_id: 1fcd7467-2489-4000-8d81-a8a55f226095
+  pristine_commit_hash: 7f32bbfb31ebc74dcbbab470f3ecc6813041155c
+  pristine_tree_hash: 9c53ae8ba21ff9bd441ba6aa1ca4a605863fa0b0
 features:
   go:
     acceptHeaders: 2.81.2
@@ -8577,8 +8577,8 @@ trackedFiles:
     pristine_git_object: e0d70c37be829e0c240dfb190e908973303e587c
   docs/models/components/providername.mdx:
     id: 8e0a10860f62
-    last_write_checksum: sha1:d9532046214b6c07cc5e78fd96be65a70a6b1b4d
-    pristine_git_object: e84de1b69dba839a0684862c5cfdce866b8bd4e3
+    last_write_checksum: sha1:dc667d2129ba282035664b289782ac46ca1cceb5
+    pristine_git_object: 7360763b40eba374d5ae937f0dcb976c70bfc9b8
   docs/models/components/provideroptions.mdx:
     id: 9b36b036b5e5
     last_write_checksum: sha1:dfd143daf878b56bbb664f88804c77fa5df0cb08
@@ -8613,8 +8613,8 @@ trackedFiles:
     pristine_git_object: f4082e92e4f2e136345265e5cdd5884f68794516
   docs/models/components/providerresponseprovidername.mdx:
     id: d0e6dc9b89c5
-    last_write_checksum: sha1:10e98ed4af4ed8d8e4a6e6dc65aff65fdc96c4a0
-    pristine_git_object: 753cb2eff7ecd290376e4e72cc0d5c2c9da588fb
+    last_write_checksum: sha1:dda3de7cda84b84c64db7711f96664657975a437
+    pristine_git_object: 4584a1150df158d6f9a3aa92ede3be27682a3e33
   docs/models/components/providerroutingconfig.mdx:
     id: a67c54988844
     last_write_checksum: sha1:d1948c3a96d077ca282b8acacda8728dc8d3ffdc
@@ -16217,8 +16217,8 @@ trackedFiles:
     pristine_git_object: c50b74b336dc92f3e72e52d5e3954ae9554aeee1
   models/components/providername.go:
     id: 7ecf3a6869c5
-    last_write_checksum: sha1:7ea859287b17e6373d0e37b8f6a61d216a32fc56
-    pristine_git_object: 714f51fcec68a0c241bbb40e04440b2192ed1b52
+    last_write_checksum: sha1:6b25900da5d42aa0edaf532e396dcb7213108c31
+    pristine_git_object: 081eb3c05c26c68ce4702712bfc0ae27b6b1ab94
   models/components/provideroptions.go:
     id: 83f8e5feb563
     last_write_checksum: sha1:def064178d02f4bbc0fce85811bae14bd697d33f
@@ -16233,8 +16233,8 @@ trackedFiles:
     pristine_git_object: a743cf30856bfc997a8f557638085d33db0065df
   models/components/providerresponse.go:
     id: d7f4a6aea47d
-    last_write_checksum: sha1:186e3e640245965078bd978010778b0b1dbf0966
-    pristine_git_object: ef18e18562736e61e2b5e7c971e73ce656c699f6
+    last_write_checksum: sha1:0c6adc9a436d1015ac632968fe3fa967c2ce3a9c
+    pristine_git_object: a0a8f8fd937acac3d35a2e0af802ba9295811dd7
   models/components/providerroutingconfig.go:
     id: bf82e04004b0
     last_write_checksum: sha1:429202c7db6bc7f075719308cada82617d8027ed
@@ -18053,8 +18053,8 @@ trackedFiles:
     pristine_git_object: b927b9d945a8c59fc3a226a594c2c1f531811705
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:2fae46c47cda461e728cf722a5bcd11db90fa478
-    pristine_git_object: 5bcfbfd8dba037a586abc990b99aa96eeba7fca8
+    last_write_checksum: sha1:37b0f089849f9eeaa304b944d273bb96805d65c9
+    pristine_git_object: b5dae4018e6e295f2a8af8da0e9e4c46c1c4ebf7
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -23896,3 +23896,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
+releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Alpha.Decisions.Create()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Alpha.Extractions.Create()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Tts.CreateSpeech()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Tts.CreateSpeechJob()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Stt.CreateTranscription()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Batch.CreateBatches()`: \n  *  `request.Request.Provider.Only[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Decisions.Create()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Embeddings.Generate()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Endpoints.ListZdrEndpoints()`:  `response.Data[].ProviderName` **Changed** (Breaking ⚠️)\n* `OpenRouter.Endpoints.List()`:  `response.Data.Endpoints[].ProviderName` **Changed** (Breaking ⚠️)\n* `OpenRouter.Generations.GetGeneration()`:  `response.Data.ProviderResponses[].ProviderName` **Changed** (Breaking ⚠️)\n* `OpenRouter.Images.CreateJob()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Presets.CreatePresetsChatCompletions()`: \n  *  `request.ChatRequest.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Presets.CreatePresetsMessages()`: \n  *  `request.MessagesRequest.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Rerank.Rerank()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.SystemOne.Create()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.VideoGeneration.Generate()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n"
