@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 7867d87efce8052a096b0af1df57a951
+  docChecksum: 86f708bd227cee365e5fec74e64490c0
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.226
-  configChecksum: 69ce5f73045c4213a09d917a51e13f16
+  releaseVersion: 0.9.227
+  configChecksum: 6c874c2e28d2d439af7ed8461be21836
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 602cdc04-069f-4a9e-a063-1af96a2cf0e5
-  pristine_commit_hash: f2986a6549e97f56214be98ee3213d1c3cad2766
-  pristine_tree_hash: 525f9d33e161fb1da4c5b8b8a0ed171eb03c4e1e
+  generation_id: 39f84fcc-acd3-4bf5-8a5f-e4bbfa5f0892
+  pristine_commit_hash: 7a0acff39fde8819556696553d2a1b631311e30a
+  pristine_tree_hash: 224f0bd50ae288f30823c17f6ba09983491c2f50
 features:
   go:
     acceptHeaders: 2.81.2
@@ -89,8 +89,8 @@ trackedFiles:
     pristine_git_object: 877be72ea71f93f03ddc40e41fb1c0c5305f5d9d
   apikeytags.go:
     id: 45daa2c9c9d0
-    last_write_checksum: sha1:a09e2e80cdd55d2af0ecfda9ba99b18ba6073ac6
-    pristine_git_object: 088e77680317030275fdca0351ee2099ff11fa1a
+    last_write_checksum: sha1:5f462f253696fe0663e6267ae49dbbd17838587d
+    pristine_git_object: 4f80f1f2c7d4248b870d536aaf1be9c4b16f78d3
   batch.go:
     id: f0580a64f821
     last_write_checksum: sha1:97fbb555bd9543bf64e463afe62b2fbcfe928b2f
@@ -12661,8 +12661,8 @@ trackedFiles:
     pristine_git_object: 9300714d6f0ea6123b50b9df8daba20476d53637
   docs/sdks/apikeytags/README.mdx:
     id: 289b8aa400a0
-    last_write_checksum: sha1:4e54bbb0b429b93349613d16a90b00da8889b303
-    pristine_git_object: 883e5febaee11cd5cd8acf89a8970eec6b0bbe20
+    last_write_checksum: sha1:7af056b38a80ea07743f9bf272082f72b038dfaa
+    pristine_git_object: e4abfa0912a16e12ec51a43f46a845162db8d89e
   docs/sdks/batch/README.mdx:
     id: e367aa4f4295
     last_write_checksum: sha1:a7894e5f1811bb2ea9410eaf25b097b09e6918b4
@@ -18053,8 +18053,8 @@ trackedFiles:
     pristine_git_object: b927b9d945a8c59fc3a226a594c2c1f531811705
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:970436c5af113b646eec40bfebc8cfc5d540aae0
-    pristine_git_object: 290a0ca02ad0e6d37d76e841cdb1a1be0f58cef8
+    last_write_checksum: sha1:c743bbce08ac9cea5f82383494df74ce9665f9da
+    pristine_git_object: af706cae3a3db7914f6f5b27a5e3946f93f7b16c
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -23896,4 +23896,3 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Presets.CreatePresetsChatCompletions()`: \n  *  `request.ChatRequest.Messages[].union(tool).Content.union(Array<ChatContentItems>)[]` **Changed**\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.Input.union(Array<>)[].union(EasyInputMessage).Content.union(Array<>)[].union(input_video)` **Changed**\n"
