@@ -56,7 +56,7 @@ type UpdateKeysRequestBody struct {
 	Disabled *bool `json:"disabled,omitzero"`
 	// Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
 	IncludeBYOKInLimit *bool `json:"include_byok_in_limit,omitzero"`
-	// New spending limit for the API key in USD
+	// New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
 	Limit optionalnullable.OptionalNullable[float64] `json:"limit,omitzero"`
 	// New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday.
 	LimitReset optionalnullable.OptionalNullable[UpdateKeysLimitReset] `json:"limit_reset,omitzero"`
