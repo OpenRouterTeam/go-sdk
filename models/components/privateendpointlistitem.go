@@ -2,7 +2,7 @@
 
 package components
 
-type PrivateEndpointSummary struct {
+type PrivateEndpointListItem struct {
 	// ISO timestamp of when the endpoint was created.
 	CreatedAt string `json:"created_at"`
 	// Stable identifier of the private endpoint.
@@ -17,53 +17,62 @@ type PrivateEndpointSummary struct {
 	ProviderName string `json:"provider_name"`
 	// Lifecycle state. `draft` endpoints are not routable until validated and activated; `disabled` endpoints are activated but temporarily not routable.
 	Status PrivateEndpointStatus `json:"status"`
+	// Whether your organization manages this endpoint. `false` means your organization has a routing grant but someone else, usually OpenRouter, manages the endpoint, so get, update, delete and state-change calls return 404. Check `status` for whether the endpoint is currently routable.
+	IsOwner bool `json:"is_owner"`
 }
 
-func (p *PrivateEndpointSummary) GetCreatedAt() string {
+func (p *PrivateEndpointListItem) GetCreatedAt() string {
 	if p == nil {
 		return ""
 	}
 	return p.CreatedAt
 }
 
-func (p *PrivateEndpointSummary) GetID() string {
+func (p *PrivateEndpointListItem) GetID() string {
 	if p == nil {
 		return ""
 	}
 	return p.ID
 }
 
-func (p *PrivateEndpointSummary) GetModelName() *string {
+func (p *PrivateEndpointListItem) GetModelName() *string {
 	if p == nil {
 		return nil
 	}
 	return p.ModelName
 }
 
-func (p *PrivateEndpointSummary) GetModelPermaslug() string {
+func (p *PrivateEndpointListItem) GetModelPermaslug() string {
 	if p == nil {
 		return ""
 	}
 	return p.ModelPermaslug
 }
 
-func (p *PrivateEndpointSummary) GetModelSlug() *string {
+func (p *PrivateEndpointListItem) GetModelSlug() *string {
 	if p == nil {
 		return nil
 	}
 	return p.ModelSlug
 }
 
-func (p *PrivateEndpointSummary) GetProviderName() string {
+func (p *PrivateEndpointListItem) GetProviderName() string {
 	if p == nil {
 		return ""
 	}
 	return p.ProviderName
 }
 
-func (p *PrivateEndpointSummary) GetStatus() PrivateEndpointStatus {
+func (p *PrivateEndpointListItem) GetStatus() PrivateEndpointStatus {
 	if p == nil {
 		return PrivateEndpointStatus("")
 	}
 	return p.Status
+}
+
+func (p *PrivateEndpointListItem) GetIsOwner() bool {
+	if p == nil {
+		return false
+	}
+	return p.IsOwner
 }
