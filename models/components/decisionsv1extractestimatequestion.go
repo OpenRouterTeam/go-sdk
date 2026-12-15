@@ -391,7 +391,7 @@ func (u DecisionsV1ExtractEstimateQuestionStepUnion) MarshalJSON() ([]byte, erro
 	return nil, errors.New("could not marshal union type DecisionsV1ExtractEstimateQuestionStepUnion: all fields are null")
 }
 
-// DecisionsV1ExtractEstimateQuestionCriteria - Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
+// DecisionsV1ExtractEstimateQuestionCriteria - Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.
 type DecisionsV1ExtractEstimateQuestionCriteria struct {
 	Max DecisionsV1ExtractEstimateQuestionMax `json:"max"`
 	Min DecisionsV1ExtractEstimateQuestionMin `json:"min"`
@@ -484,7 +484,7 @@ func (e *DecisionsV1ExtractEstimateQuestionType) UnmarshalJSON(data []byte) erro
 
 // DecisionsV1ExtractEstimateQuestion - A number or date distribution between `criteria.min` and `criteria.max`.
 type DecisionsV1ExtractEstimateQuestion struct {
-	// Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
+	// Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.
 	Criteria DecisionsV1ExtractEstimateQuestionCriteria `json:"criteria"`
 	// What the answer should contain.
 	Instructions *string                                `json:"instructions,omitzero"`
