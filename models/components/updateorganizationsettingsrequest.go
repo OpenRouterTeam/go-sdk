@@ -2,14 +2,39 @@
 
 package components
 
+import (
+	"github.com/OpenRouterTeam/go-sdk/internal/utils"
+)
+
+// UpdateOrganizationSettingsRequest - Fields to update. Omitted fields keep their value; send at least one.
 type UpdateOrganizationSettingsRequest struct {
+	// Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.
+	APIKeyTagPolicy *APIKeyTagPolicyRequest `json:"api_key_tag_policy,omitzero"`
 	// When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.
-	IsFilteredModelCatalogEnabled bool `json:"is_filtered_model_catalog_enabled"`
+	IsFilteredModelCatalogEnabled *bool `json:"is_filtered_model_catalog_enabled,omitzero"`
 }
 
-func (u *UpdateOrganizationSettingsRequest) GetIsFilteredModelCatalogEnabled() bool {
+func (u UpdateOrganizationSettingsRequest) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UpdateOrganizationSettingsRequest) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (u *UpdateOrganizationSettingsRequest) GetAPIKeyTagPolicy() *APIKeyTagPolicyRequest {
 	if u == nil {
-		return false
+		return nil
+	}
+	return u.APIKeyTagPolicy
+}
+
+func (u *UpdateOrganizationSettingsRequest) GetIsFilteredModelCatalogEnabled() *bool {
+	if u == nil {
+		return nil
 	}
 	return u.IsFilteredModelCatalogEnabled
 }

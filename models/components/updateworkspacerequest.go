@@ -41,6 +41,7 @@ func (e *UpdateWorkspaceRequestDisabledServerTool) IsExact() bool {
 }
 
 type UpdateWorkspaceRequest struct {
+	APIKeyTagPolicy *APIKeyTagPolicyRequest `json:"api_key_tag_policy,omitzero"`
 	// Default image model for this workspace
 	DefaultImageModel optionalnullable.OptionalNullable[string] `json:"default_image_model,omitzero"`
 	// Default provider sort preference (price, throughput, latency, exacto)
@@ -76,6 +77,13 @@ func (u *UpdateWorkspaceRequest) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (u *UpdateWorkspaceRequest) GetAPIKeyTagPolicy() *APIKeyTagPolicyRequest {
+	if u == nil {
+		return nil
+	}
+	return u.APIKeyTagPolicy
 }
 
 func (u *UpdateWorkspaceRequest) GetDefaultImageModel() optionalnullable.OptionalNullable[string] {

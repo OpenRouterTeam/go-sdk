@@ -213,6 +213,14 @@ func main() {
 * [GetAnalyticsMeta](docs/sdks/analytics/README.md#getanalyticsmeta) - Get available analytics metrics and dimensions
 * [QueryAnalytics](docs/sdks/analytics/README.md#queryanalytics) - Query analytics data
 
+### [APIKeyTags](docs/sdks/apikeytags/README.md)
+
+* [List](docs/sdks/apikeytags/README.md#list) - List API key tag keys
+* [Create](docs/sdks/apikeytags/README.md#create) - Define an API key tag key
+* [Delete](docs/sdks/apikeytags/README.md#delete) - Delete an API key tag key
+* [Get](docs/sdks/apikeytags/README.md#get) - Get an API key tag key
+* [Update](docs/sdks/apikeytags/README.md#update) - Update an API key tag key
+
 ### [APIKeys](docs/sdks/apikeys/README.md)
 
 * [GetCurrentKeyMetadata](docs/sdks/apikeys/README.md#getcurrentkeymetadata) - Get current API key
