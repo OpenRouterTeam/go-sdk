@@ -67,7 +67,7 @@ type ObservabilityS3DestinationConfig struct {
 	ExternalID *string `json:"externalId,omitzero"`
 	// Custom HTTP headers to include in requests to this destination.
 	Headers map[string]string `json:"headers,omitzero"`
-	// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
+	// Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
 	PathTemplate *string `default:"{prefix}/{date}" json:"pathTemplate"`
 	Prefix       *string `default:"openrouter-traces" json:"prefix"`
 	// The object storage service that hosts the bucket. AWS S3 supports IAM role authentication; the other providers use access keys.

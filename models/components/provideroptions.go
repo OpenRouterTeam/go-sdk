@@ -153,6 +153,7 @@ type ProviderOptions struct {
 	Stealth                  map[string]any `json:"stealth,omitzero"`
 	Stepfun                  map[string]any `json:"stepfun,omitzero"`
 	Streamlake               map[string]any `json:"streamlake,omitzero"`
+	Subquadratic             map[string]any `json:"subquadratic,omitzero"`
 	Switchpoint              map[string]any `json:"switchpoint,omitzero"`
 	Targon                   map[string]any `json:"targon,omitzero"`
 	Tencent                  map[string]any `json:"tencent,omitzero"`
@@ -1199,6 +1200,13 @@ func (p *ProviderOptions) GetStreamlake() map[string]any {
 		return nil
 	}
 	return p.Streamlake
+}
+
+func (p *ProviderOptions) GetSubquadratic() map[string]any {
+	if p == nil {
+		return nil
+	}
+	return p.Subquadratic
 }
 
 func (p *ProviderOptions) GetSwitchpoint() map[string]any {

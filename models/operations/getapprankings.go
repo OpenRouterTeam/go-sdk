@@ -12,10 +12,12 @@ import (
 type GetAppRankingsCategory string
 
 const (
-	GetAppRankingsCategoryCoding        GetAppRankingsCategory = "coding"
-	GetAppRankingsCategoryCreative      GetAppRankingsCategory = "creative"
-	GetAppRankingsCategoryProductivity  GetAppRankingsCategory = "productivity"
-	GetAppRankingsCategoryEntertainment GetAppRankingsCategory = "entertainment"
+	GetAppRankingsCategoryCoding         GetAppRankingsCategory = "coding"
+	GetAppRankingsCategoryCreative       GetAppRankingsCategory = "creative"
+	GetAppRankingsCategoryProductivity   GetAppRankingsCategory = "productivity"
+	GetAppRankingsCategoryEntertainment  GetAppRankingsCategory = "entertainment"
+	GetAppRankingsCategoryBusiness       GetAppRankingsCategory = "business"
+	GetAppRankingsCategoryDeveloperTools GetAppRankingsCategory = "developer-tools"
 )
 
 func (e GetAppRankingsCategory) ToPointer() *GetAppRankingsCategory {
@@ -26,7 +28,7 @@ func (e GetAppRankingsCategory) ToPointer() *GetAppRankingsCategory {
 func (e *GetAppRankingsCategory) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "coding", "creative", "productivity", "entertainment":
+		case "coding", "creative", "productivity", "entertainment", "business", "developer-tools":
 			return true
 		}
 	}
@@ -37,21 +39,30 @@ func (e *GetAppRankingsCategory) IsExact() bool {
 type Subcategory string
 
 const (
-	SubcategoryCliAgent         Subcategory = "cli-agent"
-	SubcategoryIdeExtension     Subcategory = "ide-extension"
-	SubcategoryCloudAgent       Subcategory = "cloud-agent"
-	SubcategoryProgrammingApp   Subcategory = "programming-app"
-	SubcategoryNativeAppBuilder Subcategory = "native-app-builder"
-	SubcategoryCreativeWriting  Subcategory = "creative-writing"
-	SubcategoryVideoGen         Subcategory = "video-gen"
-	SubcategoryImageGen         Subcategory = "image-gen"
-	SubcategoryAudioGen         Subcategory = "audio-gen"
-	SubcategoryRoleplay         Subcategory = "roleplay"
-	SubcategoryGame             Subcategory = "game"
-	SubcategoryWritingAssistant Subcategory = "writing-assistant"
-	SubcategoryGeneralChat      Subcategory = "general-chat"
-	SubcategoryPersonalAgent    Subcategory = "personal-agent"
-	SubcategoryLegal            Subcategory = "legal"
+	SubcategoryCliAgent           Subcategory = "cli-agent"
+	SubcategoryIdeExtension       Subcategory = "ide-extension"
+	SubcategoryCloudAgent         Subcategory = "cloud-agent"
+	SubcategoryProgrammingApp     Subcategory = "programming-app"
+	SubcategoryNativeAppBuilder   Subcategory = "native-app-builder"
+	SubcategoryAgentFramework     Subcategory = "agent-framework"
+	SubcategorySecurity           Subcategory = "security"
+	SubcategoryCreativeWriting    Subcategory = "creative-writing"
+	SubcategoryVideoGen           Subcategory = "video-gen"
+	SubcategoryImageGen           Subcategory = "image-gen"
+	SubcategoryAudioGen           Subcategory = "audio-gen"
+	SubcategoryDesign             Subcategory = "design"
+	SubcategoryRoleplay           Subcategory = "roleplay"
+	SubcategoryGame               Subcategory = "game"
+	SubcategoryWritingAssistant   Subcategory = "writing-assistant"
+	SubcategoryGeneralChat        Subcategory = "general-chat"
+	SubcategoryPersonalAgent      Subcategory = "personal-agent"
+	SubcategoryLegal              Subcategory = "legal"
+	SubcategoryResearch           Subcategory = "research"
+	SubcategoryEducation          Subcategory = "education"
+	SubcategoryWorkflowAutomation Subcategory = "workflow-automation"
+	SubcategoryMeetingAssistant   Subcategory = "meeting-assistant"
+	SubcategorySalesMarketing     Subcategory = "sales-marketing"
+	SubcategoryCustomerSupport    Subcategory = "customer-support"
 )
 
 func (e Subcategory) ToPointer() *Subcategory {
@@ -62,7 +73,7 @@ func (e Subcategory) ToPointer() *Subcategory {
 func (e *Subcategory) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "cli-agent", "ide-extension", "cloud-agent", "programming-app", "native-app-builder", "creative-writing", "video-gen", "image-gen", "audio-gen", "roleplay", "game", "writing-assistant", "general-chat", "personal-agent", "legal":
+		case "cli-agent", "ide-extension", "cloud-agent", "programming-app", "native-app-builder", "agent-framework", "security", "creative-writing", "video-gen", "image-gen", "audio-gen", "design", "roleplay", "game", "writing-assistant", "general-chat", "personal-agent", "legal", "research", "education", "workflow-automation", "meeting-assistant", "sales-marketing", "customer-support":
 			return true
 		}
 	}
