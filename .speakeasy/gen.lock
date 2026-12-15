@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: c84e335c383f1e303040d28968eb9d9e
+  docChecksum: 349299cdc3b34463dea98bc9959a181f
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.220
-  configChecksum: 1df7f627f0d28ddc0bc3b591dc64e0a5
+  releaseVersion: 0.9.221
+  configChecksum: 70f2558a0d2bcd5348906cfab12d62a5
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: fb576ee0-cb7d-4951-88c0-322ce08fbeff
-  pristine_commit_hash: be5bd56226ff45912a2896a88900ea1d1b7aa938
-  pristine_tree_hash: be2cf2886756a15788a7994e110e24ba1d94539e
+  generation_id: c9f13ad4-d753-431a-8bf6-47daeb7a082a
+  pristine_commit_hash: d160c4705e0401ab544092cab04c243f059145bf
+  pristine_tree_hash: f52e54d9ae1100751c7f9e335bb93bff8765c4bd
 features:
   go:
     acceptHeaders: 2.81.2
@@ -5121,8 +5121,8 @@ trackedFiles:
     pristine_git_object: d46a8e661e6031049bdda0d90d207d32759c9f04
   docs/models/components/imagegenerationrequest.mdx:
     id: 54ea21cfc58a
-    last_write_checksum: sha1:ae641ff51acbd03dbbe31ba9895f03fd8d935387
-    pristine_git_object: 5cc6c5d5bdb686e017bc0622ad29d07e86b988c7
+    last_write_checksum: sha1:9cccbf9d16abbf6aa9b67ab1aa6f32bf6fa1ec22
+    pristine_git_object: 25998ef1e23aeb86d3312a1c368e2e47ea2139ce
   docs/models/components/imagegenerationrequestaspectratio.mdx:
     id: 57d69bdf90ec
     last_write_checksum: sha1:9e3085290501914f7e7821c0cc9c7d6c4dffb3d3
@@ -14933,8 +14933,8 @@ trackedFiles:
     pristine_git_object: b387b4d0c5d49700a1588b52455f02036a875e1d
   models/components/imagegenerationrequest.go:
     id: 2a1c3242c506
-    last_write_checksum: sha1:ccbcfcf45bceb2371befc8bce9ea92df46024197
-    pristine_git_object: 75a9ca07680cc9ef04542c4e6ecbc13d939a9edc
+    last_write_checksum: sha1:c77e2b6833166fdb0b6f1081cc23066f60f73b98
+    pristine_git_object: 1197ea1be414473f4e2e2b00b070f802d66b931a
   models/components/imagegenerationresponse.go:
     id: bfcc44d3ad67
     last_write_checksum: sha1:5fc5dd8e07c0943eadd3bf0fbef723c9ac058594
@@ -17949,8 +17949,8 @@ trackedFiles:
     pristine_git_object: b927b9d945a8c59fc3a226a594c2c1f531811705
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:edbbf1ac24f7bac6f5042d20a37033343db3d592
-    pristine_git_object: d4f47a50944a31b509cafdd79a97763737d34f78
+    last_write_checksum: sha1:c87a0ca18b9961aa041cc0acc6adf3238bf1ce70
+    pristine_git_object: de4abf62c7c526670a91981efc343e580f52db2a
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -23706,4 +23706,3 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Batch.CreateBatches()`:  `response.Results[].Response.Body.union(OpenResponsesResult).ToolChoice.union(ToolChoiceCustom)` **Added** (Breaking ⚠️)\n* `OpenRouter.Batch.GetBatches()`:  `response.Results[].Response.Body.union(OpenResponsesResult).ToolChoice.union(ToolChoiceCustom)` **Added** (Breaking ⚠️)\n* `OpenRouter.Batch.Cancel()`:  `response.Results[].Response.Body.union(OpenResponsesResult).ToolChoice.union(ToolChoiceCustom)` **Added** (Breaking ⚠️)\n* `OpenRouter.Batch.GetResults()`:  `response.Data[].Response.Body.union(OpenResponsesResult).ToolChoice.union(ToolChoiceCustom)` **Added** (Breaking ⚠️)\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.ToolChoice.union(ToolChoiceCustom)` **Added**\n"
