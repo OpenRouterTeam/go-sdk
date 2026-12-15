@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: ddafd084445084f138a35bc83520f8eb
+  docChecksum: c84e335c383f1e303040d28968eb9d9e
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.219
-  configChecksum: 93f2340a347d3af97798c58a96b42d6d
+  releaseVersion: 0.9.220
+  configChecksum: 1df7f627f0d28ddc0bc3b591dc64e0a5
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 8b2f3b18-a236-4b29-9d8c-5486110906c3
-  pristine_commit_hash: dc4ab7f87dbbb38aa50d40d495db87fe51abe99c
-  pristine_tree_hash: 35bf06e9f7aaf7f0d8a3f48769b095e9f415e695
+  generation_id: fb576ee0-cb7d-4951-88c0-322ce08fbeff
+  pristine_commit_hash: be5bd56226ff45912a2896a88900ea1d1b7aa938
+  pristine_tree_hash: be2cf2886756a15788a7994e110e24ba1d94539e
 features:
   go:
     acceptHeaders: 2.81.2
@@ -7253,8 +7253,8 @@ trackedFiles:
     pristine_git_object: cb37427118c09a3447deabe320291ca10aca4272
   docs/models/components/openairesponsestoolchoiceunion.mdx:
     id: 50a9a1f8a915
-    last_write_checksum: sha1:560171a7a2beaf8f1f03d6ea6859471c8c649bf0
-    pristine_git_object: c95f619d99a3b087c2a0eff656f7611606523df5
+    last_write_checksum: sha1:083e257e7f0f9187951056c3d692f210200c7f2f
+    pristine_git_object: faae36ff99f7d92e3eef7b6b2ccf9c4278dcb6b8
   docs/models/components/openairesponsestruncation.mdx:
     id: 763faeb47e6e
     last_write_checksum: sha1:6fc619cf04993595ff3ce390e5ea3208237d9e30
@@ -10167,6 +10167,14 @@ trackedFiles:
     id: 73d541997eb7
     last_write_checksum: sha1:71c6d5ba1ffac5dab3be4acf925e53ae4ee992c5
     pristine_git_object: dbfe95a6b3a1d19b198e37d817f4e259d15bef69
+  docs/models/components/toolchoicecustom.mdx:
+    id: bfb11cd6ac3f
+    last_write_checksum: sha1:fdd210d4eab4db42709dc40e1650b2f98134aa88
+    pristine_git_object: 56ce3187fc442e1a7e6bf7ac1d408f538914378f
+  docs/models/components/toolchoicecustomtype.mdx:
+    id: c5a82ecba111
+    last_write_checksum: sha1:3a2f86aa6594d40def4fd14ddee84d1a07a1f34f
+    pristine_git_object: fedfd2105e41b0ce0f5035dff88e696d15505c36
   docs/models/components/toolchoicemcp.mdx:
     id: 24578bf6a08d
     last_write_checksum: sha1:fa420f8bc9c9d90ea45e3ec0d401a8bfc7366596
@@ -15625,8 +15633,8 @@ trackedFiles:
     pristine_git_object: df5b1e48bd75e8dac8d1cd7933f837b8a6a517cc
   models/components/openairesponsestoolchoiceunion.go:
     id: 45eb26c1fe6b
-    last_write_checksum: sha1:0df6dab767ab760ac717af13e827b146422afd7e
-    pristine_git_object: 0c740268db6fa87854ef0b5c1043d1cb1ff3839e
+    last_write_checksum: sha1:0d580a134339541102fa90ee492d42e65258ee1b
+    pristine_git_object: fcd18c8e70ca542f1eb63da6061f0287407217ac
   models/components/openairesponsestruncation.go:
     id: 0e01ed6f9464
     last_write_checksum: sha1:343e3f7992e10abd217c8f3a043f8dfd63628477
@@ -16787,6 +16795,10 @@ trackedFiles:
     id: c8d377b7af97
     last_write_checksum: sha1:b41bb057afd89f31a94e1f0def38d828c2eef093
     pristine_git_object: efc4d7bc1ade6914db9dd7789db80b26deca85f0
+  models/components/toolchoicecustom.go:
+    id: 19ab7aec265c
+    last_write_checksum: sha1:4d88850e89c7e22c552f709edc6693785cfdd03a
+    pristine_git_object: 7bcea0ab282ccb6a8efc90e64dfdcb2ca5d18fe2
   models/components/toolchoicemcp.go:
     id: 193b22db52d7
     last_write_checksum: sha1:f735a092fee4a20b4cf13e169354a151d2560a60
@@ -17937,8 +17949,8 @@ trackedFiles:
     pristine_git_object: b927b9d945a8c59fc3a226a594c2c1f531811705
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:f3edfc83a0d03ddfe3993f921a25eccdc4830ab9
-    pristine_git_object: ffc0e7cf44b6bbe333401c022b8fcd89ca313291
+    last_write_checksum: sha1:edbbf1ac24f7bac6f5042d20a37033343db3d592
+    pristine_git_object: d4f47a50944a31b509cafdd79a97763737d34f78
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -23694,4 +23706,4 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.Include[].Enum(message.outputText.logprobs)` **Added**\n"
+releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Batch.CreateBatches()`:  `response.Results[].Response.Body.union(OpenResponsesResult).ToolChoice.union(ToolChoiceCustom)` **Added** (Breaking ⚠️)\n* `OpenRouter.Batch.GetBatches()`:  `response.Results[].Response.Body.union(OpenResponsesResult).ToolChoice.union(ToolChoiceCustom)` **Added** (Breaking ⚠️)\n* `OpenRouter.Batch.Cancel()`:  `response.Results[].Response.Body.union(OpenResponsesResult).ToolChoice.union(ToolChoiceCustom)` **Added** (Breaking ⚠️)\n* `OpenRouter.Batch.GetResults()`:  `response.Data[].Response.Body.union(OpenResponsesResult).ToolChoice.union(ToolChoiceCustom)` **Added** (Breaking ⚠️)\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.ToolChoice.union(ToolChoiceCustom)` **Added**\n"
