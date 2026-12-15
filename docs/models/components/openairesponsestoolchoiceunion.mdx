@@ -58,6 +58,12 @@ openAIResponsesToolChoiceUnion := components.CreateOpenAIResponsesToolChoiceUnio
 openAIResponsesToolChoiceUnion := components.CreateOpenAIResponsesToolChoiceUnionToolChoiceMcp(components.ToolChoiceMcp{/* values here */})
 ```
 
+### ToolChoiceCustom
+
+```go
+openAIResponsesToolChoiceUnion := components.CreateOpenAIResponsesToolChoiceUnionToolChoiceCustom(components.ToolChoiceCustom{/* values here */})
+```
+
 ## Union Discrimination
 
 Use the `Type` field to determine which variant is active, then access the corresponding field:
@@ -82,5 +88,7 @@ switch openAIResponsesToolChoiceUnion.Type {
 		// openAIResponsesToolChoiceUnion.OpenAIResponsesToolChoiceShell is populated
 	case components.OpenAIResponsesToolChoiceUnionTypeToolChoiceMcp:
 		// openAIResponsesToolChoiceUnion.ToolChoiceMcp is populated
+	case components.OpenAIResponsesToolChoiceUnionTypeToolChoiceCustom:
+		// openAIResponsesToolChoiceUnion.ToolChoiceCustom is populated
 }
 ```

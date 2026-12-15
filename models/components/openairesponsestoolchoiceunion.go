@@ -397,6 +397,7 @@ const (
 	OpenAIResponsesToolChoiceUnionTypeOpenAIResponsesToolChoiceApplyPatch OpenAIResponsesToolChoiceUnionType = "OpenAIResponsesToolChoice_ApplyPatch"
 	OpenAIResponsesToolChoiceUnionTypeOpenAIResponsesToolChoiceShell      OpenAIResponsesToolChoiceUnionType = "OpenAIResponsesToolChoice_Shell"
 	OpenAIResponsesToolChoiceUnionTypeToolChoiceMcp                       OpenAIResponsesToolChoiceUnionType = "ToolChoiceMcp"
+	OpenAIResponsesToolChoiceUnionTypeToolChoiceCustom                    OpenAIResponsesToolChoiceUnionType = "ToolChoiceCustom"
 )
 
 type OpenAIResponsesToolChoiceUnion struct {
@@ -409,6 +410,7 @@ type OpenAIResponsesToolChoiceUnion struct {
 	OpenAIResponsesToolChoiceApplyPatch *OpenAIResponsesToolChoiceApplyPatch `queryParam:"inline" union:"member"`
 	OpenAIResponsesToolChoiceShell      *OpenAIResponsesToolChoiceShell      `queryParam:"inline" union:"member"`
 	ToolChoiceMcp                       *ToolChoiceMcp                       `queryParam:"inline" union:"member"`
+	ToolChoiceCustom                    *ToolChoiceCustom                    `queryParam:"inline" union:"member"`
 
 	Type OpenAIResponsesToolChoiceUnionType
 }
@@ -491,6 +493,15 @@ func CreateOpenAIResponsesToolChoiceUnionToolChoiceMcp(toolChoiceMcp ToolChoiceM
 	return OpenAIResponsesToolChoiceUnion{
 		ToolChoiceMcp: &toolChoiceMcp,
 		Type:          typ,
+	}
+}
+
+func CreateOpenAIResponsesToolChoiceUnionToolChoiceCustom(toolChoiceCustom ToolChoiceCustom) OpenAIResponsesToolChoiceUnion {
+	typ := OpenAIResponsesToolChoiceUnionTypeToolChoiceCustom
+
+	return OpenAIResponsesToolChoiceUnion{
+		ToolChoiceCustom: &toolChoiceCustom,
+		Type:             typ,
 	}
 }
 
@@ -578,6 +589,14 @@ func (u *OpenAIResponsesToolChoiceUnion) UnmarshalJSON(data []byte) (err error) 
 		})
 	}
 
+	var toolChoiceCustom ToolChoiceCustom = ToolChoiceCustom{}
+	if err := utils.UnmarshalJSON(data, &toolChoiceCustom, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  OpenAIResponsesToolChoiceUnionTypeToolChoiceCustom,
+			Value: &toolChoiceCustom,
+		})
+	}
+
 	if len(candidates) == 0 {
 		return fmt.Errorf("could not unmarshal `%s` into any supported union types for OpenAIResponsesToolChoiceUnion", string(data))
 	}
@@ -617,6 +636,9 @@ func (u *OpenAIResponsesToolChoiceUnion) UnmarshalJSON(data []byte) (err error) 
 		return nil
 	case OpenAIResponsesToolChoiceUnionTypeToolChoiceMcp:
 		u.ToolChoiceMcp = best.Value.(*ToolChoiceMcp)
+		return nil
+	case OpenAIResponsesToolChoiceUnionTypeToolChoiceCustom:
+		u.ToolChoiceCustom = best.Value.(*ToolChoiceCustom)
 		return nil
 	}
 
@@ -658,6 +680,10 @@ func (u OpenAIResponsesToolChoiceUnion) MarshalJSON() ([]byte, error) {
 
 	if u.ToolChoiceMcp != nil {
 		return utils.MarshalJSON(u.ToolChoiceMcp, "", true)
+	}
+
+	if u.ToolChoiceCustom != nil {
+		return utils.MarshalJSON(u.ToolChoiceCustom, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type OpenAIResponsesToolChoiceUnion: all fields are null")
