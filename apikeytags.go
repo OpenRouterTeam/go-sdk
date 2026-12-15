@@ -660,7 +660,7 @@ func (s *APIKeyTags) Create(ctx context.Context, request components.CreateAPIKey
 }
 
 // Delete an API key tag key
-// Delete a defined tag key. This also removes the tag from every API key that carries it and from the required tag keys of the organization and every workspace. Deleting the last defined key while a policy requires tags and allows only defined keys returns 400. Requires an organization-scoped management key that can update organization settings, every API key, and the settings of every workspace. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+// Delete a defined tag key. This also removes the tag from every API key that carries it and from the required tag keys of the organization and every workspace. Deleting the last defined key while a policy requires tags and allows only defined keys returns 400. Requires an organization-scoped management key that can update organization settings and every API key. Deleting a key that a workspace requires also needs permission to update the settings of every workspace, and returns 403 without it. [Management key](/docs/guides/overview/auth/management-api-keys) required.
 func (s *APIKeyTags) Delete(ctx context.Context, key string, opts ...operations.Option) (*components.DeleteAPIKeyTagResponse, error) {
 	request := operations.DeleteAPIKeyTagRequest{
 		Key: key,
