@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 8d6f5392e7a7f9776c1429c3e6181e67
+  docChecksum: 7867d87efce8052a096b0af1df57a951
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.225
-  configChecksum: 39df3254d2f01296ba046b83cb3d1dfe
+  releaseVersion: 0.9.226
+  configChecksum: 69ce5f73045c4213a09d917a51e13f16
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 1fcd7467-2489-4000-8d81-a8a55f226095
-  pristine_commit_hash: 7f32bbfb31ebc74dcbbab470f3ecc6813041155c
-  pristine_tree_hash: 9c53ae8ba21ff9bd441ba6aa1ca4a605863fa0b0
+  generation_id: 602cdc04-069f-4a9e-a063-1af96a2cf0e5
+  pristine_commit_hash: f2986a6549e97f56214be98ee3213d1c3cad2766
+  pristine_tree_hash: 525f9d33e161fb1da4c5b8b8a0ed171eb03c4e1e
 features:
   go:
     acceptHeaders: 2.81.2
@@ -2153,8 +2153,8 @@ trackedFiles:
     pristine_git_object: 49abea1d549d98c514e424cf0b907dd5e47ace5f
   docs/models/components/chatcontentvideoinput.mdx:
     id: 9ce697b4c911
-    last_write_checksum: sha1:d5e41119bb991ae02a6a15d26788766c464ab690
-    pristine_git_object: d470966094ee2e2a6e8f1a795bf79904772bb871
+    last_write_checksum: sha1:517de3332d8ec377accdcaa495cec5faa4b512b6
+    pristine_git_object: 4fe4a9d45f7a7cd2eff3540bbbe0615c2e47677d
   docs/models/components/chatcontentvideoinputprocessing.mdx:
     id: 9ba8bf070fab
     last_write_checksum: sha1:19aa2ee4c9fbcc556207708c90f0ee090cdbf86c
@@ -5533,8 +5533,8 @@ trackedFiles:
     pristine_git_object: f4c49e54546e403fa3a71547b5b010ea677384bb
   docs/models/components/inputvideo.mdx:
     id: 78c79c883d36
-    last_write_checksum: sha1:543e120368f1f3ba4c4599ffa3c661b61119b744
-    pristine_git_object: 6f8dd36c341b53ce806d24b9c881241b20901ee4
+    last_write_checksum: sha1:38d3350d70a4e613f184a7e78dd51a9e236f3804
+    pristine_git_object: 10a40fd2275de101c33c775539adf93aa30b7233
   docs/models/components/inputvideoprocessing.mdx:
     id: 5b8b7a88fc42
     last_write_checksum: sha1:dfd5ba54fbcea031357937ac3b4317ab5eb4f396
@@ -5633,8 +5633,8 @@ trackedFiles:
     pristine_git_object: 863b517a8b78fab0a0af6737bf9d2f087ec1c40a
   docs/models/components/legacychatcontentvideoinput.mdx:
     id: 84f583832240
-    last_write_checksum: sha1:9347d4cadf6f771640f851980f7d8f260dc887ba
-    pristine_git_object: 97cf13edd20d0ed4ba98c20f7da1abb8aeab20da
+    last_write_checksum: sha1:839be16c9f3d8c3c5f009dbd419dc152605de053
+    pristine_git_object: ac7e6745e0b208498862a22e51034f2797221f96
   docs/models/components/legacychatcontentvideoinputprocessing.mdx:
     id: a69788bd70a6
     last_write_checksum: sha1:dbbe75c0d6d652004e72857b8f5a1fe4fcc4ebe6
@@ -13821,8 +13821,8 @@ trackedFiles:
     pristine_git_object: 5cefbd9f0f2f28f96444e68dc57a061e2e3f5f98
   models/components/chatcontentvideoinput.go:
     id: bed4afe51955
-    last_write_checksum: sha1:39515ae026a8115db5d620d67aa7b7c2ce43c49c
-    pristine_git_object: 709cc551de25f09c790c7de3d6d11192709df74f
+    last_write_checksum: sha1:9b622595dc5d11b669c4af3c18510bd9dc3fc6b2
+    pristine_git_object: ddd4c484d6e595554e543a1ef442cb4f609a9bf2
   models/components/chatdebugoptions.go:
     id: 97884dedf300
     last_write_checksum: sha1:6d3b337b9fe6b67dab68fe7e3dc61b08471527dc
@@ -15125,8 +15125,8 @@ trackedFiles:
     pristine_git_object: deb7ea112390f877eae87e9e9bc4f474917fa520
   models/components/inputvideo.go:
     id: 078e788fedbf
-    last_write_checksum: sha1:57d4d81618a391d4a07f60afc61a54d9744e4726
-    pristine_git_object: 7ba598690f3aa838bed6da9679f5a4ea6ff36a03
+    last_write_checksum: sha1:8e6aa9cd3c205374434f3cabf91fa1e6c8df7e43
+    pristine_git_object: 3a8cfe056f8dfddc6a84e1155aeb1cedd857b4bf
   models/components/instructtype.go:
     id: bf3578e3cb46
     last_write_checksum: sha1:aa09fb491b53265777a5f4c78aeca0ef9d022da7
@@ -15157,8 +15157,8 @@ trackedFiles:
     pristine_git_object: c35c46ec23f98d3437f571e5e8c55093b5546c27
   models/components/legacychatcontentvideoinput.go:
     id: 7c2f9369fcae
-    last_write_checksum: sha1:347bf4eeee1bc1d22c080a2dd358cd6defe48f3c
-    pristine_git_object: afeb4b30c121199a155065b4d2dd714ffbd84900
+    last_write_checksum: sha1:bb77b857a6bd53ca4acfa281bb3f59eb38674b0a
+    pristine_git_object: d2f05a1d1e03e076535c18f78019d5736250ddd0
   models/components/legacywebsearchservertool.go:
     id: 368653a391fa
     last_write_checksum: sha1:7b3e2d20e165b2958af81edb03ee2403cf387f75
@@ -18053,8 +18053,8 @@ trackedFiles:
     pristine_git_object: b927b9d945a8c59fc3a226a594c2c1f531811705
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:37b0f089849f9eeaa304b944d273bb96805d65c9
-    pristine_git_object: b5dae4018e6e295f2a8af8da0e9e4c46c1c4ebf7
+    last_write_checksum: sha1:970436c5af113b646eec40bfebc8cfc5d540aae0
+    pristine_git_object: 290a0ca02ad0e6d37d76e841cdb1a1be0f58cef8
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -23896,4 +23896,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Alpha.Decisions.Create()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Alpha.Extractions.Create()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Tts.CreateSpeech()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Tts.CreateSpeechJob()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Stt.CreateTranscription()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Batch.CreateBatches()`: \n  *  `request.Request.Provider.Only[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Decisions.Create()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Embeddings.Generate()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Endpoints.ListZdrEndpoints()`:  `response.Data[].ProviderName` **Changed** (Breaking ⚠️)\n* `OpenRouter.Endpoints.List()`:  `response.Data.Endpoints[].ProviderName` **Changed** (Breaking ⚠️)\n* `OpenRouter.Generations.GetGeneration()`:  `response.Data.ProviderResponses[].ProviderName` **Changed** (Breaking ⚠️)\n* `OpenRouter.Images.CreateJob()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Presets.CreatePresetsChatCompletions()`: \n  *  `request.ChatRequest.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Presets.CreatePresetsMessages()`: \n  *  `request.MessagesRequest.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.Rerank.Rerank()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.SystemOne.Create()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n* `OpenRouter.VideoGeneration.Generate()`: \n  *  `request.Request.Provider.Ignore[].union(ProviderName)` **Changed** (Breaking ⚠️)\n"
+releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Presets.CreatePresetsChatCompletions()`: \n  *  `request.ChatRequest.Messages[].union(tool).Content.union(Array<ChatContentItems>)[]` **Changed**\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.Input.union(Array<>)[].union(EasyInputMessage).Content.union(Array<>)[].union(input_video)` **Changed**\n"
