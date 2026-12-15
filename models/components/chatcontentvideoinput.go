@@ -31,8 +31,14 @@ func (e *ChatContentVideoInputProcessing) IsExact() bool {
 
 // ChatContentVideoInput - Video input object
 type ChatContentVideoInput struct {
+	// Offset where the clip ends, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).
+	EndOffset *string `json:"end_offset,omitzero"`
+	// Frames sampled per second, above 0 and at most 24. Applied by providers that support frame-rate control (currently Google Gemini).
+	Fps *float64 `json:"fps,omitzero"`
 	// Video processing mode. `agentic` enables agentic video processing and `static` forces fixed-rate frame sampling on providers that support it (currently Google Gemini).
 	Processing *ChatContentVideoInputProcessing `json:"processing,omitzero"`
+	// Offset where the clip starts, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).
+	StartOffset *string `json:"start_offset,omitzero"`
 	// URL of the video (data: URLs supported)
 	URL string `json:"url"`
 }
@@ -48,11 +54,32 @@ func (c *ChatContentVideoInput) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+func (c *ChatContentVideoInput) GetEndOffset() *string {
+	if c == nil {
+		return nil
+	}
+	return c.EndOffset
+}
+
+func (c *ChatContentVideoInput) GetFps() *float64 {
+	if c == nil {
+		return nil
+	}
+	return c.Fps
+}
+
 func (c *ChatContentVideoInput) GetProcessing() *ChatContentVideoInputProcessing {
 	if c == nil {
 		return nil
 	}
 	return c.Processing
+}
+
+func (c *ChatContentVideoInput) GetStartOffset() *string {
+	if c == nil {
+		return nil
+	}
+	return c.StartOffset
 }
 
 func (c *ChatContentVideoInput) GetURL() string {
