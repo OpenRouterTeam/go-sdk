@@ -13,6 +13,7 @@ const (
 	ResponseIncludesEnumCodeInterpreterCallOutputs       ResponseIncludesEnum = "code_interpreter_call.outputs"
 	ResponseIncludesEnumWebSearchCallResults             ResponseIncludesEnum = "web_search_call.results"
 	ResponseIncludesEnumWebSearchCallActionSources       ResponseIncludesEnum = "web_search_call.action.sources"
+	ResponseIncludesEnumMessageOutputTextLogprobs        ResponseIncludesEnum = "message.output_text.logprobs"
 )
 
 func (e ResponseIncludesEnum) ToPointer() *ResponseIncludesEnum {
@@ -23,7 +24,7 @@ func (e ResponseIncludesEnum) ToPointer() *ResponseIncludesEnum {
 func (e *ResponseIncludesEnum) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "file_search_call.results", "message.input_image.image_url", "computer_call_output.output.image_url", "reasoning.encrypted_content", "output.encrypted_content", "code_interpreter_call.outputs", "web_search_call.results", "web_search_call.action.sources":
+		case "file_search_call.results", "message.input_image.image_url", "computer_call_output.output.image_url", "reasoning.encrypted_content", "output.encrypted_content", "code_interpreter_call.outputs", "web_search_call.results", "web_search_call.action.sources", "message.output_text.logprobs":
 			return true
 		}
 	}
