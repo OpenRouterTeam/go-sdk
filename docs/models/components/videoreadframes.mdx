@@ -1,0 +1,15 @@
+---
+title: "VideoReadFrames"
+---
+
+How to sample frames: crop in source pixels first, then resize to `size`.
+
+
+## Fields
+
+| Field                                                                                 | Type                                                                                  | Required                                                                              | Description                                                                           | Example                                                                               |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| `Crop`                                                                                | optionalnullable.OptionalNullable[[components.Crop](../../models/components/crop.mdx)] | ➖                                                                    | N/A                                                                                   |                                                                                       |
+| `Fps`                                                                                 | `float64`                                                                             | ✔️                                                                    | N/A                                                                                   |                                                                                       |
+| `Size`                                                                                | optionalnullable.OptionalNullable[[components.Size](../../models/components/size.mdx)] | ➖                                                                    | N/A                                                                                   |                                                                                       |
+| `AdditionalProperties`                                                                | map[string]`any`                                                                      | ➖                                                                    | N/A                                                                                   | \{<br/>"fps": 2,<br/>"size": \{<br/>"height": 432,<br/>"width": 768<br/>}<br/>}         |

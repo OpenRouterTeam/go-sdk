@@ -346,6 +346,30 @@ inputsUnion1 := components.CreateInputsUnion1ToolSearchCallItem(components.ToolS
 inputsUnion1 := components.CreateInputsUnion1ToolSearchOutputItem(components.ToolSearchOutputItem{/* values here */})
 ```
 
+### VideoMetadataCallItem
+
+```go
+inputsUnion1 := components.CreateInputsUnion1VideoMetadataCallItem(components.VideoMetadataCallItem{/* values here */})
+```
+
+### VideoMetadataCallOutputItem
+
+```go
+inputsUnion1 := components.CreateInputsUnion1VideoMetadataCallOutputItem(components.VideoMetadataCallOutputItem{/* values here */})
+```
+
+### VideoReadCallItem
+
+```go
+inputsUnion1 := components.CreateInputsUnion1VideoReadCallItem(components.VideoReadCallItem{/* values here */})
+```
+
+### VideoReadCallOutputItem
+
+```go
+inputsUnion1 := components.CreateInputsUnion1VideoReadCallOutputItem(components.VideoReadCallOutputItem{/* values here */})
+```
+
 ## Union Discrimination
 
 Use the `Type` field to determine which variant is active, then access the corresponding field:
@@ -466,5 +490,13 @@ switch inputsUnion1.Type {
 		// inputsUnion1.ToolSearchCallItem is populated
 	case components.InputsUnion1TypeToolSearchOutputItem:
 		// inputsUnion1.ToolSearchOutputItem is populated
+	case components.InputsUnion1TypeVideoMetadataCallItem:
+		// inputsUnion1.VideoMetadataCallItem is populated
+	case components.InputsUnion1TypeVideoMetadataCallOutputItem:
+		// inputsUnion1.VideoMetadataCallOutputItem is populated
+	case components.InputsUnion1TypeVideoReadCallItem:
+		// inputsUnion1.VideoReadCallItem is populated
+	case components.InputsUnion1TypeVideoReadCallOutputItem:
+		// inputsUnion1.VideoReadCallOutputItem is populated
 }
 ```

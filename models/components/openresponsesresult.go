@@ -186,6 +186,7 @@ const (
 	OpenResponsesResultToolUnionTypeCustom                   OpenResponsesResultToolUnionType = "custom"
 	OpenResponsesResultToolUnionTypeNamespace                OpenResponsesResultToolUnionType = "namespace"
 	OpenResponsesResultToolUnionTypeClock                    OpenResponsesResultToolUnionType = "clock"
+	OpenResponsesResultToolUnionTypeVideoRead                OpenResponsesResultToolUnionType = "video_read"
 	OpenResponsesResultToolUnionTypeUnknown                  OpenResponsesResultToolUnionType = "UNKNOWN"
 )
 
@@ -206,6 +207,7 @@ type OpenResponsesResultToolUnion struct {
 	CustomTool                         *CustomTool                         `queryParam:"inline" union:"member"`
 	NamespaceTool                      *NamespaceTool                      `queryParam:"inline" union:"member"`
 	ClockTool                          *ClockTool                          `queryParam:"inline" union:"member"`
+	VideoReadTool                      *VideoReadTool                      `queryParam:"inline" union:"member"`
 	UnknownRaw                         json.RawMessage                     `json:"-" union:"unknown"`
 
 	Type OpenResponsesResultToolUnionType
@@ -403,6 +405,18 @@ func CreateOpenResponsesResultToolUnionClock(clock ClockTool) OpenResponsesResul
 	}
 }
 
+func CreateOpenResponsesResultToolUnionVideoRead(videoRead VideoReadTool) OpenResponsesResultToolUnion {
+	typ := OpenResponsesResultToolUnionTypeVideoRead
+
+	typStr := VideoReadToolType(typ)
+	videoRead.Type = typStr
+
+	return OpenResponsesResultToolUnion{
+		VideoReadTool: &videoRead,
+		Type:          typ,
+	}
+}
+
 func CreateOpenResponsesResultToolUnionUnknown(raw json.RawMessage) OpenResponsesResultToolUnion {
 	return OpenResponsesResultToolUnion{
 		UnknownRaw: raw,
@@ -592,6 +606,15 @@ func (u *OpenResponsesResultToolUnion) UnmarshalJSON(data []byte) (err error) {
 		u.ClockTool = clockTool
 		u.Type = OpenResponsesResultToolUnionTypeClock
 		return nil
+	case "video_read":
+		videoReadTool := new(VideoReadTool)
+		if err := utils.UnmarshalJSON(data, &videoReadTool, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == video_read) type VideoReadTool within OpenResponsesResultToolUnion: %w", string(data), err)
+		}
+
+		u.VideoReadTool = videoReadTool
+		u.Type = OpenResponsesResultToolUnionTypeVideoRead
+		return nil
 	default:
 		u.UnknownRaw = json.RawMessage(data)
 		u.Type = OpenResponsesResultToolUnionTypeUnknown
@@ -663,6 +686,10 @@ func (u OpenResponsesResultToolUnion) MarshalJSON() ([]byte, error) {
 
 	if u.ClockTool != nil {
 		return utils.MarshalJSON(u.ClockTool, "", true)
+	}
+
+	if u.VideoReadTool != nil {
+		return utils.MarshalJSON(u.VideoReadTool, "", true)
 	}
 
 	if u.UnknownRaw != nil {

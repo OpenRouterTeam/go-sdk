@@ -190,6 +190,12 @@ additionalToolsItemToolUnion := components.CreateAdditionalToolsItemToolUnionMcp
 additionalToolsItemToolUnion := components.CreateAdditionalToolsItemToolUnionClockTool(components.ClockTool{/* values here */})
 ```
 
+### VideoReadTool
+
+```go
+additionalToolsItemToolUnion := components.CreateAdditionalToolsItemToolUnionVideoReadTool(components.VideoReadTool{/* values here */})
+```
+
 ## Union Discrimination
 
 Use the `Type` field to determine which variant is active, then access the corresponding field:
@@ -258,5 +264,7 @@ switch additionalToolsItemToolUnion.Type {
 		// additionalToolsItemToolUnion.McpServerToolOpenRouter is populated
 	case components.AdditionalToolsItemToolUnionTypeClockTool:
 		// additionalToolsItemToolUnion.ClockTool is populated
+	case components.AdditionalToolsItemToolUnionTypeVideoReadTool:
+		// additionalToolsItemToolUnion.VideoReadTool is populated
 }
 ```

@@ -1,0 +1,30 @@
+---
+title: "VideoReadCallOutputItemOutput"
+---
+
+## Supported Types
+
+### VideoReadResult
+
+```go
+videoReadCallOutputItemOutput := components.CreateVideoReadCallOutputItemOutputVideoReadResult(components.VideoReadResult{/* values here */})
+```
+
+### 
+
+```go
+videoReadCallOutputItemOutput := components.CreateVideoReadCallOutputItemOutputStr(string{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch videoReadCallOutputItemOutput.Type {
+	case components.VideoReadCallOutputItemOutputTypeVideoReadResult:
+		// videoReadCallOutputItemOutput.VideoReadResult is populated
+	case components.VideoReadCallOutputItemOutputTypeStr:
+		// videoReadCallOutputItemOutput.Str is populated
+}
+```

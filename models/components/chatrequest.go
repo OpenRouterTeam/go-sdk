@@ -10,20 +10,20 @@ import (
 	"github.com/OpenRouterTeam/go-sdk/optionalnullable"
 )
 
-type Modality string
+type ChatRequestModality string
 
 const (
-	ModalityText  Modality = "text"
-	ModalityImage Modality = "image"
-	ModalityAudio Modality = "audio"
+	ChatRequestModalityText  ChatRequestModality = "text"
+	ChatRequestModalityImage ChatRequestModality = "image"
+	ChatRequestModalityAudio ChatRequestModality = "audio"
 )
 
-func (e Modality) ToPointer() *Modality {
+func (e ChatRequestModality) ToPointer() *ChatRequestModality {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *Modality) IsExact() bool {
+func (e *ChatRequestModality) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "text", "image", "audio":
@@ -897,7 +897,7 @@ type ChatRequest struct {
 	// Minimum probability threshold relative to the most likely token. Tokens with probability below min_p * (probability of top token) are filtered out. Not all providers support this parameter.
 	MinP optionalnullable.OptionalNullable[float64] `json:"min_p,omitzero"`
 	// Output modalities for the response. Supported values are "text", "image", and "audio".
-	Modalities []Modality `json:"modalities,omitzero"`
+	Modalities []ChatRequestModality `json:"modalities,omitzero"`
 	// Model to use for completion
 	Model *string `json:"model,omitzero"`
 	// Models to use for completion
@@ -1052,7 +1052,7 @@ func (c *ChatRequest) GetMinP() optionalnullable.OptionalNullable[float64] {
 	return c.MinP
 }
 
-func (c *ChatRequest) GetModalities() []Modality {
+func (c *ChatRequest) GetModalities() []ChatRequestModality {
 	if c == nil {
 		return nil
 	}
