@@ -338,6 +338,7 @@ type ImageGenerationProviderPreferencesOptions struct {
 	Ollama                   map[string]any `json:"ollama,omitzero"`
 	OpenInference            map[string]any `json:"open-inference,omitzero"`
 	Openai                   map[string]any `json:"openai,omitzero"`
+	Ornn                     map[string]any `json:"ornn,omitzero"`
 	Parallel                 map[string]any `json:"parallel,omitzero"`
 	Parasail                 map[string]any `json:"parasail,omitzero"`
 	ParetoAlpha              map[string]any `json:"pareto-alpha,omitzero"`
@@ -1170,6 +1171,13 @@ func (i *ImageGenerationProviderPreferencesOptions) GetOpenai() map[string]any {
 		return nil
 	}
 	return i.Openai
+}
+
+func (i *ImageGenerationProviderPreferencesOptions) GetOrnn() map[string]any {
+	if i == nil {
+		return nil
+	}
+	return i.Ornn
 }
 
 func (i *ImageGenerationProviderPreferencesOptions) GetParallel() map[string]any {
