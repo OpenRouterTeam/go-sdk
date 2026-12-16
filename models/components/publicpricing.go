@@ -6,7 +6,7 @@ import (
 	"github.com/OpenRouterTeam/go-sdk/internal/utils"
 )
 
-// PublicPricing - Pricing information for the model
+// PublicPricing - Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.
 type PublicPricing struct {
 	// Price in USD per audio input token
 	Audio *string `json:"audio,omitzero"`
