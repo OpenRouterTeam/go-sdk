@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: b0be7114cf114268ded58b5ed5927157
+  docChecksum: ad01499d13d3241b30ce295476b67cfd
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.233
-  configChecksum: 7fa5d85b4cfd4570b4b71f3f54567b35
+  releaseVersion: 0.9.234
+  configChecksum: e892a42a0d73b3d7ff1233285db7b904
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 7a486936-fca2-4876-bcf3-e297c9ba7201
-  pristine_commit_hash: d111a50b28e0578d12bf95114a5442e0e592cd24
-  pristine_tree_hash: 065c9caf7d2797246e253a856df37b18925b9461
+  generation_id: 89b47676-b4a4-4997-8bab-21cbf93305d6
+  pristine_commit_hash: 79032e5b62b6e0e73981caa377e741bc3379bf64
+  pristine_tree_hash: 77c3c1e474ec173427e0e3d2ef0a5b8f3b325260
 features:
   go:
     acceptHeaders: 2.81.2
@@ -3341,8 +3341,8 @@ trackedFiles:
     pristine_git_object: 52f3221d100a4aa143fb60e6295a9b9d1e6e64d2
   docs/models/components/decisionsevidence.mdx:
     id: be7bcd814f7a
-    last_write_checksum: sha1:49300968e4fbf78aea31a33584d28d2b53a51e4f
-    pristine_git_object: bbd9bab84618763e63573c3e1cd3d1155b76a643
+    last_write_checksum: sha1:46f6ee7e4b8041744f3dd89a5a709f1f34cd51ed
+    pristine_git_object: 0211d29acc237a0ec8adfcc4ba1d58cbc570b909
   docs/models/components/decisionsevidencesource.mdx:
     id: 47a2d533c295
     last_write_checksum: sha1:0ceb4099b256034aaab9806cf742cab157e84465
@@ -3359,6 +3359,14 @@ trackedFiles:
     id: 79b388928e2f
     last_write_checksum: sha1:20938fed0567931484797872653c1088412dbeae
     pristine_git_object: c5b6644edeea7a14dcfb9d4ce88f8960b3817cd7
+  docs/models/components/decisionsnativeevidencesource.mdx:
+    id: 438dfa3aeee4
+    last_write_checksum: sha1:2bdf032194ab4557e587cb8c52525ebcc388a353
+    pristine_git_object: 6fdcaad527cfcece2f0f5c2b661ed2e62e20bcd6
+  docs/models/components/decisionsnativepathsegment.mdx:
+    id: 7de8659938a2
+    last_write_checksum: sha1:c682251b882b67244304ec21a9f6808887fbb9ca
+    pristine_git_object: 469e33ab6709c100d7cfdbee911e3cad7163e578
   docs/models/components/decisionsnoulanswer.mdx:
     id: e34a5c97c0e7
     last_write_checksum: sha1:5ec25e60ce8297899d09a72167b309050242d7af
@@ -14493,8 +14501,8 @@ trackedFiles:
     pristine_git_object: 9cb9980774dcb877d7bf872dee50232c04965374
   models/components/decisionsevidence.go:
     id: f5eabeb07bdd
-    last_write_checksum: sha1:795efa4914f3dd23e99fca6b4f272284e5d25cb2
-    pristine_git_object: ff51e6a97ccd604663e5e30df250dc8564e29826
+    last_write_checksum: sha1:8171241a548eac08fcdcd58259f5a96cd17b2ff3
+    pristine_git_object: 7f36f8e79cbfff50a71bc05251ac9abe0858cda4
   models/components/decisionsevidencesource.go:
     id: 07b3d56688e4
     last_write_checksum: sha1:5709873c8da03b55b5f27e14bfdf636ac9d8f208
@@ -14503,6 +14511,14 @@ trackedFiles:
     id: bcbc27e4a210
     last_write_checksum: sha1:c7abb12558597a116295f0f72a6158fa00e6b19f
     pristine_git_object: e9f07077d862a57e26693c2639b40282d9b9db7f
+  models/components/decisionsnativeevidencesource.go:
+    id: b42377b649cc
+    last_write_checksum: sha1:f7a1da3f1e3e7003bd69cf602fb2f143a751bd54
+    pristine_git_object: 8b43cec70fce34846570af685ed6e0c16c2a0c94
+  models/components/decisionsnativepathsegment.go:
+    id: 0ee0b1b779da
+    last_write_checksum: sha1:b575b7f689b46976227b57374acc2c4d7f77e621
+    pristine_git_object: 44975778d56f124cb287851c9c5479568502213e
   models/components/decisionsnoulanswer.go:
     id: c1fe5be77a81
     last_write_checksum: sha1:386e3cf6bfa9a2c43794c2cfbdea70d27c523b67
@@ -18285,8 +18301,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:09fe61e60e5c0b48d8de6b877573ae6ce4130ac3
-    pristine_git_object: 0219de2a58da9aa05b1bfed569da5458c6df42ff
+    last_write_checksum: sha1:0281504aa4a76f3c977a21600f41478d9c3c9d0b
+    pristine_git_object: 5c1325878c99b33d048fe86ec3aa8e25e1f7cc0f
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -24130,6 +24146,6 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Go SDK Changes:
-  * `OpenRouter.Alpha.Decisions.Create()`:  `response.Answers.Map<answers>.union(noul).Evidence[].Sources[]` **Changed**
-  * `OpenRouter.Decisions.Create()`:  `response.Answers.Map<answers>.union(score).Evidence[].Sources[]` **Changed**
-  * `OpenRouter.SystemOne.Create()`:  `response.Answers.Map<answers>.union(noul).Evidence[].Sources[]` **Changed**
+  * `OpenRouter.Alpha.Decisions.Create()`:  `response.Answers.Map<answers>.union(noul).Evidence[].NativeSources` **Added**
+  * `OpenRouter.Decisions.Create()`:  `response.Answers.Map<answers>.union(choice).Evidence[].NativeSources` **Added**
+  * `OpenRouter.SystemOne.Create()`:  `response.Answers.Map<answers>.union(noul).Evidence[].NativeSources` **Added**
