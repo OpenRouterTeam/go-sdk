@@ -106,6 +106,18 @@ alignmentResponsesRejected := components.CreateAlignmentResponsesRejectedReasoni
 alignmentResponsesRejected := components.CreateAlignmentResponsesRejectedToolSearchCall(components.OutputItemToolSearchCall{/* values here */})
 ```
 
+### OutputItemVideoMetadataCall
+
+```go
+alignmentResponsesRejected := components.CreateAlignmentResponsesRejectedVideoMetadataCall(components.OutputItemVideoMetadataCall{/* values here */})
+```
+
+### OutputItemVideoReadCall
+
+```go
+alignmentResponsesRejected := components.CreateAlignmentResponsesRejectedVideoReadCall(components.OutputItemVideoReadCall{/* values here */})
+```
+
 ### OutputItemWebSearchCall
 
 ```go
@@ -152,6 +164,10 @@ switch alignmentResponsesRejected.Type {
 		// alignmentResponsesRejected.ReasoningDeadlineItem is populated
 	case components.AlignmentResponsesRejectedTypeToolSearchCall:
 		// alignmentResponsesRejected.OutputItemToolSearchCall is populated
+	case components.AlignmentResponsesRejectedTypeVideoMetadataCall:
+		// alignmentResponsesRejected.OutputItemVideoMetadataCall is populated
+	case components.AlignmentResponsesRejectedTypeVideoReadCall:
+		// alignmentResponsesRejected.OutputItemVideoReadCall is populated
 	case components.AlignmentResponsesRejectedTypeWebSearchCall:
 		// alignmentResponsesRejected.OutputItemWebSearchCall is populated
 	default:

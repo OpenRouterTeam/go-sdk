@@ -184,6 +184,12 @@ responsesRequestToolUnion := components.CreateResponsesRequestToolUnionOpenroute
 responsesRequestToolUnion := components.CreateResponsesRequestToolUnionClock(components.ClockTool{/* values here */})
 ```
 
+### VideoReadTool
+
+```go
+responsesRequestToolUnion := components.CreateResponsesRequestToolUnionVideoRead(components.VideoReadTool{/* values here */})
+```
+
 ## Union Discrimination
 
 Use the `Type` field to determine which variant is active, then access the corresponding field:
@@ -250,5 +256,7 @@ switch responsesRequestToolUnion.Type {
 		// responsesRequestToolUnion.McpServerToolOpenRouter is populated
 	case components.ResponsesRequestToolUnionTypeClock:
 		// responsesRequestToolUnion.ClockTool is populated
+	case components.ResponsesRequestToolUnionTypeVideoRead:
+		// responsesRequestToolUnion.VideoReadTool is populated
 }
 ```

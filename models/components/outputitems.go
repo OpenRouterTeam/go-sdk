@@ -51,6 +51,8 @@ const (
 	OutputItemsTypeShellCall                          OutputItemsType = "shell_call"
 	OutputItemsTypeShellCallOutput                    OutputItemsType = "shell_call_output"
 	OutputItemsTypeToolSearchCall                     OutputItemsType = "tool_search_call"
+	OutputItemsTypeVideoMetadataCall                  OutputItemsType = "video_metadata_call"
+	OutputItemsTypeVideoReadCall                      OutputItemsType = "video_read_call"
 	OutputItemsTypeWebSearchCall                      OutputItemsType = "web_search_call"
 	OutputItemsTypeUnknown                            OutputItemsType = "UNKNOWN"
 )
@@ -97,6 +99,8 @@ type OutputItems struct {
 	OutputCustomToolCallItem            *OutputCustomToolCallItem            `queryParam:"inline" union:"member"`
 	OutputToolSearchCallItem            *OutputToolSearchCallItem            `queryParam:"inline" union:"member"`
 	OutputArmorBlockedItem              *OutputArmorBlockedItem              `queryParam:"inline" union:"member"`
+	OutputItemVideoMetadataCall         *OutputItemVideoMetadataCall         `queryParam:"inline" union:"member"`
+	OutputItemVideoReadCall             *OutputItemVideoReadCall             `queryParam:"inline" union:"member"`
 	UnknownRaw                          json.RawMessage                      `json:"-" union:"unknown"`
 
 	Type OutputItemsType
@@ -570,6 +574,30 @@ func CreateOutputItemsToolSearchCall(toolSearchCall OutputToolSearchCallItem) Ou
 	}
 }
 
+func CreateOutputItemsVideoMetadataCall(videoMetadataCall OutputItemVideoMetadataCall) OutputItems {
+	typ := OutputItemsTypeVideoMetadataCall
+
+	typStr := OutputItemVideoMetadataCallType(typ)
+	videoMetadataCall.Type = typStr
+
+	return OutputItems{
+		OutputItemVideoMetadataCall: &videoMetadataCall,
+		Type:                        typ,
+	}
+}
+
+func CreateOutputItemsVideoReadCall(videoReadCall OutputItemVideoReadCall) OutputItems {
+	typ := OutputItemsTypeVideoReadCall
+
+	typStr := OutputItemVideoReadCallType(typ)
+	videoReadCall.Type = typStr
+
+	return OutputItems{
+		OutputItemVideoReadCall: &videoReadCall,
+		Type:                    typ,
+	}
+}
+
 func CreateOutputItemsWebSearchCall(webSearchCall OutputWebSearchCallItem) OutputItems {
 	typ := OutputItemsTypeWebSearchCall
 
@@ -978,6 +1006,24 @@ func (u *OutputItems) UnmarshalJSON(data []byte) (err error) {
 		u.OutputToolSearchCallItem = outputToolSearchCallItem
 		u.Type = OutputItemsTypeToolSearchCall
 		return nil
+	case "video_metadata_call":
+		outputItemVideoMetadataCall := new(OutputItemVideoMetadataCall)
+		if err := utils.UnmarshalJSON(data, &outputItemVideoMetadataCall, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == video_metadata_call) type OutputItemVideoMetadataCall within OutputItems: %w", string(data), err)
+		}
+
+		u.OutputItemVideoMetadataCall = outputItemVideoMetadataCall
+		u.Type = OutputItemsTypeVideoMetadataCall
+		return nil
+	case "video_read_call":
+		outputItemVideoReadCall := new(OutputItemVideoReadCall)
+		if err := utils.UnmarshalJSON(data, &outputItemVideoReadCall, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == video_read_call) type OutputItemVideoReadCall within OutputItems: %w", string(data), err)
+		}
+
+		u.OutputItemVideoReadCall = outputItemVideoReadCall
+		u.Type = OutputItemsTypeVideoReadCall
+		return nil
 	case "web_search_call":
 		outputWebSearchCallItem := new(OutputWebSearchCallItem)
 		if err := utils.UnmarshalJSON(data, &outputWebSearchCallItem, "", true, nil); err != nil {
@@ -1154,6 +1200,14 @@ func (u OutputItems) MarshalJSON() ([]byte, error) {
 
 	if u.OutputArmorBlockedItem != nil {
 		return utils.MarshalJSON(u.OutputArmorBlockedItem, "", true)
+	}
+
+	if u.OutputItemVideoMetadataCall != nil {
+		return utils.MarshalJSON(u.OutputItemVideoMetadataCall, "", true)
+	}
+
+	if u.OutputItemVideoReadCall != nil {
+		return utils.MarshalJSON(u.OutputItemVideoReadCall, "", true)
 	}
 
 	if u.UnknownRaw != nil {

@@ -997,6 +997,10 @@ const (
 	InputsUnion1TypeClockCallOutputItem                 InputsUnion1Type = "ClockCallOutputItem"
 	InputsUnion1TypeToolSearchCallItem                  InputsUnion1Type = "ToolSearchCallItem"
 	InputsUnion1TypeToolSearchOutputItem                InputsUnion1Type = "ToolSearchOutputItem"
+	InputsUnion1TypeVideoMetadataCallItem               InputsUnion1Type = "VideoMetadataCallItem"
+	InputsUnion1TypeVideoMetadataCallOutputItem         InputsUnion1Type = "VideoMetadataCallOutputItem"
+	InputsUnion1TypeVideoReadCallItem                   InputsUnion1Type = "VideoReadCallItem"
+	InputsUnion1TypeVideoReadCallOutputItem             InputsUnion1Type = "VideoReadCallOutputItem"
 )
 
 type InputsUnion1 struct {
@@ -1057,6 +1061,10 @@ type InputsUnion1 struct {
 	ClockCallOutputItem                 *ClockCallOutputItem                 `queryParam:"inline" union:"member"`
 	ToolSearchCallItem                  *ToolSearchCallItem                  `queryParam:"inline" union:"member"`
 	ToolSearchOutputItem                *ToolSearchOutputItem                `queryParam:"inline" union:"member"`
+	VideoMetadataCallItem               *VideoMetadataCallItem               `queryParam:"inline" union:"member"`
+	VideoMetadataCallOutputItem         *VideoMetadataCallOutputItem         `queryParam:"inline" union:"member"`
+	VideoReadCallItem                   *VideoReadCallItem                   `queryParam:"inline" union:"member"`
+	VideoReadCallOutputItem             *VideoReadCallOutputItem             `queryParam:"inline" union:"member"`
 
 	Type InputsUnion1Type
 }
@@ -1574,6 +1582,42 @@ func CreateInputsUnion1ToolSearchOutputItem(toolSearchOutputItem ToolSearchOutpu
 	}
 }
 
+func CreateInputsUnion1VideoMetadataCallItem(videoMetadataCallItem VideoMetadataCallItem) InputsUnion1 {
+	typ := InputsUnion1TypeVideoMetadataCallItem
+
+	return InputsUnion1{
+		VideoMetadataCallItem: &videoMetadataCallItem,
+		Type:                  typ,
+	}
+}
+
+func CreateInputsUnion1VideoMetadataCallOutputItem(videoMetadataCallOutputItem VideoMetadataCallOutputItem) InputsUnion1 {
+	typ := InputsUnion1TypeVideoMetadataCallOutputItem
+
+	return InputsUnion1{
+		VideoMetadataCallOutputItem: &videoMetadataCallOutputItem,
+		Type:                        typ,
+	}
+}
+
+func CreateInputsUnion1VideoReadCallItem(videoReadCallItem VideoReadCallItem) InputsUnion1 {
+	typ := InputsUnion1TypeVideoReadCallItem
+
+	return InputsUnion1{
+		VideoReadCallItem: &videoReadCallItem,
+		Type:              typ,
+	}
+}
+
+func CreateInputsUnion1VideoReadCallOutputItem(videoReadCallOutputItem VideoReadCallOutputItem) InputsUnion1 {
+	typ := InputsUnion1TypeVideoReadCallOutputItem
+
+	return InputsUnion1{
+		VideoReadCallOutputItem: &videoReadCallOutputItem,
+		Type:                    typ,
+	}
+}
+
 func (u *InputsUnion1) UnmarshalJSON(data []byte) (err error) {
 	previous := *u
 	*u = InputsUnion1{}
@@ -2042,6 +2086,38 @@ func (u *InputsUnion1) UnmarshalJSON(data []byte) (err error) {
 		})
 	}
 
+	var videoMetadataCallItem VideoMetadataCallItem = VideoMetadataCallItem{}
+	if err := utils.UnmarshalJSON(data, &videoMetadataCallItem, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  InputsUnion1TypeVideoMetadataCallItem,
+			Value: &videoMetadataCallItem,
+		})
+	}
+
+	var videoMetadataCallOutputItem VideoMetadataCallOutputItem = VideoMetadataCallOutputItem{}
+	if err := utils.UnmarshalJSON(data, &videoMetadataCallOutputItem, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  InputsUnion1TypeVideoMetadataCallOutputItem,
+			Value: &videoMetadataCallOutputItem,
+		})
+	}
+
+	var videoReadCallItem VideoReadCallItem = VideoReadCallItem{}
+	if err := utils.UnmarshalJSON(data, &videoReadCallItem, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  InputsUnion1TypeVideoReadCallItem,
+			Value: &videoReadCallItem,
+		})
+	}
+
+	var videoReadCallOutputItem VideoReadCallOutputItem = VideoReadCallOutputItem{}
+	if err := utils.UnmarshalJSON(data, &videoReadCallOutputItem, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  InputsUnion1TypeVideoReadCallOutputItem,
+			Value: &videoReadCallOutputItem,
+		})
+	}
+
 	if len(candidates) == 0 {
 		return fmt.Errorf("could not unmarshal `%s` into any supported union types for InputsUnion1", string(data))
 	}
@@ -2225,6 +2301,18 @@ func (u *InputsUnion1) UnmarshalJSON(data []byte) (err error) {
 		return nil
 	case InputsUnion1TypeToolSearchOutputItem:
 		u.ToolSearchOutputItem = best.Value.(*ToolSearchOutputItem)
+		return nil
+	case InputsUnion1TypeVideoMetadataCallItem:
+		u.VideoMetadataCallItem = best.Value.(*VideoMetadataCallItem)
+		return nil
+	case InputsUnion1TypeVideoMetadataCallOutputItem:
+		u.VideoMetadataCallOutputItem = best.Value.(*VideoMetadataCallOutputItem)
+		return nil
+	case InputsUnion1TypeVideoReadCallItem:
+		u.VideoReadCallItem = best.Value.(*VideoReadCallItem)
+		return nil
+	case InputsUnion1TypeVideoReadCallOutputItem:
+		u.VideoReadCallOutputItem = best.Value.(*VideoReadCallOutputItem)
 		return nil
 	}
 
@@ -2458,6 +2546,22 @@ func (u InputsUnion1) MarshalJSON() ([]byte, error) {
 
 	if u.ToolSearchOutputItem != nil {
 		return utils.MarshalJSON(u.ToolSearchOutputItem, "", true)
+	}
+
+	if u.VideoMetadataCallItem != nil {
+		return utils.MarshalJSON(u.VideoMetadataCallItem, "", true)
+	}
+
+	if u.VideoMetadataCallOutputItem != nil {
+		return utils.MarshalJSON(u.VideoMetadataCallOutputItem, "", true)
+	}
+
+	if u.VideoReadCallItem != nil {
+		return utils.MarshalJSON(u.VideoReadCallItem, "", true)
+	}
+
+	if u.VideoReadCallOutputItem != nil {
+		return utils.MarshalJSON(u.VideoReadCallOutputItem, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type InputsUnion1: all fields are null")

@@ -241,6 +241,18 @@ outputItems := components.CreateOutputItemsShellCallOutput(components.OutputShel
 outputItems := components.CreateOutputItemsToolSearchCall(components.OutputToolSearchCallItem{/* values here */})
 ```
 
+### OutputItemVideoMetadataCall
+
+```go
+outputItems := components.CreateOutputItemsVideoMetadataCall(components.OutputItemVideoMetadataCall{/* values here */})
+```
+
+### OutputItemVideoReadCall
+
+```go
+outputItems := components.CreateOutputItemsVideoReadCall(components.OutputItemVideoReadCall{/* values here */})
+```
+
 ### OutputWebSearchCallItem
 
 ```go
@@ -331,6 +343,10 @@ switch outputItems.Type {
 		// outputItems.OutputShellCallOutputItem is populated
 	case components.OutputItemsTypeToolSearchCall:
 		// outputItems.OutputToolSearchCallItem is populated
+	case components.OutputItemsTypeVideoMetadataCall:
+		// outputItems.OutputItemVideoMetadataCall is populated
+	case components.OutputItemsTypeVideoReadCall:
+		// outputItems.OutputItemVideoReadCall is populated
 	case components.OutputItemsTypeWebSearchCall:
 		// outputItems.OutputWebSearchCallItem is populated
 	default:

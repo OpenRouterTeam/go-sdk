@@ -214,6 +214,14 @@ func (s *StreamEventsResponseOutputItemDone) GetItemToolSearchCall() *OutputTool
 	return s.GetItem().OutputToolSearchCallItem
 }
 
+func (s *StreamEventsResponseOutputItemDone) GetItemVideoMetadataCall() *OutputItemVideoMetadataCall {
+	return s.GetItem().OutputItemVideoMetadataCall
+}
+
+func (s *StreamEventsResponseOutputItemDone) GetItemVideoReadCall() *OutputItemVideoReadCall {
+	return s.GetItem().OutputItemVideoReadCall
+}
+
 func (s *StreamEventsResponseOutputItemDone) GetItemWebSearchCall() *OutputWebSearchCallItem {
 	return s.GetItem().OutputWebSearchCallItem
 }

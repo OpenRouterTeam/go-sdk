@@ -1,0 +1,13 @@
+---
+title: "VideoReadTool"
+---
+
+Lets GPT-6.3 Astra ask your app for frames and audio from a video you reference with `input_video_reference`. Supply it once.
+
+
+## Fields
+
+| Field                                                                                                      | Type                                                                                                       | Required                                                                                                   | Description                                                                                                | Example                                                                                                    |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `Execution`                                                                                                | [components.VideoReadToolExecution](../../models/components/videoreadtoolexecution.mdx)                     | ✔️                                                                                         | Where the video is read. Only `client` is supported: your app reads the frames and audio and returns them. | client                                                                                                     |
+| `Type`                                                                                                     | [components.VideoReadToolType](../../models/components/videoreadtooltype.mdx)                               | ✔️                                                                                         | N/A                                                                                                        |                                                                                                            |

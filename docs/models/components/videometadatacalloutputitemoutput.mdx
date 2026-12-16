@@ -1,0 +1,30 @@
+---
+title: "VideoMetadataCallOutputItemOutput"
+---
+
+## Supported Types
+
+### VideoMetadata
+
+```go
+videoMetadataCallOutputItemOutput := components.CreateVideoMetadataCallOutputItemOutputVideoMetadata(components.VideoMetadata{/* values here */})
+```
+
+### 
+
+```go
+videoMetadataCallOutputItemOutput := components.CreateVideoMetadataCallOutputItemOutputStr(string{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch videoMetadataCallOutputItemOutput.Type {
+	case components.VideoMetadataCallOutputItemOutputTypeVideoMetadata:
+		// videoMetadataCallOutputItemOutput.VideoMetadata is populated
+	case components.VideoMetadataCallOutputItemOutputTypeStr:
+		// videoMetadataCallOutputItemOutput.Str is populated
+}
+```

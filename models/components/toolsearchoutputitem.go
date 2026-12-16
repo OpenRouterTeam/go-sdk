@@ -253,6 +253,7 @@ const (
 	ToolSearchOutputItemToolUnionTypeToolSearchOutputItemTool            ToolSearchOutputItemToolUnionType = "ToolSearchOutputItem_tool"
 	ToolSearchOutputItemToolUnionTypeMcpServerToolOpenRouter             ToolSearchOutputItemToolUnionType = "McpServerTool_OpenRouter"
 	ToolSearchOutputItemToolUnionTypeClockTool                           ToolSearchOutputItemToolUnionType = "ClockTool"
+	ToolSearchOutputItemToolUnionTypeVideoReadTool                       ToolSearchOutputItemToolUnionType = "VideoReadTool"
 )
 
 type ToolSearchOutputItemToolUnion struct {
@@ -287,6 +288,7 @@ type ToolSearchOutputItemToolUnion struct {
 	ToolSearchOutputItemTool            *ToolSearchOutputItemTool            `queryParam:"inline" union:"member"`
 	McpServerToolOpenRouter             *McpServerToolOpenRouter             `queryParam:"inline" union:"member"`
 	ClockTool                           *ClockTool                           `queryParam:"inline" union:"member"`
+	VideoReadTool                       *VideoReadTool                       `queryParam:"inline" union:"member"`
 
 	Type ToolSearchOutputItemToolUnionType
 }
@@ -570,6 +572,15 @@ func CreateToolSearchOutputItemToolUnionClockTool(clockTool ClockTool) ToolSearc
 	}
 }
 
+func CreateToolSearchOutputItemToolUnionVideoReadTool(videoReadTool VideoReadTool) ToolSearchOutputItemToolUnion {
+	typ := ToolSearchOutputItemToolUnionTypeVideoReadTool
+
+	return ToolSearchOutputItemToolUnion{
+		VideoReadTool: &videoReadTool,
+		Type:          typ,
+	}
+}
+
 func (u *ToolSearchOutputItemToolUnion) UnmarshalJSON(data []byte) (err error) {
 	previous := *u
 	*u = ToolSearchOutputItemToolUnion{}
@@ -830,6 +841,14 @@ func (u *ToolSearchOutputItemToolUnion) UnmarshalJSON(data []byte) (err error) {
 		})
 	}
 
+	var videoReadTool VideoReadTool = VideoReadTool{}
+	if err := utils.UnmarshalJSON(data, &videoReadTool, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  ToolSearchOutputItemToolUnionTypeVideoReadTool,
+			Value: &videoReadTool,
+		})
+	}
+
 	if len(candidates) == 0 {
 		return fmt.Errorf("could not unmarshal `%s` into any supported union types for ToolSearchOutputItemToolUnion", string(data))
 	}
@@ -935,6 +954,9 @@ func (u *ToolSearchOutputItemToolUnion) UnmarshalJSON(data []byte) (err error) {
 		return nil
 	case ToolSearchOutputItemToolUnionTypeClockTool:
 		u.ClockTool = best.Value.(*ClockTool)
+		return nil
+	case ToolSearchOutputItemToolUnionTypeVideoReadTool:
+		u.VideoReadTool = best.Value.(*VideoReadTool)
 		return nil
 	}
 
@@ -1064,6 +1086,10 @@ func (u ToolSearchOutputItemToolUnion) MarshalJSON() ([]byte, error) {
 
 	if u.ClockTool != nil {
 		return utils.MarshalJSON(u.ClockTool, "", true)
+	}
+
+	if u.VideoReadTool != nil {
+		return utils.MarshalJSON(u.VideoReadTool, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type ToolSearchOutputItemToolUnion: all fields are null")
