@@ -117,6 +117,7 @@ type ProviderOptions struct {
 	Ollama                   map[string]any `json:"ollama,omitzero"`
 	OpenInference            map[string]any `json:"open-inference,omitzero"`
 	Openai                   map[string]any `json:"openai,omitzero"`
+	Ornn                     map[string]any `json:"ornn,omitzero"`
 	Parallel                 map[string]any `json:"parallel,omitzero"`
 	Parasail                 map[string]any `json:"parasail,omitzero"`
 	ParetoAlpha              map[string]any `json:"pareto-alpha,omitzero"`
@@ -949,6 +950,13 @@ func (p *ProviderOptions) GetOpenai() map[string]any {
 		return nil
 	}
 	return p.Openai
+}
+
+func (p *ProviderOptions) GetOrnn() map[string]any {
+	if p == nil {
+		return nil
+	}
+	return p.Ornn
 }
 
 func (p *ProviderOptions) GetParallel() map[string]any {
