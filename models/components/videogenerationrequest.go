@@ -332,6 +332,7 @@ type VideoGenerationRequestOptions struct {
 	Infermatic               map[string]any `json:"infermatic,omitzero"`
 	Inflection               map[string]any `json:"inflection,omitzero"`
 	Inocloud                 map[string]any `json:"inocloud,omitzero"`
+	Inworld                  map[string]any `json:"inworld,omitzero"`
 	IoNet                    map[string]any `json:"io-net,omitzero"`
 	Ionstream                map[string]any `json:"ionstream,omitzero"`
 	Juice                    map[string]any `json:"juice,omitzero"`
@@ -935,6 +936,13 @@ func (v *VideoGenerationRequestOptions) GetInocloud() map[string]any {
 		return nil
 	}
 	return v.Inocloud
+}
+
+func (v *VideoGenerationRequestOptions) GetInworld() map[string]any {
+	if v == nil {
+		return nil
+	}
+	return v.Inworld
 }
 
 func (v *VideoGenerationRequestOptions) GetIoNet() map[string]any {

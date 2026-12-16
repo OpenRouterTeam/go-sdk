@@ -79,6 +79,7 @@ type ProviderOptions struct {
 	Infermatic               map[string]any `json:"infermatic,omitzero"`
 	Inflection               map[string]any `json:"inflection,omitzero"`
 	Inocloud                 map[string]any `json:"inocloud,omitzero"`
+	Inworld                  map[string]any `json:"inworld,omitzero"`
 	IoNet                    map[string]any `json:"io-net,omitzero"`
 	Ionstream                map[string]any `json:"ionstream,omitzero"`
 	Juice                    map[string]any `json:"juice,omitzero"`
@@ -682,6 +683,13 @@ func (p *ProviderOptions) GetInocloud() map[string]any {
 		return nil
 	}
 	return p.Inocloud
+}
+
+func (p *ProviderOptions) GetInworld() map[string]any {
+	if p == nil {
+		return nil
+	}
+	return p.Inworld
 }
 
 func (p *ProviderOptions) GetIoNet() map[string]any {
