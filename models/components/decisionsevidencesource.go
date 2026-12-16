@@ -104,13 +104,15 @@ func (u Path) MarshalJSON() ([]byte, error) {
 	return nil, errors.New("could not marshal union type Path: all fields are null")
 }
 
-// DecisionsEvidenceSource - A range within the input text at the given message and path.
+// DecisionsEvidenceSource - A text range located by a path (optionally relative to a message) or by a message and block pair.
 type DecisionsEvidenceSource struct {
-	End int64 `json:"end"`
+	// Zero-based content block index within the specified message.
+	Block *int64 `json:"block,omitzero"`
+	End   int64  `json:"end"`
 	// Zero-based message index in the input.
-	Message int64 `json:"message"`
-	// Field names and array indices from the message to the source text.
-	Path  []Path `json:"path"`
+	Message *int64 `json:"message,omitzero"`
+	// Field names and array indices from state, or from the specified message, to the source text.
+	Path  []Path `json:"path,omitzero"`
 	Start int64  `json:"start"`
 }
 
@@ -125,6 +127,13 @@ func (d *DecisionsEvidenceSource) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+func (d *DecisionsEvidenceSource) GetBlock() *int64 {
+	if d == nil {
+		return nil
+	}
+	return d.Block
+}
+
 func (d *DecisionsEvidenceSource) GetEnd() int64 {
 	if d == nil {
 		return 0
@@ -132,16 +141,16 @@ func (d *DecisionsEvidenceSource) GetEnd() int64 {
 	return d.End
 }
 
-func (d *DecisionsEvidenceSource) GetMessage() int64 {
+func (d *DecisionsEvidenceSource) GetMessage() *int64 {
 	if d == nil {
-		return 0
+		return nil
 	}
 	return d.Message
 }
 
 func (d *DecisionsEvidenceSource) GetPath() []Path {
 	if d == nil {
-		return []Path{}
+		return nil
 	}
 	return d.Path
 }
