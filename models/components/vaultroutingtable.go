@@ -533,7 +533,8 @@ func (a *Account) GetScope() AccountScope {
 }
 
 type Google struct {
-	Accounts []Account `json:"accounts"`
+	Accounts       []Account `json:"accounts"`
+	CanSuggestLink *bool     `json:"can_suggest_link,omitzero"`
 }
 
 func (g *Google) GetAccounts() []Account {
@@ -541,6 +542,13 @@ func (g *Google) GetAccounts() []Account {
 		return []Account{}
 	}
 	return g.Accounts
+}
+
+func (g *Google) GetCanSuggestLink() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.CanSuggestLink
 }
 
 type HostRule struct {
