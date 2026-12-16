@@ -300,6 +300,7 @@ type ImageGenerationProviderPreferencesOptions struct {
 	Infermatic               map[string]any `json:"infermatic,omitzero"`
 	Inflection               map[string]any `json:"inflection,omitzero"`
 	Inocloud                 map[string]any `json:"inocloud,omitzero"`
+	Inworld                  map[string]any `json:"inworld,omitzero"`
 	IoNet                    map[string]any `json:"io-net,omitzero"`
 	Ionstream                map[string]any `json:"ionstream,omitzero"`
 	Juice                    map[string]any `json:"juice,omitzero"`
@@ -903,6 +904,13 @@ func (i *ImageGenerationProviderPreferencesOptions) GetInocloud() map[string]any
 		return nil
 	}
 	return i.Inocloud
+}
+
+func (i *ImageGenerationProviderPreferencesOptions) GetInworld() map[string]any {
+	if i == nil {
+		return nil
+	}
+	return i.Inworld
 }
 
 func (i *ImageGenerationProviderPreferencesOptions) GetIoNet() map[string]any {
