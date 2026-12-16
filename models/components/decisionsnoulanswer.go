@@ -32,9 +32,11 @@ func (e *DecisionsNoulAnswerType) UnmarshalJSON(data []byte) error {
 }
 
 type DecisionsNoulAnswer struct {
-	Confidence *float64                `json:"confidence,omitzero"`
-	Noul       float64                 `json:"noul"`
-	Type       DecisionsNoulAnswerType `json:"type"`
+	Confidence *float64 `json:"confidence,omitzero"`
+	// Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts.
+	Evidence []DecisionsEvidence     `json:"evidence,omitzero"`
+	Noul     float64                 `json:"noul"`
+	Type     DecisionsNoulAnswerType `json:"type"`
 }
 
 func (d DecisionsNoulAnswer) MarshalJSON() ([]byte, error) {
@@ -53,6 +55,13 @@ func (d *DecisionsNoulAnswer) GetConfidence() *float64 {
 		return nil
 	}
 	return d.Confidence
+}
+
+func (d *DecisionsNoulAnswer) GetEvidence() []DecisionsEvidence {
+	if d == nil {
+		return nil
+	}
+	return d.Evidence
 }
 
 func (d *DecisionsNoulAnswer) GetNoul() float64 {
