@@ -8,11 +8,13 @@ import (
 
 // DecisionsEvidence - A supporting excerpt with offsets in the provider’s formatted input, a relevance score and references to the original input.
 type DecisionsEvidence struct {
-	End     int64                     `json:"end"`
-	Score   float64                   `json:"score"`
-	Sources []DecisionsEvidenceSource `json:"sources"`
-	Start   int64                     `json:"start"`
-	Text    string                    `json:"text"`
+	End int64 `json:"end"`
+	// Original LangSmith references that needed conversion to a path or lacked a complete range. Only references with both offsets also appear in sources.
+	NativeSources []DecisionsNativeEvidenceSource `json:"native_sources,omitzero"`
+	Score         float64                         `json:"score"`
+	Sources       []DecisionsEvidenceSource       `json:"sources"`
+	Start         int64                           `json:"start"`
+	Text          string                          `json:"text"`
 }
 
 func (d DecisionsEvidence) MarshalJSON() ([]byte, error) {
@@ -31,6 +33,13 @@ func (d *DecisionsEvidence) GetEnd() int64 {
 		return 0
 	}
 	return d.End
+}
+
+func (d *DecisionsEvidence) GetNativeSources() []DecisionsNativeEvidenceSource {
+	if d == nil {
+		return nil
+	}
+	return d.NativeSources
 }
 
 func (d *DecisionsEvidence) GetScore() float64 {
