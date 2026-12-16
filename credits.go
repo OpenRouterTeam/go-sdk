@@ -32,7 +32,7 @@ func newCredits(rootSDK *OpenRouter, sdkConfig config.SDKConfiguration, hooks *h
 }
 
 // GetCredits - Get remaining credits
-// Get total credits purchased and used for the authenticated user. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+// Get total credits purchased and used for the authenticated user, along with active grant totals when present. Organization accounts require a management key or a key created by an organization admin. [API key](/docs/api-reference/authentication) required.
 func (s *Credits) GetCredits(ctx context.Context, opts ...operations.Option) (*operations.GetCreditsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
