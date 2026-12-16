@@ -46,6 +46,7 @@ const (
 	TaskTypeCyber                TaskType = "cyber"
 	TaskTypeMultilingual         TaskType = "multilingual"
 	TaskTypeDecision             TaskType = "decision"
+	TaskTypeCodingAgent          TaskType = "coding-agent"
 	TaskTypeSearch               TaskType = "search"
 )
 
@@ -57,7 +58,7 @@ func (e TaskType) ToPointer() *TaskType {
 func (e *TaskType) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "intelligence", "coding", "agentic", "finance-and-accounting", "strategy-and-ops", "legal", "healthcare-and-medical", "engineering", "economics", "cyber", "multilingual", "decision", "search":
+		case "intelligence", "coding", "agentic", "finance-and-accounting", "strategy-and-ops", "legal", "healthcare-and-medical", "engineering", "economics", "cyber", "multilingual", "decision", "coding-agent", "search":
 			return true
 		}
 	}

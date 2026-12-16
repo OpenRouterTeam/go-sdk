@@ -44,6 +44,7 @@ const (
 	ListModelsUserSortOpennessHighToLow             ListModelsUserSort = "openness-high-to-low"
 	ListModelsUserSortMultilingualHighToLow         ListModelsUserSort = "multilingual-high-to-low"
 	ListModelsUserSortDecisionHighToLow             ListModelsUserSort = "decision-high-to-low"
+	ListModelsUserSortCodingAgentHighToLow          ListModelsUserSort = "coding-agent-high-to-low"
 	ListModelsUserSortDesignArenaEloHighToLow       ListModelsUserSort = "design-arena-elo-high-to-low"
 )
 
@@ -55,7 +56,7 @@ func (e ListModelsUserSort) ToPointer() *ListModelsUserSort {
 func (e *ListModelsUserSort) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "most-popular", "newest", "top-weekly", "pricing-low-to-high", "pricing-high-to-low", "context-high-to-low", "throughput-high-to-low", "latency-low-to-high", "intelligence-high-to-low", "coding-high-to-low", "agentic-high-to-low", "finance-and-accounting-high-to-low", "strategy-and-ops-high-to-low", "legal-high-to-low", "healthcare-and-medical-high-to-low", "engineering-high-to-low", "economics-high-to-low", "cyber-high-to-low", "openness-high-to-low", "multilingual-high-to-low", "decision-high-to-low", "design-arena-elo-high-to-low":
+		case "most-popular", "newest", "top-weekly", "pricing-low-to-high", "pricing-high-to-low", "context-high-to-low", "throughput-high-to-low", "latency-low-to-high", "intelligence-high-to-low", "coding-high-to-low", "agentic-high-to-low", "finance-and-accounting-high-to-low", "strategy-and-ops-high-to-low", "legal-high-to-low", "healthcare-and-medical-high-to-low", "engineering-high-to-low", "economics-high-to-low", "cyber-high-to-low", "openness-high-to-low", "multilingual-high-to-low", "decision-high-to-low", "coding-agent-high-to-low", "design-arena-elo-high-to-low":
 			return true
 		}
 	}

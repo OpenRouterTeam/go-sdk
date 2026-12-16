@@ -68,6 +68,7 @@ const (
 	GetModelsSortOpennessHighToLow             GetModelsSort = "openness-high-to-low"
 	GetModelsSortMultilingualHighToLow         GetModelsSort = "multilingual-high-to-low"
 	GetModelsSortDecisionHighToLow             GetModelsSort = "decision-high-to-low"
+	GetModelsSortCodingAgentHighToLow          GetModelsSort = "coding-agent-high-to-low"
 	GetModelsSortDesignArenaEloHighToLow       GetModelsSort = "design-arena-elo-high-to-low"
 )
 
@@ -79,7 +80,7 @@ func (e GetModelsSort) ToPointer() *GetModelsSort {
 func (e *GetModelsSort) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "most-popular", "newest", "top-weekly", "pricing-low-to-high", "pricing-high-to-low", "context-high-to-low", "throughput-high-to-low", "latency-low-to-high", "intelligence-high-to-low", "coding-high-to-low", "agentic-high-to-low", "finance-and-accounting-high-to-low", "strategy-and-ops-high-to-low", "legal-high-to-low", "healthcare-and-medical-high-to-low", "engineering-high-to-low", "economics-high-to-low", "cyber-high-to-low", "openness-high-to-low", "multilingual-high-to-low", "decision-high-to-low", "design-arena-elo-high-to-low":
+		case "most-popular", "newest", "top-weekly", "pricing-low-to-high", "pricing-high-to-low", "context-high-to-low", "throughput-high-to-low", "latency-low-to-high", "intelligence-high-to-low", "coding-high-to-low", "agentic-high-to-low", "finance-and-accounting-high-to-low", "strategy-and-ops-high-to-low", "legal-high-to-low", "healthcare-and-medical-high-to-low", "engineering-high-to-low", "economics-high-to-low", "cyber-high-to-low", "openness-high-to-low", "multilingual-high-to-low", "decision-high-to-low", "coding-agent-high-to-low", "design-arena-elo-high-to-low":
 			return true
 		}
 	}
@@ -261,6 +262,10 @@ type GetModelsRequest struct {
 	MinDecisionIndex optionalnullable.OptionalNullable[float64] `queryParam:"style=form,explode=true,name=min_decision_index"`
 	// Maximum Artificial Analysis Decision Index score (0-100); unscored models are excluded.
 	MaxDecisionIndex optionalnullable.OptionalNullable[float64] `queryParam:"style=form,explode=true,name=max_decision_index"`
+	// Minimum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.
+	MinCodingAgentIndex optionalnullable.OptionalNullable[float64] `queryParam:"style=form,explode=true,name=min_coding_agent_index"`
+	// Maximum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.
+	MaxCodingAgentIndex optionalnullable.OptionalNullable[float64] `queryParam:"style=form,explode=true,name=max_coding_agent_index"`
 	// Minimum tool-calling success rate, as a fraction in [0, 1] (e.g. 0.9 = 90% of requests finishing with a tool_calls finish reason).
 	MinToolSuccessRate optionalnullable.OptionalNullable[float64] `queryParam:"style=form,explode=true,name=min_tool_success_rate"`
 	// Maximum tool-calling success rate, as a fraction in [0, 1].
@@ -612,6 +617,20 @@ func (g *GetModelsRequest) GetMaxDecisionIndex() optionalnullable.OptionalNullab
 		return nil
 	}
 	return g.MaxDecisionIndex
+}
+
+func (g *GetModelsRequest) GetMinCodingAgentIndex() optionalnullable.OptionalNullable[float64] {
+	if g == nil {
+		return nil
+	}
+	return g.MinCodingAgentIndex
+}
+
+func (g *GetModelsRequest) GetMaxCodingAgentIndex() optionalnullable.OptionalNullable[float64] {
+	if g == nil {
+		return nil
+	}
+	return g.MaxCodingAgentIndex
 }
 
 func (g *GetModelsRequest) GetMinToolSuccessRate() optionalnullable.OptionalNullable[float64] {

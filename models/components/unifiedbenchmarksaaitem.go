@@ -38,6 +38,10 @@ type UnifiedBenchmarksAAItem struct {
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
 	AgenticIndex *float64 `json:"agentic_index"`
+	// Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
+	CodingAgentIndex *float64 `json:"coding_agent_index"`
+	// Coding agent the `coding_agent_index` score was measured in, as Artificial Analysis names it. Null when `coding_agent_index` is null or its configuration names no agent.
+	CodingAgentName *string `json:"coding_agent_name"`
 	// Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.
 	//
 	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
@@ -90,6 +94,20 @@ func (u *UnifiedBenchmarksAAItem) GetAgenticIndex() *float64 {
 		return nil
 	}
 	return u.AgenticIndex
+}
+
+func (u *UnifiedBenchmarksAAItem) GetCodingAgentIndex() *float64 {
+	if u == nil {
+		return nil
+	}
+	return u.CodingAgentIndex
+}
+
+func (u *UnifiedBenchmarksAAItem) GetCodingAgentName() *string {
+	if u == nil {
+		return nil
+	}
+	return u.CodingAgentName
 }
 
 func (u *UnifiedBenchmarksAAItem) GetCodingIndex() *float64 {
