@@ -3,10 +3,28 @@
 package operations
 
 type GetCreditsData struct {
+	// Total credits across active (unexpired, non-exhausted) credit pool grants; omitted when the account has none. Grants may expire or carry model, provider, or author restrictions.
+	GrantCredits *float64 `json:"grant_credits,omitzero"`
+	// Total credits used across active (unexpired, non-exhausted) credit pool grants, including pending reservations; omitted when the account has none.
+	GrantUsage *float64 `json:"grant_usage,omitzero"`
 	// Total credits purchased
 	TotalCredits float64 `json:"total_credits"`
 	// Total credits used
 	TotalUsage float64 `json:"total_usage"`
+}
+
+func (g *GetCreditsData) GetGrantCredits() *float64 {
+	if g == nil {
+		return nil
+	}
+	return g.GrantCredits
+}
+
+func (g *GetCreditsData) GetGrantUsage() *float64 {
+	if g == nil {
+		return nil
+	}
+	return g.GrantUsage
 }
 
 func (g *GetCreditsData) GetTotalCredits() float64 {
@@ -23,7 +41,7 @@ func (g *GetCreditsData) GetTotalUsage() float64 {
 	return g.TotalUsage
 }
 
-// GetCreditsResponse - Total credits purchased and used
+// GetCreditsResponse - Total credits purchased and used, plus active grant totals when present
 type GetCreditsResponse struct {
 	Data GetCreditsData `json:"data"`
 }
