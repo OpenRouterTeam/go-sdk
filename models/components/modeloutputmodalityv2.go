@@ -81,35 +81,35 @@ func (m *ModelOutputModalityV2Audio) GetType() ModelOutputModalityV2TypeAudio {
 // #region class-body-modeloutputmodalityv2audio
 // #endregion class-body-modeloutputmodalityv2audio
 
-type TypeDecisions string
+type ModelOutputModalityV2TypeDecisions string
 
 const (
-	TypeDecisionsDecisions TypeDecisions = "decisions"
+	ModelOutputModalityV2TypeDecisionsDecisions ModelOutputModalityV2TypeDecisions = "decisions"
 )
 
-func (e TypeDecisions) ToPointer() *TypeDecisions {
+func (e ModelOutputModalityV2TypeDecisions) ToPointer() *ModelOutputModalityV2TypeDecisions {
 	return &e
 }
-func (e *TypeDecisions) UnmarshalJSON(data []byte) error {
+func (e *ModelOutputModalityV2TypeDecisions) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
 	}
 	switch v {
 	case "decisions":
-		*e = TypeDecisions(v)
+		*e = ModelOutputModalityV2TypeDecisions(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for TypeDecisions: %v", v)
+		return fmt.Errorf("invalid value for ModelOutputModalityV2TypeDecisions: %v", v)
 	}
 }
 
 type ModelOutputModalityV2Decisions struct {
-	MaxChoiceOptions      *int64                         `json:"max_choice_options,omitzero"`
-	MaxScoreLevels        *int64                         `json:"max_score_levels,omitzero"`
-	PassthroughParameters map[string]ParameterDescriptor `json:"passthrough_parameters,omitzero"`
-	SupportedParameters   map[string]ParameterDescriptor `json:"supported_parameters"`
-	Type                  TypeDecisions                  `json:"type"`
+	MaxChoiceOptions      *int64                             `json:"max_choice_options,omitzero"`
+	MaxScoreLevels        *int64                             `json:"max_score_levels,omitzero"`
+	PassthroughParameters map[string]ParameterDescriptor     `json:"passthrough_parameters,omitzero"`
+	SupportedParameters   map[string]ParameterDescriptor     `json:"supported_parameters"`
+	Type                  ModelOutputModalityV2TypeDecisions `json:"type"`
 }
 
 func (m ModelOutputModalityV2Decisions) MarshalJSON() ([]byte, error) {
@@ -151,9 +151,9 @@ func (m *ModelOutputModalityV2Decisions) GetSupportedParameters() map[string]Par
 	return m.SupportedParameters
 }
 
-func (m *ModelOutputModalityV2Decisions) GetType() TypeDecisions {
+func (m *ModelOutputModalityV2Decisions) GetType() ModelOutputModalityV2TypeDecisions {
 	if m == nil {
-		return TypeDecisions("")
+		return ModelOutputModalityV2TypeDecisions("")
 	}
 	return m.Type
 }
@@ -715,16 +715,16 @@ func (m *ModelOutputModalityV2Text) GetType() ModelOutputModalityV2TypeText {
 type ModelOutputModalityV2Type string
 
 const (
-	ModelOutputModalityV2TypeTextValue     ModelOutputModalityV2Type = "text"
-	ModelOutputModalityV2TypeImageValue    ModelOutputModalityV2Type = "image"
-	ModelOutputModalityV2TypeVideoValue    ModelOutputModalityV2Type = "video"
-	ModelOutputModalityV2TypeSpeechValue   ModelOutputModalityV2Type = "speech"
-	ModelOutputModalityV2TypeTranscription ModelOutputModalityV2Type = "transcription"
-	ModelOutputModalityV2TypeEmbeddings    ModelOutputModalityV2Type = "embeddings"
-	ModelOutputModalityV2TypeRerank        ModelOutputModalityV2Type = "rerank"
-	ModelOutputModalityV2TypeDecisions     ModelOutputModalityV2Type = "decisions"
-	ModelOutputModalityV2TypeAudioValue    ModelOutputModalityV2Type = "audio"
-	ModelOutputModalityV2TypeUnknown       ModelOutputModalityV2Type = "UNKNOWN"
+	ModelOutputModalityV2TypeTextValue      ModelOutputModalityV2Type = "text"
+	ModelOutputModalityV2TypeImageValue     ModelOutputModalityV2Type = "image"
+	ModelOutputModalityV2TypeVideoValue     ModelOutputModalityV2Type = "video"
+	ModelOutputModalityV2TypeSpeechValue    ModelOutputModalityV2Type = "speech"
+	ModelOutputModalityV2TypeTranscription  ModelOutputModalityV2Type = "transcription"
+	ModelOutputModalityV2TypeEmbeddings     ModelOutputModalityV2Type = "embeddings"
+	ModelOutputModalityV2TypeRerank         ModelOutputModalityV2Type = "rerank"
+	ModelOutputModalityV2TypeDecisionsValue ModelOutputModalityV2Type = "decisions"
+	ModelOutputModalityV2TypeAudioValue     ModelOutputModalityV2Type = "audio"
+	ModelOutputModalityV2TypeUnknown        ModelOutputModalityV2Type = "UNKNOWN"
 )
 
 type ModelOutputModalityV2 struct {
@@ -827,9 +827,9 @@ func CreateModelOutputModalityV2Rerank(rerank ModelOutputModalityV2Rerank) Model
 }
 
 func CreateModelOutputModalityV2Decisions(decisions ModelOutputModalityV2Decisions) ModelOutputModalityV2 {
-	typ := ModelOutputModalityV2TypeDecisions
+	typ := ModelOutputModalityV2TypeDecisionsValue
 
-	typStr := TypeDecisions(typ)
+	typStr := ModelOutputModalityV2TypeDecisions(typ)
 	decisions.Type = typStr
 
 	return ModelOutputModalityV2{
@@ -965,7 +965,7 @@ func (u *ModelOutputModalityV2) UnmarshalJSON(data []byte) (err error) {
 		}
 
 		u.ModelOutputModalityV2Decisions = modelOutputModalityV2Decisions
-		u.Type = ModelOutputModalityV2TypeDecisions
+		u.Type = ModelOutputModalityV2TypeDecisionsValue
 		return nil
 	case "audio":
 		modelOutputModalityV2Audio := new(ModelOutputModalityV2Audio)

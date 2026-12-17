@@ -34,6 +34,12 @@ modelInputModalityV2 := components.CreateModelInputModalityV2Audio(components.Mo
 modelInputModalityV2 := components.CreateModelInputModalityV2File(components.ModelInputModalityV2File{/* values here */})
 ```
 
+### ModelInputModalityV2Decisions
+
+```go
+modelInputModalityV2 := components.CreateModelInputModalityV2Decisions(components.ModelInputModalityV2Decisions{/* values here */})
+```
+
 ## Union Discrimination
 
 Use the `Type` field to determine which variant is active, then access the corresponding field:
@@ -50,6 +56,8 @@ switch modelInputModalityV2.Type {
 		// modelInputModalityV2.ModelInputModalityV2Audio is populated
 	case components.ModelInputModalityV2TypeFileValue:
 		// modelInputModalityV2.ModelInputModalityV2File is populated
+	case components.ModelInputModalityV2TypeDecisionsValue:
+		// modelInputModalityV2.ModelInputModalityV2Decisions is populated
 	default:
 		// Unknown type - use modelInputModalityV2.GetUnknownRaw() for raw JSON
 }
