@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 69dc3edad363dfebe1f9c74dcc0fdbcd
+  docChecksum: 9eef29e0a2a9adc75adddc1269380f8b
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.243
-  configChecksum: f736ab8f65cc37920e151ba5146c44be
+  releaseVersion: 0.9.244
+  configChecksum: cc4b718a89cada8a9a35a5d0cae3cb21
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: f1ffb681-0920-4f31-ad6b-9edd1eae166c
-  pristine_commit_hash: 1b68d82ef0286e2243b9376673c5b43b1d2db8fa
-  pristine_tree_hash: 6ae7d2aa006c8630bd85988ad5dc4f864873a628
+  generation_id: 4f7af477-18d1-4496-8946-52ded7147a43
+  pristine_commit_hash: 5c8fe37e2d8288b002236059ebe6dd06a4b8f4c2
+  pristine_tree_hash: 771d0edf9760a53cd1742bb4b9f9c386afad8cfd
 features:
   go:
     acceptHeaders: 2.81.2
@@ -3057,8 +3057,8 @@ trackedFiles:
     pristine_git_object: 6bc17eafd83f6821380285244877fab31100e3c3
   docs/models/components/createguardrailrequest.mdx:
     id: f2be013836bb
-    last_write_checksum: sha1:9a734cc46247645e98fba4757743d29f763df005
-    pristine_git_object: 568dc4d8c427110c1184b06e844045730e0918ed
+    last_write_checksum: sha1:7a3c2a175ddca74cada195364d12c25aa22037f6
+    pristine_git_object: ace58ec987ee10ab193e605597f70e352ef35b2f
   docs/models/components/createguardrailresponse.mdx:
     id: 71fa8e3f3541
     last_write_checksum: sha1:8c851c460e81b66a7af229734927c13edda8fc5c
@@ -4989,8 +4989,8 @@ trackedFiles:
     pristine_git_object: 0c18b6c7242ec163a11c89329f8207a9d9c66ef7
   docs/models/components/guardrail.mdx:
     id: f08bb1289d4f
-    last_write_checksum: sha1:20765bbd634ba23c3af2aaaf0cdf2c69fe535340
-    pristine_git_object: b5654d5c3e5b34a46e5231eae0038b952a40d13b
+    last_write_checksum: sha1:7868fce3284eb675730dd242172dd8d0d9b2eaa8
+    pristine_git_object: 5765862d7a3d296bcf0097a04213ccb99419c7e9
   docs/models/components/guardrailbudgetpolicyauthoringconfig.mdx:
     id: 15c59c80e545
     last_write_checksum: sha1:7a4024174677e4f41393d4a72be04a799327ba87
@@ -5025,12 +5025,12 @@ trackedFiles:
     pristine_git_object: b6999f26b7b8ff3f47e056041ad454708f0a794b
   docs/models/components/guardrailmodelavailabilitypolicyauthoringconfig.mdx:
     id: e2945d58fe75
-    last_write_checksum: sha1:e887b59b64dc49a85410025733bd6179fc7d12a9
-    pristine_git_object: 944b0f218970fd28a2f373312ba9d9a053a28ffc
+    last_write_checksum: sha1:0abbfad3e41bcd2f6423de85cd87b70b166724ff
+    pristine_git_object: c6ffce3c7f4cf4fac599023076b175c67d6d921b
   docs/models/components/guardrailmodelavailabilitypolicyconfig.mdx:
     id: bf3be0d5f596
-    last_write_checksum: sha1:f16409400103866c30bdc9afe58c2bebbe2e7b1f
-    pristine_git_object: 999c34b0aec26e790e7bb47f6709b99b8d58306a
+    last_write_checksum: sha1:5f8cd4435d7386beca4f4f39ef46125d6b63aed5
+    pristine_git_object: 75248fa0ea96b22188faeb1bf8b220293e326a75
   docs/models/components/guardrailmoderationpolicyconfig.mdx:
     id: 874a2714f1b7
     last_write_checksum: sha1:e1e2ff2757684db85a6a3e720b1106850cb85ef9
@@ -10761,8 +10761,8 @@ trackedFiles:
     pristine_git_object: 32ca7abc42375b581e63830b5072fcb5e5929d81
   docs/models/components/updateguardrailrequest.mdx:
     id: edddc69821ba
-    last_write_checksum: sha1:4163b20f316a12be54b38cd0b8ff643ee1a65d12
-    pristine_git_object: 69baa77a21c69ecef0b041947b42a797ced228b7
+    last_write_checksum: sha1:0e2e8ad1f1255f5ee62a745b3a7c5a7a6f4a83d7
+    pristine_git_object: a8212aee9763c2055493246658a0cab7f3c616e0
   docs/models/components/updateguardrailresponse.mdx:
     id: c4d79f6839a6
     last_write_checksum: sha1:1569028cf5d86c763fbafe47f0e0beb5e4d88b84
@@ -14381,8 +14381,8 @@ trackedFiles:
     pristine_git_object: 8200d7017784bae4784b9af91729faa08d50e432
   models/components/createguardrailrequest.go:
     id: a62ed1a0ae01
-    last_write_checksum: sha1:986c9ff63670577cd762b74fad4eb12099f98554
-    pristine_git_object: 02167c10a80b6e776359831ac485a7fbca087e3f
+    last_write_checksum: sha1:0670a27a91ad6bc914462ca99e4629b8b368ed1e
+    pristine_git_object: f4dca2f80fbb65cb0faaf07d96846f13c9dac9f2
   models/components/createguardrailresponse.go:
     id: 65e5b5cb6746
     last_write_checksum: sha1:53c063df40ab8f40e29a1ed628f4537f21b1cf3f
@@ -15109,8 +15109,8 @@ trackedFiles:
     pristine_git_object: 89ffb3d964cb71352e08aadabe2394d1443160f9
   models/components/guardrail.go:
     id: 0a53b6641f18
-    last_write_checksum: sha1:0e664a0c7c80806c10567c0ec283c093a1c0d537
-    pristine_git_object: 069dac16df0219abf63ceaa628ba4f0b150d390c
+    last_write_checksum: sha1:fc30cc6e4162f4b70a43e366e31f1134e4dbc559
+    pristine_git_object: aa9ef77877b8aa4dd730cd4ee6585f6335d58383
   models/components/guardrailbudgetpolicyauthoringconfig.go:
     id: 39a8b09ce0f1
     last_write_checksum: sha1:39db220bb69082c2768c7c25eb6337c2386341eb
@@ -15137,12 +15137,12 @@ trackedFiles:
     pristine_git_object: 808b4c689c0f247ac778835400aad2cd22f5e4e8
   models/components/guardrailmodelavailabilitypolicyauthoringconfig.go:
     id: 1786efe3dc68
-    last_write_checksum: sha1:8809ce0a744d71df3051b50e43d4e88aa9cdb559
-    pristine_git_object: 21df74052b6207c07a4ecb98aa52cf6c54136649
+    last_write_checksum: sha1:8e6daff48f351935141d0a77d5d0412727ae5f01
+    pristine_git_object: 3f5d6dd347b69fedc7b57cb6d8d7660cf2d9f580
   models/components/guardrailmodelavailabilitypolicyconfig.go:
     id: 52ceabe55e18
-    last_write_checksum: sha1:4eef7e7a1ab6e0f937d36f9ef677191282efec26
-    pristine_git_object: f9922b002e7b175aa2269ab55963b62fb1c7012e
+    last_write_checksum: sha1:a66c1f78a3fa0e7dc32ecb48f92f0815e1b0c79f
+    pristine_git_object: 2dddc2c3035c7d240e12a5691e026b77ca873ff8
   models/components/guardrailmoderationpolicyconfig.go:
     id: d951ca459064
     last_write_checksum: sha1:0882a144a514e76ece6eb4d0b5f14266c055a2a7
@@ -17241,8 +17241,8 @@ trackedFiles:
     pristine_git_object: 07ef290eecf5042c9299d2ff805257edccfe4e37
   models/components/updateguardrailrequest.go:
     id: 0a41a686a6ba
-    last_write_checksum: sha1:9b1ac3a9f1ba0947b47715d63406e430c339df90
-    pristine_git_object: 9426d9b38a774a28ae4024362d664a57b2670f45
+    last_write_checksum: sha1:fc8290c7853e5b12f3a6de180c236d820ac380ab
+    pristine_git_object: dcb9b6ad12e1f238369d3e1221e41172160e0253
   models/components/updateguardrailresponse.go:
     id: 5a3580ea8a15
     last_write_checksum: sha1:e17b7dc763b86b36d0ee259e888303506f220c9c
@@ -18317,8 +18317,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:b8fd3f825f6e5e70826b21cde0b5aee81e86d3ae
-    pristine_git_object: 57a3a075325b6949261e4c431f170410c55f1bd9
+    last_write_checksum: sha1:f95857bc43daa00de6e20853ea88a225d51473ed
+    pristine_git_object: 15ca780485334105eecb110cb0aee96007b5f9fc
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -24160,7 +24160,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Go SDK Changes:
-  * `OpenRouter.Generations.GetGeneration()`:  `response.Data.Metadata` **Added**
-  * `OpenRouter.ApiKeys.GetCurrentKeyMetadata()`:  `response.Data.DataPolicy` **Added**
+releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Guardrails.List()`:  `response.Data[].EnforceVerifiedZdr` **Added**\n* `OpenRouter.Guardrails.Create()`: \n  *  `request.Request.EnforceVerifiedZdr` **Added**\n  *  `response.Data.EnforceVerifiedZdr` **Added**\n* `OpenRouter.Guardrails.Get()`:  `response.Data.EnforceVerifiedZdr` **Added**\n* `OpenRouter.Guardrails.Update()`: \n  *  `request.UpdateGuardrailRequest.EnforceVerifiedZdr` **Added**\n  *  `response.Data.EnforceVerifiedZdr` **Added**\n* `OpenRouter.GuardrailPolicies.ListAccountPolicies()`:  `response.Data[].union(model_availability).Config.EnforceVerifiedZdr` **Added**\n* `OpenRouter.GuardrailPolicies.CreateAccountPolicy()`: \n  *  `request.Request.union(model_availability).Config.EnforceVerifiedZdr` **Added**\n  *  `response.Data.union(model_availability).Config.EnforceVerifiedZdr` **Added**\n* `OpenRouter.GuardrailPolicies.UpdateAccountPolicy()`: \n  *  `request.AccountGuardrailPolicyRequest.union(model_availability).Config.EnforceVerifiedZdr` **Added**\n  *  `response.Data.union(model_availability).Config.EnforceVerifiedZdr` **Added**\n* `OpenRouter.GuardrailPolicies.ListModelAvailabilityPolicies()`:  `response.Data[].Config.EnforceVerifiedZdr` **Added**\n* `OpenRouter.GuardrailPolicies.CreateModelAvailabilityPolicy()`: \n  *  `request.Request.Config.EnforceVerifiedZdr` **Added**\n  *  `response.Data.Config.EnforceVerifiedZdr` **Added**\n* `OpenRouter.GuardrailPolicies.GetModelAvailabilityPolicy()`:  `response.Data.Config.EnforceVerifiedZdr` **Added**\n* `OpenRouter.GuardrailPolicies.UpdateModelAvailabilityPolicy()`: \n  *  `request.UpdateModelAvailabilityGuardrailPolicyRequest.Config.EnforceVerifiedZdr` **Added**\n  *  `response.Data.Config.EnforceVerifiedZdr` **Added**\n"
