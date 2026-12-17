@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: e4a941a1ed03d6493124cdf2fe542565
+  docChecksum: 69dc3edad363dfebe1f9c74dcc0fdbcd
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.242
-  configChecksum: c68f5aa349cf23c103d23ec682119f91
+  releaseVersion: 0.9.243
+  configChecksum: f736ab8f65cc37920e151ba5146c44be
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 70696049-4cef-4b9e-8618-46fe9aaa8f91
-  pristine_commit_hash: 775bdab31ba98068b59cb737d11f2f68b395609b
-  pristine_tree_hash: e7ba3bec9416fee10ef29eef918d31e3a02dc8fa
+  generation_id: f1ffb681-0920-4f31-ad6b-9edd1eae166c
+  pristine_commit_hash: 1b68d82ef0286e2243b9376673c5b43b1d2db8fa
+  pristine_tree_hash: 6ae7d2aa006c8630bd85988ad5dc4f864873a628
 features:
   go:
     acceptHeaders: 2.81.2
@@ -4925,8 +4925,8 @@ trackedFiles:
     pristine_git_object: 29a2d26d50f144bf6e1e04263d58613a768cb8c2
   docs/models/components/generationresponsedata.mdx:
     id: a263f499e0b9
-    last_write_checksum: sha1:a12aaab5885fbf2636a388720a47ae4325813494
-    pristine_git_object: 64e4bf7f5455624d760eaefdd60b6af525e44fa1
+    last_write_checksum: sha1:a19cae75e38a5ea20ab4bbf02ee804c8bb26d026
+    pristine_git_object: cda931a8a0b50ed49da5d1ff7db7f8de533a69d3
   docs/models/components/generationresponsedataregion.mdx:
     id: 35fc9233928d
     last_write_checksum: sha1:297ddc32e91e67a3a45b5e0d8bb98ba4ab5c97c0
@@ -5659,6 +5659,14 @@ trackedFiles:
     id: acf63e94c8d5
     last_write_checksum: sha1:64eed60fef265a8a6daa4998dba5bdd6b618b664
     pristine_git_object: 369b5188783150dba702919c44b109f31beec3e4
+  docs/models/components/keydatapolicy.mdx:
+    id: a3cb413855b6
+    last_write_checksum: sha1:ff58c203704c237a0d67e10c58762767c9b4f78b
+    pristine_git_object: 17b0ad189e613855ada56fe447e2815ef2cbb645
+  docs/models/components/keydatapolicyzdrrequired.mdx:
+    id: 7942811824ac
+    last_write_checksum: sha1:0c82a56290d4cf736ea250cfecb829feedf5a5cf
+    pristine_git_object: d62faa4fab0e9feb98ae8ae213ec90e1fcaa4e81
   docs/models/components/kty.mdx:
     id: 9fbf64388540
     last_write_checksum: sha1:0bf78e3c3e5ae79fa812e9f0d996bf2ed7b5fd00
@@ -11885,12 +11893,12 @@ trackedFiles:
     pristine_git_object: f33e054b251451bcbaf4718c560746c74d91d82f
   docs/models/operations/getcurrentkeydata.mdx:
     id: 20d20b34fed5
-    last_write_checksum: sha1:f1fb412aac0c2d47a6addc12cde34f18f79ecd4b
-    pristine_git_object: f702189d345d1d0ddff08d49575abdb37eb7ecff
+    last_write_checksum: sha1:8104b538ac8af59a0fb015509c94d3d60cf29e67
+    pristine_git_object: af64ea6f692fd69dee1406cd299c0b0cfbbd2517
   docs/models/operations/getcurrentkeyresponse.mdx:
     id: 7e3452452864
-    last_write_checksum: sha1:c52d9cebad67004c858d662b7c4b1284a4494ace
-    pristine_git_object: f5b5f391fc57e4c488175702a937e13688cf9c03
+    last_write_checksum: sha1:522ceb18e3e65d008803abe600dce31cd6613176
+    pristine_git_object: ef8e8896923653cc78336fa9ef9d853f0bee24a0
   docs/models/operations/getexternaluserrequest.mdx:
     id: db4f77381086
     last_write_checksum: sha1:eac36b3d8a963aa254d569861782beab8c48ad45
@@ -15053,8 +15061,8 @@ trackedFiles:
     pristine_git_object: 9fa4e66f1b9e1a0882870f2633e90ffec3e2f698
   models/components/generationresponse.go:
     id: 89ce21b091ac
-    last_write_checksum: sha1:c4dd5bf2e87a1e2aaf4a1b5b3fb087373906b04b
-    pristine_git_object: 9b639266bc56389df55fe4f522b1d615bdb41a8a
+    last_write_checksum: sha1:2aee350bc18bda82020aa8d309b02b3ba8463183
+    pristine_git_object: 15fe69d6323c2b44ad0a1387f4ae78ef371e7645
   models/components/getbyokkeyresponse.go:
     id: 7a2bc074b2e0
     last_write_checksum: sha1:2c730a305b0f4628e664405f1a4f9e23a2285cf4
@@ -15347,6 +15355,14 @@ trackedFiles:
     id: f27baeafb562
     last_write_checksum: sha1:48bb0fd1a8e1e0a6554a843307acc9496981bb3f
     pristine_git_object: c6609cef8b6fdf65d97361b9343d230a991f8265
+  models/components/keydatapolicy.go:
+    id: da6a81c646a4
+    last_write_checksum: sha1:8dd709cd718a8fb437469e45ad7d2a6d35b8438c
+    pristine_git_object: f6bc379b9625a9d55eae5f697ae954ba57b95530
+  models/components/keydatapolicyzdrrequired.go:
+    id: 9c61a9e037da
+    last_write_checksum: sha1:29d43caa11e26227ff6f8e179e28b07c16951e56
+    pristine_git_object: a26bab8041db23c3086ddc3e9da5805a5ad13ab7
   models/components/legacychatcontentvideo.go:
     id: daaa9b664875
     last_write_checksum: sha1:ae50ecd6696a611eeffa082c8943da850bcde064
@@ -17773,8 +17789,8 @@ trackedFiles:
     pristine_git_object: 8918a21b87b3c851b8ae6e1232aaccbda3c63c2a
   models/operations/getcurrentkey.go:
     id: 86ac716d02ab
-    last_write_checksum: sha1:0271a84f7ec3ea18a831b97f1c244ea7b7bcfc67
-    pristine_git_object: 50441d1dfab43a89b7833582c7999b2449c21994
+    last_write_checksum: sha1:445f817c2e2dbe63c49c9a44e490e85991de6f35
+    pristine_git_object: d4732edc157cbc46ecbe6faf9ae2abfcd209a552
   models/operations/getexternaluser.go:
     id: 48e44d6edabb
     last_write_checksum: sha1:d2f86abf871c3eb80198af4b2e6ac962166e3fe3
@@ -18301,8 +18317,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:e0cd2869820968d990ef46c513c36a3736cf7b4c
-    pristine_git_object: c338385ceddc4ed9979343aa1eb276276958e7a3
+    last_write_checksum: sha1:b8fd3f825f6e5e70826b21cde0b5aee81e86d3ae
+    pristine_git_object: 57a3a075325b6949261e4c431f170410c55f1bd9
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -18809,7 +18825,7 @@ examples:
     speakeasy-default-get-current-key:
       responses:
         "200":
-          application/json: {"data": {"allowed_data_regions": ["global", "europe", "us"], "budgets": [{"budget_id": null, "guardrail_id": "0df9e665-d932-5740-b2c7-b52af166bc11", "include_byok": false, "limit_usd": 50, "remaining_usd": 17.5, "reset_interval": "weekly", "resets_at": "2026-10-12T00:00:00.000Z", "scope": "member", "spend_usd": 32.5}], "byok_usage": 17.38, "byok_usage_daily": 17.38, "byok_usage_monthly": 17.38, "byok_usage_weekly": 17.38, "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000", "effective_budget": {"budget_id": null, "guardrail_id": "0df9e665-d932-5740-b2c7-b52af166bc11", "include_byok": false, "limit_usd": 50, "remaining_usd": 17.5, "reset_interval": "weekly", "resets_at": "2026-10-12T00:00:00.000Z", "scope": "member", "spend_usd": 32.5}, "free_model_daily_requests": {"limit": 50, "remaining": 38, "used": 12}, "include_byok_in_limit": false, "is_free_tier": false, "is_management_key": false, "is_provisioning_key": false, "label": "sk-or-v1-au7...890", "limit": 100, "limit_remaining": 74.5, "limit_reset": "monthly", "organization_id": null, "rate_limit": {"interval": "1h", "note": "This field is deprecated and safe to ignore.", "requests": 1000}, "usage": 25.5, "usage_daily": 25.5, "usage_monthly": 25.5, "usage_weekly": 25.5, "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}}
+          application/json: {"data": {"allowed_data_regions": ["global", "europe", "us"], "budgets": [{"budget_id": null, "guardrail_id": "0df9e665-d932-5740-b2c7-b52af166bc11", "include_byok": false, "limit_usd": 50, "remaining_usd": 17.5, "reset_interval": "weekly", "resets_at": "2026-10-12T00:00:00.000Z", "scope": "member", "spend_usd": 32.5}], "byok_usage": 17.38, "byok_usage_daily": 17.38, "byok_usage_monthly": 17.38, "byok_usage_weekly": 17.38, "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000", "data_policy": {"free_model_training_disabled": true, "paid_model_training_disabled": true, "zdr_required": {"anthropic": true, "google": true, "openai": true, "other": true, "xai": true}}, "effective_budget": {"budget_id": null, "guardrail_id": "0df9e665-d932-5740-b2c7-b52af166bc11", "include_byok": false, "limit_usd": 50, "remaining_usd": 17.5, "reset_interval": "weekly", "resets_at": "2026-10-12T00:00:00.000Z", "scope": "member", "spend_usd": 32.5}, "free_model_daily_requests": {"limit": 50, "remaining": 38, "used": 12}, "include_byok_in_limit": false, "is_free_tier": false, "is_management_key": false, "is_provisioning_key": false, "label": "sk-or-v1-au7...890", "limit": 100, "limit_remaining": 74.5, "limit_reset": "monthly", "organization_id": null, "rate_limit": {"interval": "1h", "note": "This field is deprecated and safe to ignore.", "requests": 1000}, "usage": 25.5, "usage_daily": 25.5, "usage_monthly": 25.5, "usage_weekly": 25.5, "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}}
         "401":
           application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
         "500":
@@ -24144,3 +24160,7 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Go SDK Changes:
+  * `OpenRouter.Generations.GetGeneration()`:  `response.Data.Metadata` **Added**
+  * `OpenRouter.ApiKeys.GetCurrentKeyMetadata()`:  `response.Data.DataPolicy` **Added**
