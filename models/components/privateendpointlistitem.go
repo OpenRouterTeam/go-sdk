@@ -17,7 +17,7 @@ type PrivateEndpointListItem struct {
 	ProviderName string `json:"provider_name"`
 	// Lifecycle state. `draft` endpoints are not routable until validated and activated; `disabled` endpoints are activated but temporarily not routable.
 	Status PrivateEndpointStatus `json:"status"`
-	// Whether your organization manages this endpoint. `false` means your organization has a routing grant but someone else, usually OpenRouter, manages the endpoint, so get, update, delete and state-change calls return 404. Check `status` for whether the endpoint is currently routable.
+	// Whether your organization manages this endpoint. `false` means your organization has a routing grant but someone else, usually OpenRouter, manages the endpoint, so get, update, delete and state-change calls return 403 `endpoint_not_managed`. Check `status` for whether the endpoint is currently routable.
 	IsOwner bool `json:"is_owner"`
 }
 
