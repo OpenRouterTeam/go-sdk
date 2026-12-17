@@ -148,12 +148,14 @@ func (e *AgentMessageItemTypeInputImage) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// AgentMessageItemContentInputImage - Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image.
+// AgentMessageItemContentInputImage - Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image. prompt_cache_breakpoint is forwarded only for image_url inputs; it is ignored when the image is sent by file_id.
 type AgentMessageItemContentInputImage struct {
 	Detail   AgentMessageItemDetail                    `json:"detail"`
 	FileID   optionalnullable.OptionalNullable[string] `json:"file_id,omitzero"`
 	ImageURL optionalnullable.OptionalNullable[string] `json:"image_url,omitzero"`
-	Type     AgentMessageItemTypeInputImage            `json:"type"`
+	// Marks an explicit prompt-cache boundary on this content block (OpenAI-style). Everything through the block carrying this marker is part of the candidate cached prefix. Supported natively by OpenAI GPT-5.6 and newer; on providers that use Anthropic-style `cache_control`, OpenRouter converts the marker to that format automatically. `ttl` ("30m" or "12h") overrides the request-level `prompt_cache_options.ttl` for this boundary; 12h writes bill at the higher cache-write rate.
+	PromptCacheBreakpoint optionalnullable.OptionalNullable[PromptCacheBreakpoint] `json:"prompt_cache_breakpoint,omitzero"`
+	Type                  AgentMessageItemTypeInputImage                           `json:"type"`
 }
 
 func (a AgentMessageItemContentInputImage) MarshalJSON() ([]byte, error) {
@@ -186,6 +188,13 @@ func (a *AgentMessageItemContentInputImage) GetImageURL() optionalnullable.Optio
 		return nil
 	}
 	return a.ImageURL
+}
+
+func (a *AgentMessageItemContentInputImage) GetPromptCacheBreakpoint() optionalnullable.OptionalNullable[PromptCacheBreakpoint] {
+	if a == nil {
+		return nil
+	}
+	return a.PromptCacheBreakpoint
 }
 
 func (a *AgentMessageItemContentInputImage) GetType() AgentMessageItemTypeInputImage {
