@@ -25,12 +25,13 @@ type GuardrailModelAvailabilityPolicyConfig struct {
 	EnforceZdrOpenai               optionalnullable.OptionalNullable[bool]     `json:"enforce_zdr_openai,omitzero"`
 	EnforceZdrOther                optionalnullable.OptionalNullable[bool]     `json:"enforce_zdr_other,omitzero"`
 	EnforceZdrXai                  optionalnullable.OptionalNullable[bool]     `json:"enforce_zdr_xai,omitzero"`
-	IgnoredModels                  optionalnullable.OptionalNullable[[]string] `json:"ignored_models,omitzero"`
-	IgnoredProviders               optionalnullable.OptionalNullable[[]string] `json:"ignored_providers,omitzero"`
-	PlatformBannedAuthors          optionalnullable.OptionalNullable[[]string] `json:"platform_banned_authors,omitzero"`
-	PlatformBannedModels           optionalnullable.OptionalNullable[[]string] `json:"platform_banned_models,omitzero"`
-	PlatformBannedProviders        optionalnullable.OptionalNullable[[]string] `json:"platform_banned_providers,omitzero"`
-	RequireEuDataRegion            optionalnullable.OptionalNullable[bool]     `json:"require_eu_data_region,omitzero"`
+	// Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+	IgnoredModels           optionalnullable.OptionalNullable[[]string] `json:"ignored_models,omitzero"`
+	IgnoredProviders        optionalnullable.OptionalNullable[[]string] `json:"ignored_providers,omitzero"`
+	PlatformBannedAuthors   optionalnullable.OptionalNullable[[]string] `json:"platform_banned_authors,omitzero"`
+	PlatformBannedModels    optionalnullable.OptionalNullable[[]string] `json:"platform_banned_models,omitzero"`
+	PlatformBannedProviders optionalnullable.OptionalNullable[[]string] `json:"platform_banned_providers,omitzero"`
+	RequireEuDataRegion     optionalnullable.OptionalNullable[bool]     `json:"require_eu_data_region,omitzero"`
 }
 
 func (g GuardrailModelAvailabilityPolicyConfig) MarshalJSON() ([]byte, error) {
