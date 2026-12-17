@@ -2,11 +2,14 @@
 
 package components
 
+// UpdateScimGroupMappingRequestRole - Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
 type UpdateScimGroupMappingRequestRole string
 
 const (
-	UpdateScimGroupMappingRequestRoleAdmin  UpdateScimGroupMappingRequestRole = "admin"
-	UpdateScimGroupMappingRequestRoleMember UpdateScimGroupMappingRequestRole = "member"
+	UpdateScimGroupMappingRequestRoleAdmin            UpdateScimGroupMappingRequestRole = "admin"
+	UpdateScimGroupMappingRequestRoleMember           UpdateScimGroupMappingRequestRole = "member"
+	UpdateScimGroupMappingRequestRoleViewer           UpdateScimGroupMappingRequestRole = "viewer"
+	UpdateScimGroupMappingRequestRoleRestrictedViewer UpdateScimGroupMappingRequestRole = "restricted_viewer"
 )
 
 func (e UpdateScimGroupMappingRequestRole) ToPointer() *UpdateScimGroupMappingRequestRole {
@@ -17,7 +20,7 @@ func (e UpdateScimGroupMappingRequestRole) ToPointer() *UpdateScimGroupMappingRe
 func (e *UpdateScimGroupMappingRequestRole) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "admin", "member":
+		case "admin", "member", "viewer", "restricted_viewer":
 			return true
 		}
 	}
@@ -25,6 +28,7 @@ func (e *UpdateScimGroupMappingRequestRole) IsExact() bool {
 }
 
 type UpdateScimGroupMappingRequest struct {
+	// Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
 	Role UpdateScimGroupMappingRequestRole `json:"role"`
 }
 
