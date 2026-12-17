@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 58f79c956e350f5dd5e1f154169041e0
+  docChecksum: e4a941a1ed03d6493124cdf2fe542565
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.241
-  configChecksum: d1b75748b10cce6f24ff0557997eb3ad
+  releaseVersion: 0.9.242
+  configChecksum: c68f5aa349cf23c103d23ec682119f91
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: ccb83bb9-87eb-45e2-8a26-e4a9a6b9bc4d
-  pristine_commit_hash: 19ad62871bb27de42f364f794e87f81ea4161200
-  pristine_tree_hash: 60d946a920c031df73ac8d0b0fe61f97f0c59b56
+  generation_id: 70696049-4cef-4b9e-8618-46fe9aaa8f91
+  pristine_commit_hash: 775bdab31ba98068b59cb737d11f2f68b395609b
+  pristine_tree_hash: e7ba3bec9416fee10ef29eef918d31e3a02dc8fa
 features:
   go:
     acceptHeaders: 2.81.2
@@ -8549,8 +8549,8 @@ trackedFiles:
     pristine_git_object: 2ac3f43436e6728e84fbc6390055b85427140ed1
   docs/models/components/privateendpointlistitem.mdx:
     id: 47ebb21b6a73
-    last_write_checksum: sha1:bbb7fca5edd374e3cfd806df418ae512a8030c63
-    pristine_git_object: cd55a28ef1a3b9937d36cabb26a258f3dcbe44cc
+    last_write_checksum: sha1:e181a78c7def363b9c33bc28677d4c491c6595d0
+    pristine_git_object: a8621c8663a1d7d5a0a4651fbd349ccf4ad78063
   docs/models/components/privateendpointparametercheck.mdx:
     id: 2c8a831e1ab2
     last_write_checksum: sha1:693dd24d00d8bb012f6bed312e53ceac6ce46748
@@ -12937,8 +12937,8 @@ trackedFiles:
     pristine_git_object: 5ed00891c6d3dc46094342ff8388773957be2618
   docs/sdks/privateendpoints/README.mdx:
     id: 54dee70b8cc7
-    last_write_checksum: sha1:66f998d1cc5100054abe6973ea8c047562eb372c
-    pristine_git_object: 3cba51b586a27eee1c86639e6f7c30d2ca1f22dd
+    last_write_checksum: sha1:68169a7db605d971a7af3148898dc15177ce61b2
+    pristine_git_object: d29824d498c750fd5b9841847b53bcef9c2f6aea
   docs/sdks/privateproviders/README.mdx:
     id: 517c31195442
     last_write_checksum: sha1:f443997da386e4cea0acad4280cc639538ab6256
@@ -16369,8 +16369,8 @@ trackedFiles:
     pristine_git_object: a6c8ff3adaa23bc000d0968cdf416c7138cf1146
   models/components/privateendpointlistitem.go:
     id: 18d301cd22cf
-    last_write_checksum: sha1:e3b7f83e59839db9d435fd63c107c664bf1e1180
-    pristine_git_object: f5c825a2c84f63f2764dff68ebabd7c50f847d0a
+    last_write_checksum: sha1:e7018ba2c5a5556e6ce2d609d2cd792e446a7396
+    pristine_git_object: 6fae07a26e327e7e3f8483811e026adaadb3e73b
   models/components/privateendpointparametercheck.go:
     id: e98d4867903d
     last_write_checksum: sha1:20c4243d49c01d058a8e6efc527e713282ff80aa
@@ -18301,8 +18301,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:c844db6b1d30cf74cea8b6790f4088af385372ef
-    pristine_git_object: d75f8c6b8e4b5e8fe3f15499107de2600d56483d
+    last_write_checksum: sha1:e0cd2869820968d990ef46c513c36a3736cf7b4c
+    pristine_git_object: c338385ceddc4ed9979343aa1eb276276958e7a3
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -18321,8 +18321,8 @@ trackedFiles:
     pristine_git_object: b94de2e3bb3600d57ff9f5ad95c8448ded15112e
   privateendpoints.go:
     id: 7d1332a9f3d6
-    last_write_checksum: sha1:7f553cdf905a89db84ad95580cbb01e19bb5c52e
-    pristine_git_object: 2c600c226978c1975e7e937f9cded971f5772a0e
+    last_write_checksum: sha1:740296efbb29fb620bf5370bf6a3ed938849cc08
+    pristine_git_object: babf910852605e7a10670d205e7bd954b232f2e8
   privateproviders.go:
     id: 6bf379ba5780
     last_write_checksum: sha1:361191cc22d1a00077dcbd7702ced5e498da6b74
@@ -24144,4 +24144,3 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Batch.CreateBatches()`:  `response.Results[].Response.Body.union(OpenResponsesResult).Instructions.union(Array<>)[].union(class (0)).Content.union(Array<>)[].union(input_image).PromptCacheBreakpoint` **Added**\n* `OpenRouter.Batch.GetBatches()`:  `response.Results[].Response.Body.union(OpenResponsesResult).Instructions.union(Array<>)[].union(OpenAIResponseCustomToolCallOutput).Output.union(Array<>)[].union(input_image).PromptCacheBreakpoint` **Added**\n* `OpenRouter.Batch.Cancel()`:  `response.Results[].Response.Body.union(OpenResponsesResult).Instructions.union(Array<>)[].union(OpenAIResponseCustomToolCallOutput).Output.union(Array<>)[].union(input_image).PromptCacheBreakpoint` **Added**\n* `OpenRouter.Batch.GetResults()`:  `response.Data[].Response.Body.union(OpenResponsesResult).Instructions.union(Array<>)[].union(OpenAIResponseInputMessageItem).Content[].union(input_image).PromptCacheBreakpoint` **Added**\n* `OpenRouter.Presets.CreatePresetsChatCompletions()`: \n  *  `request.ChatRequest.Tools[]` **Changed**\n* `OpenRouter.Presets.CreatePresetsMessages()`: \n  *  `request.MessagesRequest.Tools[].union(OpenRouterWebSearchServerTool).Parameters` **Changed**\n* `OpenRouter.Presets.CreatePresetsResponses()`:  `request.ResponsesRequest` **Changed**\n"

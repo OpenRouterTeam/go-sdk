@@ -1133,7 +1133,7 @@ func (s *PrivateEndpoints) Delete(ctx context.Context, id string, draftOnly *ope
 }
 
 // Get a private endpoint
-// Get one private endpoint with its upstream configuration and current pricing. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+// Get one private endpoint your organization manages, with its upstream configuration and current pricing. For an endpoint your organization can route to but does not manage (`is_owner: false` in the list), returns 403 `endpoint_not_managed`. [Management key](/docs/guides/overview/auth/management-api-keys) required.
 func (s *PrivateEndpoints) Get(ctx context.Context, id string, opts ...operations.Option) (*components.PrivateEndpointResponse, error) {
 	request := operations.GetPrivateEndpointRequest{
 		ID: id,
