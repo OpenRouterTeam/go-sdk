@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 4a279badbfd7571ca1e44df854812ba3
+  docChecksum: d65d48eee62f1e207294d73d7b890e95
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.239
-  configChecksum: 53fed4953ef0c6766af98fd077bec3a9
+  releaseVersion: 0.9.240
+  configChecksum: 0ab7cee79dbc5c8ab0e8cbd80e4295b0
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 7ad336fd-28cd-4f0f-b2b7-e7f909df3448
-  pristine_commit_hash: 235712db3b520b6618ef91c61a18ba1ae5730c52
-  pristine_tree_hash: 66cdeec41a5c8397ffa5eb6fbdc79cd3f0a00a4e
+  generation_id: 92907d79-a5f0-4bd6-990f-b9c13b5977f8
+  pristine_commit_hash: 410ddd8e2511e24eab0da7dbad74d0e5e55f1105
+  pristine_tree_hash: da1ca46dcfc23c02abcda427830ab6c10d94232a
 features:
   go:
     acceptHeaders: 2.81.2
@@ -3117,12 +3117,12 @@ trackedFiles:
     pristine_git_object: db513beb8f2dd85c0e3f7f65f40fb6b516eab4e4
   docs/models/components/createscimgroupmappingrequest.mdx:
     id: 7a850ab74f21
-    last_write_checksum: sha1:e0c34009618f1a12b1bc52adf904a91f6bae0215
-    pristine_git_object: 22007b8a572d944fc4af399094fc38650b2fe64a
+    last_write_checksum: sha1:8466fe9169a977f72095fef910b0fc69be13ded5
+    pristine_git_object: d3294f7e6b7d6edf6f61b4a7c986b89cd786eeef
   docs/models/components/createscimgroupmappingrequestrole.mdx:
     id: ee57c11b1872
-    last_write_checksum: sha1:1614c790819082f8fb0c46eb5704466e2495acec
-    pristine_git_object: a5a54cafd3e719d016e84cce1c08cb9fdfd7125b
+    last_write_checksum: sha1:4adc12972b7db9407c35dec06e9cc7f695a49888
+    pristine_git_object: 155f1ebc7f9110350402ea0425a122d24074df6d
   docs/models/components/createscimgroupmappingresponse.mdx:
     id: 9147d1a5b953
     last_write_checksum: sha1:0babd6b2fb5f383de032edcc8b40bb4d77e3a4c6
@@ -9337,12 +9337,12 @@ trackedFiles:
     pristine_git_object: 898647405b231f5c67061f463e240377e53b56f6
   docs/models/components/scimgroupmapping.mdx:
     id: b045cf8b3e81
-    last_write_checksum: sha1:0ce8de26e736854c675a24578ccf870b3ebd7901
-    pristine_git_object: dbb6faef129e6a5dfe427348ec51527005e40e1b
+    last_write_checksum: sha1:fe39c11d8dc3fed1df47e04b1696ff54625052f9
+    pristine_git_object: 96b4bb4cf895af0b318fa3cc9153c3d845f3d2ec
   docs/models/components/scimgroupmappingrole.mdx:
     id: 93261006c44b
-    last_write_checksum: sha1:68ca229f5e0f0003ae57db958ce7bf70b085422b
-    pristine_git_object: fe25a1e0d22aba5c3da66da3c200982fe61b23e5
+    last_write_checksum: sha1:183fd210470ae8241ebf413bf9d44e1388af163e
+    pristine_git_object: 9c9f5482f9fadef4c80d43c4a283dddf498bba0c
   docs/models/components/scimgroupoptout.mdx:
     id: 756be92d2ee6
     last_write_checksum: sha1:553e28b35362b2d143a99356df7479043ae267cf
@@ -10905,12 +10905,12 @@ trackedFiles:
     pristine_git_object: 1a1084fd4db02ac6787c0762dadc71d3b553de26
   docs/models/components/updatescimgroupmappingrequest.mdx:
     id: 8462b717a788
-    last_write_checksum: sha1:b924175fee7e804188508772aa9420f5fbe68dfb
-    pristine_git_object: 38a4bc17b353f4ef6cc5069df62a922c2c3fc1ef
+    last_write_checksum: sha1:8549e430d7737b797625f5f8dfe210c20aa0ccc1
+    pristine_git_object: 83ef09867629e1c2b3ebf1a5de6675a2d9d8f3fa
   docs/models/components/updatescimgroupmappingrequestrole.mdx:
     id: 79ce28ad4836
-    last_write_checksum: sha1:e70646a5d38d62609b8cd43376671d804893dddb
-    pristine_git_object: 703d68284097a99d7b95c457bf686e854b12edf9
+    last_write_checksum: sha1:3d1f16577e708003215f26261d53db4eeb01ef41
+    pristine_git_object: 0c25c103aea2680cf53a217b27c88f15635aafa8
   docs/models/components/updatescimgroupmappingresponse.mdx:
     id: 2870d7cc7f39
     last_write_checksum: sha1:3e97c77b1b3a7bf19acd3d96cafe4bc82ea31655
@@ -14413,8 +14413,8 @@ trackedFiles:
     pristine_git_object: 5a6ac56eec78d523c1c4403efd118a07ca392f83
   models/components/createscimgroupmappingrequest.go:
     id: d0877fd73b57
-    last_write_checksum: sha1:0cac272fcedc1714c806037c85815c830f7d4de5
-    pristine_git_object: a078f782f0292f5346948a21c6339c78f1f3a98d
+    last_write_checksum: sha1:0b074184bde29cd54e1af071dde63b7493e5785a
+    pristine_git_object: 99522bd1a535e0288b7fe314233998351b94a896
   models/components/createscimgroupmappingresponse.go:
     id: 741f63582f28
     last_write_checksum: sha1:425dd3aaab2dee0c3c4012be7c741e2b180b5b04
@@ -16673,8 +16673,8 @@ trackedFiles:
     pristine_git_object: ff6bef48ab36bc94c2b39c659142e814e9324889
   models/components/scimgroupmapping.go:
     id: 747afa308358
-    last_write_checksum: sha1:4cc002cc93ce7685274d7ca3cd1453fa545c5133
-    pristine_git_object: 9038466204f4af6a0c7a442079bfd6b40b4cfaa7
+    last_write_checksum: sha1:ca142f01871bbd593d7d9373aabf4795dc871bc9
+    pristine_git_object: d2f424d32c0e8145eb555afe6bf84274135b6089
   models/components/scimgroupoptout.go:
     id: 669c802d90e2
     last_write_checksum: sha1:339d0c3281024d6e9a9671bf7eeff0251d6440da
@@ -17273,8 +17273,8 @@ trackedFiles:
     pristine_git_object: 0d5f19a47c0a0c23227c2676b7cea18db5f3fc1c
   models/components/updatescimgroupmappingrequest.go:
     id: 4963afd201a4
-    last_write_checksum: sha1:95039b12fec3c92275510b1d1fd7d14189d0a797
-    pristine_git_object: f821196325d6b3a6cc236df3aaff132108406f62
+    last_write_checksum: sha1:357fe00fb7a438cda90aef0f063956bece76f706
+    pristine_git_object: b6b321beaeb096783273823d4c318ca4cf91dba7
   models/components/updatescimgroupmappingresponse.go:
     id: a950bff3d00e
     last_write_checksum: sha1:322f5a761665080482d189d3c85f57ed187875c1
@@ -18301,8 +18301,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:f3bb0e4617655f799b4c80178bad08ec108e76b8
-    pristine_git_object: 8e46b69ac49c05a37297c0d09779a34d7dc230e6
+    last_write_checksum: sha1:d76b415f383afe2be9b3558baf6a983b37f18521
+    pristine_git_object: dd79f612bac11d754c74ff931ba04eaa2f42ae86
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -24144,4 +24144,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Alpha.Decisions.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Alpha.Extractions.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Tts.CreateSpeech()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Tts.CreateSpeechJob()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Stt.CreateTranscription()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Batch.CreateBatches()`: \n  *  `request.Request.Provider.Only[].union(ProviderName).Enum(ornn)` **Added**\n* `OpenRouter.Byok.List()`: \n  *  `request.Provider` **Changed**\n  *  `response.Data[].Provider.Enum(ornn)` **Added**\n* `OpenRouter.Byok.Create()`: \n  *  `request.Request.Provider.Enum(ornn)` **Added**\n  *  `response.Data.Provider.Enum(ornn)` **Added**\n* `OpenRouter.Byok.Get()`:  `response.Data.Provider.Enum(ornn)` **Added**\n* `OpenRouter.Byok.Update()`:  `response.Data.Provider.Enum(ornn)` **Added**\n* `OpenRouter.Decisions.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Embeddings.Generate()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Endpoints.ListZdrEndpoints()`:  `response.Data[].ProviderName.Enum(ornn)` **Added**\n* `OpenRouter.Endpoints.List()`:  `response.Data.Endpoints[].ProviderName.Enum(ornn)` **Added**\n* `OpenRouter.Generations.GetGeneration()`:  `response.Data.ProviderResponses[].ProviderName.Enum(ornn)` **Added**\n* `OpenRouter.Images.CreateJob()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.Presets.CreatePresetsChatCompletions()`: \n  *  `request.ChatRequest.Provider` **Changed**\n* `OpenRouter.Presets.CreatePresetsMessages()`: \n  *  `request.MessagesRequest.Provider` **Changed**\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.Provider` **Changed**\n* `OpenRouter.Rerank.Rerank()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.SystemOne.Create()`: \n  *  `request.Request.Provider` **Changed**\n* `OpenRouter.VideoGeneration.Generate()`: \n  *  `request.Request.Provider` **Changed**\n"
+releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Scim.ListMappings()`:  `response.Data[].Role` **Changed**\n* `OpenRouter.Scim.Create()`: \n  *  `request.Request.Role` **Changed**\n  *  `response.Data.Role` **Changed**\n* `OpenRouter.Scim.Read()`:  `response.Data.Role` **Changed**\n* `OpenRouter.Scim.Update()`: \n  *  `request.UpdateScimGroupMappingRequest.Role` **Changed**\n  *  `response.Data.Role` **Changed**\n"

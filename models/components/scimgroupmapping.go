@@ -2,11 +2,14 @@
 
 package components
 
+// ScimGroupMappingRole - Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
 type ScimGroupMappingRole string
 
 const (
-	ScimGroupMappingRoleAdmin  ScimGroupMappingRole = "admin"
-	ScimGroupMappingRoleMember ScimGroupMappingRole = "member"
+	ScimGroupMappingRoleAdmin            ScimGroupMappingRole = "admin"
+	ScimGroupMappingRoleMember           ScimGroupMappingRole = "member"
+	ScimGroupMappingRoleViewer           ScimGroupMappingRole = "viewer"
+	ScimGroupMappingRoleRestrictedViewer ScimGroupMappingRole = "restricted_viewer"
 )
 
 func (e ScimGroupMappingRole) ToPointer() *ScimGroupMappingRole {
@@ -17,7 +20,7 @@ func (e ScimGroupMappingRole) ToPointer() *ScimGroupMappingRole {
 func (e *ScimGroupMappingRole) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "admin", "member":
+		case "admin", "member", "viewer", "restricted_viewer":
 			return true
 		}
 	}
@@ -25,13 +28,14 @@ func (e *ScimGroupMappingRole) IsExact() bool {
 }
 
 type ScimGroupMapping struct {
-	CreatedAt      string               `json:"created_at"`
-	ID             string               `json:"id"`
-	OrganizationID string               `json:"organization_id"`
-	Role           ScimGroupMappingRole `json:"role"`
-	ScimGroupID    string               `json:"scim_group_id"`
-	UpdatedAt      string               `json:"updated_at"`
-	WorkspaceID    string               `json:"workspace_id"`
+	CreatedAt      string `json:"created_at"`
+	ID             string `json:"id"`
+	OrganizationID string `json:"organization_id"`
+	// Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+	Role        ScimGroupMappingRole `json:"role"`
+	ScimGroupID string               `json:"scim_group_id"`
+	UpdatedAt   string               `json:"updated_at"`
+	WorkspaceID string               `json:"workspace_id"`
 }
 
 func (s *ScimGroupMapping) GetCreatedAt() string {
