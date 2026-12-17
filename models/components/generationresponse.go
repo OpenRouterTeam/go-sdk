@@ -3,6 +3,7 @@
 package components
 
 import (
+	"github.com/OpenRouterTeam/go-sdk/internal/utils"
 	"github.com/OpenRouterTeam/go-sdk/optionalnullable"
 )
 
@@ -93,6 +94,8 @@ type GenerationResponseData struct {
 	IsBYOK bool `json:"is_byok"`
 	// Total latency in milliseconds
 	Latency *float64 `json:"latency"`
+	// Metadata stored on this generation: the request body `metadata` plus custom `trace` keys. Present only when the workspace has request metadata storage enabled and the generation has metadata.
+	Metadata map[string]string `json:"metadata,omitzero"`
 	// Model used for the generation
 	Model string `json:"model"`
 	// Moderation latency in milliseconds
@@ -163,6 +166,17 @@ type GenerationResponseData struct {
 	WebSearchEngine *string `json:"web_search_engine"`
 	// ID of the workspace this generation is attributed to. Null for accounts without workspaces. Generations created before workspace resolution existed are attributed to the account default workspace.
 	WorkspaceID *string `json:"workspace_id"`
+}
+
+func (g GenerationResponseData) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(g, "", false)
+}
+
+func (g *GenerationResponseData) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &g, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (g *GenerationResponseData) GetAPIType() *APIType {
@@ -261,6 +275,13 @@ func (g *GenerationResponseData) GetLatency() *float64 {
 		return nil
 	}
 	return g.Latency
+}
+
+func (g *GenerationResponseData) GetMetadata() map[string]string {
+	if g == nil {
+		return nil
+	}
+	return g.Metadata
 }
 
 func (g *GenerationResponseData) GetModel() string {
