@@ -19,6 +19,7 @@ type GuardrailModelAvailabilityPolicyConfig struct {
 	EnableFreeModelTraining        optionalnullable.OptionalNullable[bool]     `json:"enable_free_model_training,omitzero"`
 	EnablePaidModelTraining        optionalnullable.OptionalNullable[bool]     `json:"enable_paid_model_training,omitzero"`
 	EnforceFirstPartyHarnessModels optionalnullable.OptionalNullable[bool]     `json:"enforce_first_party_harness_models,omitzero"`
+	EnforceVerifiedZdr             optionalnullable.OptionalNullable[bool]     `json:"enforce_verified_zdr,omitzero"`
 	EnforceZdr                     optionalnullable.OptionalNullable[bool]     `json:"enforce_zdr,omitzero"`
 	EnforceZdrAnthropic            optionalnullable.OptionalNullable[bool]     `json:"enforce_zdr_anthropic,omitzero"`
 	EnforceZdrGoogle               optionalnullable.OptionalNullable[bool]     `json:"enforce_zdr_google,omitzero"`
@@ -120,6 +121,13 @@ func (g *GuardrailModelAvailabilityPolicyConfig) GetEnforceFirstPartyHarnessMode
 		return nil
 	}
 	return g.EnforceFirstPartyHarnessModels
+}
+
+func (g *GuardrailModelAvailabilityPolicyConfig) GetEnforceVerifiedZdr() optionalnullable.OptionalNullable[bool] {
+	if g == nil {
+		return nil
+	}
+	return g.EnforceVerifiedZdr
 }
 
 func (g *GuardrailModelAvailabilityPolicyConfig) GetEnforceZdr() optionalnullable.OptionalNullable[bool] {
