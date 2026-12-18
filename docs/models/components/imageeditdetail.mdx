@@ -1,0 +1,15 @@
+---
+title: "ImageEditDetail"
+---
+
+Encrypted provider state for continuing an edit of a generated image, such as OpenAI gpt-image `encrypted_edit_state` or the Gemini image `thoughtSignature`.
+
+
+## Fields
+
+| Field                                                                                | Type                                                                                 | Required                                                                             | Description                                                                          |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `Data`                                                                               | `string`                                                                             | ✔️                                                                   | Opaque provider state. Pass it back unchanged.                                       |
+| `Format`                                                                             | [components.ImageEditDetailFormat](../../models/components/imageeditdetailformat.mdx) | ✔️                                                                   | N/A                                                                                  |
+| `ID`                                                                                 | `*string`                                                                            | ➖                                                                   | Provider identifier of the generation the state belongs to, when it returns one.     |
+| `Type`                                                                               | [components.ImageEditDetailType](../../models/components/imageeditdetailtype.mdx)     | ✔️                                                                   | N/A                                                                                  |

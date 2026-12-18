@@ -8,6 +8,8 @@ import (
 
 // BatchImageGenerationImage - A generated image, as a link to its stored copy
 type BatchImageGenerationImage struct {
+	// Encrypted provider state for continuing an edit of this image, such as OpenAI gpt-image `encrypted_edit_state` or the Gemini image `thoughtSignature`. Pass the entries back unchanged as `image_edit_details`, together with this image in `input_references`, on a follow-up image-to-image request to the same provider. Present only when the provider returned it.
+	ImageEditDetails []ImageEditDetail `json:"image_edit_details,omitzero"`
 	// Layer metadata, present when the request asked the provider to split the image into layers (Seedream: `provider.options.seed.layer_decomposition: true` with the required `layer_decomposition_options.max_images`, 2 to 16). Decomposition requires `n` to be 1 or omitted; the response returns up to `max_images` images (the base image plus its layers).
 	Layer *ImageGenerationLayer `json:"layer,omitzero"`
 	// Media type (MIME type) of the image, e.g. `image/png`, `image/jpeg`, `image/webp`, `image/svg+xml`. May be omitted if the format could not be determined.
@@ -24,6 +26,13 @@ func (b *BatchImageGenerationImage) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (b *BatchImageGenerationImage) GetImageEditDetails() []ImageEditDetail {
+	if b == nil {
+		return nil
+	}
+	return b.ImageEditDetails
 }
 
 func (b *BatchImageGenerationImage) GetLayer() *ImageGenerationLayer {
