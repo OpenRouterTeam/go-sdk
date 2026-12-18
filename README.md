@@ -13,7 +13,7 @@ To learn more, see the [API Reference](https://openrouter.ai/docs/sdks/go/api-re
 > This SDK is in **beta**. Pin to a specific version to avoid unexpected breaking changes:
 >
 > ```bash
-> go get github.com/OpenRouterTeam/go-sdk@v0.9.245
+> go get github.com/OpenRouterTeam/go-sdk@v0.9.246
 > ```
 
 <!-- No Summary [summary] -->
@@ -921,14 +921,14 @@ func main() {
 			),
 			"team": components.CreateDecisionsRequestQuestionsChoice(
 				components.DecisionsChoiceQuestion{
-					Criteria: map[string]*components.Criteria{
-						"account": openrouter.Pointer(components.CreateCriteriaStr(
+					Criteria: map[string]*components.DecisionsChoiceQuestionCriteria{
+						"account": openrouter.Pointer(components.CreateDecisionsChoiceQuestionCriteriaStr(
 							"Login, permissions, or profile issues.",
 						)),
-						"frontend": openrouter.Pointer(components.CreateCriteriaStr(
+						"frontend": openrouter.Pointer(components.CreateDecisionsChoiceQuestionCriteriaStr(
 							"Rendering, layout, or browser compatibility issues.",
 						)),
-						"payments": openrouter.Pointer(components.CreateCriteriaStr(
+						"payments": openrouter.Pointer(components.CreateDecisionsChoiceQuestionCriteriaStr(
 							"Checkout, billing, or payment processing issues.",
 						)),
 					},

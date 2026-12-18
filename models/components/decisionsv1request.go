@@ -23,6 +23,7 @@ const (
 	DecisionsV1RequestQuestionsTypeExtractNumber      DecisionsV1RequestQuestionsType = "extract_number"
 	DecisionsV1RequestQuestionsTypeExtractText        DecisionsV1RequestQuestionsType = "extract_text"
 	DecisionsV1RequestQuestionsTypeExtractTime        DecisionsV1RequestQuestionsType = "extract_time"
+	DecisionsV1RequestQuestionsTypeMultiChoice        DecisionsV1RequestQuestionsType = "multi_choice"
 	DecisionsV1RequestQuestionsTypeMultiExtractDate   DecisionsV1RequestQuestionsType = "multi_extract_date"
 	DecisionsV1RequestQuestionsTypeMultiExtractNumber DecisionsV1RequestQuestionsType = "multi_extract_number"
 	DecisionsV1RequestQuestionsTypeMultiExtractText   DecisionsV1RequestQuestionsType = "multi_extract_text"
@@ -31,13 +32,14 @@ const (
 	DecisionsV1RequestQuestionsTypeScore              DecisionsV1RequestQuestionsType = "score"
 )
 
-// DecisionsV1RequestQuestions - A typed question. `noul`, `choice`, `score` and `box` are the original Decisions questions, and `predicate` is another name for `noul`. The value types (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`) take their settings in `criteria`. `multi_extract_text`, `multi_extract_number` and `multi_extract_date` answer with several values.
+// DecisionsV1RequestQuestions - A typed question. `noul`, `choice`, `score` and `box` are the original Decisions questions, and `predicate` is another name for `noul`. `multi_choice` selects every option in `criteria` that applies, possibly none. The value types (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`) take their settings in `criteria`. `multi_extract_text`, `multi_extract_number` and `multi_extract_date` answer with several values.
 type DecisionsV1RequestQuestions struct {
 	DecisionsNoulQuestion                 *DecisionsNoulQuestion                 `queryParam:"inline" union:"member"`
 	DecisionsV1PredicateQuestion          *DecisionsV1PredicateQuestion          `queryParam:"inline" union:"member"`
 	DecisionsChoiceQuestion               *DecisionsChoiceQuestion               `queryParam:"inline" union:"member"`
 	DecisionsScoreQuestion                *DecisionsScoreQuestion                `queryParam:"inline" union:"member"`
 	DecisionsBoxQuestion                  *DecisionsBoxQuestion                  `queryParam:"inline" union:"member"`
+	DecisionsMultiChoiceQuestion          *DecisionsMultiChoiceQuestion          `queryParam:"inline" union:"member"`
 	DecisionsV1ExtractTextQuestion        *DecisionsV1ExtractTextQuestion        `queryParam:"inline" union:"member"`
 	DecisionsV1ExtractNumberQuestion      *DecisionsV1ExtractNumberQuestion      `queryParam:"inline" union:"member"`
 	DecisionsV1ExtractDateQuestion        *DecisionsV1ExtractDateQuestion        `queryParam:"inline" union:"member"`
@@ -170,6 +172,18 @@ func CreateDecisionsV1RequestQuestionsExtractTime(extractTime DecisionsV1Extract
 	return DecisionsV1RequestQuestions{
 		DecisionsV1ExtractTimeQuestion: &extractTime,
 		Type:                           typ,
+	}
+}
+
+func CreateDecisionsV1RequestQuestionsMultiChoice(multiChoice DecisionsMultiChoiceQuestion) DecisionsV1RequestQuestions {
+	typ := DecisionsV1RequestQuestionsTypeMultiChoice
+
+	typStr := DecisionsMultiChoiceQuestionType(typ)
+	multiChoice.Type = typStr
+
+	return DecisionsV1RequestQuestions{
+		DecisionsMultiChoiceQuestion: &multiChoice,
+		Type:                         typ,
 	}
 }
 
@@ -354,6 +368,15 @@ func (u *DecisionsV1RequestQuestions) UnmarshalJSON(data []byte) (err error) {
 		u.DecisionsV1ExtractTimeQuestion = decisionsV1ExtractTimeQuestion
 		u.Type = DecisionsV1RequestQuestionsTypeExtractTime
 		return nil
+	case "multi_choice":
+		decisionsMultiChoiceQuestion := new(DecisionsMultiChoiceQuestion)
+		if err := utils.UnmarshalJSON(data, &decisionsMultiChoiceQuestion, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == multi_choice) type DecisionsMultiChoiceQuestion within DecisionsV1RequestQuestions: %w", string(data), err)
+		}
+
+		u.DecisionsMultiChoiceQuestion = decisionsMultiChoiceQuestion
+		u.Type = DecisionsV1RequestQuestionsTypeMultiChoice
+		return nil
 	case "multi_extract_date":
 		decisionsV1MultiExtractDateQuestion := new(DecisionsV1MultiExtractDateQuestion)
 		if err := utils.UnmarshalJSON(data, &decisionsV1MultiExtractDateQuestion, "", true, nil); err != nil {
@@ -432,6 +455,10 @@ func (u DecisionsV1RequestQuestions) MarshalJSON() ([]byte, error) {
 
 	if u.DecisionsBoxQuestion != nil {
 		return utils.MarshalJSON(u.DecisionsBoxQuestion, "", true)
+	}
+
+	if u.DecisionsMultiChoiceQuestion != nil {
+		return utils.MarshalJSON(u.DecisionsMultiChoiceQuestion, "", true)
 	}
 
 	if u.DecisionsV1ExtractTextQuestion != nil {
