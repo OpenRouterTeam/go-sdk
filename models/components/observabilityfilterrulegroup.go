@@ -39,6 +39,7 @@ const (
 	FieldUserID           Field = "user_id"
 	FieldAPIKeyName       Field = "api_key_name"
 	FieldFinishReason     Field = "finish_reason"
+	FieldZdrEnforced      Field = "zdr_enforced"
 	FieldInput            Field = "input"
 	FieldOutput           Field = "output"
 	FieldTotalCost        Field = "total_cost"
@@ -55,7 +56,7 @@ func (e Field) ToPointer() *Field {
 func (e *Field) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "model", "provider", "session_id", "user_id", "api_key_name", "finish_reason", "input", "output", "total_cost", "total_tokens", "prompt_tokens", "completion_tokens":
+		case "model", "provider", "session_id", "user_id", "api_key_name", "finish_reason", "zdr_enforced", "input", "output", "total_cost", "total_tokens", "prompt_tokens", "completion_tokens":
 			return true
 		}
 	}
