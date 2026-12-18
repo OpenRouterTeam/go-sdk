@@ -2,7 +2,7 @@
 title: "DecisionsResponseAnswers"
 ---
 
-A Decisions answer using a boolean, choice, score, or image bounding-box evaluation, or a refusal of that question.
+A Decisions answer using a boolean, choice, multiple-choice, score, or image bounding-box evaluation, or a refusal of that question.
 
 
 ## Supported Types
@@ -17,6 +17,12 @@ decisionsResponseAnswers := components.CreateDecisionsResponseAnswersBox(compone
 
 ```go
 decisionsResponseAnswers := components.CreateDecisionsResponseAnswersChoice(components.DecisionsChoiceAnswer{/* values here */})
+```
+
+### DecisionsMultiChoiceAnswer
+
+```go
+decisionsResponseAnswers := components.CreateDecisionsResponseAnswersMultiChoice(components.DecisionsMultiChoiceAnswer{/* values here */})
 ```
 
 ### DecisionsNoulAnswer
@@ -47,6 +53,8 @@ switch decisionsResponseAnswers.Type {
 		// decisionsResponseAnswers.DecisionsBoxAnswer is populated
 	case components.DecisionsResponseAnswersTypeChoice:
 		// decisionsResponseAnswers.DecisionsChoiceAnswer is populated
+	case components.DecisionsResponseAnswersTypeMultiChoice:
+		// decisionsResponseAnswers.DecisionsMultiChoiceAnswer is populated
 	case components.DecisionsResponseAnswersTypeNoul:
 		// decisionsResponseAnswers.DecisionsNoulAnswer is populated
 	case components.DecisionsResponseAnswersTypeRefusal:

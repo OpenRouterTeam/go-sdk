@@ -1,0 +1,12 @@
+---
+title: "DecisionsMultiChoiceAnswer"
+---
+
+## Fields
+
+| Field                                                                                                  | Type                                                                                                   | Required                                                                                               | Description                                                                                            |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `Choices`                                                                                              | []`string`                                                                                             | ✔️                                                                                     | Every selected option key; empty when no option applies.                                               |
+| `Confidence`                                                                                           | `*float64`                                                                                             | ➖                                                                                     | The probability that `choices` is exactly the right set.                                               |
+| `Probabilities`                                                                                        | map[string]`float64`                                                                                   | ➖                                                                                     | The probability that each option applies, judged on its own; they need not sum to 1.                   |
+| `Type`                                                                                                 | [components.DecisionsMultiChoiceAnswerType](../../models/components/decisionsmultichoiceanswertype.mdx) | ✔️                                                                                     | N/A                                                                                                    |

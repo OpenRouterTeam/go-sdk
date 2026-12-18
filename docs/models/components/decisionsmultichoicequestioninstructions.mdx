@@ -1,0 +1,41 @@
+---
+title: "DecisionsMultiChoiceQuestionInstructions"
+---
+
+A plain string, or a JSON object or array of structured guidance.
+
+
+## Supported Types
+
+### 
+
+```go
+decisionsMultiChoiceQuestionInstructions := components.CreateDecisionsMultiChoiceQuestionInstructionsStr(string{/* values here */})
+```
+
+### 
+
+```go
+decisionsMultiChoiceQuestionInstructions := components.CreateDecisionsMultiChoiceQuestionInstructionsMapOfAny(map[string]any{/* values here */})
+```
+
+### 
+
+```go
+decisionsMultiChoiceQuestionInstructions := components.CreateDecisionsMultiChoiceQuestionInstructionsArrayOfAny([]any{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch decisionsMultiChoiceQuestionInstructions.Type {
+	case components.DecisionsMultiChoiceQuestionInstructionsTypeStr:
+		// decisionsMultiChoiceQuestionInstructions.Str is populated
+	case components.DecisionsMultiChoiceQuestionInstructionsTypeMapOfAny:
+		// decisionsMultiChoiceQuestionInstructions.MapOfAny is populated
+	case components.DecisionsMultiChoiceQuestionInstructionsTypeArrayOfAny:
+		// decisionsMultiChoiceQuestionInstructions.ArrayOfAny is populated
+}
+```

@@ -2,7 +2,7 @@
 title: "DecisionsRequestQuestions"
 ---
 
-A Decisions question using a boolean, choice, ordered score, or image bounding-box evaluation.
+A Decisions question using a boolean, choice, multiple-choice, ordered score, or image bounding-box evaluation.
 
 
 ## Supported Types
@@ -17,6 +17,12 @@ decisionsRequestQuestions := components.CreateDecisionsRequestQuestionsBox(compo
 
 ```go
 decisionsRequestQuestions := components.CreateDecisionsRequestQuestionsChoice(components.DecisionsChoiceQuestion{/* values here */})
+```
+
+### DecisionsMultiChoiceQuestion
+
+```go
+decisionsRequestQuestions := components.CreateDecisionsRequestQuestionsMultiChoice(components.DecisionsMultiChoiceQuestion{/* values here */})
 ```
 
 ### DecisionsNoulQuestion
@@ -41,6 +47,8 @@ switch decisionsRequestQuestions.Type {
 		// decisionsRequestQuestions.DecisionsBoxQuestion is populated
 	case components.DecisionsRequestQuestionsTypeChoice:
 		// decisionsRequestQuestions.DecisionsChoiceQuestion is populated
+	case components.DecisionsRequestQuestionsTypeMultiChoice:
+		// decisionsRequestQuestions.DecisionsMultiChoiceQuestion is populated
 	case components.DecisionsRequestQuestionsTypeNoul:
 		// decisionsRequestQuestions.DecisionsNoulQuestion is populated
 	case components.DecisionsRequestQuestionsTypeScore:

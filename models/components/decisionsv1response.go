@@ -23,6 +23,7 @@ const (
 	DecisionsV1ResponseAnswersTypeExtractNumber      DecisionsV1ResponseAnswersType = "extract_number"
 	DecisionsV1ResponseAnswersTypeExtractText        DecisionsV1ResponseAnswersType = "extract_text"
 	DecisionsV1ResponseAnswersTypeExtractTime        DecisionsV1ResponseAnswersType = "extract_time"
+	DecisionsV1ResponseAnswersTypeMultiChoice        DecisionsV1ResponseAnswersType = "multi_choice"
 	DecisionsV1ResponseAnswersTypeMultiExtractDate   DecisionsV1ResponseAnswersType = "multi_extract_date"
 	DecisionsV1ResponseAnswersTypeMultiExtractNumber DecisionsV1ResponseAnswersType = "multi_extract_number"
 	DecisionsV1ResponseAnswersTypeMultiExtractText   DecisionsV1ResponseAnswersType = "multi_extract_text"
@@ -38,6 +39,7 @@ type DecisionsV1ResponseAnswers struct {
 	DecisionsChoiceAnswer               *DecisionsChoiceAnswer               `queryParam:"inline" union:"member"`
 	DecisionsScoreAnswer                *DecisionsScoreAnswer                `queryParam:"inline" union:"member"`
 	DecisionsBoxAnswer                  *DecisionsBoxAnswer                  `queryParam:"inline" union:"member"`
+	DecisionsMultiChoiceAnswer          *DecisionsMultiChoiceAnswer          `queryParam:"inline" union:"member"`
 	DecisionsRefusalAnswer              *DecisionsRefusalAnswer              `queryParam:"inline" union:"member"`
 	DecisionsV1ExtractTextAnswer        *DecisionsV1ExtractTextAnswer        `queryParam:"inline" union:"member"`
 	DecisionsV1ExtractNumberAnswer      *DecisionsV1ExtractNumberAnswer      `queryParam:"inline" union:"member"`
@@ -172,6 +174,18 @@ func CreateDecisionsV1ResponseAnswersExtractTime(extractTime DecisionsV1ExtractT
 	return DecisionsV1ResponseAnswers{
 		DecisionsV1ExtractTimeAnswer: &extractTime,
 		Type:                         typ,
+	}
+}
+
+func CreateDecisionsV1ResponseAnswersMultiChoice(multiChoice DecisionsMultiChoiceAnswer) DecisionsV1ResponseAnswers {
+	typ := DecisionsV1ResponseAnswersTypeMultiChoice
+
+	typStr := DecisionsMultiChoiceAnswerType(typ)
+	multiChoice.Type = typStr
+
+	return DecisionsV1ResponseAnswers{
+		DecisionsMultiChoiceAnswer: &multiChoice,
+		Type:                       typ,
 	}
 }
 
@@ -382,6 +396,15 @@ func (u *DecisionsV1ResponseAnswers) UnmarshalJSON(data []byte) (err error) {
 		u.DecisionsV1ExtractTimeAnswer = decisionsV1ExtractTimeAnswer
 		u.Type = DecisionsV1ResponseAnswersTypeExtractTime
 		return nil
+	case "multi_choice":
+		decisionsMultiChoiceAnswer := new(DecisionsMultiChoiceAnswer)
+		if err := utils.UnmarshalJSON(data, &decisionsMultiChoiceAnswer, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == multi_choice) type DecisionsMultiChoiceAnswer within DecisionsV1ResponseAnswers: %w", string(data), err)
+		}
+
+		u.DecisionsMultiChoiceAnswer = decisionsMultiChoiceAnswer
+		u.Type = DecisionsV1ResponseAnswersTypeMultiChoice
+		return nil
 	case "multi_extract_date":
 		decisionsV1MultiExtractDateAnswer := new(DecisionsV1MultiExtractDateAnswer)
 		if err := utils.UnmarshalJSON(data, &decisionsV1MultiExtractDateAnswer, "", true, nil); err != nil {
@@ -459,6 +482,10 @@ func (u DecisionsV1ResponseAnswers) MarshalJSON() ([]byte, error) {
 
 	if u.DecisionsBoxAnswer != nil {
 		return utils.MarshalJSON(u.DecisionsBoxAnswer, "", true)
+	}
+
+	if u.DecisionsMultiChoiceAnswer != nil {
+		return utils.MarshalJSON(u.DecisionsMultiChoiceAnswer, "", true)
 	}
 
 	if u.DecisionsRefusalAnswer != nil {

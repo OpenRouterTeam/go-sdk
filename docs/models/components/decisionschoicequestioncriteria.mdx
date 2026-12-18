@@ -1,0 +1,41 @@
+---
+title: "DecisionsChoiceQuestionCriteria"
+---
+
+A plain string, or a JSON object or array of structured guidance.
+
+
+## Supported Types
+
+### 
+
+```go
+decisionsChoiceQuestionCriteria := components.CreateDecisionsChoiceQuestionCriteriaStr(string{/* values here */})
+```
+
+### 
+
+```go
+decisionsChoiceQuestionCriteria := components.CreateDecisionsChoiceQuestionCriteriaMapOfAny(map[string]any{/* values here */})
+```
+
+### 
+
+```go
+decisionsChoiceQuestionCriteria := components.CreateDecisionsChoiceQuestionCriteriaArrayOfAny([]any{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch decisionsChoiceQuestionCriteria.Type {
+	case components.DecisionsChoiceQuestionCriteriaTypeStr:
+		// decisionsChoiceQuestionCriteria.Str is populated
+	case components.DecisionsChoiceQuestionCriteriaTypeMapOfAny:
+		// decisionsChoiceQuestionCriteria.MapOfAny is populated
+	case components.DecisionsChoiceQuestionCriteriaTypeArrayOfAny:
+		// decisionsChoiceQuestionCriteria.ArrayOfAny is populated
+}
+```

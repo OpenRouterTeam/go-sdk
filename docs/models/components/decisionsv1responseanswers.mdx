@@ -67,6 +67,12 @@ decisionsV1ResponseAnswers := components.CreateDecisionsV1ResponseAnswersExtract
 decisionsV1ResponseAnswers := components.CreateDecisionsV1ResponseAnswersExtractTime(components.DecisionsV1ExtractTimeAnswer{/* values here */})
 ```
 
+### DecisionsMultiChoiceAnswer
+
+```go
+decisionsV1ResponseAnswers := components.CreateDecisionsV1ResponseAnswersMultiChoice(components.DecisionsMultiChoiceAnswer{/* values here */})
+```
+
 ### DecisionsV1MultiExtractDateAnswer
 
 ```go
@@ -129,6 +135,8 @@ switch decisionsV1ResponseAnswers.Type {
 		// decisionsV1ResponseAnswers.DecisionsV1ExtractTextAnswer is populated
 	case components.DecisionsV1ResponseAnswersTypeExtractTime:
 		// decisionsV1ResponseAnswers.DecisionsV1ExtractTimeAnswer is populated
+	case components.DecisionsV1ResponseAnswersTypeMultiChoice:
+		// decisionsV1ResponseAnswers.DecisionsMultiChoiceAnswer is populated
 	case components.DecisionsV1ResponseAnswersTypeMultiExtractDate:
 		// decisionsV1ResponseAnswers.DecisionsV1MultiExtractDateAnswer is populated
 	case components.DecisionsV1ResponseAnswersTypeMultiExtractNumber:

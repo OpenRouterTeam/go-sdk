@@ -10,53 +10,53 @@ import (
 	"github.com/OpenRouterTeam/go-sdk/optionalnullable"
 )
 
-type CriteriaType string
+type DecisionsChoiceQuestionCriteriaType string
 
 const (
-	CriteriaTypeStr        CriteriaType = "str"
-	CriteriaTypeMapOfAny   CriteriaType = "mapOfAny"
-	CriteriaTypeArrayOfAny CriteriaType = "arrayOfAny"
+	DecisionsChoiceQuestionCriteriaTypeStr        DecisionsChoiceQuestionCriteriaType = "str"
+	DecisionsChoiceQuestionCriteriaTypeMapOfAny   DecisionsChoiceQuestionCriteriaType = "mapOfAny"
+	DecisionsChoiceQuestionCriteriaTypeArrayOfAny DecisionsChoiceQuestionCriteriaType = "arrayOfAny"
 )
 
-// Criteria - A plain string, or a JSON object or array of structured guidance.
-type Criteria struct {
+// DecisionsChoiceQuestionCriteria - A plain string, or a JSON object or array of structured guidance.
+type DecisionsChoiceQuestionCriteria struct {
 	Str        *string        `queryParam:"inline" union:"member"`
 	MapOfAny   map[string]any `queryParam:"inline" union:"member"`
 	ArrayOfAny []any          `queryParam:"inline" union:"member"`
 
-	Type CriteriaType
+	Type DecisionsChoiceQuestionCriteriaType
 }
 
-func CreateCriteriaStr(str string) Criteria {
-	typ := CriteriaTypeStr
+func CreateDecisionsChoiceQuestionCriteriaStr(str string) DecisionsChoiceQuestionCriteria {
+	typ := DecisionsChoiceQuestionCriteriaTypeStr
 
-	return Criteria{
+	return DecisionsChoiceQuestionCriteria{
 		Str:  &str,
 		Type: typ,
 	}
 }
 
-func CreateCriteriaMapOfAny(mapOfAny map[string]any) Criteria {
-	typ := CriteriaTypeMapOfAny
+func CreateDecisionsChoiceQuestionCriteriaMapOfAny(mapOfAny map[string]any) DecisionsChoiceQuestionCriteria {
+	typ := DecisionsChoiceQuestionCriteriaTypeMapOfAny
 
-	return Criteria{
+	return DecisionsChoiceQuestionCriteria{
 		MapOfAny: mapOfAny,
 		Type:     typ,
 	}
 }
 
-func CreateCriteriaArrayOfAny(arrayOfAny []any) Criteria {
-	typ := CriteriaTypeArrayOfAny
+func CreateDecisionsChoiceQuestionCriteriaArrayOfAny(arrayOfAny []any) DecisionsChoiceQuestionCriteria {
+	typ := DecisionsChoiceQuestionCriteriaTypeArrayOfAny
 
-	return Criteria{
+	return DecisionsChoiceQuestionCriteria{
 		ArrayOfAny: arrayOfAny,
 		Type:       typ,
 	}
 }
 
-func (u *Criteria) UnmarshalJSON(data []byte) (err error) {
+func (u *DecisionsChoiceQuestionCriteria) UnmarshalJSON(data []byte) (err error) {
 	previous := *u
-	*u = Criteria{}
+	*u = DecisionsChoiceQuestionCriteria{}
 	defer func() {
 		if err != nil {
 			*u = previous
@@ -69,7 +69,7 @@ func (u *Criteria) UnmarshalJSON(data []byte) (err error) {
 	var str string = ""
 	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
-			Type:  CriteriaTypeStr,
+			Type:  DecisionsChoiceQuestionCriteriaTypeStr,
 			Value: &str,
 		})
 	}
@@ -77,7 +77,7 @@ func (u *Criteria) UnmarshalJSON(data []byte) (err error) {
 	var mapOfAny map[string]any = map[string]any{}
 	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
-			Type:  CriteriaTypeMapOfAny,
+			Type:  DecisionsChoiceQuestionCriteriaTypeMapOfAny,
 			Value: mapOfAny,
 		})
 	}
@@ -85,39 +85,39 @@ func (u *Criteria) UnmarshalJSON(data []byte) (err error) {
 	var arrayOfAny []any = []any{}
 	if err := utils.UnmarshalJSON(data, &arrayOfAny, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
-			Type:  CriteriaTypeArrayOfAny,
+			Type:  DecisionsChoiceQuestionCriteriaTypeArrayOfAny,
 			Value: arrayOfAny,
 		})
 	}
 
 	if len(candidates) == 0 {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for Criteria", string(data))
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for DecisionsChoiceQuestionCriteria", string(data))
 	}
 
 	// Pick the best candidate using multi-stage filtering
 	best := utils.PickBestUnionCandidate(candidates, data)
 	if best == nil {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for Criteria", string(data))
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for DecisionsChoiceQuestionCriteria", string(data))
 	}
 
 	// Set the union type and value based on the best candidate
-	u.Type = best.Type.(CriteriaType)
+	u.Type = best.Type.(DecisionsChoiceQuestionCriteriaType)
 	switch best.Type {
-	case CriteriaTypeStr:
+	case DecisionsChoiceQuestionCriteriaTypeStr:
 		u.Str = best.Value.(*string)
 		return nil
-	case CriteriaTypeMapOfAny:
+	case DecisionsChoiceQuestionCriteriaTypeMapOfAny:
 		u.MapOfAny = best.Value.(map[string]any)
 		return nil
-	case CriteriaTypeArrayOfAny:
+	case DecisionsChoiceQuestionCriteriaTypeArrayOfAny:
 		u.ArrayOfAny = best.Value.([]any)
 		return nil
 	}
 
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for Criteria", string(data))
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DecisionsChoiceQuestionCriteria", string(data))
 }
 
-func (u Criteria) MarshalJSON() ([]byte, error) {
+func (u DecisionsChoiceQuestionCriteria) MarshalJSON() ([]byte, error) {
 	if u.Str != nil {
 		return utils.MarshalJSON(u.Str, "", true)
 	}
@@ -130,7 +130,7 @@ func (u Criteria) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.ArrayOfAny, "", true)
 	}
 
-	return nil, errors.New("could not marshal union type Criteria: all fields are null")
+	return nil, errors.New("could not marshal union type DecisionsChoiceQuestionCriteria: all fields are null")
 }
 
 type DecisionsChoiceQuestionInstructionsType string
@@ -280,7 +280,7 @@ func (e *DecisionsChoiceQuestionType) UnmarshalJSON(data []byte) error {
 }
 
 type DecisionsChoiceQuestion struct {
-	Criteria map[string]*Criteria `json:"criteria"`
+	Criteria map[string]*DecisionsChoiceQuestionCriteria `json:"criteria"`
 	// A plain string, or a JSON object or array of structured guidance.
 	Instructions optionalnullable.OptionalNullable[DecisionsChoiceQuestionInstructions] `json:"instructions,omitzero"`
 	Type         DecisionsChoiceQuestionType                                            `json:"type"`
@@ -297,9 +297,9 @@ func (d *DecisionsChoiceQuestion) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (d *DecisionsChoiceQuestion) GetCriteria() map[string]*Criteria {
+func (d *DecisionsChoiceQuestion) GetCriteria() map[string]*DecisionsChoiceQuestionCriteria {
 	if d == nil {
-		return map[string]*Criteria{}
+		return map[string]*DecisionsChoiceQuestionCriteria{}
 	}
 	return d.Criteria
 }
