@@ -13,7 +13,7 @@ To learn more, see the [API Reference](https://openrouter.ai/docs/sdks/go/api-re
 > This SDK is in **beta**. Pin to a specific version to avoid unexpected breaking changes:
 >
 > ```bash
-> go get github.com/OpenRouterTeam/go-sdk@v0.9.250
+> go get github.com/OpenRouterTeam/go-sdk@v0.9.251
 > ```
 
 <!-- No Summary [summary] -->
@@ -470,6 +470,15 @@ func main() {
 * [DeleteOrganizationRoleMapping](docs/sdks/scim/README.md#deleteorganizationrolemapping) - Delete a SCIM organization role mapping
 * [CreateSyncJob](docs/sdks/scim/README.md#createsyncjob) - Start a SCIM directory sync
 * [GetSyncJob](docs/sdks/scim/README.md#getsyncjob) - Get SCIM directory sync status
+
+### [ShadowRouting](docs/sdks/shadowrouting/README.md)
+
+* [List](docs/sdks/shadowrouting/README.md#list) - List shadow rules
+* [Create](docs/sdks/shadowrouting/README.md#create) - Create a shadow rule
+* [Delete](docs/sdks/shadowrouting/README.md#delete) - Delete a shadow rule
+* [Get](docs/sdks/shadowrouting/README.md#get) - Get a shadow rule
+* [Update](docs/sdks/shadowrouting/README.md#update) - Update a shadow rule
+* [ListTargets](docs/sdks/shadowrouting/README.md#listtargets) - List shadow rule targets
 
 ### [STT](docs/sdks/stt/README.md)
 
