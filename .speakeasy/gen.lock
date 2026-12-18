@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: f834a54a2f6c36139a86247b4e77393b
+  docChecksum: df0431de380ecfd5e5895963af7b0b68
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.247
-  configChecksum: d33604757c9bf2764f78bb3ff6bd909f
+  releaseVersion: 0.9.248
+  configChecksum: a4e8f08c051f7c3dedaba6b5cfa76211
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: af793fd9-835d-4c96-8635-27435d9a6a50
-  pristine_commit_hash: fbeed9708512edc805e09198a88e5b4fa0d70a5c
-  pristine_tree_hash: d6359877313a8d9a1469f8e6b92af1210a17a436
+  generation_id: 950c1123-de65-435e-b969-6748e2c28aac
+  pristine_commit_hash: 1931aa49d588ba5fc1dff72c734a971e563043bd
+  pristine_tree_hash: 7160ec296217d67242fa12cf75944e37d5ae0e00
 features:
   go:
     acceptHeaders: 2.81.2
@@ -13053,8 +13053,8 @@ trackedFiles:
     pristine_git_object: 0120a0f345bf47d9c33235f1b65aa1b3e556858c
   docs/sdks/vault/README.mdx:
     id: 3738c6722acd
-    last_write_checksum: sha1:4999aa63bef7cfc1ac20b726b263c03dccc55b4d
-    pristine_git_object: 2316c7c585e5f5aa3580aa703d9c00592f91d83c
+    last_write_checksum: sha1:f2f99807819a03e4ff97042b56733d43271781ba
+    pristine_git_object: e9dea286ef3fc8128b32d81cd7a08746d79551f3
   docs/sdks/videogeneration/README.mdx:
     id: 9a8fa04c3872
     last_write_checksum: sha1:f4227372c84ae18d500c4c0ebe800db52dad9ed8
@@ -18389,8 +18389,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:f31d49fd0e2a5518cc2d9fa5f05f5a1c57b99b60
-    pristine_git_object: 47c1d6e8ffb12e4ce792a88d0478b2e7d91b0375
+    last_write_checksum: sha1:923b52142e2ea5e8fb47ac89460a0d83390a0fd2
+    pristine_git_object: 15414a47dd821b270de884335678f0a842e60f16
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -18477,8 +18477,8 @@ trackedFiles:
     pristine_git_object: 3d0f9f9b32ff6bfaca3b8016db6d97859f37e202
   vault.go:
     id: 522e6cb92fe9
-    last_write_checksum: sha1:3bbca5a568aac978df71151d165f8e7c1c19005a
-    pristine_git_object: f4d29cc34af86119083e4d79f64492035067ca4c
+    last_write_checksum: sha1:6d3ca4d481fa4897d5e846d6c4a75afe5652e5b1
+    pristine_git_object: 26a67629321ed2ae4c726a9b60beb34eecac8533
   videogeneration.go:
     id: cb32a6d68bf0
     last_write_checksum: sha1:558ce5675790f54811d243db1ef97aa8bf7e8b45
@@ -24232,4 +24232,3 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Observability.List()`:  `response.Data[].union(newrelic).FilterRules.Groups[].Rules[].Field.Enum(zdrEnforced)` **Added**\n* `OpenRouter.Observability.Create()`: \n  *  `request.Request.FilterRules.Groups[].Rules[].Field.Enum(zdrEnforced)` **Added**\n  *  `response.Data.union(braintrust).FilterRules.Groups[].Rules[].Field.Enum(zdrEnforced)` **Added**\n* `OpenRouter.Observability.Get()`:  `response.Data.union(posthog).FilterRules.Groups[].Rules[].Field.Enum(zdrEnforced)` **Added**\n* `OpenRouter.Observability.Update()`: \n  *  `request.UpdateObservabilityDestinationRequest.FilterRules.Groups[].Rules[].Field.Enum(zdrEnforced)` **Added**\n  *  `response.Data.union(opik).FilterRules.Groups[].Rules[].Field.Enum(zdrEnforced)` **Added**\n"
