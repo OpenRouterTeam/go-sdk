@@ -251,6 +251,8 @@ type ImageGenerationRequest struct {
 	FrameCount *int64 `json:"frame_count,omitzero"`
 	// Display time of each animation frame in milliseconds (20-2000) when `output_format` is `gif`. Ignored by models that do not produce animations.
 	FrameDurationMs *int64 `json:"frame_duration_ms,omitzero"`
+	// Provider edit state from a previous image response (`data[].image_edit_details`), passed back unchanged together with that image in `input_references` to continue editing it. Forwarded only to the provider named by its `format` (OpenAI gpt-image `encrypted_edit_state`, Gemini `thoughtSignature`) and ignored by other providers. For Gemini, put that image first in `input_references`.
+	ImageEditDetails []ImageEditDetail `json:"image_edit_details,omitzero"`
 	// Reference images to guide image-to-image generation, as base64 data URLs or HTTP(S) URLs.
 	InputReferences []ContentPartImage `json:"input_references,omitzero"`
 	// A transparent PNG overlay (arrows, circles, annotations) with the same dimensions as the first reference image, as a base64 data URL or HTTP(S) URL, guiding where an edit applies. Image-to-image requests only; honored by models with markup-guided editing (OpenAI gpt-image-2.6) and ignored otherwise.
@@ -324,6 +326,13 @@ func (i *ImageGenerationRequest) GetFrameDurationMs() *int64 {
 		return nil
 	}
 	return i.FrameDurationMs
+}
+
+func (i *ImageGenerationRequest) GetImageEditDetails() []ImageEditDetail {
+	if i == nil {
+		return nil
+	}
+	return i.ImageEditDetails
 }
 
 func (i *ImageGenerationRequest) GetInputReferences() []ContentPartImage {

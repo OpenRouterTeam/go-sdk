@@ -9,6 +9,8 @@ import (
 type ImageGenerationResponseData struct {
 	// Base64-encoded image bytes. Present unless the request asked for `response_format: "url"` and `url` was issued.
 	B64JSON *string `json:"b64_json,omitzero"`
+	// Encrypted provider state for continuing an edit of this image, such as OpenAI gpt-image `encrypted_edit_state` or the Gemini image `thoughtSignature`. Pass the entries back unchanged as `image_edit_details`, together with this image in `input_references`, on a follow-up image-to-image request to the same provider. Present only when the provider returned it.
+	ImageEditDetails []ImageEditDetail `json:"image_edit_details,omitzero"`
 	// Layer metadata, present when the request asked the provider to split the image into layers (Seedream: `provider.options.seed.layer_decomposition: true` with the required `layer_decomposition_options.max_images`, 2 to 16). Decomposition requires `n` to be 1 or omitted; the response returns up to `max_images` images (the base image plus its layers).
 	Layer *ImageGenerationLayer `json:"layer,omitzero"`
 	// Media type (MIME type) of the image, e.g. `image/png`, `image/jpeg`, `image/webp`, `image/svg+xml`. May be omitted if the format could not be determined.
@@ -33,6 +35,13 @@ func (i *ImageGenerationResponseData) GetB64JSON() *string {
 		return nil
 	}
 	return i.B64JSON
+}
+
+func (i *ImageGenerationResponseData) GetImageEditDetails() []ImageEditDetail {
+	if i == nil {
+		return nil
+	}
+	return i.ImageEditDetails
 }
 
 func (i *ImageGenerationResponseData) GetLayer() *ImageGenerationLayer {

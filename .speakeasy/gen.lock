@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 1af223fcdf0d3772eee5fc379a4f8c90
+  docChecksum: ffbb3df01eca1ef814f06c399db5bc66
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.249
-  configChecksum: e49b330486074364e690f94007bd9edd
+  releaseVersion: 0.9.250
+  configChecksum: b0f30c77a697ea87aa0af476a042e8ef
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 76295008-1b76-487c-ab99-eecdf8bd16ce
-  pristine_commit_hash: 7a7baa482f1cdf6c691c73fe08e43dcd4f58c4e3
-  pristine_tree_hash: 62391162974ae4251dd856dcae9e68750d9cf771
+  generation_id: 79554c8a-2b7c-42a9-adda-b103e9a5a800
+  pristine_commit_hash: 685968f54f1709064d2a983a46ba5a7ef2680270
+  pristine_tree_hash: 3b3da8f7a5dde987e549cfa8b8474078b01f57aa
 features:
   go:
     acceptHeaders: 2.81.2
@@ -1557,8 +1557,8 @@ trackedFiles:
     pristine_git_object: db1239141f808cbc755c13fd12bd407b5c38f370
   docs/models/components/batchimagegenerationimage.mdx:
     id: accc79155324
-    last_write_checksum: sha1:a2112724d487afdf69c7bfcb6fef03d9f6afdf60
-    pristine_git_object: 583e100674fab93ec1a93425fffd985ae2313c28
+    last_write_checksum: sha1:bcc35e1c7f03ee7c5a3493f9b388092d712adf71
+    pristine_git_object: 518cb5f1dfcb4c36e0a1b5b76e2897d3e673e028
   docs/models/components/batchimagegenerationmissingimage.mdx:
     id: 6992992e7ad1
     last_write_checksum: sha1:0ffaaf0f7a4d8a45a74125d0f3b69f8a7621f576
@@ -5103,6 +5103,18 @@ trackedFiles:
     id: a07b75e38b71
     last_write_checksum: sha1:fdddadc6c9f6cce92f7200f21d15a7e32a5114ac
     pristine_git_object: 8e2e21f189a4e7d0e411516d94dcc531c9d87973
+  docs/models/components/imageeditdetail.mdx:
+    id: 62865e1e7ffc
+    last_write_checksum: sha1:1a3030f0c607e6b64bc6ff13e470079cf6fe0eae
+    pristine_git_object: d18e2f12d435dba5a2c34cfec7f165b140e6ff08
+  docs/models/components/imageeditdetailformat.mdx:
+    id: 1c5c4ec606c0
+    last_write_checksum: sha1:9434e6b8e9229636a2de2f991d928fb3457876ba
+    pristine_git_object: 7a8edf5d2970593d819d49092469d3fb434f12d7
+  docs/models/components/imageeditdetailtype.mdx:
+    id: fe19adb66600
+    last_write_checksum: sha1:eae242b52704b78d355dc444137bea8b19afd764
+    pristine_git_object: 53555d38115319b5e1ff18d0fe8b28998b267418
   docs/models/components/imageendpoint.mdx:
     id: b3a03aeb34fa
     last_write_checksum: sha1:8a8ca49687d73e3b1321b0ef81076dcbdfc5a7aa
@@ -5205,8 +5217,8 @@ trackedFiles:
     pristine_git_object: d46a8e661e6031049bdda0d90d207d32759c9f04
   docs/models/components/imagegenerationrequest.mdx:
     id: 54ea21cfc58a
-    last_write_checksum: sha1:9cccbf9d16abbf6aa9b67ab1aa6f32bf6fa1ec22
-    pristine_git_object: 25998ef1e23aeb86d3312a1c368e2e47ea2139ce
+    last_write_checksum: sha1:97029a4641358cc785fc73d7b08e72a12f8c85d2
+    pristine_git_object: 5181a2db7a51f1510b5a1d836938acf8c01b0cdb
   docs/models/components/imagegenerationrequestaspectratio.mdx:
     id: 57d69bdf90ec
     last_write_checksum: sha1:9e3085290501914f7e7821c0cc9c7d6c4dffb3d3
@@ -5249,8 +5261,8 @@ trackedFiles:
     pristine_git_object: 071138187cd97617cb1d6f09a2a26ced24d394f4
   docs/models/components/imagegenerationresponsedata.mdx:
     id: d4dfe6b9d6b9
-    last_write_checksum: sha1:04ec3354fd9caf3e8e14c6b2f24c0d188578ee0b
-    pristine_git_object: 4e8fd8821e063e3bacdfd52fe57742df85140c4e
+    last_write_checksum: sha1:7a2afc249f1a0aed40a7055554f89eb98b476ab7
+    pristine_git_object: c249be973f5e7a6696db36dc2aedbc36eb74f03f
   docs/models/components/imagegenerationservertool.mdx:
     id: a53eb68c6d43
     last_write_checksum: sha1:4d6537327553a16818416cea905b65feba135692
@@ -13845,8 +13857,8 @@ trackedFiles:
     pristine_git_object: 6cc7c2a817ec01cd3ec0af255643516245bbb4ab
   models/components/batchimagegenerationimage.go:
     id: d62d72390c86
-    last_write_checksum: sha1:5b14f50d13836d2d10721aff7f9c3e9f03bb77ee
-    pristine_git_object: c937692c775199ad735bd532ceb7954777e57058
+    last_write_checksum: sha1:014faff8692b8cbbdff42951b03e6950f2f93b37
+    pristine_git_object: 672ee188ab0f4b5af19c5e1fa2a431dcf06bbe2f
   models/components/batchimagegenerationmissingimage.go:
     id: a859289b8f44
     last_write_checksum: sha1:d7a6354b906a88dc67a2feff1f5bcbbb2c5d526d
@@ -15231,6 +15243,10 @@ trackedFiles:
     id: d7d2f3af7a66
     last_write_checksum: sha1:554ff3b7d0da716c5b2f1a93c9a575784e5f4e6b
     pristine_git_object: 457d3fa22cfa5ae9c4354d2529e952f7e0613e8b
+  models/components/imageeditdetail.go:
+    id: 80d192f1b157
+    last_write_checksum: sha1:2a2a47f000796a2110b05d282f2d666291fecd71
+    pristine_git_object: 5c2be03f53371c1e96bc2f5de3d3daa1b4dd737d
   models/components/imageendpoint.go:
     id: 6907174f89f5
     last_write_checksum: sha1:c0dd990a3a9aa80af9f98de295ff1b68a46b8a27
@@ -15285,12 +15301,12 @@ trackedFiles:
     pristine_git_object: b68b051e40bfb1c7256e5f0ebd81904b21f23ef8
   models/components/imagegenerationrequest.go:
     id: 2a1c3242c506
-    last_write_checksum: sha1:c77e2b6833166fdb0b6f1081cc23066f60f73b98
-    pristine_git_object: 1197ea1be414473f4e2e2b00b070f802d66b931a
+    last_write_checksum: sha1:d944109450c03acfdf78fd07dd651f3411a9243c
+    pristine_git_object: c5933f818312a499f5b23c95dbf09daa8a666874
   models/components/imagegenerationresponse.go:
     id: bfcc44d3ad67
-    last_write_checksum: sha1:5fc5dd8e07c0943eadd3bf0fbef723c9ac058594
-    pristine_git_object: a2983d02e5335eab62da5c80ca303e54863b9796
+    last_write_checksum: sha1:b04878b0153da0aec7b32c63b1bace7f77099640
+    pristine_git_object: 6351be2a87c4040cdb56e149450af918a7d98bff
   models/components/imagegenerationservertool.go:
     id: 14b49b05209e
     last_write_checksum: sha1:d6807aa34b217cb8a52c470fb199b0f7d54bf1d6
@@ -18389,8 +18405,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:cdc58b1c180ac63dedb2bc25c75a716cad5d700a
-    pristine_git_object: fc46259ad33a179d68bf48cbabb28e485101c643
+    last_write_checksum: sha1:02988f3f077b0a134522d773a40a299a5884400a
+    pristine_git_object: 26eadd7583f40ccf1fcfdc8f30329f4ea11ccf94
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -24232,3 +24248,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
+releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Batch.CreateBatches()`:  `response.Results[].Response.Body.union(BatchImageGenerationResponse).Data[].ImageEditDetails` **Added**\n* `OpenRouter.Batch.GetBatches()`:  `response.Results[].Response.Body.union(BatchImageGenerationResponse).Data[].ImageEditDetails` **Added**\n* `OpenRouter.Batch.Cancel()`:  `response.Results[].Response.Body.union(BatchImageGenerationResponse).Data[].ImageEditDetails` **Added**\n* `OpenRouter.Batch.GetResults()`:  `response.Data[].Response.Body.union(BatchImageGenerationResponse).Data[].ImageEditDetails` **Added**\n* `OpenRouter.Images.CreateJob()`: \n  *  `request.Request.ImageEditDetails` **Added**\n"
