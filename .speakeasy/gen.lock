@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: df0431de380ecfd5e5895963af7b0b68
+  docChecksum: 1af223fcdf0d3772eee5fc379a4f8c90
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.248
-  configChecksum: a4e8f08c051f7c3dedaba6b5cfa76211
+  releaseVersion: 0.9.249
+  configChecksum: e49b330486074364e690f94007bd9edd
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 950c1123-de65-435e-b969-6748e2c28aac
-  pristine_commit_hash: 1931aa49d588ba5fc1dff72c734a971e563043bd
-  pristine_tree_hash: 7160ec296217d67242fa12cf75944e37d5ae0e00
+  generation_id: 76295008-1b76-487c-ab99-eecdf8bd16ce
+  pristine_commit_hash: 7a7baa482f1cdf6c691c73fe08e43dcd4f58c4e3
+  pristine_tree_hash: 62391162974ae4251dd856dcae9e68750d9cf771
 features:
   go:
     acceptHeaders: 2.81.2
@@ -6349,8 +6349,8 @@ trackedFiles:
     pristine_git_object: 730d8d574561102ad20065f7b265e3787077ef64
   docs/models/components/messagesrequest.mdx:
     id: d87b0a463f5d
-    last_write_checksum: sha1:9076579ad68244c7271dc59d2c1a3bccb0c575d4
-    pristine_git_object: 7e2644fd20b550b419b1de8b71503a0bdf10f7f9
+    last_write_checksum: sha1:2199ba76bc641f77393e512c193c92d2bcce1ef1
+    pristine_git_object: 0fd28f9cc6ef1186bb147eb4b6f4985c2c5d3c5a
   docs/models/components/messagesrequestcontextmanagement.mdx:
     id: aed755a7ec2f
     last_write_checksum: sha1:3310a1149e8710daa246a67c08edf7a43c582b40
@@ -15681,8 +15681,8 @@ trackedFiles:
     pristine_git_object: e06eae5ce6d393fe7f279ee8af0509beb2d7c028
   models/components/messagesrequest.go:
     id: c3efb31bbd81
-    last_write_checksum: sha1:28626145947546c7202e69791214ea9da2b203f6
-    pristine_git_object: 38231906e6d3ce133b9da0fcb1a5d5554fbb0121
+    last_write_checksum: sha1:20935fb6a7165116fecc4cbcdae93f0d6ffabdba
+    pristine_git_object: 122bf3524517a34e5f3c5b03b42fb6f178201a17
   models/components/messagessearchmodelsservertool.go:
     id: 9a49a7fdac1c
     last_write_checksum: sha1:ac494d0af2f12cc10ee527bd4d28494092015111
@@ -18389,8 +18389,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:923b52142e2ea5e8fb47ac89460a0d83390a0fd2
-    pristine_git_object: 15414a47dd821b270de884335678f0a842e60f16
+    last_write_checksum: sha1:cdc58b1c180ac63dedb2bc25c75a716cad5d700a
+    pristine_git_object: fc46259ad33a179d68bf48cbabb28e485101c643
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
