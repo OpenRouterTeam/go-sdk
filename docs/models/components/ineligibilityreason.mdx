@@ -1,0 +1,48 @@
+---
+title: "IneligibilityReason"
+---
+
+## Example Usage
+
+```go
+import (
+	"github.com/OpenRouterTeam/go-sdk/models/components"
+)
+
+value := components.IneligibilityReasonProviderNotAllowedByGuardrail
+
+// Open enum: custom values can be created with a direct type cast
+custom := components.IneligibilityReason("custom_value")
+```
+
+
+## Values
+
+| Name                                                          | Value                                                         |
+| ------------------------------------------------------------- | ------------------------------------------------------------- |
+| `IneligibilityReasonProviderNotAllowedByGuardrail`            | provider-not-allowed-by-guardrail                             |
+| `IneligibilityReasonProviderNotAllowedByAccount`              | provider-not-allowed-by-account                               |
+| `IneligibilityReasonProviderIgnoredByAccount`                 | provider-ignored-by-account                                   |
+| `IneligibilityReasonProviderIgnoredByGuardrail`               | provider-ignored-by-guardrail                                 |
+| `IneligibilityReasonModelIgnoredByGuardrail`                  | model-ignored-by-guardrail                                    |
+| `IneligibilityReasonModelAuthorNotAllowedByAccount`           | model-author-not-allowed-by-account                           |
+| `IneligibilityReasonModelAuthorBlockedByAccount`              | model-author-blocked-by-account                               |
+| `IneligibilityReasonProvisionalProviderNotAllowedByAccount`   | provisional-provider-not-allowed-by-account                   |
+| `IneligibilityReasonProvisionalProviderNotAllowedByGuardrail` | provisional-provider-not-allowed-by-guardrail                 |
+| `IneligibilityReasonDataRegionNotAllowedByGuardrail`          | data-region-not-allowed-by-guardrail                          |
+| `IneligibilityReasonZdrViolationByAccount`                    | zdr-violation-by-account                                      |
+| `IneligibilityReasonZdrViolationByGuardrail`                  | zdr-violation-by-guardrail                                    |
+| `IneligibilityReasonVerifiedZdrViolationByAccount`            | verified-zdr-violation-by-account                             |
+| `IneligibilityReasonVerifiedZdrViolationByGuardrail`          | verified-zdr-violation-by-guardrail                           |
+| `IneligibilityReasonFreeModelTrainingViolationByAccount`      | free-model-training-violation-by-account                      |
+| `IneligibilityReasonFreeModelTrainingViolationByGuardrail`    | free-model-training-violation-by-guardrail                    |
+| `IneligibilityReasonPaidModelTrainingViolationByAccount`      | paid-model-training-violation-by-account                      |
+| `IneligibilityReasonPaidModelTrainingViolationByGuardrail`    | paid-model-training-violation-by-guardrail                    |
+| `IneligibilityReasonFreeModelPublicationViolationByAccount`   | free-model-publication-violation-by-account                   |
+| `IneligibilityReasonFreeModelPublicationViolationByGuardrail` | free-model-publication-violation-by-guardrail                 |
+| `IneligibilityReasonProviderRequiresWorkspaceKey`             | provider-requires-workspace-key                               |
+| `IneligibilityReasonBYOKOnlyRequiresOwnKey`                   | byok-only-requires-own-key                                    |
+| `IneligibilityReasonPrivateEndpointRequiresOwnKey`            | private-endpoint-requires-own-key                             |
+| `IneligibilityReasonServiceTierDisabledByWorkspace`           | service-tier-disabled-by-workspace                            |
+| `IneligibilityReasonModelNotServedByRequiredPreset`           | model-not-served-by-required-preset                           |
+| `IneligibilityReasonApprovalRequiredByOpenrouter`             | approval-required-by-openrouter                               |

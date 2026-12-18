@@ -64,6 +64,8 @@ type UpdateWorkspaceRequest struct {
 	IsObservabilityIoLoggingEnabled *bool `json:"is_observability_io_logging_enabled,omitzero"`
 	// New name for the workspace
 	Name *string `json:"name,omitzero"`
+	// Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted. Omit to keep it; `null` clears it. Changing it needs a management key granted `shadow_rules:write`. Setting one is refused in a workspace whose mode removes shadow traffic, such as HIPAA.
+	ShadowAPIKeyHash optionalnullable.OptionalNullable[string] `json:"shadow_api_key_hash,omitzero"`
 	// New URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)
 	Slug *string `json:"slug,omitzero"`
 }
@@ -161,6 +163,13 @@ func (u *UpdateWorkspaceRequest) GetName() *string {
 		return nil
 	}
 	return u.Name
+}
+
+func (u *UpdateWorkspaceRequest) GetShadowAPIKeyHash() optionalnullable.OptionalNullable[string] {
+	if u == nil {
+		return nil
+	}
+	return u.ShadowAPIKeyHash
 }
 
 func (u *UpdateWorkspaceRequest) GetSlug() *string {
