@@ -3300,7 +3300,7 @@ type MessagesRequest struct {
 	// Fallback models to try if the primary model fails or refuses, in order. Handled by OpenRouter multi-model routing rather than Anthropic server-side fallbacks; cannot be combined with `models`. Each entry accepts only `model`. Maximum of 3 entries.
 	Fallbacks optionalnullable.OptionalNullable[[]MessagesFallbackParam] `json:"fallbacks,omitzero"`
 	MaxTokens *int64                                                     `json:"max_tokens,omitzero"`
-	// MCP servers whose tools the model can call. Used only with deferred_tools: OpenRouter runs them as openrouter:mcp server tools in its own loop, so the response carries no mcp_tool_use or mcp_tool_result blocks for their calls. Without deferred_tools, entries without a connection_id are ignored.
+	// MCP servers whose tools the model can call. OpenRouter runs them as openrouter:mcp server tools in its own loop, so the response carries no mcp_tool_use or mcp_tool_result blocks for their calls. Without deferred_tools, entries without a connection_id are ignored.
 	McpServers []MessagesMcpServer      `json:"mcp_servers,omitzero"`
 	Messages   []MessagesMessageParam   `json:"messages"`
 	Metadata   *MessagesRequestMetadata `json:"metadata,omitzero"`
