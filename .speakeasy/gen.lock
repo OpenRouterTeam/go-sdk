@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 9b93e8f5b87c2e49a9abe0184325d01e
+  docChecksum: f834a54a2f6c36139a86247b4e77393b
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.246
-  configChecksum: 145c5dd06621e835af28592c7310117a
+  releaseVersion: 0.9.247
+  configChecksum: d33604757c9bf2764f78bb3ff6bd909f
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 49405f39-7090-4b07-975f-e02b0b380b65
-  pristine_commit_hash: 100cf05f45215b5e045da66727416daf57e50124
-  pristine_tree_hash: 519c1290b51518c76a366e4b348761b61c1a4c52
+  generation_id: af793fd9-835d-4c96-8635-27435d9a6a50
+  pristine_commit_hash: fbeed9708512edc805e09198a88e5b4fa0d70a5c
+  pristine_tree_hash: d6359877313a8d9a1469f8e6b92af1210a17a436
 features:
   go:
     acceptHeaders: 2.81.2
@@ -4581,8 +4581,8 @@ trackedFiles:
     pristine_git_object: ed4944bd010d6925805ccc27e616929aa8047f8b
   docs/models/components/field.mdx:
     id: f159af1a46bb
-    last_write_checksum: sha1:61ecf145c15330231788554a0c4dc2fbbe6c3827
-    pristine_git_object: 5bda8cec56d920c2dc4ddce45dfe8f5ef473fefe
+    last_write_checksum: sha1:3a5d70aae03c9bb1519eefb51c59d189d42790ed
+    pristine_git_object: 557ca4c07d7e06a6a612520cbffeb4b3b5238b86
   docs/models/components/fields.mdx:
     id: 75cd72393ea1
     last_write_checksum: sha1:7bb5eabfd22ac27d67afd778c7eadcdcea01a239
@@ -15893,8 +15893,8 @@ trackedFiles:
     pristine_git_object: 8b5e3f3c34debc88011ff36c7d0fb1503ca25618
   models/components/observabilityfilterrulegroup.go:
     id: 363542c35873
-    last_write_checksum: sha1:ab28e610aefc35fac153829da7182a85e6aab503
-    pristine_git_object: 774ec94a12b7a67a762d024335be39c7418c22e0
+    last_write_checksum: sha1:6fdb1b0a03a06154f7b5c5da363d9ccf86db3bf8
+    pristine_git_object: bd482e9d8b148a4fdc16bf0624993385f4ecebcd
   models/components/observabilityfilterrulesconfig.go:
     id: 0616250a6210
     last_write_checksum: sha1:0f0852302c6ce9458a32357a14d5c9786fa45b69
@@ -18389,8 +18389,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:d3b15df26847061c895217446c687dd6012255ea
-    pristine_git_object: 02f9a1f3d16ddd591d757149439572cdf45a0316
+    last_write_checksum: sha1:f31d49fd0e2a5518cc2d9fa5f05f5a1c57b99b60
+    pristine_git_object: 47c1d6e8ffb12e4ce792a88d0478b2e7d91b0375
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -24232,4 +24232,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Alpha.Decisions.Create()`: \n  *  `request.Request.Questions.Map<questions>.union(multi_choice)` **Added**\n  *  `response.Answers.Map<answers>.union(multi_choice)` **Added**\n* `OpenRouter.Decisions.Create()`: \n  *  `request.Request.Questions.Map<questions>.union(multi_choice)` **Added**\n  *  `response.Answers.Map<answers>.union(multi_choice)` **Added**\n* `OpenRouter.SystemOne.Create()`: \n  *  `request.Request.Questions.Map<questions>.union(multi_choice)` **Added**\n  *  `response.Answers.Map<answers>.union(multi_choice)` **Added**\n"
+releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Observability.List()`:  `response.Data[].union(newrelic).FilterRules.Groups[].Rules[].Field.Enum(zdrEnforced)` **Added**\n* `OpenRouter.Observability.Create()`: \n  *  `request.Request.FilterRules.Groups[].Rules[].Field.Enum(zdrEnforced)` **Added**\n  *  `response.Data.union(braintrust).FilterRules.Groups[].Rules[].Field.Enum(zdrEnforced)` **Added**\n* `OpenRouter.Observability.Get()`:  `response.Data.union(posthog).FilterRules.Groups[].Rules[].Field.Enum(zdrEnforced)` **Added**\n* `OpenRouter.Observability.Update()`: \n  *  `request.UpdateObservabilityDestinationRequest.FilterRules.Groups[].Rules[].Field.Enum(zdrEnforced)` **Added**\n  *  `response.Data.union(opik).FilterRules.Groups[].Rules[].Field.Enum(zdrEnforced)` **Added**\n"
