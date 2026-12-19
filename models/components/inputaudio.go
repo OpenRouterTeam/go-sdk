@@ -11,8 +11,13 @@ import (
 type InputAudioFormat string
 
 const (
-	InputAudioFormatMp3 InputAudioFormat = "mp3"
-	InputAudioFormatWav InputAudioFormat = "wav"
+	InputAudioFormatMp3  InputAudioFormat = "mp3"
+	InputAudioFormatWav  InputAudioFormat = "wav"
+	InputAudioFormatM4a  InputAudioFormat = "m4a"
+	InputAudioFormatMp4  InputAudioFormat = "mp4"
+	InputAudioFormatWebm InputAudioFormat = "webm"
+	InputAudioFormatOgg  InputAudioFormat = "ogg"
+	InputAudioFormatPcm  InputAudioFormat = "pcm"
 )
 
 func (e InputAudioFormat) ToPointer() *InputAudioFormat {
@@ -23,16 +28,19 @@ func (e InputAudioFormat) ToPointer() *InputAudioFormat {
 func (e *InputAudioFormat) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "mp3", "wav":
+		case "mp3", "wav", "m4a", "mp4", "webm", "ogg", "pcm":
 			return true
 		}
 	}
 	return false
 }
 
+// InputAudioInputAudio - Base64 audio with its container format or raw PCM sample rate.
 type InputAudioInputAudio struct {
 	Data   string           `json:"data"`
 	Format InputAudioFormat `json:"format"`
+	// Sample rate in Hz. Required only for raw PCM.
+	SampleRate any `json:"sample_rate,omitzero"`
 }
 
 func (i InputAudioInputAudio) MarshalJSON() ([]byte, error) {
@@ -60,6 +68,13 @@ func (i *InputAudioInputAudio) GetFormat() InputAudioFormat {
 	return i.Format
 }
 
+func (i *InputAudioInputAudio) GetSampleRate() any {
+	if i == nil {
+		return nil
+	}
+	return i.SampleRate
+}
+
 type InputAudioType string
 
 const (
@@ -85,8 +100,11 @@ func (e *InputAudioType) UnmarshalJSON(data []byte) error {
 
 // InputAudio - Audio input content item. Send either `input_audio` or `audio_url`.
 type InputAudio struct {
-	// Base64 audio as a `data:audio/wav` or `data:audio/mpeg` data URL
-	AudioURL   *string               `json:"audio_url,omitzero"`
+	// Base64 audio data URL for WAV, MP3, MP4/M4A, WebM, Ogg, or raw PCM.
+	AudioURL *string `json:"audio_url,omitzero"`
+	// Raw PCM requires the source sample rate in Hz. Encoded containers carry their own sample rate.
+	Format *ResponsesInputAudioFormat `json:"format,omitzero"`
+	// Base64 audio with its container format or raw PCM sample rate.
 	InputAudio *InputAudioInputAudio `json:"input_audio,omitzero"`
 	Type       InputAudioType        `json:"type"`
 }
@@ -107,6 +125,13 @@ func (i *InputAudio) GetAudioURL() *string {
 		return nil
 	}
 	return i.AudioURL
+}
+
+func (i *InputAudio) GetFormat() *ResponsesInputAudioFormat {
+	if i == nil {
+		return nil
+	}
+	return i.Format
 }
 
 func (i *InputAudio) GetInputAudio() *InputAudioInputAudio {

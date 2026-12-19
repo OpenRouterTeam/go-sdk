@@ -119,12 +119,16 @@ const (
 	CustomToolCallOutputItemOutputUnion1TypeInputText  CustomToolCallOutputItemOutputUnion1Type = "input_text"
 	CustomToolCallOutputItemOutputUnion1TypeInputImage CustomToolCallOutputItemOutputUnion1Type = "input_image"
 	CustomToolCallOutputItemOutputUnion1TypeInputFile  CustomToolCallOutputItemOutputUnion1Type = "input_file"
+	CustomToolCallOutputItemOutputUnion1TypeInputAudio CustomToolCallOutputItemOutputUnion1Type = "input_audio"
+	CustomToolCallOutputItemOutputUnion1TypeInputVideo CustomToolCallOutputItemOutputUnion1Type = "input_video"
 )
 
 type CustomToolCallOutputItemOutputUnion1 struct {
 	InputText                                *InputText                                `queryParam:"inline" union:"member"`
 	CustomToolCallOutputItemOutputInputImage *CustomToolCallOutputItemOutputInputImage `queryParam:"inline" union:"member"`
 	InputFile                                *InputFile                                `queryParam:"inline" union:"member"`
+	InputAudio                               *InputAudio                               `queryParam:"inline" union:"member"`
+	InputVideo                               *InputVideo                               `queryParam:"inline" union:"member"`
 
 	Type CustomToolCallOutputItemOutputUnion1Type
 }
@@ -162,6 +166,30 @@ func CreateCustomToolCallOutputItemOutputUnion1InputFile(inputFile InputFile) Cu
 	return CustomToolCallOutputItemOutputUnion1{
 		InputFile: &inputFile,
 		Type:      typ,
+	}
+}
+
+func CreateCustomToolCallOutputItemOutputUnion1InputAudio(inputAudio InputAudio) CustomToolCallOutputItemOutputUnion1 {
+	typ := CustomToolCallOutputItemOutputUnion1TypeInputAudio
+
+	typStr := InputAudioType(typ)
+	inputAudio.Type = typStr
+
+	return CustomToolCallOutputItemOutputUnion1{
+		InputAudio: &inputAudio,
+		Type:       typ,
+	}
+}
+
+func CreateCustomToolCallOutputItemOutputUnion1InputVideo(inputVideo InputVideo) CustomToolCallOutputItemOutputUnion1 {
+	typ := CustomToolCallOutputItemOutputUnion1TypeInputVideo
+
+	typStr := InputVideoType(typ)
+	inputVideo.Type = typStr
+
+	return CustomToolCallOutputItemOutputUnion1{
+		InputVideo: &inputVideo,
+		Type:       typ,
 	}
 }
 
@@ -211,6 +239,24 @@ func (u *CustomToolCallOutputItemOutputUnion1) UnmarshalJSON(data []byte) (err e
 		u.InputFile = inputFile
 		u.Type = CustomToolCallOutputItemOutputUnion1TypeInputFile
 		return nil
+	case "input_audio":
+		inputAudio := new(InputAudio)
+		if err := utils.UnmarshalJSON(data, &inputAudio, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == input_audio) type InputAudio within CustomToolCallOutputItemOutputUnion1: %w", string(data), err)
+		}
+
+		u.InputAudio = inputAudio
+		u.Type = CustomToolCallOutputItemOutputUnion1TypeInputAudio
+		return nil
+	case "input_video":
+		inputVideo := new(InputVideo)
+		if err := utils.UnmarshalJSON(data, &inputVideo, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == input_video) type InputVideo within CustomToolCallOutputItemOutputUnion1: %w", string(data), err)
+		}
+
+		u.InputVideo = inputVideo
+		u.Type = CustomToolCallOutputItemOutputUnion1TypeInputVideo
+		return nil
 	}
 
 	return fmt.Errorf("could not unmarshal `%s` into any supported union types for CustomToolCallOutputItemOutputUnion1", string(data))
@@ -227,6 +273,14 @@ func (u CustomToolCallOutputItemOutputUnion1) MarshalJSON() ([]byte, error) {
 
 	if u.InputFile != nil {
 		return utils.MarshalJSON(u.InputFile, "", true)
+	}
+
+	if u.InputAudio != nil {
+		return utils.MarshalJSON(u.InputAudio, "", true)
+	}
+
+	if u.InputVideo != nil {
+		return utils.MarshalJSON(u.InputVideo, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type CustomToolCallOutputItemOutputUnion1: all fields are null")
