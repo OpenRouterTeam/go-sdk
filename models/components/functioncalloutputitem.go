@@ -119,12 +119,16 @@ const (
 	FunctionCallOutputItemOutputUnion1TypeInputText  FunctionCallOutputItemOutputUnion1Type = "input_text"
 	FunctionCallOutputItemOutputUnion1TypeInputImage FunctionCallOutputItemOutputUnion1Type = "input_image"
 	FunctionCallOutputItemOutputUnion1TypeInputFile  FunctionCallOutputItemOutputUnion1Type = "input_file"
+	FunctionCallOutputItemOutputUnion1TypeInputAudio FunctionCallOutputItemOutputUnion1Type = "input_audio"
+	FunctionCallOutputItemOutputUnion1TypeInputVideo FunctionCallOutputItemOutputUnion1Type = "input_video"
 )
 
 type FunctionCallOutputItemOutputUnion1 struct {
 	InputText                              *InputText                              `queryParam:"inline" union:"member"`
 	FunctionCallOutputItemOutputInputImage *FunctionCallOutputItemOutputInputImage `queryParam:"inline" union:"member"`
 	InputFile                              *InputFile                              `queryParam:"inline" union:"member"`
+	InputAudio                             *InputAudio                             `queryParam:"inline" union:"member"`
+	InputVideo                             *InputVideo                             `queryParam:"inline" union:"member"`
 
 	Type FunctionCallOutputItemOutputUnion1Type
 }
@@ -162,6 +166,30 @@ func CreateFunctionCallOutputItemOutputUnion1InputFile(inputFile InputFile) Func
 	return FunctionCallOutputItemOutputUnion1{
 		InputFile: &inputFile,
 		Type:      typ,
+	}
+}
+
+func CreateFunctionCallOutputItemOutputUnion1InputAudio(inputAudio InputAudio) FunctionCallOutputItemOutputUnion1 {
+	typ := FunctionCallOutputItemOutputUnion1TypeInputAudio
+
+	typStr := InputAudioType(typ)
+	inputAudio.Type = typStr
+
+	return FunctionCallOutputItemOutputUnion1{
+		InputAudio: &inputAudio,
+		Type:       typ,
+	}
+}
+
+func CreateFunctionCallOutputItemOutputUnion1InputVideo(inputVideo InputVideo) FunctionCallOutputItemOutputUnion1 {
+	typ := FunctionCallOutputItemOutputUnion1TypeInputVideo
+
+	typStr := InputVideoType(typ)
+	inputVideo.Type = typStr
+
+	return FunctionCallOutputItemOutputUnion1{
+		InputVideo: &inputVideo,
+		Type:       typ,
 	}
 }
 
@@ -211,6 +239,24 @@ func (u *FunctionCallOutputItemOutputUnion1) UnmarshalJSON(data []byte) (err err
 		u.InputFile = inputFile
 		u.Type = FunctionCallOutputItemOutputUnion1TypeInputFile
 		return nil
+	case "input_audio":
+		inputAudio := new(InputAudio)
+		if err := utils.UnmarshalJSON(data, &inputAudio, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == input_audio) type InputAudio within FunctionCallOutputItemOutputUnion1: %w", string(data), err)
+		}
+
+		u.InputAudio = inputAudio
+		u.Type = FunctionCallOutputItemOutputUnion1TypeInputAudio
+		return nil
+	case "input_video":
+		inputVideo := new(InputVideo)
+		if err := utils.UnmarshalJSON(data, &inputVideo, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == input_video) type InputVideo within FunctionCallOutputItemOutputUnion1: %w", string(data), err)
+		}
+
+		u.InputVideo = inputVideo
+		u.Type = FunctionCallOutputItemOutputUnion1TypeInputVideo
+		return nil
 	}
 
 	return fmt.Errorf("could not unmarshal `%s` into any supported union types for FunctionCallOutputItemOutputUnion1", string(data))
@@ -227,6 +273,14 @@ func (u FunctionCallOutputItemOutputUnion1) MarshalJSON() ([]byte, error) {
 
 	if u.InputFile != nil {
 		return utils.MarshalJSON(u.InputFile, "", true)
+	}
+
+	if u.InputAudio != nil {
+		return utils.MarshalJSON(u.InputAudio, "", true)
+	}
+
+	if u.InputVideo != nil {
+		return utils.MarshalJSON(u.InputVideo, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type FunctionCallOutputItemOutputUnion1: all fields are null")

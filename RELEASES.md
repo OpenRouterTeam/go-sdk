@@ -5029,3 +5029,13 @@ Based on:
 - [go v0.9.251] .
 ### Releases
 - [Go v0.9.251] https://github.com/OpenRouterTeam/go-sdk/releases/tag/v0.9.251 - .
+
+## 2026-12-19 00:12:09
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.803.2 (2.950.13) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [go v0.9.252] .
+### Releases
+- [Go v0.9.252] https://github.com/OpenRouterTeam/go-sdk/releases/tag/v0.9.252 - .

@@ -22,6 +22,18 @@ customToolCallOutputItemOutputUnion1 := components.CreateCustomToolCallOutputIte
 customToolCallOutputItemOutputUnion1 := components.CreateCustomToolCallOutputItemOutputUnion1InputFile(components.InputFile{/* values here */})
 ```
 
+### InputAudio
+
+```go
+customToolCallOutputItemOutputUnion1 := components.CreateCustomToolCallOutputItemOutputUnion1InputAudio(components.InputAudio{/* values here */})
+```
+
+### InputVideo
+
+```go
+customToolCallOutputItemOutputUnion1 := components.CreateCustomToolCallOutputItemOutputUnion1InputVideo(components.InputVideo{/* values here */})
+```
+
 ## Union Discrimination
 
 Use the `Type` field to determine which variant is active, then access the corresponding field:
@@ -34,5 +46,9 @@ switch customToolCallOutputItemOutputUnion1.Type {
 		// customToolCallOutputItemOutputUnion1.CustomToolCallOutputItemOutputInputImage is populated
 	case components.CustomToolCallOutputItemOutputUnion1TypeInputFile:
 		// customToolCallOutputItemOutputUnion1.InputFile is populated
+	case components.CustomToolCallOutputItemOutputUnion1TypeInputAudio:
+		// customToolCallOutputItemOutputUnion1.InputAudio is populated
+	case components.CustomToolCallOutputItemOutputUnion1TypeInputVideo:
+		// customToolCallOutputItemOutputUnion1.InputVideo is populated
 }
 ```

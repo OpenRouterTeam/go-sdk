@@ -22,6 +22,18 @@ functionCallOutputItemOutputUnion1 := components.CreateFunctionCallOutputItemOut
 functionCallOutputItemOutputUnion1 := components.CreateFunctionCallOutputItemOutputUnion1InputFile(components.InputFile{/* values here */})
 ```
 
+### InputAudio
+
+```go
+functionCallOutputItemOutputUnion1 := components.CreateFunctionCallOutputItemOutputUnion1InputAudio(components.InputAudio{/* values here */})
+```
+
+### InputVideo
+
+```go
+functionCallOutputItemOutputUnion1 := components.CreateFunctionCallOutputItemOutputUnion1InputVideo(components.InputVideo{/* values here */})
+```
+
 ## Union Discrimination
 
 Use the `Type` field to determine which variant is active, then access the corresponding field:
@@ -34,5 +46,9 @@ switch functionCallOutputItemOutputUnion1.Type {
 		// functionCallOutputItemOutputUnion1.FunctionCallOutputItemOutputInputImage is populated
 	case components.FunctionCallOutputItemOutputUnion1TypeInputFile:
 		// functionCallOutputItemOutputUnion1.InputFile is populated
+	case components.FunctionCallOutputItemOutputUnion1TypeInputAudio:
+		// functionCallOutputItemOutputUnion1.InputAudio is populated
+	case components.FunctionCallOutputItemOutputUnion1TypeInputVideo:
+		// functionCallOutputItemOutputUnion1.InputVideo is populated
 }
 ```
