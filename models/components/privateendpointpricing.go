@@ -2,7 +2,7 @@
 
 package components
 
-// PrivateEndpointPricing - Negotiated per-token rates reported for requests routed to this endpoint.
+// PrivateEndpointPricing - Negotiated per-token rates reported for requests routed to this endpoint. If you create an endpoint without `pricing`, `prompt` and `completion` default to 0, and Activity, Logs, and Broadcast exports report $0 cost for its requests.
 type PrivateEndpointPricing struct {
 	// USD per cache-read prompt token, as a decimal string. When omitted, inherited from the public endpoint of the same model and provider: scaled by its cache-read to prompt ratio, or left at the pricing strategy default when it publishes no cache-read rate. Required when there is no such endpoint and the provider bills cache reads.
 	CacheRead *string `json:"cache_read,omitzero"`

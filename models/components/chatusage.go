@@ -53,10 +53,23 @@ type ChatUsagePromptTokensDetails struct {
 	AudioTokens *int64 `json:"audio_tokens,omitzero"`
 	// Tokens written to cache. Only returned for models with explicit caching and cache write pricing.
 	CacheWriteTokens *int64 `json:"cache_write_tokens,omitzero"`
+	// Breakdown of `cache_write_tokens` by cache TTL. Only returned when the provider bills cache writes by TTL.
+	CacheWriteTokensDetails optionalnullable.OptionalNullable[CacheWriteTokensDetails] `json:"cache_write_tokens_details,omitzero"`
 	// Cached prompt tokens
 	CachedTokens *int64 `json:"cached_tokens,omitzero"`
 	// Video input tokens
 	VideoTokens *int64 `json:"video_tokens,omitzero"`
+}
+
+func (c ChatUsagePromptTokensDetails) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *ChatUsagePromptTokensDetails) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (c *ChatUsagePromptTokensDetails) GetAudioTokens() *int64 {
@@ -71,6 +84,13 @@ func (c *ChatUsagePromptTokensDetails) GetCacheWriteTokens() *int64 {
 		return nil
 	}
 	return c.CacheWriteTokens
+}
+
+func (c *ChatUsagePromptTokensDetails) GetCacheWriteTokensDetails() optionalnullable.OptionalNullable[CacheWriteTokensDetails] {
+	if c == nil {
+		return nil
+	}
+	return c.CacheWriteTokensDetails
 }
 
 func (c *ChatUsagePromptTokensDetails) GetCachedTokens() *int64 {

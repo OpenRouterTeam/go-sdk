@@ -65,7 +65,7 @@ func (c *CreateKeysTagRequest) GetValue() optionalnullable.OptionalNullable[stri
 }
 
 type CreateKeysRequest struct {
-	// Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace.
+	// Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace.
 	CreatorUserID optionalnullable.OptionalNullable[string] `json:"creator_user_id,omitzero"`
 	// Optional ISO 8601 UTC expiration timestamp. Must include seconds (YYYY-MM-DDTHH:MM:SSZ; fractional seconds allowed); minute-precision timestamps are rejected.
 	ExpiresAt optionalnullable.OptionalNullable[time.Time] `json:"expires_at,omitzero"`
@@ -192,7 +192,7 @@ type CreateKeysData struct {
 	BYOKUsageWeekly float64 `json:"byok_usage_weekly"`
 	// ISO 8601 timestamp of when the API key was created
 	CreatedAt string `json:"created_at"`
-	// The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.
+	// The user ID of the key creator. For organization-owned keys, this is the member who owns the key, or null for a workspace-owned key. It is also null when the management key lacks permission to view organization or workspace members, so null alone does not mean the key is workspace-owned. For individual users, this is the user's own ID.
 	CreatorUserID *string `json:"creator_user_id"`
 	// Whether the API key is disabled
 	Disabled bool `json:"disabled"`

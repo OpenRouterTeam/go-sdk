@@ -48,12 +48,47 @@ func (i *ImageGenerationUsageCompletionTokensDetails) GetReasoningTokens() optio
 	return i.ReasoningTokens
 }
 
+// ImageGenerationUsageCacheWriteTokensDetails - Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.
+type ImageGenerationUsageCacheWriteTokensDetails struct {
+	// Cache-write tokens written with a 12-hour TTL.
+	TTL12hTokens optionalnullable.OptionalNullable[int64] `json:"ttl_12h_tokens,omitzero"`
+	// Cache-write tokens written with a 30-minute TTL.
+	TTL30mTokens optionalnullable.OptionalNullable[int64] `json:"ttl_30m_tokens,omitzero"`
+}
+
+func (i ImageGenerationUsageCacheWriteTokensDetails) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(i, "", false)
+}
+
+func (i *ImageGenerationUsageCacheWriteTokensDetails) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &i, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (i *ImageGenerationUsageCacheWriteTokensDetails) GetTTL12hTokens() optionalnullable.OptionalNullable[int64] {
+	if i == nil {
+		return nil
+	}
+	return i.TTL12hTokens
+}
+
+func (i *ImageGenerationUsageCacheWriteTokensDetails) GetTTL30mTokens() optionalnullable.OptionalNullable[int64] {
+	if i == nil {
+		return nil
+	}
+	return i.TTL30mTokens
+}
+
 // ImageGenerationUsagePromptTokensDetails - Breakdown of tokens used in the prompt.
 type ImageGenerationUsagePromptTokensDetails struct {
 	// Tokens used for input audio.
 	AudioTokens optionalnullable.OptionalNullable[int64] `json:"audio_tokens,omitzero"`
 	// Tokens written to cache. Only returned for models with explicit caching and cache write pricing.
 	CacheWriteTokens optionalnullable.OptionalNullable[int64] `json:"cache_write_tokens,omitzero"`
+	// Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.
+	CacheWriteTokensDetails optionalnullable.OptionalNullable[ImageGenerationUsageCacheWriteTokensDetails] `json:"cache_write_tokens_details,omitzero"`
 	// Tokens cached by the endpoint.
 	CachedTokens optionalnullable.OptionalNullable[int64] `json:"cached_tokens,omitzero"`
 	// Tokens used for input files/documents.
@@ -85,6 +120,13 @@ func (i *ImageGenerationUsagePromptTokensDetails) GetCacheWriteTokens() optional
 		return nil
 	}
 	return i.CacheWriteTokens
+}
+
+func (i *ImageGenerationUsagePromptTokensDetails) GetCacheWriteTokensDetails() optionalnullable.OptionalNullable[ImageGenerationUsageCacheWriteTokensDetails] {
+	if i == nil {
+		return nil
+	}
+	return i.CacheWriteTokensDetails
 }
 
 func (i *ImageGenerationUsagePromptTokensDetails) GetCachedTokens() optionalnullable.OptionalNullable[int64] {

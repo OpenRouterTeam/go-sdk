@@ -2196,12 +2196,47 @@ func (b *BatchResultCompletionTokensDetails) GetReasoningTokens() optionalnullab
 	return b.ReasoningTokens
 }
 
+// BatchResultCacheWriteTokensDetails - Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.
+type BatchResultCacheWriteTokensDetails struct {
+	// Cache-write tokens written with a 12-hour TTL.
+	TTL12hTokens optionalnullable.OptionalNullable[int64] `json:"ttl_12h_tokens,omitzero"`
+	// Cache-write tokens written with a 30-minute TTL.
+	TTL30mTokens optionalnullable.OptionalNullable[int64] `json:"ttl_30m_tokens,omitzero"`
+}
+
+func (b BatchResultCacheWriteTokensDetails) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(b, "", false)
+}
+
+func (b *BatchResultCacheWriteTokensDetails) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &b, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (b *BatchResultCacheWriteTokensDetails) GetTTL12hTokens() optionalnullable.OptionalNullable[int64] {
+	if b == nil {
+		return nil
+	}
+	return b.TTL12hTokens
+}
+
+func (b *BatchResultCacheWriteTokensDetails) GetTTL30mTokens() optionalnullable.OptionalNullable[int64] {
+	if b == nil {
+		return nil
+	}
+	return b.TTL30mTokens
+}
+
 // BatchResultPromptTokensDetails1 - Breakdown of tokens used in the prompt.
 type BatchResultPromptTokensDetails1 struct {
 	// Tokens used for input audio.
 	AudioTokens optionalnullable.OptionalNullable[int64] `json:"audio_tokens,omitzero"`
 	// Tokens written to cache. Only returned for models with explicit caching and cache write pricing.
 	CacheWriteTokens optionalnullable.OptionalNullable[int64] `json:"cache_write_tokens,omitzero"`
+	// Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.
+	CacheWriteTokensDetails optionalnullable.OptionalNullable[BatchResultCacheWriteTokensDetails] `json:"cache_write_tokens_details,omitzero"`
 	// Tokens cached by the endpoint.
 	CachedTokens optionalnullable.OptionalNullable[int64] `json:"cached_tokens,omitzero"`
 	// Tokens used for input files/documents.
@@ -2233,6 +2268,13 @@ func (b *BatchResultPromptTokensDetails1) GetCacheWriteTokens() optionalnullable
 		return nil
 	}
 	return b.CacheWriteTokens
+}
+
+func (b *BatchResultPromptTokensDetails1) GetCacheWriteTokensDetails() optionalnullable.OptionalNullable[BatchResultCacheWriteTokensDetails] {
+	if b == nil {
+		return nil
+	}
+	return b.CacheWriteTokensDetails
 }
 
 func (b *BatchResultPromptTokensDetails1) GetCachedTokens() optionalnullable.OptionalNullable[int64] {

@@ -151,18 +151,53 @@ func (b *BatchObjectCompletionTokensDetails) GetReasoningTokens() optionalnullab
 	return b.ReasoningTokens
 }
 
+// BatchObjectCacheWriteTokensDetails - Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.
+type BatchObjectCacheWriteTokensDetails struct {
+	// Cache-write tokens written with a 12-hour TTL.
+	TTL12hTokens optionalnullable.OptionalNullable[int64] `json:"ttl_12h_tokens,omitzero"`
+	// Cache-write tokens written with a 30-minute TTL.
+	TTL30mTokens optionalnullable.OptionalNullable[int64] `json:"ttl_30m_tokens,omitzero"`
+}
+
+func (b *BatchObjectCacheWriteTokensDetails) GetTTL12hTokens() optionalnullable.OptionalNullable[int64] {
+	if b == nil {
+		return nil
+	}
+	return b.TTL12hTokens
+}
+
+func (b *BatchObjectCacheWriteTokensDetails) GetTTL30mTokens() optionalnullable.OptionalNullable[int64] {
+	if b == nil {
+		return nil
+	}
+	return b.TTL30mTokens
+}
+
 // BatchObjectPromptTokensDetails - Breakdown of tokens used in the prompt.
 type BatchObjectPromptTokensDetails struct {
 	// Tokens used for input audio.
 	AudioTokens optionalnullable.OptionalNullable[int64] `json:"audio_tokens,omitzero"`
 	// Tokens written to cache. Only returned for models with explicit caching and cache write pricing.
 	CacheWriteTokens optionalnullable.OptionalNullable[int64] `json:"cache_write_tokens,omitzero"`
+	// Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.
+	CacheWriteTokensDetails optionalnullable.OptionalNullable[BatchObjectCacheWriteTokensDetails] `json:"cache_write_tokens_details,omitzero"`
 	// Tokens cached by the endpoint.
 	CachedTokens optionalnullable.OptionalNullable[int64] `json:"cached_tokens,omitzero"`
 	// Tokens used for input files/documents.
 	FileTokens optionalnullable.OptionalNullable[int64] `json:"file_tokens,omitzero"`
 	// Tokens used for input video.
 	VideoTokens optionalnullable.OptionalNullable[int64] `json:"video_tokens,omitzero"`
+}
+
+func (b BatchObjectPromptTokensDetails) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(b, "", false)
+}
+
+func (b *BatchObjectPromptTokensDetails) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &b, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (b *BatchObjectPromptTokensDetails) GetAudioTokens() optionalnullable.OptionalNullable[int64] {
@@ -177,6 +212,13 @@ func (b *BatchObjectPromptTokensDetails) GetCacheWriteTokens() optionalnullable.
 		return nil
 	}
 	return b.CacheWriteTokens
+}
+
+func (b *BatchObjectPromptTokensDetails) GetCacheWriteTokensDetails() optionalnullable.OptionalNullable[BatchObjectCacheWriteTokensDetails] {
+	if b == nil {
+		return nil
+	}
+	return b.CacheWriteTokensDetails
 }
 
 func (b *BatchObjectPromptTokensDetails) GetCachedTokens() optionalnullable.OptionalNullable[int64] {
