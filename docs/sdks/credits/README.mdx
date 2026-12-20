@@ -10,6 +10,11 @@ Credit management endpoints
 ### Available Operations
 
 * [GetCredits](#getcredits) - Get remaining credits
+* [GetCreditPurchasesSetupGuide](#getcreditpurchasessetupguide) - Agent setup guide, served at the purchases collection
+* [CreateCreditsPurchases](#createcreditspurchases) - Buy credits with a machine payment
+* [ListCreditsPurchases](#listcreditspurchases) - Get a credit purchase
+* [ListCreditsPurchasesSetup](#listcreditspurchasessetup) - Agent setup guide for buying credits with a machine payment
+* [ListCreditsPurchasesSKILLMd](#listcreditspurchasesskillmd) - Agent skill for buying OpenRouter credits
 
 ## GetCredits
 
@@ -63,3 +68,270 @@ func main() {
 | sdkerrors.ForbiddenResponseError      | 403                                   | application/json                      |
 | sdkerrors.InternalServerResponseError | 500                                   | application/json                      |
 | sdkerrors.APIError                    | 4XX, 5XX                              | \*/\*                                 |
+
+## GetCreditPurchasesSetupGuide
+
+Agent setup guide, served at the purchases collection
+
+### Example Usage
+
+```go
+package main
+
+import(
+	"context"
+	openrouter "github.com/OpenRouterTeam/go-sdk"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := openrouter.New()
+
+    res, err := s.Credits.GetCreditPurchasesSetupGuide(ctx)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                | Type                                                     | Required                                                 | Description                                              |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `ctx`                                                    | [context.Context](https://pkg.go.dev/context#Context)    | ✔️                                       | The context to use for the request.                      |
+| `opts`                                                   | [][operations.Option](../../models/operations/option.mdx) | ➖                                       | The options for this request.                            |
+
+### Response
+
+**[*string](../../.mdx), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## CreateCreditsPurchases
+
+Starts an agent credit purchase paid with a Machine Payments Protocol (MPP) credential. Open USD (OUSD) is the default token on Tempo when available. Bridged USDC (USDC.e) is an alternative, and card is available when offered. Discover currencies in `x-payment-info.offers`; select a runtime challenge by its `request.currency` contract address, not a purchase-body field. The first call answers `402` with one `WWW-Authenticate: Payment ...` challenge per payment option; pay one of them and retry the same request, same `Idempotency-Key`, with the signed credential in `Payment-Authorization: Payment ...` (or in `Authorization: Payment ...` when the management key is sent as `X-Api-Key`). A paid request answers `202`: the transfer was broadcast or the card was charged, and the payment is still being confirmed, so credits arrive asynchronously. Poll the URL in the `Location` header, `GET /api/v1/credits/purchases/{id}`, until `status` is `credited` or `failed`.
+
+### Example Usage
+
+```go
+package main
+
+import(
+	"context"
+	openrouter "github.com/OpenRouterTeam/go-sdk"
+	"os"
+	"github.com/OpenRouterTeam/go-sdk/models/operations"
+	"github.com/OpenRouterTeam/go-sdk/models/components"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := openrouter.New()
+
+    res, err := s.Credits.CreateCreditsPurchases(ctx, operations.CreateCreditsPurchasesSecurity{
+        BearerAuth: os.Getenv("OPENROUTER_BEARER_AUTH"),
+    }, "6f1f7f0e-2b1a-4f57-9a43-3c1f6f3e8b0d", components.CreateCreditPurchaseRequest{
+        CreditAmountUsd: "25.00",
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                                                     | Type                                                                                                                          | Required                                                                                                                      | Description                                                                                                                   | Example                                                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                                                         | [context.Context](https://pkg.go.dev/context#Context)                                                                         | ✔️                                                                                                            | The context to use for the request.                                                                                           |                                                                                                                               |
+| `security`                                                                                                                    | [operations.CreateCreditsPurchasesSecurity](../../models/operations/createcreditspurchasessecurity.mdx)                        | ✔️                                                                                                            | The security requirements to use for the request.                                                                             |                                                                                                                               |
+| `idempotencyKey`                                                                                                              | `string`                                                                                                                      | ✔️                                                                                                            | Identifies the purchase. Send the same value on the unpaid request and on the paid retry; use a new value for a new purchase. | 6f1f7f0e-2b1a-4f57-9a43-3c1f6f3e8b0d                                                                                          |
+| `createCreditPurchaseRequest`                                                                                                 | [components.CreateCreditPurchaseRequest](../../models/components/createcreditpurchaserequest.mdx)                              | ✔️                                                                                                            | N/A                                                                                                                           |                                                                                                                               |
+| `opts`                                                                                                                        | [][operations.Option](../../models/operations/option.mdx)                                                                      | ➖                                                                                                            | The options for this request.                                                                                                 |                                                                                                                               |
+
+### Response
+
+**[*operations.CreateCreditsPurchasesResponse](../../models/operations/createcreditspurchasesresponse.mdx), error**
+
+### Errors
+
+| Error Type                                       | Status Code                                      | Content Type                                     |
+| ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
+| sdkerrors.BadRequestResponseError                | 400                                              | application/json                                 |
+| sdkerrors.UnauthorizedResponseError              | 401                                              | application/json                                 |
+| sdkerrors.CreditPurchasePaymentRequiredError     | 402                                              | application/problem+json                         |
+| sdkerrors.ForbiddenResponseError                 | 403                                              | application/json                                 |
+| sdkerrors.NotFoundResponseError                  | 404                                              | application/json                                 |
+| sdkerrors.ConflictResponseError                  | 409                                              | application/json                                 |
+| sdkerrors.TooManyRequestsResponseError           | 429                                              | application/json                                 |
+| sdkerrors.InternalServerResponseError            | 500                                              | application/json                                 |
+| sdkerrors.CreditPurchaseUnavailableResponseError | 503                                              | application/json                                 |
+| sdkerrors.APIError                               | 4XX, 5XX                                         | \*/\*                                            |
+
+## ListCreditsPurchases
+
+Returns one agent credit purchase of the calling account, read from its Stripe PaymentIntent. Poll this after a `202` until `status` is `credited` or `failed`.
+
+### Example Usage
+
+```go
+package main
+
+import(
+	"context"
+	openrouter "github.com/OpenRouterTeam/go-sdk"
+	"os"
+	"github.com/OpenRouterTeam/go-sdk/models/operations"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := openrouter.New()
+
+    res, err := s.Credits.ListCreditsPurchases(ctx, operations.ListCreditsPurchasesSecurity{
+        BearerAuth: os.Getenv("OPENROUTER_BEARER_AUTH"),
+    }, "<id>")
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                                                          | Type                                                                                               | Required                                                                                           | Description                                                                                        |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `ctx`                                                                                              | [context.Context](https://pkg.go.dev/context#Context)                                              | ✔️                                                                                 | The context to use for the request.                                                                |
+| `security`                                                                                         | [operations.ListCreditsPurchasesSecurity](../../models/operations/listcreditspurchasessecurity.mdx) | ✔️                                                                                 | The security requirements to use for the request.                                                  |
+| `id`                                                                                               | `string`                                                                                           | ✔️                                                                                 | N/A                                                                                                |
+| `opts`                                                                                             | [][operations.Option](../../models/operations/option.mdx)                                           | ➖                                                                                 | The options for this request.                                                                      |
+
+### Response
+
+**[*components.CreditPurchaseResponse](../../models/components/creditpurchaseresponse.mdx), error**
+
+### Errors
+
+| Error Type                                | Status Code                               | Content Type                              |
+| ----------------------------------------- | ----------------------------------------- | ----------------------------------------- |
+| sdkerrors.BadRequestResponseError         | 400                                       | application/json                          |
+| sdkerrors.UnauthorizedResponseError       | 401                                       | application/json                          |
+| sdkerrors.ForbiddenResponseError          | 403                                       | application/json                          |
+| sdkerrors.NotFoundResponseError           | 404                                       | application/json                          |
+| sdkerrors.TooManyRequestsResponseError    | 429                                       | application/json                          |
+| sdkerrors.InternalServerResponseError     | 500                                       | application/json                          |
+| sdkerrors.ServiceUnavailableResponseError | 503                                       | application/json                          |
+| sdkerrors.APIError                        | 4XX, 5XX                                  | \*/\*                                     |
+
+## ListCreditsPurchasesSetup
+
+Agent setup guide for buying credits with a machine payment
+
+### Example Usage
+
+```go
+package main
+
+import(
+	"context"
+	openrouter "github.com/OpenRouterTeam/go-sdk"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := openrouter.New()
+
+    res, err := s.Credits.ListCreditsPurchasesSetup(ctx)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                | Type                                                     | Required                                                 | Description                                              |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `ctx`                                                    | [context.Context](https://pkg.go.dev/context#Context)    | ✔️                                       | The context to use for the request.                      |
+| `opts`                                                   | [][operations.Option](../../models/operations/option.mdx) | ➖                                       | The options for this request.                            |
+
+### Response
+
+**[*string](../../.mdx), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.APIError | 4XX, 5XX           | \*/\*              |
+
+## ListCreditsPurchasesSKILLMd
+
+Agent skill for buying OpenRouter credits
+
+### Example Usage
+
+```go
+package main
+
+import(
+	"context"
+	openrouter "github.com/OpenRouterTeam/go-sdk"
+	"log"
+)
+
+func main() {
+    ctx := context.Background()
+
+    s := openrouter.New()
+
+    res, err := s.Credits.ListCreditsPurchasesSKILLMd(ctx)
+    if err != nil {
+        log.Fatal(err)
+    }
+    if res != nil {
+        // handle response
+    }
+}
+```
+
+### Parameters
+
+| Parameter                                                | Type                                                     | Required                                                 | Description                                              |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `ctx`                                                    | [context.Context](https://pkg.go.dev/context#Context)    | ✔️                                       | The context to use for the request.                      |
+| `opts`                                                   | [][operations.Option](../../models/operations/option.mdx) | ➖                                       | The options for this request.                            |
+
+### Response
+
+**[*string](../../.mdx), error**
+
+### Errors
+
+| Error Type         | Status Code        | Content Type       |
+| ------------------ | ------------------ | ------------------ |
+| sdkerrors.APIError | 4XX, 5XX           | \*/\*              |

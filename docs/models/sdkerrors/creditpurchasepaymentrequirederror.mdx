@@ -1,0 +1,14 @@
+---
+title: "CreditPurchasePaymentRequiredError"
+---
+
+## Fields
+
+| Field                                                         | Type                                                          | Required                                                      | Description                                                   | Example                                                       |
+| ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
+| `ChallengeID`                                                 | `*string`                                                     | ➖                                            | N/A                                                           |                                                               |
+| `Detail`                                                      | `*string`                                                     | ➖                                            | N/A                                                           |                                                               |
+| `Setup`                                                       | `string`                                                      | ✔️                                            | The agent setup guide, `GET /api/v1/credits/purchases/setup`. | https://openrouter.ai/api/v1/credits/purchases/setup          |
+| `Status`                                                      | `float64`                                                     | ✔️                                            | N/A                                                           |                                                               |
+| `Title`                                                       | `string`                                                      | ✔️                                            | N/A                                                           |                                                               |
+| `Type`                                                        | `string`                                                      | ✔️                                            | N/A                                                           | https://paymentauth.org/problems/payment-required             |

@@ -13,7 +13,7 @@ To learn more, see the [API Reference](https://openrouter.ai/docs/sdks/go/api-re
 > This SDK is in **beta**. Pin to a specific version to avoid unexpected breaking changes:
 >
 > ```bash
-> go get github.com/OpenRouterTeam/go-sdk@v0.9.253
+> go get github.com/OpenRouterTeam/go-sdk@v0.9.254
 > ```
 
 <!-- No Summary [summary] -->
@@ -157,6 +157,7 @@ package main
 import (
 	"context"
 	openrouter "github.com/OpenRouterTeam/go-sdk"
+	"github.com/OpenRouterTeam/go-sdk/models/components"
 	"github.com/OpenRouterTeam/go-sdk/models/operations"
 	"log"
 	"os"
@@ -167,26 +168,16 @@ func main() {
 
 	s := openrouter.New()
 
-	res, err := s.Models.ListForUser(ctx, operations.ListModelsUserSecurity{
-		Bearer: os.Getenv("OPENROUTER_BEARER"),
-	}, &operations.ListModelsUserRequest{})
+	res, err := s.Credits.CreateCreditsPurchases(ctx, operations.CreateCreditsPurchasesSecurity{
+		BearerAuth: os.Getenv("OPENROUTER_BEARER_AUTH"),
+	}, "6f1f7f0e-2b1a-4f57-9a43-3c1f6f3e8b0d", components.CreateCreditPurchaseRequest{
+		CreditAmountUsd: "25.00",
+	})
 	if err != nil {
 		log.Fatal(err)
 	}
 	if res != nil {
-		for {
-			// handle items
-
-			res, err = res.Next()
-
-			if err != nil {
-				// handle error
-			}
-
-			if res == nil {
-				break
-			}
-		}
+		// handle response
 	}
 }
 
@@ -273,6 +264,11 @@ func main() {
 ### [Credits](docs/sdks/credits/README.md)
 
 * [GetCredits](docs/sdks/credits/README.md#getcredits) - Get remaining credits
+* [GetCreditPurchasesSetupGuide](docs/sdks/credits/README.md#getcreditpurchasessetupguide) - Agent setup guide, served at the purchases collection
+* [CreateCreditsPurchases](docs/sdks/credits/README.md#createcreditspurchases) - Buy credits with a machine payment
+* [ListCreditsPurchases](docs/sdks/credits/README.md#listcreditspurchases) - Get a credit purchase
+* [ListCreditsPurchasesSetup](docs/sdks/credits/README.md#listcreditspurchasessetup) - Agent setup guide for buying credits with a machine payment
+* [ListCreditsPurchasesSKILLMd](docs/sdks/credits/README.md#listcreditspurchasesskillmd) - Agent skill for buying OpenRouter credits
 
 ### [Datasets](docs/sdks/datasets/README.md)
 
