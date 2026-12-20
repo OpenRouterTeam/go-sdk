@@ -5205,7 +5205,7 @@ components:
             - 'string'
             - 'null'
         prompt_cache_options:
-          $ref: '#/components/schemas/PromptCacheOptions'
+          $ref: '#/components/schemas/PromptCacheOptionsEcho'
         reasoning:
           $ref: '#/components/schemas/BaseReasoningConfig'
         safety_identifier:
@@ -5747,6 +5747,22 @@ components:
                   type:
                     - 'integer'
                     - 'null'
+                cache_write_tokens_details:
+                  description: 'Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.'
+                  properties:
+                    ttl_12h_tokens:
+                      description: 'Cache-write tokens written with a 12-hour TTL.'
+                      type:
+                        - 'integer'
+                        - 'null'
+                    ttl_30m_tokens:
+                      description: 'Cache-write tokens written with a 30-minute TTL.'
+                      type:
+                        - 'integer'
+                        - 'null'
+                  type:
+                    - 'object'
+                    - 'null'
                 cached_tokens:
                   description: 'Tokens cached by the endpoint.'
                   type:
@@ -6010,6 +6026,22 @@ components:
                   type:
                     - 'integer'
                     - 'null'
+                cache_write_tokens_details:
+                  description: 'Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.'
+                  properties:
+                    ttl_12h_tokens:
+                      description: 'Cache-write tokens written with a 12-hour TTL.'
+                      type:
+                        - 'integer'
+                        - 'null'
+                    ttl_30m_tokens:
+                      description: 'Cache-write tokens written with a 30-minute TTL.'
+                      type:
+                        - 'integer'
+                        - 'null'
+                  type:
+                    - 'object'
+                    - 'null'
                 cached_tokens:
                   description: 'Tokens cached by the endpoint.'
                   type:
@@ -6224,6 +6256,22 @@ components:
                   description: 'Tokens written to cache. Only returned for models with explicit caching and cache write pricing.'
                   type:
                     - 'integer'
+                    - 'null'
+                cache_write_tokens_details:
+                  description: 'Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.'
+                  properties:
+                    ttl_12h_tokens:
+                      description: 'Cache-write tokens written with a 12-hour TTL.'
+                      type:
+                        - 'integer'
+                        - 'null'
+                    ttl_30m_tokens:
+                      description: 'Cache-write tokens written with a 30-minute TTL.'
+                      type:
+                        - 'integer'
+                        - 'null'
+                  type:
+                    - 'object'
                     - 'null'
                 cached_tokens:
                   description: 'Tokens cached by the endpoint.'
@@ -6655,6 +6703,22 @@ components:
                               description: 'Tokens written to cache. Only returned for models with explicit caching and cache write pricing.'
                               type:
                                 - 'integer'
+                                - 'null'
+                            cache_write_tokens_details:
+                              description: 'Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.'
+                              properties:
+                                ttl_12h_tokens:
+                                  description: 'Cache-write tokens written with a 12-hour TTL.'
+                                  type:
+                                    - 'integer'
+                                    - 'null'
+                                ttl_30m_tokens:
+                                  description: 'Cache-write tokens written with a 30-minute TTL.'
+                                  type:
+                                    - 'integer'
+                                    - 'null'
+                              type:
+                                - 'object'
                                 - 'null'
                             cached_tokens:
                               description: 'Tokens cached by the endpoint.'
@@ -8022,6 +8086,25 @@ components:
       example: 'openai'
       type: 'string'
       x-speakeasy-unknown-values: allow
+    CacheWriteTokensDetails:
+      description: 'Breakdown of `cache_write_tokens` by cache TTL. Only returned when the provider bills cache writes by TTL.'
+      example:
+        ttl_12h_tokens: 1024
+        ttl_30m_tokens: 0
+      properties:
+        ttl_12h_tokens:
+          description: 'Cache-write tokens written with a 12-hour TTL.'
+          type:
+            - 'integer'
+            - 'null'
+        ttl_30m_tokens:
+          description: 'Cache-write tokens written with a 30-minute TTL.'
+          type:
+            - 'integer'
+            - 'null'
+      type:
+        - 'object'
+        - 'null'
     CapabilityDescriptor:
       description: 'A typed descriptor for one supported request parameter.'
       discriminator:
@@ -10004,6 +10087,8 @@ components:
             cache_write_tokens:
               description: 'Tokens written to cache. Only returned for models with explicit caching and cache write pricing.'
               type: 'integer'
+            cache_write_tokens_details:
+              $ref: '#/components/schemas/CacheWriteTokensDetails'
             cached_tokens:
               description: 'Cached prompt tokens'
               type: 'integer'
@@ -20364,6 +20449,22 @@ components:
               description: 'Tokens written to cache. Only returned for models with explicit caching and cache write pricing.'
               type:
                 - 'integer'
+                - 'null'
+            cache_write_tokens_details:
+              description: 'Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.'
+              properties:
+                ttl_12h_tokens:
+                  description: 'Cache-write tokens written with a 12-hour TTL.'
+                  type:
+                    - 'integer'
+                    - 'null'
+                ttl_30m_tokens:
+                  description: 'Cache-write tokens written with a 30-minute TTL.'
+                  type:
+                    - 'integer'
+                    - 'null'
+              type:
+                - 'object'
                 - 'null'
             cached_tokens:
               description: 'Tokens cached by the endpoint.'
@@ -30789,6 +30890,8 @@ components:
               type:
                 - 'integer'
                 - 'null'
+            cache_write_tokens_details:
+              $ref: '#/components/schemas/CacheWriteTokensDetails'
             cached_tokens:
               type: 'integer'
           required:
@@ -31079,6 +31182,13 @@ components:
               $ref: '#/components/schemas/TextExtendedConfig'
             usage:
               $ref: '#/components/schemas/Usage'
+            warnings:
+              description: 'Notices about how OpenRouter served the request, e.g. a 12h prompt cache setting that was not applied because the provider does not support 12h. Absent when there are none.'
+              example:
+                - 'The request asked for a 12h prompt cache, but Amazon Bedrock does not support that TTL; the 12h setting was not applied.'
+              items:
+                type: 'string'
+              type: 'array'
           type: 'object'
       description: 'Complete non-streaming response from the Responses API'
       example:
@@ -35087,7 +35197,7 @@ components:
         - 'supported'
       type: 'object'
     PrivateEndpointPricing:
-      description: 'Negotiated per-token rates reported for requests routed to this endpoint.'
+      description: 'Negotiated per-token rates reported for requests routed to this endpoint. If you create an endpoint without `pricing`, `prompt` and `completion` default to 0, and Activity, Logs, and Broadcast exports report $0 cost for its requests.'
       example:
         cache_read: '0.00000025'
         cache_write: '0.000003125'
@@ -35512,7 +35622,29 @@ components:
         - 'object'
         - 'null'
     PromptCacheOptions:
-      description: 'Request-level prompt-cache controls. `mode: "explicit"` disables OpenAI-managed breakpoints so only blocks marked with `prompt_cache_breakpoint` are cached. `ttl` sets the minimum cache lifetime for every breakpoint the request writes: "30m" (default) or "12h" (billed at the higher 12h cache-write rate). Only supported by OpenAI GPT-5.6 and newer.'
+      description: 'Request-level prompt-cache controls. `mode` defaults to "implicit", where OpenAI places an automatic breakpoint in addition to blocks marked with `prompt_cache_breakpoint`. `mode: "explicit"` disables OpenAI-managed breakpoints so only marked blocks are cached. `ttl` sets the minimum cache lifetime for every breakpoint the request writes, in either mode: "30m" (default) or "12h" (billed at the higher 12h cache-write rate). Only supported by OpenAI GPT-5.6 and newer.'
+      example:
+        mode: 'explicit'
+        ttl: '30m'
+      properties:
+        mode:
+          enum:
+            - 'explicit'
+            - 'implicit'
+            - null
+          type:
+            - 'string'
+            - 'null'
+          x-speakeasy-unknown-values: allow
+        ttl:
+          type:
+            - 'string'
+            - 'null'
+      type:
+        - 'object'
+        - 'null'
+    PromptCacheOptionsEcho:
+      description: 'The request''s `prompt_cache_options` when it set `mode: "explicit"`. Null when the request omitted `prompt_cache_options` or used implicit mode.'
       example:
         mode: 'explicit'
         ttl: '30m'
@@ -48028,6 +48160,16 @@ paths:
               schema:
                 $ref: '#/components/schemas/ForbiddenResponse'
           description: 'Forbidden - Authentication successful but insufficient permissions'
+        '429':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 429
+                  message: 'Rate limit exceeded'
+              schema:
+                $ref: '#/components/schemas/TooManyRequestsResponse'
+          description: 'Too Many Requests - Rate limit exceeded. Each client IP can make 256 requests per minute to this endpoint, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429.'
         '500':
           content:
             application/json:
@@ -48265,6 +48407,16 @@ paths:
               schema:
                 $ref: '#/components/schemas/RequestTimeoutResponse'
           description: 'Request Timeout - Operation exceeded time limit'
+        '429':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 429
+                  message: 'Rate limit exceeded'
+              schema:
+                $ref: '#/components/schemas/TooManyRequestsResponse'
+          description: 'Too Many Requests - Rate limit exceeded. Each client IP can make 256 requests per minute to this endpoint, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429.'
         '500':
           content:
             application/json:
@@ -61631,7 +61783,7 @@ paths:
                           example: '2025-08-24T10:30:00Z'
                           type: 'string'
                         creator_user_id:
-                          description: 'The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user''s own ID.'
+                          description: 'The user ID of the key creator. For organization-owned keys, this is the member who owns the key, or null for a workspace-owned key. It is also null when the management key lacks permission to view organization or workspace members, so null alone does not mean the key is workspace-owned. For individual users, this is the user''s own ID.'
                           example: 'user_2dHFtVWx2n56w6HkM0000000000'
                           type:
                             - 'string'
@@ -61829,7 +61981,7 @@ paths:
                   message: 'Rate limit exceeded'
               schema:
                 $ref: '#/components/schemas/TooManyRequestsResponse'
-          description: 'Too Many Requests - Rate limit exceeded'
+          description: 'Too Many Requests - Rate limit exceeded. Each client IP can make 256 requests per minute to this endpoint, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429.'
         '500':
           content:
             application/json:
@@ -61854,7 +62006,7 @@ paths:
           results: '$.data'
         type: 'offsetLimit'
     post:
-      description: 'Create a new API key for the authenticated user. The plaintext `key` is returned only in this response. Treat it as a write-only, sensitive value; it cannot be retrieved later. Authenticate with a [management key](/docs/guides/overview/auth/management-api-keys). The optional `external` object associates the key with a partner-defined user and lookup key.'
+      description: 'Create a new API key in the workspace given by `workspace_id`. For an organization, omit `creator_user_id` or set it to null to create a workspace-owned key that no individual member owns, or set it to a member''s user ID to create a key owned by that member. The plaintext `key` is returned only in this response. Treat it as a write-only, sensitive value; it cannot be retrieved later. Authenticate with a [management key](/docs/guides/overview/auth/management-api-keys). The optional `external` object associates the key with a partner-defined user and lookup key.'
       operationId: 'createKeys'
       requestBody:
         content:
@@ -61874,7 +62026,7 @@ paths:
                 name: 'My New API Key'
               properties:
                 creator_user_id:
-                  description: 'Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace.'
+                  description: 'Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace.'
                   example: 'user_2dHFtVWx2n56w6HkM0000000000'
                   minLength: 1
                   type:
@@ -62070,7 +62222,7 @@ paths:
                         example: '2025-08-24T10:30:00Z'
                         type: 'string'
                       creator_user_id:
-                        description: 'The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user''s own ID.'
+                        description: 'The user ID of the key creator. For organization-owned keys, this is the member who owns the key, or null for a workspace-owned key. It is also null when the management key lacks permission to view organization or workspace members, so null alone does not mean the key is workspace-owned. For individual users, this is the user''s own ID.'
                         example: 'user_2dHFtVWx2n56w6HkM0000000000'
                         type:
                           - 'string'
@@ -62262,7 +62414,7 @@ paths:
                   message: 'Rate limit exceeded'
               schema:
                 $ref: '#/components/schemas/TooManyRequestsResponse'
-          description: 'Too Many Requests - Rate limit exceeded'
+          description: 'Too Many Requests - Rate limit exceeded. Each client IP can make 64 requests per minute to this endpoint, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429. This endpoint also counts against a per-account daily limit on key creations, updates and deletions, which defaults to 10,000 and can be higher for your account. That 429 includes the `X-RateLimit-*` headers but not `Retry-After`; wait until `X-RateLimit-Reset`.'
         '500':
           content:
             application/json:
@@ -62357,7 +62509,7 @@ paths:
                   message: 'Rate limit exceeded'
               schema:
                 $ref: '#/components/schemas/TooManyRequestsResponse'
-          description: 'Too Many Requests - Rate limit exceeded'
+          description: 'Too Many Requests - Rate limit exceeded. Each client IP can make 64 requests per minute to this endpoint and `PATCH /keys/{hash}` combined, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429. This endpoint also counts against a per-account daily limit on key creations, updates and deletions, which defaults to 10,000 and can be higher for your account. That 429 includes the `X-RateLimit-*` headers but not `Retry-After`; wait until `X-RateLimit-Reset`.'
         '500':
           content:
             application/json:
@@ -62491,7 +62643,7 @@ paths:
                         example: '2025-08-24T10:30:00Z'
                         type: 'string'
                       creator_user_id:
-                        description: 'The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user''s own ID.'
+                        description: 'The user ID of the key creator. For organization-owned keys, this is the member who owns the key, or null for a workspace-owned key. It is also null when the management key lacks permission to view organization or workspace members, so null alone does not mean the key is workspace-owned. For individual users, this is the user''s own ID.'
                         example: 'user_2dHFtVWx2n56w6HkM0000000000'
                         type:
                           - 'string'
@@ -62678,7 +62830,7 @@ paths:
                   message: 'Rate limit exceeded'
               schema:
                 $ref: '#/components/schemas/TooManyRequestsResponse'
-          description: 'Too Many Requests - Rate limit exceeded'
+          description: 'Too Many Requests - Rate limit exceeded. Each client IP can make 256 requests per minute to this endpoint, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429.'
         '500':
           content:
             application/json:
@@ -62892,7 +63044,7 @@ paths:
                         example: '2025-08-24T10:30:00Z'
                         type: 'string'
                       creator_user_id:
-                        description: 'The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user''s own ID.'
+                        description: 'The user ID of the key creator. For organization-owned keys, this is the member who owns the key, or null for a workspace-owned key. It is also null when the management key lacks permission to view organization or workspace members, so null alone does not mean the key is workspace-owned. For individual users, this is the user''s own ID.'
                         example: 'user_2dHFtVWx2n56w6HkM0000000000'
                         type:
                           - 'string'
@@ -63115,7 +63267,7 @@ paths:
                   message: 'Rate limit exceeded'
               schema:
                 $ref: '#/components/schemas/TooManyRequestsResponse'
-          description: 'Too Many Requests - Rate limit exceeded'
+          description: 'Too Many Requests - Rate limit exceeded. Each client IP can make 64 requests per minute to this endpoint and `DELETE /keys/{hash}` combined, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429. This endpoint also counts against a per-account daily limit on key creations, updates and deletions, which defaults to 10,000 and can be higher for your account. That 429 includes the `X-RateLimit-*` headers but not `Retry-After`; wait until `X-RateLimit-Reset`.'
         '500':
           content:
             application/json:

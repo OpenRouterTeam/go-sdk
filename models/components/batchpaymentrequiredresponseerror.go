@@ -159,18 +159,53 @@ func (b *BatchPaymentRequiredResponseCompletionTokensDetails) GetReasoningTokens
 	return b.ReasoningTokens
 }
 
+// BatchPaymentRequiredResponseCacheWriteTokensDetails - Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.
+type BatchPaymentRequiredResponseCacheWriteTokensDetails struct {
+	// Cache-write tokens written with a 12-hour TTL.
+	TTL12hTokens optionalnullable.OptionalNullable[int64] `json:"ttl_12h_tokens,omitzero"`
+	// Cache-write tokens written with a 30-minute TTL.
+	TTL30mTokens optionalnullable.OptionalNullable[int64] `json:"ttl_30m_tokens,omitzero"`
+}
+
+func (b *BatchPaymentRequiredResponseCacheWriteTokensDetails) GetTTL12hTokens() optionalnullable.OptionalNullable[int64] {
+	if b == nil {
+		return nil
+	}
+	return b.TTL12hTokens
+}
+
+func (b *BatchPaymentRequiredResponseCacheWriteTokensDetails) GetTTL30mTokens() optionalnullable.OptionalNullable[int64] {
+	if b == nil {
+		return nil
+	}
+	return b.TTL30mTokens
+}
+
 // BatchPaymentRequiredResponsePromptTokensDetails - Breakdown of tokens used in the prompt.
 type BatchPaymentRequiredResponsePromptTokensDetails struct {
 	// Tokens used for input audio.
 	AudioTokens optionalnullable.OptionalNullable[int64] `json:"audio_tokens,omitzero"`
 	// Tokens written to cache. Only returned for models with explicit caching and cache write pricing.
 	CacheWriteTokens optionalnullable.OptionalNullable[int64] `json:"cache_write_tokens,omitzero"`
+	// Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.
+	CacheWriteTokensDetails optionalnullable.OptionalNullable[BatchPaymentRequiredResponseCacheWriteTokensDetails] `json:"cache_write_tokens_details,omitzero"`
 	// Tokens cached by the endpoint.
 	CachedTokens optionalnullable.OptionalNullable[int64] `json:"cached_tokens,omitzero"`
 	// Tokens used for input files/documents.
 	FileTokens optionalnullable.OptionalNullable[int64] `json:"file_tokens,omitzero"`
 	// Tokens used for input video.
 	VideoTokens optionalnullable.OptionalNullable[int64] `json:"video_tokens,omitzero"`
+}
+
+func (b BatchPaymentRequiredResponsePromptTokensDetails) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(b, "", false)
+}
+
+func (b *BatchPaymentRequiredResponsePromptTokensDetails) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &b, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (b *BatchPaymentRequiredResponsePromptTokensDetails) GetAudioTokens() optionalnullable.OptionalNullable[int64] {
@@ -185,6 +220,13 @@ func (b *BatchPaymentRequiredResponsePromptTokensDetails) GetCacheWriteTokens() 
 		return nil
 	}
 	return b.CacheWriteTokens
+}
+
+func (b *BatchPaymentRequiredResponsePromptTokensDetails) GetCacheWriteTokensDetails() optionalnullable.OptionalNullable[BatchPaymentRequiredResponseCacheWriteTokensDetails] {
+	if b == nil {
+		return nil
+	}
+	return b.CacheWriteTokensDetails
 }
 
 func (b *BatchPaymentRequiredResponsePromptTokensDetails) GetCachedTokens() optionalnullable.OptionalNullable[int64] {
