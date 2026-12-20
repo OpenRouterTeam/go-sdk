@@ -2,6 +2,6 @@ module github.com/OpenRouterTeam/go-sdk/examples/rerank
 
 go 1.26.10
 
-require github.com/OpenRouterTeam/go-sdk v0.9.252
+require github.com/OpenRouterTeam/go-sdk v0.9.253
 
 require github.com/spyzhov/ajson v0.9.6 // indirect
