@@ -700,7 +700,9 @@ func (u OpenResponsesResultToolUnion) MarshalJSON() ([]byte, error) {
 
 type InputTokensDetails struct {
 	CacheWriteTokens optionalnullable.OptionalNullable[int64] `json:"cache_write_tokens,omitzero"`
-	CachedTokens     int64                                    `json:"cached_tokens"`
+	// Breakdown of `cache_write_tokens` by cache TTL. Only returned when the provider bills cache writes by TTL.
+	CacheWriteTokensDetails optionalnullable.OptionalNullable[CacheWriteTokensDetails] `json:"cache_write_tokens_details,omitzero"`
+	CachedTokens            int64                                                      `json:"cached_tokens"`
 }
 
 func (i InputTokensDetails) MarshalJSON() ([]byte, error) {
@@ -719,6 +721,13 @@ func (i *InputTokensDetails) GetCacheWriteTokens() optionalnullable.OptionalNull
 		return nil
 	}
 	return i.CacheWriteTokens
+}
+
+func (i *InputTokensDetails) GetCacheWriteTokensDetails() optionalnullable.OptionalNullable[CacheWriteTokensDetails] {
+	if i == nil {
+		return nil
+	}
+	return i.CacheWriteTokensDetails
 }
 
 func (i *InputTokensDetails) GetCachedTokens() int64 {
@@ -1070,14 +1079,14 @@ type OpenResponsesResult struct {
 	PreviousResponseID optionalnullable.OptionalNullable[string]               `json:"previous_response_id,omitzero"`
 	Prompt             optionalnullable.OptionalNullable[StoredPromptTemplate] `json:"prompt,omitzero"`
 	PromptCacheKey     optionalnullable.OptionalNullable[string]               `json:"prompt_cache_key,omitzero"`
-	// Request-level prompt-cache controls. `mode: "explicit"` disables OpenAI-managed breakpoints so only blocks marked with `prompt_cache_breakpoint` are cached. `ttl` sets the minimum cache lifetime for every breakpoint the request writes: "30m" (default) or "12h" (billed at the higher 12h cache-write rate). Only supported by OpenAI GPT-5.6 and newer.
-	PromptCacheOptions optionalnullable.OptionalNullable[PromptCacheOptions]  `json:"prompt_cache_options,omitzero"`
-	Reasoning          optionalnullable.OptionalNullable[BaseReasoningConfig] `json:"reasoning,omitzero"`
-	SafetyIdentifier   optionalnullable.OptionalNullable[string]              `json:"safety_identifier,omitzero"`
-	ServiceTier        optionalnullable.OptionalNullable[string]              `json:"service_tier,omitzero"`
-	Status             OpenAIResponsesResponseStatus                          `json:"status"`
-	Store              *bool                                                  `json:"store,omitzero"`
-	Temperature        *float64                                               `json:"temperature"`
+	// The request's `prompt_cache_options` when it set `mode: "explicit"`. Null when the request omitted `prompt_cache_options` or used implicit mode.
+	PromptCacheOptions optionalnullable.OptionalNullable[PromptCacheOptionsEcho] `json:"prompt_cache_options,omitzero"`
+	Reasoning          optionalnullable.OptionalNullable[BaseReasoningConfig]    `json:"reasoning,omitzero"`
+	SafetyIdentifier   optionalnullable.OptionalNullable[string]                 `json:"safety_identifier,omitzero"`
+	ServiceTier        optionalnullable.OptionalNullable[string]                 `json:"service_tier,omitzero"`
+	Status             OpenAIResponsesResponseStatus                             `json:"status"`
+	Store              *bool                                                     `json:"store,omitzero"`
+	Temperature        *float64                                                  `json:"temperature"`
 	// Text output configuration including format and verbosity
 	Text        *TextExtendedConfig                           `json:"text,omitzero"`
 	ToolChoice  OpenAIResponsesToolChoiceUnion                `json:"tool_choice"`
@@ -1252,7 +1261,7 @@ func (o *OpenResponsesResult) GetPromptCacheKey() optionalnullable.OptionalNulla
 	return o.PromptCacheKey
 }
 
-func (o *OpenResponsesResult) GetPromptCacheOptions() optionalnullable.OptionalNullable[PromptCacheOptions] {
+func (o *OpenResponsesResult) GetPromptCacheOptions() optionalnullable.OptionalNullable[PromptCacheOptionsEcho] {
 	if o == nil {
 		return nil
 	}

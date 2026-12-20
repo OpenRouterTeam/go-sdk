@@ -3,9 +3,6 @@
 package components
 
 import (
-	"encoding/json"
-	"fmt"
-	"github.com/OpenRouterTeam/go-sdk/internal/utils"
 	"github.com/OpenRouterTeam/go-sdk/optionalnullable"
 )
 
@@ -13,45 +10,33 @@ type PromptCacheOptionsMode string
 
 const (
 	PromptCacheOptionsModeExplicit PromptCacheOptionsMode = "explicit"
+	PromptCacheOptionsModeImplicit PromptCacheOptionsMode = "implicit"
 )
 
 func (e PromptCacheOptionsMode) ToPointer() *PromptCacheOptionsMode {
 	return &e
 }
-func (e *PromptCacheOptionsMode) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *PromptCacheOptionsMode) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "explicit", "implicit":
+			return true
+		}
 	}
-	switch v {
-	case "explicit":
-		*e = PromptCacheOptionsMode(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for PromptCacheOptionsMode: %v", v)
-	}
+	return false
 }
 
-// PromptCacheOptions - Request-level prompt-cache controls. `mode: "explicit"` disables OpenAI-managed breakpoints so only blocks marked with `prompt_cache_breakpoint` are cached. `ttl` sets the minimum cache lifetime for every breakpoint the request writes: "30m" (default) or "12h" (billed at the higher 12h cache-write rate). Only supported by OpenAI GPT-5.6 and newer.
+// PromptCacheOptions - Request-level prompt-cache controls. `mode` defaults to "implicit", where OpenAI places an automatic breakpoint in addition to blocks marked with `prompt_cache_breakpoint`. `mode: "explicit"` disables OpenAI-managed breakpoints so only marked blocks are cached. `ttl` sets the minimum cache lifetime for every breakpoint the request writes, in either mode: "30m" (default) or "12h" (billed at the higher 12h cache-write rate). Only supported by OpenAI GPT-5.6 and newer.
 type PromptCacheOptions struct {
-	Mode PromptCacheOptionsMode                    `json:"mode"`
-	TTL  optionalnullable.OptionalNullable[string] `json:"ttl,omitzero"`
+	Mode optionalnullable.OptionalNullable[PromptCacheOptionsMode] `json:"mode,omitzero"`
+	TTL  optionalnullable.OptionalNullable[string]                 `json:"ttl,omitzero"`
 }
 
-func (p PromptCacheOptions) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(p, "", false)
-}
-
-func (p *PromptCacheOptions) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (p *PromptCacheOptions) GetMode() PromptCacheOptionsMode {
+func (p *PromptCacheOptions) GetMode() optionalnullable.OptionalNullable[PromptCacheOptionsMode] {
 	if p == nil {
-		return PromptCacheOptionsMode("")
+		return nil
 	}
 	return p.Mode
 }

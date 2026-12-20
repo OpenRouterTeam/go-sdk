@@ -25,7 +25,7 @@ type PrivateEndpoint struct {
 	ModelPermaslug string `json:"model_permaslug"`
 	// Public model slug, or `null` when the model is no longer listed.
 	ModelSlug *string `json:"model_slug"`
-	// Negotiated per-token rates reported for requests routed to this endpoint.
+	// Negotiated per-token rates reported for requests routed to this endpoint. If you create an endpoint without `pricing`, `prompt` and `completion` default to 0, and Activity, Logs, and Broadcast exports report $0 cost for its requests.
 	Pricing PrivateEndpointPricing `json:"pricing"`
 	// Display name of the upstream provider.
 	ProviderName string `json:"provider_name"`
