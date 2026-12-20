@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: da5a8b52b30fcc23f9860a7a75edc9ee
+  docChecksum: 0bed101c8c87562cd3a7fd6547ca1c3a
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.253
-  configChecksum: f61642eea1f7397842d8b0ecf5ef26b7
+  releaseVersion: 0.9.254
+  configChecksum: d83d6d28fceb56317bb1056ea6c47103
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 9f67018d-dbbb-4abd-b839-186838c7298d
-  pristine_commit_hash: 4b5e2356ad7a2cfb4bdf25472dde8e1d52e12abc
-  pristine_tree_hash: 672dd9d624b1ec2d5360a395ef99d81425ba6991
+  generation_id: 9d27f367-6e01-4cf4-9267-4b07afc9bcff
+  pristine_commit_hash: 625e1c9aa232e3d6bf9123eeeb881251ede97dd3
+  pristine_tree_hash: 666694c32964a8dca2b5691dac2a1498ac99e414
 features:
   go:
     acceptHeaders: 2.81.2
@@ -125,8 +125,8 @@ trackedFiles:
     pristine_git_object: 49aca5a9994540553b0da222644bdd44953a32bd
   credits.go:
     id: d01cfe328cc3
-    last_write_checksum: sha1:f4ac7254af7077be1896a7e88b8e6988df088406
-    pristine_git_object: 41ec7d311a08a359acfe22b1d1315a1e7a022080
+    last_write_checksum: sha1:99072afcb5589003851a106ba4a71250bbc1531e
+    pristine_git_object: d6f982d8906484118daf8132510474768217d5c3
   datasets.go:
     id: 12a7fa09afbc
     last_write_checksum: sha1:1a3b3cfc57f518dcaf9fc59afdc5f993c14c6bba
@@ -3075,6 +3075,10 @@ trackedFiles:
     id: e5b668a8dd79
     last_write_checksum: sha1:bcbe5c759710137b64e9b2e6204816aad7c45e74
     pristine_git_object: c91d22835e5e0aeca5b666d63c6b3f78ff1d61c4
+  docs/models/components/createcreditpurchaserequest.mdx:
+    id: c55780a11581
+    last_write_checksum: sha1:d18735019cb7d5397eb11d3dcb8727f354272f2a
+    pristine_git_object: 4d20ec4708dd26838c631b1a10582ca24b2c4d6f
   docs/models/components/createexternaluserrequest.mdx:
     id: abb9672cd229
     last_write_checksum: sha1:39fdcae68187bba59e601e378fda08968772bb77
@@ -3183,6 +3187,22 @@ trackedFiles:
     id: 554dfaf43d2f
     last_write_checksum: sha1:de7ba900cc3ccc94b6d9a8bc7d1915fc355e35c8
     pristine_git_object: c4d19211b35dc58050377284002c83ed583110f2
+  docs/models/components/creditpurchase.mdx:
+    id: 4861ce2830e8
+    last_write_checksum: sha1:f3f00d2b4898da7730f0b391d0bf1a7971480d1b
+    pristine_git_object: ea4f41bdba286e3eec1917b8dd61d1d043b9fded
+  docs/models/components/creditpurchaseresponse.mdx:
+    id: c58954ede223
+    last_write_checksum: sha1:82e36ea0468d32a3abe0e3f3c176297bac704321
+    pristine_git_object: cc4b9f518a3dbfd174743f294953e103b9f7fdb4
+  docs/models/components/creditpurchasestatus.mdx:
+    id: 039feabcd6a3
+    last_write_checksum: sha1:97a9fabebcee028f931bebec2756ad4dabd21a1a
+    pristine_git_object: cf68aa3c3af4ad0937b16377a03d1a1c994d2e5b
+  docs/models/components/creditpurchaseunavailableresponseerror.mdx:
+    id: 6079c88e1a77
+    last_write_checksum: sha1:adf62bb6ae9554f5ce45771659389ebaacb1517b
+    pristine_git_object: 8116cdeb2d31c10bc63da9db6e7d66e76b8d03b3
   docs/models/components/criterion.mdx:
     id: 8da6408871d5
     last_write_checksum: sha1:35ba4cbd6df6cf1b819f5560adad01fba64dc45d
@@ -6579,6 +6599,10 @@ trackedFiles:
     id: 3279c24d8040
     last_write_checksum: sha1:fb73bbb66565ee95d0e44dd0996b73b93bf14dc0
     pristine_git_object: fab0e32c2dcb4eae0d010a5873d2084155d6323f
+  docs/models/components/metadata.mdx:
+    id: 6c539f1fc42e
+    last_write_checksum: sha1:9dd19367149eca222b657f1ec88baf3a08bd5805
+    pristine_git_object: c9611b9f4378c8382e373d227f1f846ed832f2e1
   docs/models/components/metadatalevel.mdx:
     id: af2ffc4c31c9
     last_write_checksum: sha1:02ccaeacf03900d6e88293c815b9011336e800a6
@@ -11699,6 +11723,18 @@ trackedFiles:
     id: 3b8b0b8a4e84
     last_write_checksum: sha1:45f8c71e4def1d6c3627362ccbd32c1141cbcf9a
     pristine_git_object: 0a7ec416464955e64b94378284c534613c279fd7
+  docs/models/operations/createcreditspurchasesrequest.mdx:
+    id: 158ae9f24a39
+    last_write_checksum: sha1:887ff84dca5ab02b2b2cd1aa1186166b4bdb448f
+    pristine_git_object: 8e57b7579e70d947f5259c70d4eb1d41430e17e4
+  docs/models/operations/createcreditspurchasesresponse.mdx:
+    id: 7521e6afbebb
+    last_write_checksum: sha1:56eba0beefdac35119b29404a7ed68f77088c5c6
+    pristine_git_object: c78bbb6d85def3545481511878685485f1e93b92
+  docs/models/operations/createcreditspurchasessecurity.mdx:
+    id: 592a0d0debd3
+    last_write_checksum: sha1:ece95e806d00231b85a13c6e413e0c1a47b0dea9
+    pristine_git_object: 91bc2a3cdf1dc408c8a4c7885552dc9ac6f6c43d
   docs/models/operations/createembeddingsdata.mdx:
     id: 4603e7c2f657
     last_write_checksum: sha1:77a841b2d5186e42bacaacc0fdb8637de1b03212
@@ -12335,6 +12371,14 @@ trackedFiles:
     id: f92bb567b314
     last_write_checksum: sha1:9cdd4ac9c6889a9d72ad25db981e36928b4c751a
     pristine_git_object: 12e2aac388c90382d6c61c52a5683a70b619fe14
+  docs/models/operations/listcreditspurchasesrequest.mdx:
+    id: 1290112e505c
+    last_write_checksum: sha1:6778eae66e243d2d45352aae8f71d5bbbf00c786
+    pristine_git_object: b76b18a1a90615a14b650409a331c48e6a3793da
+  docs/models/operations/listcreditspurchasessecurity.mdx:
+    id: 9b58b3919e8d
+    last_write_checksum: sha1:eb9c32ba16f1fe0e70b16832ef6eddcd41f8787b
+    pristine_git_object: d002999595556172ac8045c76e316c9dd66a5ced
   docs/models/operations/listdata.mdx:
     id: 50698a46e95c
     last_write_checksum: sha1:a16fffa2da3eb686eb9b74c093a77ac4c1435d04
@@ -12943,6 +12987,14 @@ trackedFiles:
     id: 7a49e450fd70
     last_write_checksum: sha1:47e6155475df76b0a2df34bcf41f354bce44b6b0
     pristine_git_object: 67dc55b97e6922bfba7367be6f3c17ed5221d7c6
+  docs/models/sdkerrors/creditpurchasepaymentrequirederror.mdx:
+    id: d901e7130d82
+    last_write_checksum: sha1:64f92fca17177074128b709e0576b508b532221b
+    pristine_git_object: a693385be4b739c6423cca9558b86208793dfcd9
+  docs/models/sdkerrors/creditpurchaseunavailableresponseerror.mdx:
+    id: 84b72d9a2b4b
+    last_write_checksum: sha1:86413e35937bf6028b9676f42750aff258865faa
+    pristine_git_object: 97c6224002ec0a01aeb33cd9602f8405f267776c
   docs/models/sdkerrors/edgenetworktimeoutresponseerror.mdx:
     id: 7422118001ff
     last_write_checksum: sha1:02fbf94ff4426a61d5959b81a55663f2a02b105f
@@ -13065,8 +13117,8 @@ trackedFiles:
     pristine_git_object: 0bdee6b1f678b07ada34073665ace3c82c09f754
   docs/sdks/credits/README.mdx:
     id: 2ba51de8de3f
-    last_write_checksum: sha1:75d21d5fabd7b8cfc5e2615d8c35498d09feb144
-    pristine_git_object: a5a36becedfa161d8ae4a66e4f1f7bdd125af523
+    last_write_checksum: sha1:caf35ebc9d63a2737ffc44b92a06b1c44232cb64
+    pristine_git_object: 2ecb9b7d9940dc586a2d4d9291c87bfbe48eb742
   docs/sdks/datasets/README.mdx:
     id: 15e5ab0183de
     last_write_checksum: sha1:e66dafa7c0088b1a1cb20a95be6989022c47d96b
@@ -14571,6 +14623,10 @@ trackedFiles:
     id: bc2032d32572
     last_write_checksum: sha1:cc3fad4e278c1f3ec9839b304ba26d7540f1de78
     pristine_git_object: 53da81604d16de39b3be1a96695fd1893363641d
+  models/components/createcreditpurchaserequest.go:
+    id: 7a5aa006ad98
+    last_write_checksum: sha1:69be954460a5a46b96445ca260cdd0dfddeee58f
+    pristine_git_object: 9c390d92d136a6f0bf498661fbcae66ff3949f6b
   models/components/createexternaluserrequest.go:
     id: 34f7974764fd
     last_write_checksum: sha1:72b9938693d113bdd71713d4ced44094fa0e60ac
@@ -14647,6 +14703,18 @@ trackedFiles:
     id: 6007aebeea30
     last_write_checksum: sha1:f9deefc65475960d8b663854b57e934298c88d88
     pristine_git_object: b8f7ad169e092ab70de9a828b558b937717e5a1d
+  models/components/creditpurchase.go:
+    id: 7167c9275b8e
+    last_write_checksum: sha1:0390ec2c2c143b5edeadfbb7c8cee2a5083401df
+    pristine_git_object: 65f92d3a1abc2012a5d7b871729985b0b9c5da0c
+  models/components/creditpurchaseresponse.go:
+    id: 6e7350a828fd
+    last_write_checksum: sha1:7e931517dc40381cec26a0da2bf4d2ee90eebe90
+    pristine_git_object: f3f8538c4c763e5c3e7523cfdeb648dff7ae891c
+  models/components/creditpurchaseunavailableresponseerror.go:
+    id: b9d571cefaee
+    last_write_checksum: sha1:445b0be4bbdfe21954b0b0bac80691ed3ca1e634
+    pristine_git_object: e4875a568830c075eb97e6e569e3f8f3af2220e7
   models/components/currenttimereminderitem.go:
     id: 36efbb5a10ab
     last_write_checksum: sha1:037ccc41e48aa403bdad532726191cef1baf45e5
@@ -17831,6 +17899,10 @@ trackedFiles:
     id: ae6ada25c1c9
     last_write_checksum: sha1:97f8021c3ccdf90d718833533927e9ddd96db141
     pristine_git_object: 12b438835bf78669e384874c5a3b9466063540cb
+  models/operations/createcreditspurchases.go:
+    id: c6d486b3044e
+    last_write_checksum: sha1:da619caa9af2e42e6ca423eb987a041fcb8424ce
+    pristine_git_object: d92877e315956f52ce3a61282980220d948dd4b4
   models/operations/createembeddings.go:
     id: 77f55f6edf8b
     last_write_checksum: sha1:d5d1e673a777519951eba09b98cf7f640acde18d
@@ -18207,6 +18279,10 @@ trackedFiles:
     id: a5d7da5fd18e
     last_write_checksum: sha1:3a8ea810e8c7ebbb88c7f50550442ac36e94d1a1
     pristine_git_object: 68d8b3cedd38307fd16b4c4c4e222d898c04e5fb
+  models/operations/listcreditspurchases.go:
+    id: 18da4b1b3b59
+    last_write_checksum: sha1:f74f4d98e6664af74d9ee4b8c6d26bcd3ce9b0d2
+    pristine_git_object: f774f881c81ee6eec07c26f241b814088a64c4d5
   models/operations/listembeddingsmodels.go:
     id: cb1333992087
     last_write_checksum: sha1:663917ddab0251c56a6f3403484b580012317f29
@@ -18361,8 +18437,8 @@ trackedFiles:
     pristine_git_object: 34707f266ee6de17bb8b5def1eec0e100f4c4d7d
   models/operations/options.go:
     id: d20dd4db9865
-    last_write_checksum: sha1:e1cd8e70be3dae5d1e140b10c1b194b13c0e9b8e
-    pristine_git_object: b5cad87b664bb9e86f0e31343c4983df14ff2d2c
+    last_write_checksum: sha1:82778b88753d12a551d24dbd60c193d3326c7492
+    pristine_git_object: cf008a754dc183d8e205d90b3a322f860a0cbe57
   models/operations/promotecontainerfile.go:
     id: 41a67533e31d
     last_write_checksum: sha1:e6d68b9fcf1a49ff7bf0dead572c2fc5b07df414
@@ -18511,6 +18587,14 @@ trackedFiles:
     id: fdf9332fee1a
     last_write_checksum: sha1:fd044108f325f7ccbc7b832c91bfaefb980bceff
     pristine_git_object: 02eedf7f4b8ddc1ae5c37070457f0018bdf32be1
+  models/sdkerrors/creditpurchasepaymentrequirederror.go:
+    id: c1668b9e00d0
+    last_write_checksum: sha1:bd7b938b620398a118067aa72cd2364e5b694718
+    pristine_git_object: f376aa94ea2f310e09eb81cf75f6caf027daf325
+  models/sdkerrors/creditpurchaseunavailableresponseerror.go:
+    id: 830ae06380c0
+    last_write_checksum: sha1:ceb9b5a737a1eef90404d6077defaa59905796c4
+    pristine_git_object: 4dd2d8532e9c6d0a5d6470d63966ed80eb11fd8f
   models/sdkerrors/edgenetworktimeoutresponseerror.go:
     id: "764506057175"
     last_write_checksum: sha1:6495af98473f71318365bcee79f0a5a33fbd1e3d
@@ -18589,8 +18673,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:680de58bc142975910de66ec4e0c6907f1b79654
-    pristine_git_object: 899a642659ad55660a55240fa78cd82d52a37277
+    last_write_checksum: sha1:ea2b601d92c10d53c6c99fc3595e271c072c534f
+    pristine_git_object: b35007c58cd7facc655572299282dd601f9aec57
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -24552,5 +24636,76 @@ examples:
           application/json: {"error": {"code": 404, "message": "Resource not found"}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  getCreditPurchasesSetupGuide:
+    speakeasy-default-get-credit-purchases-setup-guide:
+      responses:
+        "200":
+          text/markdown: "<value>"
+  createCreditsPurchases:
+    speakeasy-default-create-credits-purchases:
+      parameters:
+        header:
+          idempotency-key: "6f1f7f0e-2b1a-4f57-9a43-3c1f6f3e8b0d"
+      requestBody:
+        application/json: {"credit_amount_usd": "25.00"}
+      responses:
+        "202":
+          application/json: {"data": {"created_at": "1719892288142", "credit_amount_usd": "<value>", "failure_reason": "<value>", "id": "<id>", "network": "<value>", "platform_fee_usd": "<value>", "protocol": "<value>", "status": "credited", "total_charged_usd": "<value>"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "402":
+          application/problem+json: {"setup": "https://openrouter.ai/api/v1/credits/purchases/setup", "status": 539.86, "title": "<value>", "type": "https://paymentauth.org/problems/payment-required"}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "503":
+          application/json: {"error": {"code": 503, "message": "The payment transfer could not be confirmed; poll the purchase before retrying"}}
+  listCreditsPurchases:
+    speakeasy-default-list-credits-purchases:
+      parameters:
+        path:
+          id: "<id>"
+      responses:
+        "200":
+          application/json: {"data": {"created_at": "1725146341012", "credit_amount_usd": "<value>", "failure_reason": "<value>", "id": "<id>", "network": "<value>", "platform_fee_usd": "<value>", "protocol": "<value>", "status": "awaiting_payment", "total_charged_usd": "<value>"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "503":
+          application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
+  listCreditsPurchasesSetup:
+    speakeasy-default-list-credits-purchases-setup:
+      responses:
+        "200":
+          text/markdown: "<value>"
+  listCreditsPurchasesSKILL.md:
+    speakeasy-default-list-credits-purchases-SKILL-md:
+      responses:
+        "200":
+          text/markdown: "<value>"
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Analytics.GetAnalyticsMeta()`:  `error.status[429]` **Added**\n* `OpenRouter.Analytics.QueryAnalytics()`:  `error.status[429]` **Added**\n* `OpenRouter.Batch.List()`:  `response.Data[].Usage.PromptTokensDetails.CacheWriteTokensDetails` **Added**\n* `OpenRouter.Batch.CreateBatches()`:  `response` **Changed**\n* `OpenRouter.Batch.GetBatches()`: \n  *  `response` **Changed**\n  *  `error.Usage.PromptTokensDetails.CacheWriteTokensDetails` **Added**\n* `OpenRouter.Batch.Cancel()`:  `response` **Changed**\n* `OpenRouter.Batch.GetResults()`: \n  *  `response.Data[].Response.Body` **Changed**\n  *  `error.Usage.PromptTokensDetails.CacheWriteTokensDetails` **Added**\n* `OpenRouter.Images.CreateJob()`:  `response.Usage.PromptTokensDetails.CacheWriteTokensDetails` **Added**\n* `OpenRouter.Images.GetJob()`:  `response.Usage.PromptTokensDetails.CacheWriteTokensDetails` **Added**\n* `OpenRouter.Presets.CreatePresetsChatCompletions()`: \n  *  `request.ChatRequest.PromptCacheOptions.Mode` **Changed**\n* `OpenRouter.Presets.CreatePresetsResponses()`: \n  *  `request.ResponsesRequest.PromptCacheOptions.Mode` **Changed**\n"
+releaseNotes: |
+  ## Go SDK Changes:
+  * `OpenRouter.Credits.GetCreditPurchasesSetupGuide()`: **Added**
+  * `OpenRouter.Credits.CreateCreditsPurchases()`: **Added**
+  * `OpenRouter.Credits.ListCreditsPurchases()`: **Added**
+  * `OpenRouter.Credits.ListCreditsPurchasesSetup()`: **Added**
+  * `OpenRouter.Credits.ListCreditsPurchasesSkill.Md()`: **Added**
