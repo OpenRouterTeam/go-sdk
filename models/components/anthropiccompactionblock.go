@@ -35,6 +35,7 @@ func (e *AnthropicCompactionBlockType) UnmarshalJSON(data []byte) error {
 type AnthropicCompactionBlock struct {
 	Content          *string                                   `json:"content"`
 	EncryptedContent optionalnullable.OptionalNullable[string] `json:"encrypted_content,omitzero"`
+	Signature        *string                                   `json:"signature,omitzero"`
 	Type             AnthropicCompactionBlockType              `json:"type"`
 }
 
@@ -61,6 +62,13 @@ func (a *AnthropicCompactionBlock) GetEncryptedContent() optionalnullable.Option
 		return nil
 	}
 	return a.EncryptedContent
+}
+
+func (a *AnthropicCompactionBlock) GetSignature() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Signature
 }
 
 func (a *AnthropicCompactionBlock) GetType() AnthropicCompactionBlockType {
