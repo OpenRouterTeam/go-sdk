@@ -8,6 +8,7 @@ const (
 	AnthropicThinkingDisplaySummarized AnthropicThinkingDisplay = "summarized"
 	AnthropicThinkingDisplayOmitted    AnthropicThinkingDisplay = "omitted"
 	AnthropicThinkingDisplayUpdates    AnthropicThinkingDisplay = "updates"
+	AnthropicThinkingDisplayTitles     AnthropicThinkingDisplay = "titles"
 )
 
 func (e AnthropicThinkingDisplay) ToPointer() *AnthropicThinkingDisplay {
@@ -18,7 +19,7 @@ func (e AnthropicThinkingDisplay) ToPointer() *AnthropicThinkingDisplay {
 func (e *AnthropicThinkingDisplay) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "summarized", "omitted", "updates":
+		case "summarized", "omitted", "updates", "titles":
 			return true
 		}
 	}

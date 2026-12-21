@@ -38,6 +38,7 @@ type ContentCompaction struct {
 	CacheControl     *AnthropicCacheControlDirective           `json:"cache_control,omitzero"`
 	Content          *string                                   `json:"content"`
 	EncryptedContent optionalnullable.OptionalNullable[string] `json:"encrypted_content,omitzero"`
+	Signature        *string                                   `json:"signature,omitzero"`
 	Type             MessagesMessageParamTypeCompaction        `json:"type"`
 }
 
@@ -71,6 +72,13 @@ func (c *ContentCompaction) GetEncryptedContent() optionalnullable.OptionalNulla
 		return nil
 	}
 	return c.EncryptedContent
+}
+
+func (c *ContentCompaction) GetSignature() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Signature
 }
 
 func (c *ContentCompaction) GetType() MessagesMessageParamTypeCompaction {

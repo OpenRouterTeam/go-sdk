@@ -3293,7 +3293,9 @@ func (u MessagesRequestToolUnion) MarshalJSON() ([]byte, error) {
 // MessagesRequest - Request schema for Anthropic Messages API endpoint
 type MessagesRequest struct {
 	// Enable automatic prompt caching. When set at the top level, the system automatically applies cache breakpoints to the last cacheable block in the request. When set on an individual content block, it marks an explicit cache breakpoint; block-level markers also work on OpenAI models that support explicit prompt caching — OpenRouter converts them to the provider's native format.
-	CacheControl      *AnthropicCacheControlDirective                                     `json:"cache_control,omitzero"`
+	CacheControl *AnthropicCacheControlDirective `json:"cache_control,omitzero"`
+	// Return a signed summary of the conversation for replay in a later request.
+	Compaction        *AnthropicOnDemandCompaction                                        `json:"compaction,omitzero"`
 	ContextManagement optionalnullable.OptionalNullable[MessagesRequestContextManagement] `json:"context_management,omitzero"`
 	// Opt-in versioned router-level deferred-tool protocol. Replay assistant reasoning unchanged on continuation. The portable profile needs the catalog unchanged across a continuation; the universal profile accepts a changed catalog and, with `announce_catalog_changes`, tells the model about it.
 	DeferredTools *DeferredToolsControl `json:"deferred_tools,omitzero"`
@@ -3350,6 +3352,13 @@ func (m *MessagesRequest) GetCacheControl() *AnthropicCacheControlDirective {
 		return nil
 	}
 	return m.CacheControl
+}
+
+func (m *MessagesRequest) GetCompaction() *AnthropicOnDemandCompaction {
+	if m == nil {
+		return nil
+	}
+	return m.Compaction
 }
 
 func (m *MessagesRequest) GetContextManagement() optionalnullable.OptionalNullable[MessagesRequestContextManagement] {
