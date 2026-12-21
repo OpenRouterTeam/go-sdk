@@ -1697,7 +1697,7 @@ const (
 	ImageGenerationProviderPreferencesSortTypeProviderSortConfig ImageGenerationProviderPreferencesSortType = "ProviderSortConfig"
 )
 
-// ImageGenerationProviderPreferencesSort - The sorting strategy to use for this request, if "order" is not specified. When set, no load balancing is performed.
+// ImageGenerationProviderPreferencesSort - The sorting strategy to use for this request, if "order" is not specified. With partition "none", no load balancing is performed; otherwise "price", "latency" and "throughput" keep load balancing but prioritize the endpoints that do best on that attribute.
 type ImageGenerationProviderPreferencesSort struct {
 	ProviderSort       *ProviderSort       `queryParam:"inline" union:"member"`
 	ProviderSortConfig *ProviderSortConfig `queryParam:"inline" union:"member"`
@@ -1806,7 +1806,7 @@ type ImageGenerationProviderPreferences struct {
 	Options *ImageGenerationProviderPreferencesOptions                                  `json:"options,omitzero"`
 	// An ordered list of provider slugs. The router will attempt to use the first provider in the subset of this list that supports your requested model, and fall back to the next if it is unavailable. If no providers are available, the request will fail with an error message.
 	Order optionalnullable.OptionalNullable[[]ImageGenerationProviderPreferencesOrder] `json:"order,omitzero"`
-	// The sorting strategy to use for this request, if "order" is not specified. When set, no load balancing is performed.
+	// The sorting strategy to use for this request, if "order" is not specified. With partition "none", no load balancing is performed; otherwise "price", "latency" and "throughput" keep load balancing but prioritize the endpoints that do best on that attribute.
 	Sort optionalnullable.OptionalNullable[ImageGenerationProviderPreferencesSort] `json:"sort,omitzero"`
 	// Whether to restrict routing to only ZDR (Zero Data Retention) endpoints. When true, only endpoints that do not retain prompts will be used.
 	Zdr optionalnullable.OptionalNullable[bool] `json:"zdr,omitzero"`
