@@ -12,6 +12,7 @@ type ProviderOptions struct {
 	Ai21                     map[string]any `json:"ai21,omitzero"`
 	AionLabs                 map[string]any `json:"aion-labs,omitzero"`
 	Akashml                  map[string]any `json:"akashml,omitzero"`
+	Alchemy                  map[string]any `json:"alchemy,omitzero"`
 	Alibaba                  map[string]any `json:"alibaba,omitzero"`
 	AmazonBedrock            map[string]any `json:"amazon-bedrock,omitzero"`
 	AmazonBedrockClaudeOnAws map[string]any `json:"amazon-bedrock/claude-on-aws,omitzero"`
@@ -215,6 +216,13 @@ func (p *ProviderOptions) GetAkashml() map[string]any {
 		return nil
 	}
 	return p.Akashml
+}
+
+func (p *ProviderOptions) GetAlchemy() map[string]any {
+	if p == nil {
+		return nil
+	}
+	return p.Alchemy
 }
 
 func (p *ProviderOptions) GetAlibaba() map[string]any {
