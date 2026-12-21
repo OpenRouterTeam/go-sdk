@@ -11936,7 +11936,7 @@ components:
         limit_usd:
           description: 'Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400.'
           example: 50
-          exclusiveMaximum: 1000000
+          exclusiveMaximum: 100000000
           format: 'double'
           minimum: 0.000001
           type:
@@ -18950,7 +18950,7 @@ components:
         include_byok_in_budgets:
           type: 'boolean'
         limit_usd:
-          exclusiveMaximum: 1000000
+          exclusiveMaximum: 100000000
           format: 'double'
           minimum: 0.000001
           type:
@@ -19566,6 +19566,7 @@ components:
           - type: 'string'
           - format: 'double'
             type: 'number'
+          - type: 'boolean'
           - items: {}
             type: 'array'
       description: 'Provider-specific image configuration options. Keys and values vary by model/provider. See https://openrouter.ai/docs/guides/overview/multimodal/image-generation for more details.'
@@ -20383,6 +20384,7 @@ components:
           - type: 'string'
           - format: 'double'
             type: 'number'
+          - type: 'boolean'
           - items: {}
             type: 'array'
       description: 'Configuration for the openrouter:image_generation server tool. Accepts all image_config params (aspect_ratio, quality, size, background, output_format, output_compression, moderation, etc.) plus a model field.'
@@ -44297,7 +44299,7 @@ components:
         limit_usd:
           description: 'New spending limit in USD'
           example: 75
-          exclusiveMaximum: 1000000
+          exclusiveMaximum: 100000000
           format: 'double'
           minimum: 0.000001
           type:
@@ -45223,9 +45225,9 @@ components:
           example: true
           type: 'boolean'
         limit_usd:
-          description: 'Spending limit in USD. Must be at least 0.000001 and less than 1000000.'
+          description: 'Spending limit in USD. Must be at least 0.000001 and less than 100000000.'
           example: 100
-          exclusiveMaximum: 1000000
+          exclusiveMaximum: 100000000
           format: 'double'
           minimum: 0.000001
           type: 'number'

@@ -13,12 +13,14 @@ type ImageConfigType string
 const (
 	ImageConfigTypeStr        ImageConfigType = "str"
 	ImageConfigTypeNumber     ImageConfigType = "number"
+	ImageConfigTypeBoolean    ImageConfigType = "boolean"
 	ImageConfigTypeArrayOfAny ImageConfigType = "arrayOfAny"
 )
 
 type ImageConfig struct {
 	Str        *string  `queryParam:"inline" union:"member"`
 	Number     *float64 `queryParam:"inline" union:"member"`
+	Boolean    *bool    `queryParam:"inline" union:"member"`
 	ArrayOfAny []any    `queryParam:"inline" union:"member"`
 
 	Type ImageConfigType
@@ -39,6 +41,15 @@ func CreateImageConfigNumber(number float64) ImageConfig {
 	return ImageConfig{
 		Number: &number,
 		Type:   typ,
+	}
+}
+
+func CreateImageConfigBoolean(boolean bool) ImageConfig {
+	typ := ImageConfigTypeBoolean
+
+	return ImageConfig{
+		Boolean: &boolean,
+		Type:    typ,
 	}
 }
 
@@ -79,6 +90,14 @@ func (u *ImageConfig) UnmarshalJSON(data []byte) (err error) {
 		})
 	}
 
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  ImageConfigTypeBoolean,
+			Value: &boolean,
+		})
+	}
+
 	var arrayOfAny []any = []any{}
 	if err := utils.UnmarshalJSON(data, &arrayOfAny, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
@@ -106,6 +125,9 @@ func (u *ImageConfig) UnmarshalJSON(data []byte) (err error) {
 	case ImageConfigTypeNumber:
 		u.Number = best.Value.(*float64)
 		return nil
+	case ImageConfigTypeBoolean:
+		u.Boolean = best.Value.(*bool)
+		return nil
 	case ImageConfigTypeArrayOfAny:
 		u.ArrayOfAny = best.Value.([]any)
 		return nil
@@ -121,6 +143,10 @@ func (u ImageConfig) MarshalJSON() ([]byte, error) {
 
 	if u.Number != nil {
 		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
 	}
 
 	if u.ArrayOfAny != nil {
