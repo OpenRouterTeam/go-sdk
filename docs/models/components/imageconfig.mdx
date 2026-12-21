@@ -19,6 +19,12 @@ imageConfig := components.CreateImageConfigNumber(float64{/* values here */})
 ### 
 
 ```go
+imageConfig := components.CreateImageConfigBoolean(bool{/* values here */})
+```
+
+### 
+
+```go
 imageConfig := components.CreateImageConfigArrayOfAny([]any{/* values here */})
 ```
 
@@ -32,6 +38,8 @@ switch imageConfig.Type {
 		// imageConfig.Str is populated
 	case components.ImageConfigTypeNumber:
 		// imageConfig.Number is populated
+	case components.ImageConfigTypeBoolean:
+		// imageConfig.Boolean is populated
 	case components.ImageConfigTypeArrayOfAny:
 		// imageConfig.ArrayOfAny is populated
 }
