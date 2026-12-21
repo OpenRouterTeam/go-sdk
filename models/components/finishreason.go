@@ -10,6 +10,7 @@ const (
 	FinishReasonToolCalls     FinishReason = "tool_calls"
 	FinishReasonContentFilter FinishReason = "content_filter"
 	FinishReasonFunctionCall  FinishReason = "function_call"
+	FinishReasonError         FinishReason = "error"
 )
 
 func (e FinishReason) ToPointer() *FinishReason {
@@ -20,7 +21,7 @@ func (e FinishReason) ToPointer() *FinishReason {
 func (e *FinishReason) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "stop", "length", "tool_calls", "content_filter", "function_call":
+		case "stop", "length", "tool_calls", "content_filter", "function_call", "error":
 			return true
 		}
 	}

@@ -13,6 +13,7 @@ const (
 	ORAnthropicStopReasonPauseTurn                  ORAnthropicStopReason = "pause_turn"
 	ORAnthropicStopReasonRefusal                    ORAnthropicStopReason = "refusal"
 	ORAnthropicStopReasonCompaction                 ORAnthropicStopReason = "compaction"
+	ORAnthropicStopReasonSchemaEnforcementFailed    ORAnthropicStopReason = "schema_enforcement_failed"
 )
 
 func (e ORAnthropicStopReason) ToPointer() *ORAnthropicStopReason {
@@ -23,7 +24,7 @@ func (e ORAnthropicStopReason) ToPointer() *ORAnthropicStopReason {
 func (e *ORAnthropicStopReason) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "end_turn", "max_tokens", "model_context_window_exceeded", "stop_sequence", "tool_use", "pause_turn", "refusal", "compaction":
+		case "end_turn", "max_tokens", "model_context_window_exceeded", "stop_sequence", "tool_use", "pause_turn", "refusal", "compaction", "schema_enforcement_failed":
 			return true
 		}
 	}

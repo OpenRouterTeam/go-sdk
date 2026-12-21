@@ -16,7 +16,7 @@ Video Generation endpoints
 
 ## Generate
 
-Submits a video generation request and returns a polling URL to check status
+Submits a video generation request and returns a polling URL. An identical retry within 24 hours of acceptance returns the original 202 receipt, not current job status. An in-progress submission returns 409 for up to 15 minutes; an unresolved outcome then returns 503 for the rest of the claim window (24 hours from the pending deadline). Reusing a key with a different valid request returns 422.
 
 ### Example Usage
 
@@ -75,7 +75,9 @@ func main() {
 | sdkerrors.PaymentRequiredResponseError     | 402                                        | application/json                           |
 | sdkerrors.ForbiddenResponseError           | 403                                        | application/json                           |
 | sdkerrors.NotFoundResponseError            | 404                                        | application/json                           |
+| sdkerrors.ConflictResponseError            | 409                                        | application/json                           |
 | sdkerrors.PayloadTooLargeResponseError     | 413                                        | application/json                           |
+| sdkerrors.UnprocessableEntityResponseError | 422                                        | application/json                           |
 | sdkerrors.TooManyRequestsResponseError     | 429                                        | application/json                           |
 | sdkerrors.ClientClosedRequestResponseError | 499                                        | application/json                           |
 | sdkerrors.InternalServerResponseError      | 500                                        | application/json                           |
