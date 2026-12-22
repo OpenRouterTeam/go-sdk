@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 3188e7f4f44187ec1e9640186585b80c
+  docChecksum: 1a964d79d3887ea06fb27a1cabbbc5e8
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.262
-  configChecksum: ecb6b4b9d5cd814fb97799216fe60c64
+  releaseVersion: 0.9.263
+  configChecksum: cf43f7308ab5f767796fa0a9b329248e
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 099f179e-b5e6-48fc-ba2c-31b0f9afb29f
-  pristine_commit_hash: 62fb25c1ae3247ca090099dff164ca5e2cb72153
-  pristine_tree_hash: 36f7639eae7d6c9bd75a7a15815af3a00b6a8206
+  generation_id: 1ecabc88-c625-4d89-8dfa-1776a6a883f6
+  pristine_commit_hash: be3f5a2c6eff5c4e826b5b43598659b1d91fbba8
+  pristine_tree_hash: 56040fac29b99b85a22e53c9b1060ec045782005
 features:
   go:
     acceptHeaders: 2.81.2
@@ -6025,8 +6025,8 @@ trackedFiles:
     pristine_git_object: 3f328c9305c840593eafd2568165ee090b3b184f
   docs/models/components/maxcontentsizebytes1.mdx:
     id: a646053dd11a
-    last_write_checksum: sha1:4b26d12bf26c3bc055c6859e8b8620b4217f1396
-    pristine_git_object: 3e924191a09577767b44929c7ed62d8514a7bc5d
+    last_write_checksum: sha1:17a2fff729fbd15288e358210e5bae03aa125eff
+    pristine_git_object: 082333eb5fa1b2e0413857c6e0c272dd41c61f55
   docs/models/components/maxcontentsizebytes2.mdx:
     id: c564e67cb55f
     last_write_checksum: sha1:c081a3daf41183e3bf90f6f0bcefcb85efe445d5
@@ -6095,6 +6095,14 @@ trackedFiles:
     id: 0a9019396c24
     last_write_checksum: sha1:ddf747defd3e777d49c48c025cdfbdbf8f1a35f6
     pristine_git_object: bf510be76619ee201f08b77574856e819eced7a1
+  docs/models/components/maxtotalcontentsizebytes.mdx:
+    id: c8218d36e9f2
+    last_write_checksum: sha1:3ab98fc69502e41601082f0acd2a65fc104de7ae
+    pristine_git_object: c33f3e53ce2ca59974177e42742895463e47c103
+  docs/models/components/maxtotalcontentsizebytesunit.mdx:
+    id: 68e2046cbc0a
+    last_write_checksum: sha1:5bc7ec7312f2c84e86892234aebedf918ef0b5cc
+    pristine_git_object: 1eb91075201ef02c761de5d2ad0ef93eb2b7d49d
   docs/models/components/mcpapprovalrequestitem.mdx:
     id: 757dc380b92d
     last_write_checksum: sha1:3cae0cae78242b3cec8d765b4f895fe9b554dcec
@@ -6809,8 +6817,8 @@ trackedFiles:
     pristine_git_object: 8a07c185a1c7eb549125aa9c1d8ad09dadab064b
   docs/models/components/modelinputmodalityv2supportedinputs2.mdx:
     id: c124ba5433c6
-    last_write_checksum: sha1:02670613d20bad0f902da8cfbb139bea2b849e0a
-    pristine_git_object: e5038c2c43e0425e41feac73fe0d4c5568d59dd2
+    last_write_checksum: sha1:599d90d7983092c4d3dc3bf3e1f85c133e2e0b93
+    pristine_git_object: c6e34bdd4bc1ea4d578c714c021c5083e5e5eb3a
   docs/models/components/modelinputmodalityv2supportedinputs3.mdx:
     id: 82d03213416e
     last_write_checksum: sha1:d013300c7652db41fc61809ea2d4531a75150b19
@@ -9835,6 +9843,10 @@ trackedFiles:
     id: c36f557e0536
     last_write_checksum: sha1:d6984fb758d574a6b790c7377d88a9eb4bda972f
     pristine_git_object: 076bb3e656d7c8ecec47d7d397834b6a611b9354
+  docs/models/components/sidelength.mdx:
+    id: 450df9571375
+    last_write_checksum: sha1:e2561e209fdc6b3e0fe3018b60f18482041adc8c
+    pristine_git_object: 96ca79baa61bd94844e2613a8a0ea575a9bbc09d
   docs/models/components/size.mdx:
     id: 3d1958f198ff
     last_write_checksum: sha1:1fba04b331772a781a4427859bffd63d7564ded4
@@ -16089,8 +16101,8 @@ trackedFiles:
     pristine_git_object: 4196f3cbd026c7478ba2f882b6b2fd29e6e1cfc6
   models/components/modelinputmodalityv2.go:
     id: 509a5b5516b3
-    last_write_checksum: sha1:9016b60912dadd38a76b4635bb898af53089900f
-    pristine_git_object: ac7d33f816c0b18b9e3b55a29ef818c96a06f5cf
+    last_write_checksum: sha1:906aec5d27ec85ee28d70eabf9debe1271b91ecf
+    pristine_git_object: 54b146a4292bc0e216b93610ab28e9b6c0780841
   models/components/modellinks.go:
     id: f54a9edc5bed
     last_write_checksum: sha1:564598c394bc8b823d8105da0ee218f6ec226ae0
@@ -18785,8 +18797,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:432696b835e4526ed838277bcee66de9b06908f6
-    pristine_git_object: 2d7208112ea8797a1f01d2279c29667f05169028
+    last_write_checksum: sha1:c341694c226f021fdfbc4cac71fb85d85e9122ee
+    pristine_git_object: 939ede65cc57aa475834f189fba8874c39f22aa5
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -24851,3 +24863,12 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Go SDK Changes:
+  * `OpenRouter.Stt.ListModels()`:  `response.Data[].Endpoints[].InputModalities[].union(image).SupportedInputs` **Changed**
+  * `OpenRouter.Stt.GetModel()`:  `response.Endpoints[].InputModalities[].union(image).SupportedInputs` **Changed**
+  * `OpenRouter.Embeddings.ListModels()`:  `response.Data[].InputModalities[].union(image).SupportedInputs` **Changed**
+  * `OpenRouter.Images.ListModels()`:  `response.Data[].InputModalities[].union(image).SupportedInputs` **Changed**
+  * `OpenRouter.Images.ListModelEndpoints()`:  `response.Endpoints[].InputModalities[].union(image).SupportedInputs` **Changed**
+  * `OpenRouter.Rerank.ListModels()`:  `response.Data[].InputModalities[].union(image).SupportedInputs` **Changed**
+  * `OpenRouter.VideoGeneration.ListVideosModels()`:  `response.Data[].InputModalities[].union(image).SupportedInputs` **Changed**
