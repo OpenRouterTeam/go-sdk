@@ -2,12 +2,13 @@
 
 package components
 
-// CreateScimOrganizationRoleMappingRequestRole - Organization role granted to members of the mapped SCIM group.
+// CreateScimOrganizationRoleMappingRequestRole - Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
 type CreateScimOrganizationRoleMappingRequestRole string
 
 const (
 	CreateScimOrganizationRoleMappingRequestRoleAdmin  CreateScimOrganizationRoleMappingRequestRole = "admin"
 	CreateScimOrganizationRoleMappingRequestRoleMember CreateScimOrganizationRoleMappingRequestRole = "member"
+	CreateScimOrganizationRoleMappingRequestRoleViewer CreateScimOrganizationRoleMappingRequestRole = "viewer"
 )
 
 func (e CreateScimOrganizationRoleMappingRequestRole) ToPointer() *CreateScimOrganizationRoleMappingRequestRole {
@@ -18,7 +19,7 @@ func (e CreateScimOrganizationRoleMappingRequestRole) ToPointer() *CreateScimOrg
 func (e *CreateScimOrganizationRoleMappingRequestRole) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "admin", "member":
+		case "admin", "member", "viewer":
 			return true
 		}
 	}
@@ -26,7 +27,7 @@ func (e *CreateScimOrganizationRoleMappingRequestRole) IsExact() bool {
 }
 
 type CreateScimOrganizationRoleMappingRequest struct {
-	// Organization role granted to members of the mapped SCIM group.
+	// Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
 	Role        CreateScimOrganizationRoleMappingRequestRole `json:"role"`
 	ScimGroupID string                                       `json:"scim_group_id"`
 }
