@@ -1570,6 +1570,7 @@ func (e *MaxContentSizeBytesUnit1) IsExact() bool {
 	return false
 }
 
+// MaxContentSizeBytes1 - Largest accepted size of each decoded image
 type MaxContentSizeBytes1 struct {
 	Unit  *MaxContentSizeBytesUnit1 `json:"unit,omitzero"`
 	Value int64                     `json:"value"`
@@ -1603,45 +1604,22 @@ func (m *MaxContentSizeBytes1) GetValue() int64 {
 // #region class-body-maxcontentsizebytes1
 // #endregion class-body-maxcontentsizebytes1
 
-type SupportedInputsTypeInteger1 string
+type MaxTotalContentSizeBytesUnit string
 
 const (
-	SupportedInputsTypeInteger1Integer SupportedInputsTypeInteger1 = "integer"
+	MaxTotalContentSizeBytesUnitSecond    MaxTotalContentSizeBytesUnit = "second"
+	MaxTotalContentSizeBytesUnitPixel     MaxTotalContentSizeBytesUnit = "pixel"
+	MaxTotalContentSizeBytesUnitByte      MaxTotalContentSizeBytesUnit = "byte"
+	MaxTotalContentSizeBytesUnitToken     MaxTotalContentSizeBytesUnit = "token"
+	MaxTotalContentSizeBytesUnitCharacter MaxTotalContentSizeBytesUnit = "character"
 )
 
-func (e SupportedInputsTypeInteger1) ToPointer() *SupportedInputsTypeInteger1 {
-	return &e
-}
-func (e *SupportedInputsTypeInteger1) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "integer":
-		*e = SupportedInputsTypeInteger1(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for SupportedInputsTypeInteger1: %v", v)
-	}
-}
-
-type UnitInteger1 string
-
-const (
-	UnitInteger1Second    UnitInteger1 = "second"
-	UnitInteger1Pixel     UnitInteger1 = "pixel"
-	UnitInteger1Byte      UnitInteger1 = "byte"
-	UnitInteger1Token     UnitInteger1 = "token"
-	UnitInteger1Character UnitInteger1 = "character"
-)
-
-func (e UnitInteger1) ToPointer() *UnitInteger1 {
+func (e MaxTotalContentSizeBytesUnit) ToPointer() *MaxTotalContentSizeBytesUnit {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *UnitInteger1) IsExact() bool {
+func (e *MaxTotalContentSizeBytesUnit) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "second", "pixel", "byte", "token", "character":
@@ -1649,6 +1627,37 @@ func (e *UnitInteger1) IsExact() bool {
 		}
 	}
 	return false
+}
+
+// MaxTotalContentSizeBytes - Largest accepted combined size of all decoded images in one request
+type MaxTotalContentSizeBytes struct {
+	Unit  *MaxTotalContentSizeBytesUnit `json:"unit,omitzero"`
+	Value int64                         `json:"value"`
+}
+
+func (m MaxTotalContentSizeBytes) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(m, "", false)
+}
+
+func (m *MaxTotalContentSizeBytes) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (m *MaxTotalContentSizeBytes) GetUnit() *MaxTotalContentSizeBytesUnit {
+	if m == nil {
+		return nil
+	}
+	return m.Unit
+}
+
+func (m *MaxTotalContentSizeBytes) GetValue() int64 {
+	if m == nil {
+		return 0
+	}
+	return m.Value
 }
 
 type ModelInputModalityV2References1 struct {
@@ -1756,6 +1765,101 @@ func (m *ModelInputModalityV2Role) GetValues() []ValueEnum3 {
 // #region class-body-modelinputmodalityv2role
 // #endregion class-body-modelinputmodalityv2role
 
+type SupportedInputsTypeInteger1 string
+
+const (
+	SupportedInputsTypeInteger1Integer SupportedInputsTypeInteger1 = "integer"
+)
+
+func (e SupportedInputsTypeInteger1) ToPointer() *SupportedInputsTypeInteger1 {
+	return &e
+}
+func (e *SupportedInputsTypeInteger1) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "integer":
+		*e = SupportedInputsTypeInteger1(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for SupportedInputsTypeInteger1: %v", v)
+	}
+}
+
+type UnitInteger1 string
+
+const (
+	UnitInteger1Second    UnitInteger1 = "second"
+	UnitInteger1Pixel     UnitInteger1 = "pixel"
+	UnitInteger1Byte      UnitInteger1 = "byte"
+	UnitInteger1Token     UnitInteger1 = "token"
+	UnitInteger1Character UnitInteger1 = "character"
+)
+
+func (e UnitInteger1) ToPointer() *UnitInteger1 {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *UnitInteger1) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "second", "pixel", "byte", "token", "character":
+			return true
+		}
+	}
+	return false
+}
+
+// SideLength - Accepted width and height of each image; both sides must be in range
+type SideLength struct {
+	Max  *int64                      `json:"max,omitzero"`
+	Min  *int64                      `json:"min,omitzero"`
+	Type SupportedInputsTypeInteger1 `json:"type"`
+	Unit *UnitInteger1               `json:"unit,omitzero"`
+}
+
+func (s SideLength) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *SideLength) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *SideLength) GetMax() *int64 {
+	if s == nil {
+		return nil
+	}
+	return s.Max
+}
+
+func (s *SideLength) GetMin() *int64 {
+	if s == nil {
+		return nil
+	}
+	return s.Min
+}
+
+func (s *SideLength) GetType() SupportedInputsTypeInteger1 {
+	if s == nil {
+		return SupportedInputsTypeInteger1("")
+	}
+	return s.Type
+}
+
+func (s *SideLength) GetUnit() *UnitInteger1 {
+	if s == nil {
+		return nil
+	}
+	return s.Unit
+}
+
 type SupportedInputsType1 string
 
 const (
@@ -1835,12 +1939,17 @@ func (s *Sources1) GetValues() []ValueEnum4 {
 // #endregion class-body-sources1
 
 type ModelInputModalityV2SupportedInputs2 struct {
-	DetailLevels        *DetailLevels                    `json:"detail_levels,omitzero"`
-	Formats             *ModelInputModalityV2Formats1    `json:"formats,omitzero"`
-	MaxContentSizeBytes *MaxContentSizeBytes1            `json:"max_content_size_bytes,omitzero"`
-	References          *ModelInputModalityV2References1 `json:"references,omitzero"`
-	Role                *ModelInputModalityV2Role        `json:"role,omitzero"`
-	Sources             *Sources1                        `json:"sources,omitzero"`
+	DetailLevels *DetailLevels                 `json:"detail_levels,omitzero"`
+	Formats      *ModelInputModalityV2Formats1 `json:"formats,omitzero"`
+	// Largest accepted size of each decoded image
+	MaxContentSizeBytes *MaxContentSizeBytes1 `json:"max_content_size_bytes,omitzero"`
+	// Largest accepted combined size of all decoded images in one request
+	MaxTotalContentSizeBytes *MaxTotalContentSizeBytes        `json:"max_total_content_size_bytes,omitzero"`
+	References               *ModelInputModalityV2References1 `json:"references,omitzero"`
+	Role                     *ModelInputModalityV2Role        `json:"role,omitzero"`
+	// Accepted width and height of each image; both sides must be in range
+	SideLength *SideLength `json:"side_length,omitzero"`
+	Sources    *Sources1   `json:"sources,omitzero"`
 }
 
 func (m ModelInputModalityV2SupportedInputs2) MarshalJSON() ([]byte, error) {
@@ -1875,6 +1984,13 @@ func (m *ModelInputModalityV2SupportedInputs2) GetMaxContentSizeBytes() *MaxCont
 	return m.MaxContentSizeBytes
 }
 
+func (m *ModelInputModalityV2SupportedInputs2) GetMaxTotalContentSizeBytes() *MaxTotalContentSizeBytes {
+	if m == nil {
+		return nil
+	}
+	return m.MaxTotalContentSizeBytes
+}
+
 func (m *ModelInputModalityV2SupportedInputs2) GetReferences() *ModelInputModalityV2References1 {
 	if m == nil {
 		return nil
@@ -1887,6 +2003,13 @@ func (m *ModelInputModalityV2SupportedInputs2) GetRole() *ModelInputModalityV2Ro
 		return nil
 	}
 	return m.Role
+}
+
+func (m *ModelInputModalityV2SupportedInputs2) GetSideLength() *SideLength {
+	if m == nil {
+		return nil
+	}
+	return m.SideLength
 }
 
 func (m *ModelInputModalityV2SupportedInputs2) GetSources() *Sources1 {
