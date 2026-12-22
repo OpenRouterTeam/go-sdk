@@ -2,134 +2,6 @@
 
 package components
 
-import (
-	"encoding/json"
-	"errors"
-	"fmt"
-	"github.com/OpenRouterTeam/go-sdk/internal/utils"
-)
-
-// GuardrailCapacityLimitModelsEnum - Apply this limit to every model.
-type GuardrailCapacityLimitModelsEnum string
-
-const (
-	GuardrailCapacityLimitModelsEnumAll GuardrailCapacityLimitModelsEnum = "all"
-)
-
-func (e GuardrailCapacityLimitModelsEnum) ToPointer() *GuardrailCapacityLimitModelsEnum {
-	return &e
-}
-func (e *GuardrailCapacityLimitModelsEnum) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "all":
-		*e = GuardrailCapacityLimitModelsEnum(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for GuardrailCapacityLimitModelsEnum: %v", v)
-	}
-}
-
-type GuardrailCapacityLimitModelsUnionType string
-
-const (
-	GuardrailCapacityLimitModelsUnionTypeGuardrailCapacityLimitModelsEnum GuardrailCapacityLimitModelsUnionType = "GuardrailCapacityLimit_models_enum"
-	GuardrailCapacityLimitModelsUnionTypeArrayOfStr                       GuardrailCapacityLimitModelsUnionType = "arrayOfStr"
-)
-
-// GuardrailCapacityLimitModelsUnion - Either `"all"` to cover every model or a non-empty list of exact model slugs.
-type GuardrailCapacityLimitModelsUnion struct {
-	GuardrailCapacityLimitModelsEnum *GuardrailCapacityLimitModelsEnum `queryParam:"inline" union:"member"`
-	ArrayOfStr                       []string                          `queryParam:"inline" union:"member"`
-
-	Type GuardrailCapacityLimitModelsUnionType
-}
-
-func CreateGuardrailCapacityLimitModelsUnionGuardrailCapacityLimitModelsEnum(guardrailCapacityLimitModelsEnum GuardrailCapacityLimitModelsEnum) GuardrailCapacityLimitModelsUnion {
-	typ := GuardrailCapacityLimitModelsUnionTypeGuardrailCapacityLimitModelsEnum
-
-	return GuardrailCapacityLimitModelsUnion{
-		GuardrailCapacityLimitModelsEnum: &guardrailCapacityLimitModelsEnum,
-		Type:                             typ,
-	}
-}
-
-func CreateGuardrailCapacityLimitModelsUnionArrayOfStr(arrayOfStr []string) GuardrailCapacityLimitModelsUnion {
-	typ := GuardrailCapacityLimitModelsUnionTypeArrayOfStr
-
-	return GuardrailCapacityLimitModelsUnion{
-		ArrayOfStr: arrayOfStr,
-		Type:       typ,
-	}
-}
-
-func (u *GuardrailCapacityLimitModelsUnion) UnmarshalJSON(data []byte) (err error) {
-	previous := *u
-	*u = GuardrailCapacityLimitModelsUnion{}
-	defer func() {
-		if err != nil {
-			*u = previous
-		}
-	}()
-
-	var candidates []utils.UnionCandidate
-
-	// Collect all valid candidates
-	var guardrailCapacityLimitModelsEnum GuardrailCapacityLimitModelsEnum = GuardrailCapacityLimitModelsEnum("")
-	if err := utils.UnmarshalJSON(data, &guardrailCapacityLimitModelsEnum, "", true, nil); err == nil {
-		candidates = append(candidates, utils.UnionCandidate{
-			Type:  GuardrailCapacityLimitModelsUnionTypeGuardrailCapacityLimitModelsEnum,
-			Value: &guardrailCapacityLimitModelsEnum,
-		})
-	}
-
-	var arrayOfStr []string = []string{}
-	if err := utils.UnmarshalJSON(data, &arrayOfStr, "", true, nil); err == nil {
-		candidates = append(candidates, utils.UnionCandidate{
-			Type:  GuardrailCapacityLimitModelsUnionTypeArrayOfStr,
-			Value: arrayOfStr,
-		})
-	}
-
-	if len(candidates) == 0 {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for GuardrailCapacityLimitModelsUnion", string(data))
-	}
-
-	// Pick the best candidate using multi-stage filtering
-	best := utils.PickBestUnionCandidate(candidates, data)
-	if best == nil {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for GuardrailCapacityLimitModelsUnion", string(data))
-	}
-
-	// Set the union type and value based on the best candidate
-	u.Type = best.Type.(GuardrailCapacityLimitModelsUnionType)
-	switch best.Type {
-	case GuardrailCapacityLimitModelsUnionTypeGuardrailCapacityLimitModelsEnum:
-		u.GuardrailCapacityLimitModelsEnum = best.Value.(*GuardrailCapacityLimitModelsEnum)
-		return nil
-	case GuardrailCapacityLimitModelsUnionTypeArrayOfStr:
-		u.ArrayOfStr = best.Value.([]string)
-		return nil
-	}
-
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for GuardrailCapacityLimitModelsUnion", string(data))
-}
-
-func (u GuardrailCapacityLimitModelsUnion) MarshalJSON() ([]byte, error) {
-	if u.GuardrailCapacityLimitModelsEnum != nil {
-		return utils.MarshalJSON(u.GuardrailCapacityLimitModelsEnum, "", true)
-	}
-
-	if u.ArrayOfStr != nil {
-		return utils.MarshalJSON(u.ArrayOfStr, "", true)
-	}
-
-	return nil, errors.New("could not marshal union type GuardrailCapacityLimitModelsUnion: all fields are null")
-}
-
 // GuardrailCapacityLimitUnit - Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
 type GuardrailCapacityLimitUnit string
 
@@ -157,7 +29,7 @@ type GuardrailCapacityLimit struct {
 	// Bucket capacity and per-minute refill rate.
 	Limit int64 `json:"limit"`
 	// Either `"all"` to cover every model or a non-empty list of exact model slugs.
-	Models GuardrailCapacityLimitModelsUnion `json:"models"`
+	Models GuardrailCapacityLimitModels `json:"models"`
 	// Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
 	Unit GuardrailCapacityLimitUnit `json:"unit"`
 }
@@ -169,9 +41,9 @@ func (g *GuardrailCapacityLimit) GetLimit() int64 {
 	return g.Limit
 }
 
-func (g *GuardrailCapacityLimit) GetModels() GuardrailCapacityLimitModelsUnion {
+func (g *GuardrailCapacityLimit) GetModels() GuardrailCapacityLimitModels {
 	if g == nil {
-		return GuardrailCapacityLimitModelsUnion{}
+		return GuardrailCapacityLimitModels{}
 	}
 	return g.Models
 }
