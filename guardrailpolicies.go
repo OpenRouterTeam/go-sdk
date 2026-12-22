@@ -6140,11 +6140,11 @@ func (s *GuardrailPolicies) UpdateBudgetPolicy(ctx context.Context, id string, u
 
 // ListCapacityPolicies - List capacity policies
 // List the capacity policies in a workspace. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
-func (s *GuardrailPolicies) ListCapacityPolicies(ctx context.Context, workspaceID string, offset *int64, limit *int64, opts ...operations.Option) (*operations.ListCapacityPoliciesResponse, error) {
+func (s *GuardrailPolicies) ListCapacityPolicies(ctx context.Context, offset *int64, limit *int64, workspaceID *string, opts ...operations.Option) (*operations.ListCapacityPoliciesResponse, error) {
 	request := operations.ListCapacityPoliciesRequest{
-		WorkspaceID: workspaceID,
 		Offset:      offset,
 		Limit:       limit,
+		WorkspaceID: workspaceID,
 	}
 
 	o := operations.Options{}
@@ -6350,9 +6350,9 @@ func (s *GuardrailPolicies) ListCapacityPolicies(ctx context.Context, workspaceI
 
 		return s.ListCapacityPolicies(
 			paginationCtx,
-			workspaceID,
 			&nOS,
 			limit,
+			workspaceID,
 			opts...,
 		)
 	}
@@ -6848,7 +6848,7 @@ func (s *GuardrailPolicies) CreateCapacityPolicy(ctx context.Context, request co
 
 // DeleteCapacityPolicy - Delete a capacity policy
 // Delete a capacity policy. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
-func (s *GuardrailPolicies) DeleteCapacityPolicy(ctx context.Context, id string, workspaceID string, opts ...operations.Option) (*components.DeleteGuardrailPolicyResponse, error) {
+func (s *GuardrailPolicies) DeleteCapacityPolicy(ctx context.Context, id string, workspaceID *string, opts ...operations.Option) (*components.DeleteGuardrailPolicyResponse, error) {
 	request := operations.DeleteCapacityPolicyRequest{
 		ID:          id,
 		WorkspaceID: workspaceID,
@@ -7188,7 +7188,7 @@ func (s *GuardrailPolicies) DeleteCapacityPolicy(ctx context.Context, id string,
 
 // GetCapacityPolicy - Get a capacity policy
 // Get a capacity policy with its member and API key assignments. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
-func (s *GuardrailPolicies) GetCapacityPolicy(ctx context.Context, id string, workspaceID string, opts ...operations.Option) (*components.CapacityGuardrailPolicyDetailResponse, error) {
+func (s *GuardrailPolicies) GetCapacityPolicy(ctx context.Context, id string, workspaceID *string, opts ...operations.Option) (*components.CapacityGuardrailPolicyDetailResponse, error) {
 	request := operations.GetCapacityPolicyRequest{
 		ID:          id,
 		WorkspaceID: workspaceID,

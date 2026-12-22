@@ -5,8 +5,8 @@ package operations
 type GetCapacityPolicyRequest struct {
 	// Policy ID
 	ID string `pathParam:"style=simple,explode=false,name=id"`
-	// Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
-	WorkspaceID string `queryParam:"style=form,explode=true,name=workspace_id"`
+	// Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
+	WorkspaceID *string `queryParam:"style=form,explode=true,name=workspace_id"`
 }
 
 func (g *GetCapacityPolicyRequest) GetID() string {
@@ -16,9 +16,9 @@ func (g *GetCapacityPolicyRequest) GetID() string {
 	return g.ID
 }
 
-func (g *GetCapacityPolicyRequest) GetWorkspaceID() string {
+func (g *GetCapacityPolicyRequest) GetWorkspaceID() *string {
 	if g == nil {
-		return ""
+		return nil
 	}
 	return g.WorkspaceID
 }
