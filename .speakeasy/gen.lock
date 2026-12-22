@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 6e555dc6401e16e477e68fb58f2fa039
+  docChecksum: 5868bf0b6a0c812ae5f3c07578ba9f3a
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.265
-  configChecksum: c7823ca3b652ecf826bed8a7e6e0ce17
+  releaseVersion: 0.9.266
+  configChecksum: 4fd6cd7707273b366036613fe05f7310
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 60387c35-75f4-4714-b5b4-1501468dbb09
-  pristine_commit_hash: 0cd76a742ab160f5dc41970bec417e23f870cf0e
-  pristine_tree_hash: 0c432680d06d49cd8cb67d32d6750cfb3d49fc7c
+  generation_id: 7ebeeaa1-e8ed-425d-ba47-873ee13b2f79
+  pristine_commit_hash: 8dd5476c0d14c221cc9769f34d0205e8aba8f73d
+  pristine_tree_hash: 3dc38d6373212408d1653f5eeedbdc1ff2f38bdd
 features:
   go:
     acceptHeaders: 2.81.2
@@ -10073,8 +10073,8 @@ trackedFiles:
     pristine_git_object: d22f34efdbe1686fb67930962319bb765cade8ef
   docs/models/components/speechrequestresponseformat.mdx:
     id: 9109b6973bc4
-    last_write_checksum: sha1:d00c6965a344c948ed28319cb85e26761aa46132
-    pristine_git_object: 8a9fd05e84b223e194cac3d2aa7cad0cdcd63fca
+    last_write_checksum: sha1:e69804e90f4d8e8747d17e47796a4fe1d13a134d
+    pristine_git_object: 6f9291cef77e2c7890f2d131e86c2d80616420c8
   docs/models/components/speechsupportedparameters.mdx:
     id: df7b06b3e515
     last_write_checksum: sha1:b790d6825b6f9b1bcc6751e280b6a15ae27a8c4b
@@ -17345,8 +17345,8 @@ trackedFiles:
     pristine_git_object: d431a225e6b860268d0883770b0056e33eed4851
   models/components/speechrequest.go:
     id: c5f83d3285eb
-    last_write_checksum: sha1:48a32ae300f5f9786622bc2f65d11f50e2eddc6e
-    pristine_git_object: 1395707bf68e143bcae5248e9a3837a200080a7c
+    last_write_checksum: sha1:1e1494dc1b26d673c0cbacb8317b4e9ea4cd648f
+    pristine_git_object: dfc190f7763791a223e8f4ca5a4c2d7c770c63a0
   models/components/speechsupportedparameters.go:
     id: 297439c8d2ac
     last_write_checksum: sha1:2db4c5fb65e2a0d829f98c316e2dc8799767ad86
@@ -18797,8 +18797,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:ab484bb124fb366f4cebca25764617952a66b2ec
-    pristine_git_object: 9323f7067876b7a01c8fcd5166bf4814a325e6e4
+    last_write_checksum: sha1:876aacb777e7579f5688e5b70dcb9b6aba0c91e2
+    pristine_git_object: ff4b8213356f11dbfddd5e798a41b2845d96a5ae
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -24863,4 +24863,4 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.GuardrailPolicies.ListCapacityPolicies()`:  `request.WorkspaceId` **Changed**\n* `OpenRouter.GuardrailPolicies.CreateCapacityPolicy()`: \n  *  `request.Request.WorkspaceId` **Changed**\n* `OpenRouter.GuardrailPolicies.DeleteCapacityPolicy()`:  `request.WorkspaceId` **Changed**\n* `OpenRouter.GuardrailPolicies.GetCapacityPolicy()`:  `request.WorkspaceId` **Changed**\n* `OpenRouter.GuardrailPolicies.UpdateCapacityPolicy()`: \n  *  `request.UpdateCapacityGuardrailPolicyRequest.WorkspaceId` **Changed**\n"
+releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Tts.CreateSpeech()`: \n  *  `request.Request.ResponseFormat` **Changed**\n* `OpenRouter.Tts.CreateSpeechJob()`: \n  *  `request.Request.ResponseFormat` **Changed**\n"
