@@ -48,8 +48,8 @@ type CreateCapacityGuardrailPolicyRequest struct {
 	// Members that should not inherit the policy when it is the workspace default
 	OptedOutMemberIds []string                                       `json:"opted_out_member_ids,omitzero"`
 	PolicyType        CreateCapacityGuardrailPolicyRequestPolicyType `json:"policy_type"`
-	// Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
-	WorkspaceID string `json:"workspace_id"`
+	// Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
+	WorkspaceID *string `json:"workspace_id,omitzero"`
 }
 
 func (c CreateCapacityGuardrailPolicyRequest) MarshalJSON() ([]byte, error) {
@@ -126,9 +126,9 @@ func (c *CreateCapacityGuardrailPolicyRequest) GetPolicyType() CreateCapacityGua
 	return c.PolicyType
 }
 
-func (c *CreateCapacityGuardrailPolicyRequest) GetWorkspaceID() string {
+func (c *CreateCapacityGuardrailPolicyRequest) GetWorkspaceID() *string {
 	if c == nil {
-		return ""
+		return nil
 	}
 	return c.WorkspaceID
 }

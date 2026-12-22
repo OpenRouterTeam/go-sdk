@@ -20,8 +20,8 @@ type UpdateCapacityGuardrailPolicyRequest struct {
 	OptedOutAPIKeyHashes []string `json:"opted_out_api_key_hashes,omitzero"`
 	// Organization member user IDs
 	OptedOutMemberIds []string `json:"opted_out_member_ids,omitzero"`
-	// Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
-	WorkspaceID string `json:"workspace_id"`
+	// Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
+	WorkspaceID *string `json:"workspace_id,omitzero"`
 }
 
 func (u UpdateCapacityGuardrailPolicyRequest) MarshalJSON() ([]byte, error) {
@@ -84,9 +84,9 @@ func (u *UpdateCapacityGuardrailPolicyRequest) GetOptedOutMemberIds() []string {
 	return u.OptedOutMemberIds
 }
 
-func (u *UpdateCapacityGuardrailPolicyRequest) GetWorkspaceID() string {
+func (u *UpdateCapacityGuardrailPolicyRequest) GetWorkspaceID() *string {
 	if u == nil {
-		return ""
+		return nil
 	}
 	return u.WorkspaceID
 }
