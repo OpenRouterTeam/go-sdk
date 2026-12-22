@@ -2,7 +2,7 @@
 
 package operations
 
-// GetMemberPolicyAssignmentPolicyType - Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.
+// GetMemberPolicyAssignmentPolicyType - Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan.
 type GetMemberPolicyAssignmentPolicyType string
 
 const (
@@ -32,7 +32,7 @@ type GetMemberPolicyAssignmentRequest struct {
 	MemberID string `pathParam:"style=simple,explode=false,name=member_id"`
 	// Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
 	WorkspaceID *string `queryParam:"style=form,explode=true,name=workspace_id"`
-	// Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.
+	// Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan.
 	PolicyType GetMemberPolicyAssignmentPolicyType `queryParam:"style=form,explode=true,name=policy_type"`
 }
 
