@@ -434,9 +434,11 @@ func (s *SpeechRequestProvider) GetZdr() optionalnullable.OptionalNullable[bool]
 type SpeechRequestResponseFormat string
 
 const (
-	SpeechRequestResponseFormatMp3 SpeechRequestResponseFormat = "mp3"
-	SpeechRequestResponseFormatPcm SpeechRequestResponseFormat = "pcm"
-	SpeechRequestResponseFormatWav SpeechRequestResponseFormat = "wav"
+	SpeechRequestResponseFormatMp3  SpeechRequestResponseFormat = "mp3"
+	SpeechRequestResponseFormatPcm  SpeechRequestResponseFormat = "pcm"
+	SpeechRequestResponseFormatWav  SpeechRequestResponseFormat = "wav"
+	SpeechRequestResponseFormatOpus SpeechRequestResponseFormat = "opus"
+	SpeechRequestResponseFormatFlac SpeechRequestResponseFormat = "flac"
 )
 
 func (e SpeechRequestResponseFormat) ToPointer() *SpeechRequestResponseFormat {
@@ -447,7 +449,7 @@ func (e SpeechRequestResponseFormat) ToPointer() *SpeechRequestResponseFormat {
 func (e *SpeechRequestResponseFormat) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "mp3", "pcm", "wav":
+		case "mp3", "pcm", "wav", "opus", "flac":
 			return true
 		}
 	}
