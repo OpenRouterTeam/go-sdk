@@ -2,7 +2,7 @@
 
 package components
 
-// ScimGroupMappingRole - Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+// ScimGroupMappingRole - Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restricted_viewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.
 type ScimGroupMappingRole string
 
 const (
@@ -31,7 +31,7 @@ type ScimGroupMapping struct {
 	CreatedAt      string `json:"created_at"`
 	ID             string `json:"id"`
 	OrganizationID string `json:"organization_id"`
-	// Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+	// Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restricted_viewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.
 	Role        ScimGroupMappingRole `json:"role"`
 	ScimGroupID string               `json:"scim_group_id"`
 	UpdatedAt   string               `json:"updated_at"`
