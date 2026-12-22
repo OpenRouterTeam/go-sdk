@@ -2,21 +2,21 @@
 
 package components
 
-type BucketBy string
+type GuardrailCapacityPolicyConfigBucketBy string
 
 const (
-	BucketByWorkspace BucketBy = "workspace"
-	BucketByMember    BucketBy = "member"
-	BucketByAPIKey    BucketBy = "api_key"
-	BucketByModel     BucketBy = "model"
+	GuardrailCapacityPolicyConfigBucketByWorkspace GuardrailCapacityPolicyConfigBucketBy = "workspace"
+	GuardrailCapacityPolicyConfigBucketByMember    GuardrailCapacityPolicyConfigBucketBy = "member"
+	GuardrailCapacityPolicyConfigBucketByAPIKey    GuardrailCapacityPolicyConfigBucketBy = "api_key"
+	GuardrailCapacityPolicyConfigBucketByModel     GuardrailCapacityPolicyConfigBucketBy = "model"
 )
 
-func (e BucketBy) ToPointer() *BucketBy {
+func (e GuardrailCapacityPolicyConfigBucketBy) ToPointer() *GuardrailCapacityPolicyConfigBucketBy {
 	return &e
 }
 
 // IsExact returns true if the value matches a known enum value, false otherwise.
-func (e *BucketBy) IsExact() bool {
+func (e *GuardrailCapacityPolicyConfigBucketBy) IsExact() bool {
 	if e != nil {
 		switch *e {
 		case "workspace", "member", "api_key", "model":
@@ -28,14 +28,14 @@ func (e *BucketBy) IsExact() bool {
 
 type GuardrailCapacityPolicyConfig struct {
 	// Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.
-	BucketBy []BucketBy `json:"bucket_by"`
+	BucketBy []GuardrailCapacityPolicyConfigBucketBy `json:"bucket_by"`
 	// One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
 	Limits []GuardrailCapacityLimit `json:"limits"`
 }
 
-func (g *GuardrailCapacityPolicyConfig) GetBucketBy() []BucketBy {
+func (g *GuardrailCapacityPolicyConfig) GetBucketBy() []GuardrailCapacityPolicyConfigBucketBy {
 	if g == nil {
-		return []BucketBy{}
+		return []GuardrailCapacityPolicyConfigBucketBy{}
 	}
 	return g.BucketBy
 }

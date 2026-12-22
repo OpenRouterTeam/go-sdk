@@ -8,8 +8,8 @@ import (
 
 type UpdateCapacityGuardrailPolicyRequest struct {
 	// Complete new list of assigned API keys. Send together with `member_ids`, or omit both to keep the stored assignments.
-	APIKeyHashes []string                      `json:"api_key_hashes,omitzero"`
-	Config       GuardrailCapacityPolicyConfig `json:"config"`
+	APIKeyHashes []string                               `json:"api_key_hashes,omitzero"`
+	Config       GuardrailCapacityPolicyAuthoringConfig `json:"config"`
 	// Omit to keep the stored default status; `false` unsets the policy as the workspace default.
 	IsWorkspaceDefault *bool `json:"is_workspace_default,omitzero"`
 	// Complete new list of assigned members. Send together with `api_key_hashes`, or omit both to keep the stored assignments.
@@ -42,9 +42,9 @@ func (u *UpdateCapacityGuardrailPolicyRequest) GetAPIKeyHashes() []string {
 	return u.APIKeyHashes
 }
 
-func (u *UpdateCapacityGuardrailPolicyRequest) GetConfig() GuardrailCapacityPolicyConfig {
+func (u *UpdateCapacityGuardrailPolicyRequest) GetConfig() GuardrailCapacityPolicyAuthoringConfig {
 	if u == nil {
-		return GuardrailCapacityPolicyConfig{}
+		return GuardrailCapacityPolicyAuthoringConfig{}
 	}
 	return u.Config
 }
