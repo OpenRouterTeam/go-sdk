@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: ae87a6deeb0683a9792214da0da32e35
+  docChecksum: 3188e7f4f44187ec1e9640186585b80c
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.261
-  configChecksum: d166ee772f59694d4cb110345c129147
+  releaseVersion: 0.9.262
+  configChecksum: ecb6b4b9d5cd814fb97799216fe60c64
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: ec9ac9cb-e7c1-4d9f-8faf-78e2880d2899
-  pristine_commit_hash: cf6dee9d3880da45009425428f29b8536c07744c
-  pristine_tree_hash: f6bb246eca45f7462d8714acb305951fc85108b1
+  generation_id: 099f179e-b5e6-48fc-ba2c-31b0f9afb29f
+  pristine_commit_hash: 62fb25c1ae3247ca090099dff164ca5e2cb72153
+  pristine_tree_hash: 36f7639eae7d6c9bd75a7a15815af3a00b6a8206
 features:
   go:
     acceptHeaders: 2.81.2
@@ -11393,8 +11393,8 @@ trackedFiles:
     pristine_git_object: c818c74c9c0ee41358835c5bafc54d306fe86ddc
   docs/models/components/videogenerationresponse.mdx:
     id: c34243f010f7
-    last_write_checksum: sha1:613d57c2698d03a2d1ab2dfb02f8fda6ddf95fde
-    pristine_git_object: 2390fa78817b252cd57cbcfc9b4f8832f39cc0f1
+    last_write_checksum: sha1:ba7ed1177d5c81338de300f94286e2ad9fd2b693
+    pristine_git_object: 1b73e27221fd7f17e693bfd4315a7ccbc2d4f282
   docs/models/components/videogenerationresponsestatus.mdx:
     id: 10a9a5c57135
     last_write_checksum: sha1:43a591bc7b6a286cce7f2192547897a2248a5720
@@ -17797,8 +17797,8 @@ trackedFiles:
     pristine_git_object: 4200562e64697b055e5df2bac7c534c8163af861
   models/components/videogenerationresponse.go:
     id: 5841b7ef3de9
-    last_write_checksum: sha1:bd2056597adfbf3191446791838c9b7178132181
-    pristine_git_object: 8a88db1b7231ecf3ce239fa06f9ab00807deedcb
+    last_write_checksum: sha1:d1fc99596fcf5e6ca74cbd18c7ce74710c3c3f7b
+    pristine_git_object: db2950cc3f23b4f76d9fa429270224c0f2f4ae1f
   models/components/videogenerationusage.go:
     id: 87ab46b77bbf
     last_write_checksum: sha1:77faab3760c9778d5c4fa37cc6de9549cb3096be
@@ -18785,8 +18785,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:480f081dc57ddef3f2b0121abde13bad7e34bb26
-    pristine_git_object: a790d04fbcbd2cf3c6900dcb8e9b8790a94f25ac
+    last_write_checksum: sha1:432696b835e4526ed838277bcee66de9b06908f6
+    pristine_git_object: 2d7208112ea8797a1f01d2279c29667f05169028
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -24851,6 +24851,3 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Go SDK Changes:
-  * `OpenRouter.Feedback.SubmitProductFeedback()`: **Added**
