@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 5868bf0b6a0c812ae5f3c07578ba9f3a
+  docChecksum: a176896813be5f8eb11b565443b7f470
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.266
-  configChecksum: 4fd6cd7707273b366036613fe05f7310
+  releaseVersion: 0.9.267
+  configChecksum: fd361c7bc0cb42e39c2620d85fac7918
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 7ebeeaa1-e8ed-425d-ba47-873ee13b2f79
-  pristine_commit_hash: 8dd5476c0d14c221cc9769f34d0205e8aba8f73d
-  pristine_tree_hash: 3dc38d6373212408d1653f5eeedbdc1ff2f38bdd
+  generation_id: 0683ff3b-6f1f-4663-a2fa-da0720f0350c
+  pristine_commit_hash: 9782a5829eb7e88c5ed522513c0df61adda16a0a
+  pristine_tree_hash: 95bd07e77e94fbf8a5f9a5bad45943d42d398bd1
 features:
   go:
     acceptHeaders: 2.81.2
@@ -5089,32 +5089,20 @@ trackedFiles:
     pristine_git_object: 25f0784c71f1fe26ab94496b64f4f7b00148c55c
   docs/models/components/guardrailcapacityauthoringlimit.mdx:
     id: 454b22b65be5
-    last_write_checksum: sha1:19d2cfb753859509c9c422017ba7998b8024ec98
-    pristine_git_object: 6f571c038843a90fe95f75b6e35fe64b2ffd5490
-  docs/models/components/guardrailcapacityauthoringlimitmodelsenum.mdx:
-    id: 0fc9a4e988cb
-    last_write_checksum: sha1:5cacf98bd504aefcc7a6dfe5d9923d397fe470bd
-    pristine_git_object: 6a841ee516e6d2c80e91a0a62818b0e27fe2804e
-  docs/models/components/guardrailcapacityauthoringlimitmodelsunion.mdx:
-    id: 7193a8d4277b
-    last_write_checksum: sha1:d97199e32fc92aa5d4b387f5330d7ed35fc3ea93
-    pristine_git_object: 546fbd676604a770379867bd5256f61fae719a9d
+    last_write_checksum: sha1:21156872c282197029d1e1df9b1d75e73ef3580c
+    pristine_git_object: d06a2a153e2159992b9fffa427c8b361fa39d94f
   docs/models/components/guardrailcapacityauthoringlimitunit.mdx:
     id: 556fa2e3ff35
     last_write_checksum: sha1:8996d2f0f6b67151371a36af8f1b743af14c2e90
     pristine_git_object: f7f88a696f6bf27dc3b7e4baaa64dbc568249f38
   docs/models/components/guardrailcapacitylimit.mdx:
     id: 5f363033a58d
-    last_write_checksum: sha1:bb24701a5be597a63eb2bc0bbc74d0ac44e7b909
-    pristine_git_object: 44154b4fcdd1264b52926b9330c5b3e019670dcb
-  docs/models/components/guardrailcapacitylimitmodelsenum.mdx:
-    id: b03a4f896e56
-    last_write_checksum: sha1:d63750c827123c6bebe6477dc98411aedafc3f1c
-    pristine_git_object: 3a639a7e928be9a3639883a8c4376b8684f380a7
-  docs/models/components/guardrailcapacitylimitmodelsunion.mdx:
-    id: 4295296ebf55
-    last_write_checksum: sha1:ceabacf5ebd067fb630ad6f8b4f51db0d4c7bbda
-    pristine_git_object: 615558d5516e0eb7090b8960fc4f044eb0562423
+    last_write_checksum: sha1:31ee21bb842f91cc1299e2a557beb36b78f078bb
+    pristine_git_object: 519ffd2f8da31e6f4fb38d485d6d3a11ab48f4db
+  docs/models/components/guardrailcapacitylimitmodels.mdx:
+    id: 91c2585154a5
+    last_write_checksum: sha1:5596cf17c25d74af0630e83657eb30b8bd932956
+    pristine_git_object: 3e65fd6daf7f73b9ba21fc71502625a1b31695ce
   docs/models/components/guardrailcapacitylimitunit.mdx:
     id: ecc762bc8cbe
     last_write_checksum: sha1:54af6e50e42077a665006ea23396def0c28b630d
@@ -6955,6 +6943,10 @@ trackedFiles:
     id: c5cba61843f9
     last_write_checksum: sha1:b4f6a1c6c35ea991a1532f29980864b914e4f9bb
     pristine_git_object: aadc5b06abf0f4fdf59d7999ee126d0a6a3759c5
+  docs/models/components/modelsenum.mdx:
+    id: 20b19090d394
+    last_write_checksum: sha1:d6c7020b5bbf02ffcaecbde13dffff1db2e3b106
+    pristine_git_object: 396f32031f8792495cd3c9ce69361791f6b7531a
   docs/models/components/modelslistresponse.mdx:
     id: 626241479d1d
     last_write_checksum: sha1:170e230ad2b56aa79a6e5e7862ea0bff23e9eb33
@@ -13241,8 +13233,8 @@ trackedFiles:
     pristine_git_object: b41fdafc4db25b1b567953e0acb2102aac875c2d
   docs/sdks/guardrailpolicies/README.mdx:
     id: 0e5ed6ce5965
-    last_write_checksum: sha1:1ae37df55b0db52a57bf96f57b28aa0d9a9f100e
-    pristine_git_object: f78461d517e58ae6e49ce2ae5c03afa53e5834df
+    last_write_checksum: sha1:59e54520c3002856d1843c242ffa7523cf1eefbb
+    pristine_git_object: 7ddcaf8f193abbec75b91907c0c6871bfa634b18
   docs/sdks/guardrails/README.mdx:
     id: a0cd4218b8fa
     last_write_checksum: sha1:6b4b21486a0e6b327dd1872d125e88fc1343074e
@@ -15497,12 +15489,16 @@ trackedFiles:
     pristine_git_object: 233b6dec9e9b5215b3a397081d9649438bed37c1
   models/components/guardrailcapacityauthoringlimit.go:
     id: 27787ae40975
-    last_write_checksum: sha1:7c8fd95cfd31952bcf1a4a3dc9eedd6782af91f8
-    pristine_git_object: 242aa5e61a2c3a77847a619631a746c1d5c6a35b
+    last_write_checksum: sha1:2e53f48673c817511698de9c6c7cca8fc6c071da
+    pristine_git_object: 530c42532423cd17fe099972ce93652b6b03f838
   models/components/guardrailcapacitylimit.go:
     id: dd370a3abac7
-    last_write_checksum: sha1:f42a40b2100ddb9fbdf5c4db7150ac7f7d4f0540
-    pristine_git_object: b0b201aa241b9f89943ee1e72f58ad99d425f580
+    last_write_checksum: sha1:0e66110b7f2744ba43b0dae6901e19394ec95a0c
+    pristine_git_object: 2fa3e1f40479cce6a505510780fafff1662c8e90
+  models/components/guardrailcapacitylimitmodels.go:
+    id: eada5c53ee01
+    last_write_checksum: sha1:a3cba4aee039a8b12298c3e3920a80e2784761ca
+    pristine_git_object: 5dc1a56bd0cf1c6e5c52308e1ef0eae3ff5f7dbf
   models/components/guardrailcapacitypolicyauthoringconfig.go:
     id: 9d057c1b6b65
     last_write_checksum: sha1:6d1d14c0c0e6548c6518ee8d4ef83531ea29a0a7
@@ -18797,8 +18793,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:876aacb777e7579f5688e5b70dcb9b6aba0c91e2
-    pristine_git_object: ff4b8213356f11dbfddd5e798a41b2845d96a5ae
+    last_write_checksum: sha1:dc136824e75273e334095ed7f74b0464f61b4921
+    pristine_git_object: cfea4f29f23e57854f06bddf961a5c63f2e746fb
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -24863,4 +24859,4 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Tts.CreateSpeech()`: \n  *  `request.Request.ResponseFormat` **Changed**\n* `OpenRouter.Tts.CreateSpeechJob()`: \n  *  `request.Request.ResponseFormat` **Changed**\n"
+releaseNotes: "## Go SDK Changes:\n* `OpenRouter.GuardrailPolicies.ListCapacityPolicies()`:  `response.Data[].Config.Limits[].Models` **Changed** (Breaking ⚠️)\n* `OpenRouter.GuardrailPolicies.CreateCapacityPolicy()`: \n  *  `request.Request.Config.Limits[].Models` **Changed** (Breaking ⚠️)\n  *  `response.Data.Config.Limits[].Models` **Changed** (Breaking ⚠️)\n* `OpenRouter.GuardrailPolicies.GetCapacityPolicy()`:  `response.Data.Config.Limits[].Models` **Changed** (Breaking ⚠️)\n* `OpenRouter.GuardrailPolicies.UpdateCapacityPolicy()`: \n  *  `request.UpdateCapacityGuardrailPolicyRequest.Config.Limits[].Models` **Changed** (Breaking ⚠️)\n  *  `response.Data.Config.Limits[].Models` **Changed** (Breaking ⚠️)\n"
