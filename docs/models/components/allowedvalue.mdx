@@ -1,0 +1,38 @@
+---
+title: "AllowedValue"
+---
+
+## Supported Types
+
+### 
+
+```go
+allowedValue := components.CreateAllowedValueStr(string{/* values here */})
+```
+
+### 
+
+```go
+allowedValue := components.CreateAllowedValueNumber(float64{/* values here */})
+```
+
+### 
+
+```go
+allowedValue := components.CreateAllowedValueBoolean(bool{/* values here */})
+```
+
+## Union Discrimination
+
+Use the `Type` field to determine which variant is active, then access the corresponding field:
+
+```go
+switch allowedValue.Type {
+	case components.AllowedValueTypeStr:
+		// allowedValue.Str is populated
+	case components.AllowedValueTypeNumber:
+		// allowedValue.Number is populated
+	case components.AllowedValueTypeBoolean:
+		// allowedValue.Boolean is populated
+}
+```

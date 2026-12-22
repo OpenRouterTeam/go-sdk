@@ -298,6 +298,10 @@ func main() {
 * [Get](docs/sdks/externalusers/README.md#get) - Get a registered external user
 * [Update](docs/sdks/externalusers/README.md#update) - Update a registered external user
 
+### [Feedback](docs/sdks/feedback/README.md)
+
+* [SubmitProductFeedback](docs/sdks/feedback/README.md#submitproductfeedback) - Submit product feedback
+
 ### [Files](docs/sdks/files/README.md)
 
 * [List](docs/sdks/files/README.md#list) - List files
