@@ -33,8 +33,8 @@ func (e *CreateCapacityGuardrailPolicyRequestPolicyType) UnmarshalJSON(data []by
 
 type CreateCapacityGuardrailPolicyRequest struct {
 	// API key hashes
-	APIKeyHashes []string                      `json:"api_key_hashes,omitzero"`
-	Config       GuardrailCapacityPolicyConfig `json:"config"`
+	APIKeyHashes []string                               `json:"api_key_hashes,omitzero"`
+	Config       GuardrailCapacityPolicyAuthoringConfig `json:"config"`
 	// Make this the workspace default for its policy type. Defaults to `false`.
 	IsWorkspaceDefault *bool `json:"is_workspace_default,omitzero"`
 	// Organization member user IDs
@@ -70,9 +70,9 @@ func (c *CreateCapacityGuardrailPolicyRequest) GetAPIKeyHashes() []string {
 	return c.APIKeyHashes
 }
 
-func (c *CreateCapacityGuardrailPolicyRequest) GetConfig() GuardrailCapacityPolicyConfig {
+func (c *CreateCapacityGuardrailPolicyRequest) GetConfig() GuardrailCapacityPolicyAuthoringConfig {
 	if c == nil {
-		return GuardrailCapacityPolicyConfig{}
+		return GuardrailCapacityPolicyAuthoringConfig{}
 	}
 	return c.Config
 }

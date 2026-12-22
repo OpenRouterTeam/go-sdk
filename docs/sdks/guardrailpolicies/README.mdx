@@ -1285,18 +1285,18 @@ func main() {
     )
 
     res, err := s.GuardrailPolicies.CreateCapacityPolicy(ctx, components.CreateCapacityGuardrailPolicyRequest{
-        Config: components.GuardrailCapacityPolicyConfig{
-            BucketBy: []components.BucketBy{
-                components.BucketByMember,
-                components.BucketByModel,
+        Config: components.GuardrailCapacityPolicyAuthoringConfig{
+            BucketBy: []components.GuardrailCapacityPolicyAuthoringConfigBucketBy{
+                components.GuardrailCapacityPolicyAuthoringConfigBucketByMember,
+                components.GuardrailCapacityPolicyAuthoringConfigBucketByModel,
             },
-            Limits: []components.GuardrailCapacityLimit{
-                components.GuardrailCapacityLimit{
+            Limits: []components.GuardrailCapacityAuthoringLimit{
+                components.GuardrailCapacityAuthoringLimit{
                     Limit: 100000,
-                    Models: components.CreateModelsModelsEnum(
-                        components.ModelsEnumAll,
+                    Models: components.CreateGuardrailCapacityAuthoringLimitModelsUnionGuardrailCapacityAuthoringLimitModelsEnum(
+                        components.GuardrailCapacityAuthoringLimitModelsEnumAll,
                     ),
-                    Unit: components.GuardrailCapacityLimitUnitTokens,
+                    Unit: components.GuardrailCapacityAuthoringLimitUnitTokens,
                 },
             },
         },
@@ -1477,18 +1477,18 @@ func main() {
     )
 
     res, err := s.GuardrailPolicies.UpdateCapacityPolicy(ctx, "550e8400-e29b-41d4-a716-446655440000", components.UpdateCapacityGuardrailPolicyRequest{
-        Config: components.GuardrailCapacityPolicyConfig{
-            BucketBy: []components.BucketBy{
-                components.BucketByMember,
-                components.BucketByModel,
+        Config: components.GuardrailCapacityPolicyAuthoringConfig{
+            BucketBy: []components.GuardrailCapacityPolicyAuthoringConfigBucketBy{
+                components.GuardrailCapacityPolicyAuthoringConfigBucketByMember,
+                components.GuardrailCapacityPolicyAuthoringConfigBucketByModel,
             },
-            Limits: []components.GuardrailCapacityLimit{
-                components.GuardrailCapacityLimit{
+            Limits: []components.GuardrailCapacityAuthoringLimit{
+                components.GuardrailCapacityAuthoringLimit{
                     Limit: 100000,
-                    Models: components.CreateModelsModelsEnum(
-                        components.ModelsEnumAll,
+                    Models: components.CreateGuardrailCapacityAuthoringLimitModelsUnionGuardrailCapacityAuthoringLimitModelsEnum(
+                        components.GuardrailCapacityAuthoringLimitModelsEnumAll,
                     ),
-                    Unit: components.GuardrailCapacityLimitUnitTokens,
+                    Unit: components.GuardrailCapacityAuthoringLimitUnitTokens,
                 },
             },
         },

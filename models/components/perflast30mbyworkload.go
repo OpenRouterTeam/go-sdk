@@ -13,6 +13,7 @@ type PerfLast30mByWorkload struct {
 	Embeddings       *Embeddings       `json:"embeddings,omitzero"`
 	Extractions      *Extractions      `json:"extractions,omitzero"`
 	ImageGeneration  *ImageGeneration  `json:"image_generation,omitzero"`
+	Realtime         *Realtime         `json:"realtime,omitzero"`
 	Rerank           *Rerank           `json:"rerank,omitzero"`
 	STT              *STT              `json:"stt,omitzero"`
 	TextGeneration   *TextGeneration   `json:"text_generation,omitzero"`
@@ -65,6 +66,13 @@ func (p *PerfLast30mByWorkload) GetImageGeneration() *ImageGeneration {
 		return nil
 	}
 	return p.ImageGeneration
+}
+
+func (p *PerfLast30mByWorkload) GetRealtime() *Realtime {
+	if p == nil {
+		return nil
+	}
+	return p.Realtime
 }
 
 func (p *PerfLast30mByWorkload) GetRerank() *Rerank {
