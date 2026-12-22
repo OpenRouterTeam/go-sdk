@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: a176896813be5f8eb11b565443b7f470
+  docChecksum: a81cf3a606f99ccebd24f51b3154e959
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.267
-  configChecksum: fd361c7bc0cb42e39c2620d85fac7918
+  releaseVersion: 0.9.268
+  configChecksum: 10d7f0582f19f95b02f2ae9c0003bbda
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 0683ff3b-6f1f-4663-a2fa-da0720f0350c
-  pristine_commit_hash: 9782a5829eb7e88c5ed522513c0df61adda16a0a
-  pristine_tree_hash: 95bd07e77e94fbf8a5f9a5bad45943d42d398bd1
+  generation_id: 5eae067f-f7a8-4213-ba48-a68f1ffa890b
+  pristine_commit_hash: f41e5515ad8d80003fcfce68f827cac6c2ff3ccb
+  pristine_tree_hash: 8a7ece282bb99e3edcf9f07066eb44528556e8d8
 features:
   go:
     acceptHeaders: 2.81.2
@@ -12241,8 +12241,8 @@ trackedFiles:
     pristine_git_object: 2ca31a1dc641ca8dd62cadcf17c0348d05f027f3
   docs/models/operations/getmodelsrequest.mdx:
     id: 1dc5e9d3af39
-    last_write_checksum: sha1:c2ab034796eb27547dec53cf74b60040b7eff184
-    pristine_git_object: fe7c63362f8d176289b5fa13d2b4715af481d383
+    last_write_checksum: sha1:80c1d7b319292c92481f788f7f1c4573e5ec049e
+    pristine_git_object: 023e05a4533fdad65315e40c4b5b06b36798f3d8
   docs/models/operations/getmodelsresponse.mdx:
     id: bbb01f4c5cbd
     last_write_checksum: sha1:84ee0671c897e456aa9408dd5d2116b04efa0c41
@@ -13021,8 +13021,8 @@ trackedFiles:
     pristine_git_object: 9f9a621a5a73fa82ec4cd44c78831fddc8cf3900
   docs/models/operations/zdr.mdx:
     id: 0b629db088f4
-    last_write_checksum: sha1:dcd8c114edcaadb7ae4a78c48168e000bdc207e7
-    pristine_git_object: ab6fe4d147ae43259be7eab427ca701639bdee53
+    last_write_checksum: sha1:256bfbfd708bba0b6c46ed528b15d408daa72d79
+    pristine_git_object: 22487485476f8c6af4ac1ac93b2d0ab0d33ec078
   docs/models/sdkerrors/badgateway.mdx:
     id: 116f247850c1
     last_write_checksum: sha1:3727d405273e002fda63cfcbfc8852233d61c5f1
@@ -18273,8 +18273,8 @@ trackedFiles:
     pristine_git_object: 9816993a7c7202d4707ce29713c2834febfb6f37
   models/operations/getmodels.go:
     id: da5a1f2b68b2
-    last_write_checksum: sha1:4deeb3f4be07dd9b3626202da364cb1fd165491a
-    pristine_git_object: d44242a9aa2e9504a1059ff465d5b8817a4e7b03
+    last_write_checksum: sha1:ca29de510e6de8022c65a23bc75f1b27b5497fb7
+    pristine_git_object: 614deb823e3fa249c275e68fe70cd4bdd477d553
   models/operations/getmoderationpolicy.go:
     id: cfed3713de24
     last_write_checksum: sha1:42fa3d18a0d757c845e193815ad0a62fbaa5d49d
@@ -18793,8 +18793,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:dc136824e75273e334095ed7f74b0464f61b4921
-    pristine_git_object: cfea4f29f23e57854f06bddf961a5c63f2e746fb
+    last_write_checksum: sha1:c8a6879af9be7eafd0c4aec4ab06ee9e55b1263c
+    pristine_git_object: b2404f87144c396a426b1a6ff36260dee0aa00e6
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -24859,4 +24859,4 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.GuardrailPolicies.ListCapacityPolicies()`:  `response.Data[].Config.Limits[].Models` **Changed** (Breaking ⚠️)\n* `OpenRouter.GuardrailPolicies.CreateCapacityPolicy()`: \n  *  `request.Request.Config.Limits[].Models` **Changed** (Breaking ⚠️)\n  *  `response.Data.Config.Limits[].Models` **Changed** (Breaking ⚠️)\n* `OpenRouter.GuardrailPolicies.GetCapacityPolicy()`:  `response.Data.Config.Limits[].Models` **Changed** (Breaking ⚠️)\n* `OpenRouter.GuardrailPolicies.UpdateCapacityPolicy()`: \n  *  `request.UpdateCapacityGuardrailPolicyRequest.Config.Limits[].Models` **Changed** (Breaking ⚠️)\n  *  `response.Data.Config.Limits[].Models` **Changed** (Breaking ⚠️)\n"
+releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Models.List()`: \n  *  `request.Request.Zdr` **Changed**\n"

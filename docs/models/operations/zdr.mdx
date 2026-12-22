@@ -2,7 +2,7 @@
 title: "Zdr"
 ---
 
-When set to "true", return only models with zero data retention endpoints.
+Filter to models with zero data retention endpoints. "true" includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; "strict" excludes them. Combined with `region`, a single endpoint must be both ZDR and in that region.
 
 ## Example Usage
 
@@ -12,11 +12,15 @@ import (
 )
 
 value := operations.ZdrTrue
+
+// Open enum: custom values can be created with a direct type cast
+custom := operations.Zdr("custom_value")
 ```
 
 
 ## Values
 
-| Name      | Value     |
-| --------- | --------- |
-| `ZdrTrue` | true      |
+| Name        | Value       |
+| ----------- | ----------- |
+| `ZdrTrue`   | true        |
+| `ZdrStrict` | strict      |

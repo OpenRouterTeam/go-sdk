@@ -3,8 +3,6 @@
 package operations
 
 import (
-	"encoding/json"
-	"fmt"
 	"github.com/OpenRouterTeam/go-sdk/internal/utils"
 	"github.com/OpenRouterTeam/go-sdk/models/components"
 	"github.com/OpenRouterTeam/go-sdk/optionalnullable"
@@ -110,28 +108,27 @@ func (e *Distillable) IsExact() bool {
 	return false
 }
 
-// Zdr - When set to "true", return only models with zero data retention endpoints.
+// Zdr - Filter to models with zero data retention endpoints. "true" includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; "strict" excludes them. Combined with `region`, a single endpoint must be both ZDR and in that region.
 type Zdr string
 
 const (
-	ZdrTrue Zdr = "true"
+	ZdrTrue   Zdr = "true"
+	ZdrStrict Zdr = "strict"
 )
 
 func (e Zdr) ToPointer() *Zdr {
 	return &e
 }
-func (e *Zdr) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *Zdr) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "true", "strict":
+			return true
+		}
 	}
-	switch v {
-	case "true":
-		*e = Zdr(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for Zdr: %v", v)
-	}
+	return false
 }
 
 // Region - Filter to models with endpoints in the given data region ("eu" or "us").
@@ -190,7 +187,7 @@ type GetModelsRequest struct {
 	Providers *string `queryParam:"style=form,explode=true,name=providers"`
 	// Filter by distillation capability. "true" returns only distillable models, "false" excludes them.
 	Distillable *Distillable `queryParam:"style=form,explode=true,name=distillable"`
-	// When set to "true", return only models with zero data retention endpoints.
+	// Filter to models with zero data retention endpoints. "true" includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; "strict" excludes them. Combined with `region`, a single endpoint must be both ZDR and in that region.
 	Zdr *Zdr `queryParam:"style=form,explode=true,name=zdr"`
 	// Filter to models with endpoints in the given data region ("eu" or "us").
 	Region *Region `queryParam:"style=form,explode=true,name=region"`
