@@ -13,7 +13,7 @@ To learn more, see the [API Reference](https://openrouter.ai/docs/sdks/go/api-re
 > This SDK is in **beta**. Pin to a specific version to avoid unexpected breaking changes:
 >
 > ```bash
-> go get github.com/OpenRouterTeam/go-sdk@v0.9.260
+> go get github.com/OpenRouterTeam/go-sdk@v0.9.261
 > ```
 
 <!-- No Summary [summary] -->
@@ -297,6 +297,10 @@ func main() {
 * [Delete](docs/sdks/externalusers/README.md#delete) - Deactivate a registered external user
 * [Get](docs/sdks/externalusers/README.md#get) - Get a registered external user
 * [Update](docs/sdks/externalusers/README.md#update) - Update a registered external user
+
+### [Feedback](docs/sdks/feedback/README.md)
+
+* [SubmitProductFeedback](docs/sdks/feedback/README.md#submitproductfeedback) - Submit product feedback
 
 ### [Files](docs/sdks/files/README.md)
 
