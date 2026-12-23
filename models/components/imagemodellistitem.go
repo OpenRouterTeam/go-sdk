@@ -16,7 +16,7 @@ type ImageModelListItem struct {
 	Endpoints string `json:"endpoints"`
 	// Model slug
 	ID string `json:"id"`
-	// Typed inputs the model accepts, following the Models API V2 document.
+	// Typed inputs the model accepts, following the Models API V2 document. Input limits cover every endpoint of the model: each is the widest any endpoint accepts, and is absent when an endpoint declares none. One endpoint may accept less; its own limits are behind the endpoints URL.
 	InputModalities []ModelInputModalityV2 `json:"input_modalities,omitzero"`
 	// Display name
 	Name string `json:"name"`

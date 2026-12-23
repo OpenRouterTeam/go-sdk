@@ -35,7 +35,7 @@ type ImageEndpoint struct {
 	AllowedPassthroughParameters []string `json:"allowed_passthrough_parameters"`
 	// How this endpoint uses input_references: edit transforms the input image; reference guides a new generation.
 	InputImageRole *InputImageRole `json:"input_image_role,omitzero"`
-	// Typed inputs the model accepts, following the Models API V2 document.
+	// Typed inputs this endpoint accepts, following the Models API V2 document. Input limits apply to this endpoint only.
 	InputModalities []ModelInputModalityV2 `json:"input_modalities,omitzero"`
 	// Typed outputs with the request fields each accepts, following the Models API V2 document.
 	OutputModalities []ModelOutputModalityV2 `json:"output_modalities,omitzero"`
