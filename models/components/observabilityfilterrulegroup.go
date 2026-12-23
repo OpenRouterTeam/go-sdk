@@ -33,19 +33,21 @@ func (e *Logic) IsExact() bool {
 type Field string
 
 const (
-	FieldModel            Field = "model"
-	FieldProvider         Field = "provider"
-	FieldSessionID        Field = "session_id"
-	FieldUserID           Field = "user_id"
-	FieldAPIKeyName       Field = "api_key_name"
-	FieldFinishReason     Field = "finish_reason"
-	FieldZdrEnforced      Field = "zdr_enforced"
-	FieldInput            Field = "input"
-	FieldOutput           Field = "output"
-	FieldTotalCost        Field = "total_cost"
-	FieldTotalTokens      Field = "total_tokens"
-	FieldPromptTokens     Field = "prompt_tokens"
-	FieldCompletionTokens Field = "completion_tokens"
+	FieldModel                     Field = "model"
+	FieldProvider                  Field = "provider"
+	FieldSessionID                 Field = "session_id"
+	FieldUserID                    Field = "user_id"
+	FieldAPIKeyName                Field = "api_key_name"
+	FieldFinishReason              Field = "finish_reason"
+	FieldZdrEnforced               Field = "zdr_enforced"
+	FieldStorageRestricted         Field = "storage_restricted"
+	FieldStorageRestrictionReasons Field = "storage_restriction_reasons"
+	FieldInput                     Field = "input"
+	FieldOutput                    Field = "output"
+	FieldTotalCost                 Field = "total_cost"
+	FieldTotalTokens               Field = "total_tokens"
+	FieldPromptTokens              Field = "prompt_tokens"
+	FieldCompletionTokens          Field = "completion_tokens"
 )
 
 func (e Field) ToPointer() *Field {
@@ -56,7 +58,7 @@ func (e Field) ToPointer() *Field {
 func (e *Field) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "model", "provider", "session_id", "user_id", "api_key_name", "finish_reason", "zdr_enforced", "input", "output", "total_cost", "total_tokens", "prompt_tokens", "completion_tokens":
+		case "model", "provider", "session_id", "user_id", "api_key_name", "finish_reason", "zdr_enforced", "storage_restricted", "storage_restriction_reasons", "input", "output", "total_cost", "total_tokens", "prompt_tokens", "completion_tokens":
 			return true
 		}
 	}
