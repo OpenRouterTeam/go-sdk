@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: fc20ad7877d40b2f631d330aa3392e95
+  docChecksum: b48dc5be74b63c50943e47799d6a9b5a
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.271
-  configChecksum: 2e51e8df2cc09b7d71ecd207da6b82c5
+  releaseVersion: 0.9.272
+  configChecksum: e601e57afca40741047cde23f0665c23
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 44fedd7b-005a-4676-b4e3-a09263949d63
-  pristine_commit_hash: aad8dd477c31682b23ff8322beedb5cbbe46490f
-  pristine_tree_hash: b2328420bb9feea26e2efb899031558857a20a6f
+  generation_id: 1ceebc7b-e191-4323-a9f5-50f91d41660c
+  pristine_commit_hash: 3cf4adba4d8fdca7fb478c41aefd83d882a46c29
+  pristine_tree_hash: 2fcd2ac0895266042ac42222f81037c5d68dbf60
 features:
   go:
     acceptHeaders: 2.81.2
@@ -4637,8 +4637,8 @@ trackedFiles:
     pristine_git_object: ed4944bd010d6925805ccc27e616929aa8047f8b
   docs/models/components/field.mdx:
     id: f159af1a46bb
-    last_write_checksum: sha1:3a5d70aae03c9bb1519eefb51c59d189d42790ed
-    pristine_git_object: 557ca4c07d7e06a6a612520cbffeb4b3b5238b86
+    last_write_checksum: sha1:2d4158d9220261321b2423a7cc77ee0c25714fcf
+    pristine_git_object: 88a1ccd7f6d1e4a460ec916466811f18da5d1c78
   docs/models/components/fields.mdx:
     id: 75cd72393ea1
     last_write_checksum: sha1:7bb5eabfd22ac27d67afd778c7eadcdcea01a239
@@ -16221,8 +16221,8 @@ trackedFiles:
     pristine_git_object: 8b5e3f3c34debc88011ff36c7d0fb1503ca25618
   models/components/observabilityfilterrulegroup.go:
     id: 363542c35873
-    last_write_checksum: sha1:6fdb1b0a03a06154f7b5c5da363d9ccf86db3bf8
-    pristine_git_object: bd482e9d8b148a4fdc16bf0624993385f4ecebcd
+    last_write_checksum: sha1:0b497f4b7a7372dbc7f5206ec4d59a1c0808d161
+    pristine_git_object: 2ea59490daaec3916959ffe63ed8c0c90f3dece0
   models/components/observabilityfilterrulesconfig.go:
     id: 0616250a6210
     last_write_checksum: sha1:0f0852302c6ce9458a32357a14d5c9786fa45b69
@@ -18801,8 +18801,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:a86ec520c4287ade9c0a8c2e4c95d92bcb52ab61
-    pristine_git_object: 85f011b8e7695da5d98fb70bc3207ba104380180
+    last_write_checksum: sha1:1838f906a802782ffbe31059dbac97d7ccd01371
+    pristine_git_object: 8a9814fe1ead886c68e265731e91d0147bc8419e
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -24867,7 +24867,4 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Go SDK Changes:
-  * `OpenRouter.Images.ListModels()`:  `response.Data[].SupportedParameters.Map<CapabilityDescriptor>.union(range).MaxEdge` **Added**
-  * `OpenRouter.Images.ListModelEndpoints()`:  `response.Endpoints[].SupportedParameters.Map<CapabilityDescriptor>.union(range).MaxEdge` **Added**
+releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Observability.List()`:  `response.Data[].union(s3).FilterRules.Groups[].Rules[].Field` **Changed**\n* `OpenRouter.Observability.Create()`: \n  *  `request.Request.FilterRules.Groups[].Rules[].Field` **Changed**\n  *  `response.Data.union(langsmith).FilterRules.Groups[].Rules[].Field` **Changed**\n* `OpenRouter.Observability.Get()`:  `response.Data.union(braintrust).FilterRules.Groups[].Rules[].Field` **Changed**\n* `OpenRouter.Observability.Update()`: \n  *  `request.UpdateObservabilityDestinationRequest.FilterRules.Groups[].Rules[].Field` **Changed**\n  *  `response.Data.union(langfuse).FilterRules.Groups[].Rules[].Field` **Changed**\n"
