@@ -1604,6 +1604,62 @@ func (m *MaxContentSizeBytes1) GetValue() int64 {
 // #region class-body-maxcontentsizebytes1
 // #endregion class-body-maxcontentsizebytes1
 
+type MaxPixelsUnit string
+
+const (
+	MaxPixelsUnitSecond    MaxPixelsUnit = "second"
+	MaxPixelsUnitPixel     MaxPixelsUnit = "pixel"
+	MaxPixelsUnitByte      MaxPixelsUnit = "byte"
+	MaxPixelsUnitToken     MaxPixelsUnit = "token"
+	MaxPixelsUnitCharacter MaxPixelsUnit = "character"
+)
+
+func (e MaxPixelsUnit) ToPointer() *MaxPixelsUnit {
+	return &e
+}
+
+// IsExact returns true if the value matches a known enum value, false otherwise.
+func (e *MaxPixelsUnit) IsExact() bool {
+	if e != nil {
+		switch *e {
+		case "second", "pixel", "byte", "token", "character":
+			return true
+		}
+	}
+	return false
+}
+
+// MaxPixels - Largest accepted pixel count (width x height) of each image
+type MaxPixels struct {
+	Unit  *MaxPixelsUnit `json:"unit,omitzero"`
+	Value int64          `json:"value"`
+}
+
+func (m MaxPixels) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(m, "", false)
+}
+
+func (m *MaxPixels) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (m *MaxPixels) GetUnit() *MaxPixelsUnit {
+	if m == nil {
+		return nil
+	}
+	return m.Unit
+}
+
+func (m *MaxPixels) GetValue() int64 {
+	if m == nil {
+		return 0
+	}
+	return m.Value
+}
+
 type MaxTotalContentSizeBytesUnit string
 
 const (
@@ -1943,6 +1999,8 @@ type ModelInputModalityV2SupportedInputs2 struct {
 	Formats      *ModelInputModalityV2Formats1 `json:"formats,omitzero"`
 	// Largest accepted size of each decoded image
 	MaxContentSizeBytes *MaxContentSizeBytes1 `json:"max_content_size_bytes,omitzero"`
+	// Largest accepted pixel count (width x height) of each image
+	MaxPixels *MaxPixels `json:"max_pixels,omitzero"`
 	// Largest accepted combined size of all decoded images in one request
 	MaxTotalContentSizeBytes *MaxTotalContentSizeBytes        `json:"max_total_content_size_bytes,omitzero"`
 	References               *ModelInputModalityV2References1 `json:"references,omitzero"`
@@ -1982,6 +2040,13 @@ func (m *ModelInputModalityV2SupportedInputs2) GetMaxContentSizeBytes() *MaxCont
 		return nil
 	}
 	return m.MaxContentSizeBytes
+}
+
+func (m *ModelInputModalityV2SupportedInputs2) GetMaxPixels() *MaxPixels {
+	if m == nil {
+		return nil
+	}
+	return m.MaxPixels
 }
 
 func (m *ModelInputModalityV2SupportedInputs2) GetMaxTotalContentSizeBytes() *MaxTotalContentSizeBytes {
