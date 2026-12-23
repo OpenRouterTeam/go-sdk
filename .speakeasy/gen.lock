@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: b48dc5be74b63c50943e47799d6a9b5a
+  docChecksum: 708cd2c00652f577862f981e12a4934e
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.272
-  configChecksum: e601e57afca40741047cde23f0665c23
+  releaseVersion: 0.9.273
+  configChecksum: 3dbe4fa7713e1e8ba1cb3c02e7d01d63
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 1ceebc7b-e191-4323-a9f5-50f91d41660c
-  pristine_commit_hash: 3cf4adba4d8fdca7fb478c41aefd83d882a46c29
-  pristine_tree_hash: 2fcd2ac0895266042ac42222f81037c5d68dbf60
+  generation_id: 2f734923-b517-479c-9422-a57129592fba
+  pristine_commit_hash: 0b9a1748b7994b17b0188a66ace0a98676356fc8
+  pristine_tree_hash: 050ef410634e5c019069cea1737baa28c914ee30
 features:
   go:
     acceptHeaders: 2.81.2
@@ -11785,8 +11785,8 @@ trackedFiles:
     pristine_git_object: a542ba75478681db05492c30cb23e4f95d49f90a
   docs/models/operations/createaudiotranscriptionsmultipartrequest.mdx:
     id: 063ada7c42d4
-    last_write_checksum: sha1:590991ebdd3974aa654d19451fa556c16af8547f
-    pristine_git_object: d179a877f6616baec8c95607ea4fd4bcf9e48909
+    last_write_checksum: sha1:4fe6308fb7a232e6ec330f15057d9722865891f6
+    pristine_git_object: 48462130a7ea1e321522a21779ae5cab53d58e3f
   docs/models/operations/createauthkeyscodecodechallengemethod.mdx:
     id: 57aefdf3bb42
     last_write_checksum: sha1:fe52a741a4e0bd95106fe2993895f3846f1d87a6
@@ -18017,8 +18017,8 @@ trackedFiles:
     pristine_git_object: 6e814075ee1d8551b415d5e9fd5a7b70eac3d4b7
   models/operations/createaudiotranscriptionsmultipart.go:
     id: 01ede35bc595
-    last_write_checksum: sha1:1aab943020616b86d0727df6ba778b6df919925b
-    pristine_git_object: 7ebd8712b2bd0ca3e6109e9393b2517227b3818b
+    last_write_checksum: sha1:a07bbcf666c93a157724b460e6dc7f279848602f
+    pristine_git_object: 98206dd4f1524199935d68543dd2d83d4b815157
   models/operations/createauthkeyscode.go:
     id: ae6ada25c1c9
     last_write_checksum: sha1:97f8021c3ccdf90d718833533927e9ddd96db141
@@ -18801,8 +18801,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:1838f906a802782ffbe31059dbac97d7ccd01371
-    pristine_git_object: 8a9814fe1ead886c68e265731e91d0147bc8419e
+    last_write_checksum: sha1:c5eb50966b778af367ff6abf4a111bbfdde0ecdd
+    pristine_git_object: ce1f66e05f6c2415641b40950144d4ae15048bc8
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -24867,4 +24867,3 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Observability.List()`:  `response.Data[].union(s3).FilterRules.Groups[].Rules[].Field` **Changed**\n* `OpenRouter.Observability.Create()`: \n  *  `request.Request.FilterRules.Groups[].Rules[].Field` **Changed**\n  *  `response.Data.union(langsmith).FilterRules.Groups[].Rules[].Field` **Changed**\n* `OpenRouter.Observability.Get()`:  `response.Data.union(braintrust).FilterRules.Groups[].Rules[].Field` **Changed**\n* `OpenRouter.Observability.Update()`: \n  *  `request.UpdateObservabilityDestinationRequest.FilterRules.Groups[].Rules[].Field` **Changed**\n  *  `response.Data.union(langfuse).FilterRules.Groups[].Rules[].Field` **Changed**\n"
