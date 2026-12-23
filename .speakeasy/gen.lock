@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 9ab5a542d99fd58365c84ef1698714dc
+  docChecksum: fc20ad7877d40b2f631d330aa3392e95
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.270
-  configChecksum: 81425d0de7ec7d38f8c746c0a0ba425a
+  releaseVersion: 0.9.271
+  configChecksum: 2e51e8df2cc09b7d71ecd207da6b82c5
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 7efedbae-2c22-4584-b251-8589b0da8557
-  pristine_commit_hash: 487664a89b854f5f875655519f58f0caff14e1f2
-  pristine_tree_hash: 84911e8eca61da11a75934f35bc2571fb88f29ff
+  generation_id: 44fedd7b-005a-4676-b4e3-a09263949d63
+  pristine_commit_hash: aad8dd477c31682b23ff8322beedb5cbbe46490f
+  pristine_tree_hash: b2328420bb9feea26e2efb899031558857a20a6f
 features:
   go:
     acceptHeaders: 2.81.2
@@ -9177,8 +9177,8 @@ trackedFiles:
     pristine_git_object: 17eb92e9d669ddba937459ba187c5cf530fdca09
   docs/models/components/rangecapability.mdx:
     id: e5a5585ee8f3
-    last_write_checksum: sha1:8c37326233c44ba61ef5f166713519ef37161c9e
-    pristine_git_object: 0ec74732f5a8b3223eacddf76066f2598b996d07
+    last_write_checksum: sha1:3af280af3d14c915da7535520d1aa89cd2ff51a2
+    pristine_git_object: 9efa42ea870ccb1349f418efc9cd02a6a65d9327
   docs/models/components/rangecapabilitytype.mdx:
     id: d773b37b7ec5
     last_write_checksum: sha1:d57ce11904af461ac7a33d492c93bd197940bc73
@@ -16933,8 +16933,8 @@ trackedFiles:
     pristine_git_object: dbc673675ce87a4c34759763a82168ae483710a1
   models/components/rangecapability.go:
     id: f13340967c64
-    last_write_checksum: sha1:5bc7e84c5efa1aaaa672be788520bb055b22f019
-    pristine_git_object: ccbf8c58e505154cda0ffd533e6318074378e5d4
+    last_write_checksum: sha1:00b28fb48a5fa4ddfdde2e7a293fc5eafba1540b
+    pristine_git_object: 601264aeba10aeed95b88a61921292476f8eacf1
   models/components/rankingsdailyitem.go:
     id: 47e0cc69ff3f
     last_write_checksum: sha1:68a7f9474646f624844eed7e18417184ec5b2a01
@@ -18801,8 +18801,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:8c3b2bc6b143c6b1d56a6d22ed37d3525f34e4c3
-    pristine_git_object: 79a3cb8ec2e661239baddf2325ec4edaf9e98d19
+    last_write_checksum: sha1:a86ec520c4287ade9c0a8c2e4c95d92bcb52ab61
+    pristine_git_object: 85f011b8e7695da5d98fb70bc3207ba104380180
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -24869,12 +24869,5 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Go SDK Changes:
-  * `OpenRouter.Tts.ListModels()`:  `response.Data[].Endpoints[].InputModalities[].union(text).MaxCharacters` **Added**
-  * `OpenRouter.Tts.GetModel()`:  `response.Endpoints[].InputModalities[].union(text).MaxCharacters` **Added**
-  * `OpenRouter.Stt.ListModels()`:  `response.Data[].Endpoints[].InputModalities[].union(image).SupportedInputs.MaxPixels` **Added**
-  * `OpenRouter.Stt.GetModel()`:  `response.Endpoints[].InputModalities[].union(image).SupportedInputs.MaxPixels` **Added**
-  * `OpenRouter.Embeddings.ListModels()`:  `response.Data[].InputModalities[].union(image).SupportedInputs.MaxPixels` **Added**
-  * `OpenRouter.Images.ListModels()`:  `response.Data[].InputModalities[].union(image).SupportedInputs.MaxPixels` **Added**
-  * `OpenRouter.Images.ListModelEndpoints()`:  `response.Endpoints[].InputModalities[].union(image).SupportedInputs.MaxPixels` **Added**
-  * `OpenRouter.Rerank.ListModels()`:  `response.Data[].InputModalities[].union(image).SupportedInputs.MaxPixels` **Added**
-  * `OpenRouter.VideoGeneration.ListVideosModels()`:  `response.Data[].InputModalities[].union(image).SupportedInputs.MaxPixels` **Added**
+  * `OpenRouter.Images.ListModels()`:  `response.Data[].SupportedParameters.Map<CapabilityDescriptor>.union(range).MaxEdge` **Added**
+  * `OpenRouter.Images.ListModelEndpoints()`:  `response.Endpoints[].SupportedParameters.Map<CapabilityDescriptor>.union(range).MaxEdge` **Added**
