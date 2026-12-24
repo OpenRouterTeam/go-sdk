@@ -2307,6 +2307,8 @@ type BatchResultServerToolUse struct {
 	ToolCallsExecuted optionalnullable.OptionalNullable[int64] `json:"tool_calls_executed,omitzero"`
 	// Total number of OpenRouter server-orchestrated tool calls the model requested, across all tool types. Provider-native tools (e.g. native web search) are not counted here.
 	ToolCallsRequested optionalnullable.OptionalNullable[int64] `json:"tool_calls_requested,omitzero"`
+	// Number of web fetches the provider ran with its native web fetch tool. Absent when no provider-native fetch count was reported; a fetch OpenRouter ran is counted in tool_calls_executed.
+	WebFetchRequests optionalnullable.OptionalNullable[int64] `json:"web_fetch_requests,omitzero"`
 	// Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.
 	WebSearchRequests optionalnullable.OptionalNullable[int64] `json:"web_search_requests,omitzero"`
 }
@@ -2336,6 +2338,13 @@ func (b *BatchResultServerToolUse) GetToolCallsRequested() optionalnullable.Opti
 	return b.ToolCallsRequested
 }
 
+func (b *BatchResultServerToolUse) GetWebFetchRequests() optionalnullable.OptionalNullable[int64] {
+	if b == nil {
+		return nil
+	}
+	return b.WebFetchRequests
+}
+
 func (b *BatchResultServerToolUse) GetWebSearchRequests() optionalnullable.OptionalNullable[int64] {
 	if b == nil {
 		return nil
@@ -2349,6 +2358,8 @@ type BatchResultServerToolUseDetails struct {
 	ToolCallsExecuted optionalnullable.OptionalNullable[int64] `json:"tool_calls_executed,omitzero"`
 	// Total number of OpenRouter server-orchestrated tool calls the model requested, across all tool types. Provider-native tools (e.g. native web search) are not counted here.
 	ToolCallsRequested optionalnullable.OptionalNullable[int64] `json:"tool_calls_requested,omitzero"`
+	// Number of web fetches the provider ran with its native web fetch tool. Absent when no provider-native fetch count was reported; a fetch OpenRouter ran is counted in tool_calls_executed.
+	WebFetchRequests optionalnullable.OptionalNullable[int64] `json:"web_fetch_requests,omitzero"`
 	// Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.
 	WebSearchRequests optionalnullable.OptionalNullable[int64] `json:"web_search_requests,omitzero"`
 }
@@ -2376,6 +2387,13 @@ func (b *BatchResultServerToolUseDetails) GetToolCallsRequested() optionalnullab
 		return nil
 	}
 	return b.ToolCallsRequested
+}
+
+func (b *BatchResultServerToolUseDetails) GetWebFetchRequests() optionalnullable.OptionalNullable[int64] {
+	if b == nil {
+		return nil
+	}
+	return b.WebFetchRequests
 }
 
 func (b *BatchResultServerToolUseDetails) GetWebSearchRequests() optionalnullable.OptionalNullable[int64] {
