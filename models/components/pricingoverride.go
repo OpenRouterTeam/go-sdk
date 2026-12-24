@@ -33,7 +33,7 @@ func (e *UtcDay) IsExact() bool {
 	return false
 }
 
-// PricingOverride - A conditional override of the base pricing. An entry applies only when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price.
+// PricingOverride - A conditional override of the base pricing. An entry applies only when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with min_unit_index reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price.
 type PricingOverride struct {
 	// Overridden price in USD per audio input token
 	Audio *string `json:"audio,omitzero"`
@@ -49,6 +49,8 @@ type PricingOverride struct {
 	InputCacheWrite1h *string `json:"input_cache_write_1h,omitzero"`
 	// Condition: the entry applies when the total prompt tokens of a request are strictly greater than this threshold
 	MinPromptTokens *float64 `json:"min_prompt_tokens,omitzero"`
+	// Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price.
+	MinUnitIndex *float64 `json:"min_unit_index,omitzero"`
 	// Overridden price in USD per token for prompt (input) processing
 	Prompt *string `json:"prompt,omitzero"`
 	// Condition: UTC weekdays the entry applies on, evaluated at the request instant. Scopes the utc_start/utc_end window (or, without a window, the whole UTC day) to the listed days. Absent means every day.
@@ -117,6 +119,13 @@ func (p *PricingOverride) GetMinPromptTokens() *float64 {
 		return nil
 	}
 	return p.MinPromptTokens
+}
+
+func (p *PricingOverride) GetMinUnitIndex() *float64 {
+	if p == nil {
+		return nil
+	}
+	return p.MinUnitIndex
 }
 
 func (p *PricingOverride) GetPrompt() *string {
