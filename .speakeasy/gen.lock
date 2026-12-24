@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: c86d7b3d157df8e8f0fd11b2073fe525
+  docChecksum: f7a149cfcd156873703c7dbf69fc8228
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.274
-  configChecksum: 6603ab31e29859c94faf15c8d8e6a319
+  releaseVersion: 0.9.275
+  configChecksum: 6517a7e869febf537ce02c369e39090d
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 195494ff-847d-4684-924f-ea8d52315e8c
-  pristine_commit_hash: c79a9fd357e0ed386a433f8bd6e499dfd91fe43b
-  pristine_tree_hash: 83267c74eec709f5818d575e31e59079775e93bd
+  generation_id: a098991e-8e45-4811-9428-b8dcbe53511a
+  pristine_commit_hash: 2f5eee8306b37b67d7ef77dc50f3546640b505d7
+  pristine_tree_hash: 81856e0998e0612755484f3d11ffd735b2ccd425
 features:
   go:
     acceptHeaders: 2.81.2
@@ -8701,12 +8701,12 @@ trackedFiles:
     pristine_git_object: 1c727feb9ada936d2a3ddd4cd16e218f0baaa9f9
   docs/models/components/pricing.mdx:
     id: 624a492324e1
-    last_write_checksum: sha1:38e266ea67f6a408c8b5bd71ae28f0051e7497a5
-    pristine_git_object: 66ce965ec8d60aa63ef3f6ec86138e36426140e9
+    last_write_checksum: sha1:aeaf9e02d768841bbb1776a322ffca3714f02a77
+    pristine_git_object: 8839ccdb568bfa4c60a0f6cf25ac51bd61a875af
   docs/models/components/pricingoverride.mdx:
     id: 6352e897cc34
-    last_write_checksum: sha1:77e279c740ea425f87f29a605603651946fcbe19
-    pristine_git_object: aa3c6079e00b301ab6552d62fada1cf808f861b7
+    last_write_checksum: sha1:ff56a3318ae60d154f4413cce934b1ca0dce8f15
+    pristine_git_object: bb1c06fa7130ec43b9012e939209d55d63b11586
   docs/models/components/pricingsource.mdx:
     id: 3e93d5fe8ca6
     last_write_checksum: sha1:0e8c93827c591fb2f5d888d871e7dc813c1ce076
@@ -9157,8 +9157,8 @@ trackedFiles:
     pristine_git_object: ce800b8c86233fc447685065f26002297c557fcf
   docs/models/components/publicpricing.mdx:
     id: c23229563aba
-    last_write_checksum: sha1:5d8746c40861890db004b5babadf4bd251884cb6
-    pristine_git_object: 79b240f28a8b97bbb256179086bc17aba3f1b1f5
+    last_write_checksum: sha1:4ee62b35602cb2f448223e0e495bd4a5e812cb9d
+    pristine_git_object: 73c23585a7b9cec307e099745d3f966bb870bcc6
   docs/models/components/publicservicetier.mdx:
     id: fd20b4dcbaa1
     last_write_checksum: sha1:3bc945b055fb494f193e122691f6ad912bfd583b
@@ -16753,12 +16753,12 @@ trackedFiles:
     pristine_git_object: 9c5052dcbd4085210d64680aa3f0137c5f8ee116
   models/components/pricing.go:
     id: 0fab598c3a92
-    last_write_checksum: sha1:06c76d258b930dcec1e9a7cb23d87ae0e18aae17
-    pristine_git_object: 185da99acad76342ca73c04ee98d2fbb4252d1e7
+    last_write_checksum: sha1:d0d64ce5550355243b77ea19eb49570ba300b2eb
+    pristine_git_object: ff6ebe6cadb5c5557855481c0b04bef8d78061e5
   models/components/pricingoverride.go:
     id: 12ed2ef32a6a
-    last_write_checksum: sha1:66b4b43724b74aa1114cbff429128b5a2b0ec5ee
-    pristine_git_object: 0d182907c9c601209feb99b97ea3c8de131c0e83
+    last_write_checksum: sha1:d7fda7dda9ed0db18c5ec6449aec5a3e17156046
+    pristine_git_object: 8ba6c910b8bbe6bf09493bb759c0a475e6218a29
   models/components/privateendpoint.go:
     id: b36192ae6ca6
     last_write_checksum: sha1:5eb102395ad5bb7ed7885e5a3f5cd8185e9968ad
@@ -16917,8 +16917,8 @@ trackedFiles:
     pristine_git_object: 191775f633dbd6b0415e4cd5c99abf3e5e393327
   models/components/publicpricing.go:
     id: 8596f6c62439
-    last_write_checksum: sha1:c16ef80ec4fd096c2eab366141addc0e28a53364
-    pristine_git_object: df6a42fe0b3a8d88f060e178d66edee63f9b62cc
+    last_write_checksum: sha1:11ffeefd06fdde2f9dea74985a876db098b3df74
+    pristine_git_object: 967d75e7a0db3a91be7162779e86201f4686f2d2
   models/components/publicservicetier.go:
     id: 945137c3f568
     last_write_checksum: sha1:2b2927e923f07b3745f2fbb0868cbd2ed7d6c456
@@ -18801,8 +18801,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:991b85c87b47e17220b9c9ef33abd1f12aa0f06e
-    pristine_git_object: c613f8bfb3d28b531223cf0b3bd6b24816b5a618
+    last_write_checksum: sha1:f8bc48c2dc47a97cfbc81045a75472d92c83e30e
+    pristine_git_object: 182c531169b84d99dede141ee8c20152da0990ca
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -24867,4 +24867,12 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.Batch.List()`:  `response.Data[].Usage.ServerToolUse.WebFetchRequests` **Added**\n* `OpenRouter.Batch.CreateBatches()`:  `response` **Changed**\n* `OpenRouter.Batch.GetBatches()`: \n  *  `response` **Changed**\n  *  `error.Usage.ServerToolUse.WebFetchRequests` **Added**\n* `OpenRouter.Batch.Cancel()`:  `response` **Changed**\n* `OpenRouter.Batch.GetResults()`: \n  *  `response.Data[].Response.Body` **Changed**\n  *  `error.Usage.ServerToolUse.WebFetchRequests` **Added**\n* `OpenRouter.Images.CreateJob()`:  `response.Usage.ServerToolUse.WebFetchRequests` **Added**\n* `OpenRouter.Images.GetJob()`:  `response.Usage.ServerToolUse.WebFetchRequests` **Added**\n"
+releaseNotes: |
+  ## Go SDK Changes:
+  * `OpenRouter.Embeddings.ListModels()`:  `response.Data[].Pricing.Overrides[].MinUnitIndex` **Added**
+  * `OpenRouter.Endpoints.ListZdrEndpoints()`:  `response.Data[].Pricing.Overrides[].MinUnitIndex` **Added**
+  * `OpenRouter.Endpoints.List()`:  `response.Data.Endpoints[].Pricing.Overrides[].MinUnitIndex` **Added**
+  * `OpenRouter.Models.Get()`:  `response.Data.Pricing.Overrides[].MinUnitIndex` **Added**
+  * `OpenRouter.Models.List()`:  `response.Data[].Pricing.Overrides[].MinUnitIndex` **Added**
+  * `OpenRouter.Models.ListForUser()`:  `response.Data[].Pricing.Overrides[].MinUnitIndex` **Added**
+  * `OpenRouter.Rerank.ListModels()`:  `response.Data[].Pricing.Overrides[].MinUnitIndex` **Added**
