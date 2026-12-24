@@ -32,6 +32,8 @@ func (e *ChatWebSearchShorthandType) IsExact() bool {
 
 // ChatWebSearchShorthand - Web search tool using OpenAI Responses API syntax. Automatically converted to openrouter:web_search.
 type ChatWebSearchShorthand struct {
+	// Set to true to let the provider's own search run on an API key with a spend limit even when OpenRouter can't cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace's Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key's remaining limit by the cost of the provider's searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.
+	AllowUncappedNative *bool `json:"allow_uncapped_native,omitzero"`
 	// Limit search results to these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, and most native providers (Anthropic, OpenAI, SpaceXSI). Cannot be used with excluded_domains.
 	AllowedDomains []string `json:"allowed_domains,omitzero"`
 	// Which search engine to use. "auto" (default) uses native if the provider supports it, otherwise Exa. "native" forces the provider's built-in search. "exa" forces the Exa search API. "firecrawl" uses the Firecrawl search API. "parallel" uses the Parallel search API. "perplexity" uses the Perplexity Search API (raw ranked results).
@@ -71,6 +73,13 @@ func (c *ChatWebSearchShorthand) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (c *ChatWebSearchShorthand) GetAllowUncappedNative() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.AllowUncappedNative
 }
 
 func (c *ChatWebSearchShorthand) GetAllowedDomains() []string {
