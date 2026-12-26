@@ -8,7 +8,9 @@ import (
 
 // PublicEndpoint - Information about a specific model endpoint
 type PublicEndpoint struct {
-	ContextLength int64 `json:"context_length"`
+	// Provider-specific options this STT endpoint accepts under `provider.options`, keyed by the endpoint's `tag`. Only present on transcription endpoints. Some providers also receive options that are not listed here.
+	AllowedPassthroughParameters []string `json:"allowed_passthrough_parameters,omitzero"`
+	ContextLength                int64    `json:"context_length"`
 	// Latency percentiles in milliseconds over the last 30 minutes. Latency measures time to first token. Only visible when authenticated with an API key or cookie; returns null for unauthenticated requests.
 	LatencyLast30m *PercentileStats `json:"latency_last_30m"`
 	// Maximum completion tokens for this endpoint. Input and output tokens share the context window, so the effective maximum output for a request is further limited by the context remaining after input tokens.
@@ -58,6 +60,13 @@ func (p *PublicEndpoint) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (p *PublicEndpoint) GetAllowedPassthroughParameters() []string {
+	if p == nil {
+		return nil
+	}
+	return p.AllowedPassthroughParameters
 }
 
 func (p *PublicEndpoint) GetContextLength() int64 {
