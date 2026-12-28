@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 97e5b2da2c10488aa6ab2166c3cc7f3f
+  docChecksum: f0d497b4be751db04dbe9b0aa3b45cf0
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.277
-  configChecksum: 67e08cddc02ed1620edc5b39dfc15b9f
+  releaseVersion: 0.9.278
+  configChecksum: 4b275c5121b466d43a1b9ac0f8d19859
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: d4f441a0-b069-40bf-be2f-68a944896d0b
-  pristine_commit_hash: 89b37da6a345df1f073aa70eb174d04e4fb3d8a9
-  pristine_tree_hash: f027bd824380afeac9f1b6e34dac723c5065817e
+  generation_id: dff678e5-5d8a-4023-ab17-5e0add7c392c
+  pristine_commit_hash: a58a174418525d307aa4eff891097fcde1674668
+  pristine_tree_hash: cf5dbb100be85de7d869475df443fd790a41836b
 features:
   go:
     acceptHeaders: 2.81.2
@@ -3977,8 +3977,8 @@ trackedFiles:
     pristine_git_object: 8461ece299348042c7fa054751307a5dd2740a9f
   docs/models/components/deferredbm25search.mdx:
     id: 57f652a2d0d1
-    last_write_checksum: sha1:d6227a46fbdf1ca09d0172ed2d5a49644a9bd9fd
-    pristine_git_object: a0ec77b6ac2419aa9cb558a220255824393c01ae
+    last_write_checksum: sha1:b096c7272db89029ae1be8f7378fdeffa8f94c29
+    pristine_git_object: 1e6546f41c2dfd5c559eb1695e5fe19ce3661f2e
   docs/models/components/deferredbm25searchtype.mdx:
     id: ae42e80c7c50
     last_write_checksum: sha1:dad09f52c9aec4b405737640708e74332e24f5c5
@@ -3993,8 +3993,8 @@ trackedFiles:
     pristine_git_object: d47e9ed3863814029be7f53094fc5d8e551c0876
   docs/models/components/deferredregexsearch.mdx:
     id: 920a04dd3c08
-    last_write_checksum: sha1:9a6dc1ad195c70eaa45f320302b52873bd8e5e53
-    pristine_git_object: 2a6ceeea9c873e99aafae750235df9de2d4449d8
+    last_write_checksum: sha1:c1d522e967d265bbddda73f2707f1e8c6fa22b04
+    pristine_git_object: ec0a777c2934acc028094b9d798a876aec6fe558
   docs/models/components/deferredregexsearchtype.mdx:
     id: 91c30b903ed7
     last_write_checksum: sha1:5ff06be11371c455f193065aac64c77b9635f3d9
@@ -15041,16 +15041,16 @@ trackedFiles:
     pristine_git_object: 065ba5337fae0d44cdf04065614a602396917b4e
   models/components/deferredbm25search.go:
     id: 96e8058f08ae
-    last_write_checksum: sha1:715a7ffb9668a44bb32ecea4d2f431ab1700be6a
-    pristine_git_object: bcb9509f5466a9ae12d8be8b27ffd259e62c13a0
+    last_write_checksum: sha1:d417db15d574462bdeff98720865607eabdea5c8
+    pristine_git_object: 0f76ad50963c34f2b030dfd5417aa72bc0935d18
   models/components/deferredcustomsearch.go:
     id: 52007dd51574
     last_write_checksum: sha1:0b6b21fbf9af4af9003882132527fb035d2a1750
     pristine_git_object: 5603367742b98c8fac73bd2a151cfe1e5889b269
   models/components/deferredregexsearch.go:
     id: d5d59d7f5e90
-    last_write_checksum: sha1:c2738394daab1957010f80c29f1380c16ec83e2b
-    pristine_git_object: a775c070cc948e5b1f7c060df86db96492c57b16
+    last_write_checksum: sha1:288b9b359fac5cf0fb78cd8326136d5a28af5d61
+    pristine_git_object: a75dad975dd1a740b9c69560169d6f43b05cf485
   models/components/deferredtoolscontrol.go:
     id: d25450c387b4
     last_write_checksum: sha1:3dc1aae1018ce37333a1a15a39704c97895f0316
@@ -18801,8 +18801,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:3dfdf5c53a4cc3cb06b98fd585019174ff4ba9c0
-    pristine_git_object: ca88e51cb9dfb8d976cfbcb4d35be785e0af7457
+    last_write_checksum: sha1:261f44fa2aba054c9b73d3b6f6851c1b6aea71c0
+    pristine_git_object: dfb389e9a78d4bba0715ba24ecfd94aaf325e1fe
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -24867,7 +24867,3 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Go SDK Changes:
-  * `OpenRouter.Endpoints.ListZdrEndpoints()`:  `response.Data[].AllowedPassthroughParameters` **Added**
-  * `OpenRouter.Endpoints.List()`:  `response.Data.Endpoints[].AllowedPassthroughParameters` **Added**
