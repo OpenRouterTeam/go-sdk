@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: f0d497b4be751db04dbe9b0aa3b45cf0
+  docChecksum: 4add0a1033cd2bdc1f02c98ece9f4de7
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.278
-  configChecksum: 4b275c5121b466d43a1b9ac0f8d19859
+  releaseVersion: 0.9.279
+  configChecksum: be2055a367799c114226650f7627b628
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: dff678e5-5d8a-4023-ab17-5e0add7c392c
-  pristine_commit_hash: a58a174418525d307aa4eff891097fcde1674668
-  pristine_tree_hash: cf5dbb100be85de7d869475df443fd790a41836b
+  generation_id: 8540d3ad-38e9-4753-a82b-648f61609b02
+  pristine_commit_hash: e1fc6be26655508b74d48657ebdc1813ba18a590
+  pristine_tree_hash: b1555b00bf12d7cf67bec75c6788b5ffb1f81078
 features:
   go:
     acceptHeaders: 2.81.2
@@ -3149,8 +3149,8 @@ trackedFiles:
     pristine_git_object: a33751bd8d3047c19e617f341445e42058e49c9b
   docs/models/components/createprivateproviderrequest.mdx:
     id: 2aef47a5e76e
-    last_write_checksum: sha1:54b81fc94d6415bf8c32d4718728640abea7cd2c
-    pristine_git_object: db513beb8f2dd85c0e3f7f65f40fb6b516eab4e4
+    last_write_checksum: sha1:9d0be27d3a5a3bf0f8002e58fd09a080e5723c00
+    pristine_git_object: 7e816123677e03334f56dfb758ed739cbffd4f3b
   docs/models/components/createscimgroupmappingrequest.mdx:
     id: 7a850ab74f21
     last_write_checksum: sha1:0a009796e633e6d1ebffd874bce082da48971ad8
@@ -11081,8 +11081,8 @@ trackedFiles:
     pristine_git_object: f8c35f6a99ab48b397ee871376018cda629702fe
   docs/models/components/updateprivateproviderrequest.mdx:
     id: eaeb8a0066fb
-    last_write_checksum: sha1:43650ca83774873dc95cb30db0c9711b39825897
-    pristine_git_object: 4e1818f0f08ffdab0f247d718797afc845a21cf7
+    last_write_checksum: sha1:f314015b5c1ec5be58417be7e37b330885d7c3c2
+    pristine_git_object: 90092021379804752879d18ab7057e364ba8857d
   docs/models/components/updateproviderroutingconfigrequest.mdx:
     id: e334fa5dcb37
     last_write_checksum: sha1:0938bbf65bf861678e0fb7877196956e1cb7505b
@@ -14765,8 +14765,8 @@ trackedFiles:
     pristine_git_object: cc2aadd987ad8385fbfa1845fa9b2d2f69ff62d5
   models/components/createprivateproviderrequest.go:
     id: 5ca8183f2d19
-    last_write_checksum: sha1:dc0ca59b381df4cd221de3630d0af0236c1bdfea
-    pristine_git_object: 5a6ac56eec78d523c1c4403efd118a07ca392f83
+    last_write_checksum: sha1:a531b5fac31ad082b61dac002280fe1004ef9618
+    pristine_git_object: ac47a6984ec43fe3a8e91ff0af528dc92661b26a
   models/components/createscimgroupmappingrequest.go:
     id: d0877fd73b57
     last_write_checksum: sha1:d7556b79d62a134f7e0424864f5ffaadf196bc38
@@ -17721,8 +17721,8 @@ trackedFiles:
     pristine_git_object: 0b7ff938c13fa3fae00fcf59ad55c7e14cedcb84
   models/components/updateprivateproviderrequest.go:
     id: 79dbb8f5f752
-    last_write_checksum: sha1:35f3a676afce306c375a677aea2397c6997c9295
-    pristine_git_object: 77adaec2979142bfb9792a5c2887f4e35d158a36
+    last_write_checksum: sha1:b3b3f0db891575fc9cb0c9d4926350f3183cacf4
+    pristine_git_object: 6db77e2f38a93b53f06be22644424ec8058b1411
   models/components/updateproviderroutingconfigrequest.go:
     id: f73b0482a4dd
     last_write_checksum: sha1:7de62a7f1f34d04a69b3c0ce8b7e63121b9cfd92
@@ -18801,8 +18801,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:261f44fa2aba054c9b73d3b6f6851c1b6aea71c0
-    pristine_git_object: dfb389e9a78d4bba0715ba24ecfd94aaf325e1fe
+    last_write_checksum: sha1:6c0a6c65d765ca88a61ca325d2d695ef44d4d332
+    pristine_git_object: 70e249ed8e123e4624ca8d9895ef79e0e20dfd29
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -24867,3 +24867,4 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
+releaseNotes: "## Go SDK Changes:\n* `OpenRouter.PrivateProviders.Create()`: \n  *  `request.Request.ExtraUpstreamHeaders` **Added**\n* `OpenRouter.PrivateProviders.Update()`: \n  *  `request.UpdatePrivateProviderRequest.ExtraUpstreamHeaders` **Added**\n"

@@ -2,16 +2,33 @@
 
 package components
 
+import (
+	"github.com/OpenRouterTeam/go-sdk/internal/utils"
+)
+
 // CreatePrivateProviderRequest - A private provider serves only your organization, so its endpoints are recorded as retaining no prompts, training on none and publishing none, and pass every data-policy filter your account or guardrails apply.
 type CreatePrivateProviderRequest struct {
 	// HTTPS base URL of an OpenAI-compatible API, used by private endpoints under this provider that set no URL of their own. Without it, each endpoint must set its own. Private, internal, metadata and OpenRouter hosts are rejected.
 	BaseURL *string `json:"base_url,omitzero"`
 	// Defaults to `name`.
 	DisplayName *string `json:"display_name,omitzero"`
+	// Fixed headers sent on every request to this provider, including endpoint validation, such as an integration or tenant ID. Values are not treated as secrets, so never put a credential or personal data here. An update replaces the whole set, and an empty object clears it. Changing the set clears the validation of the endpoints under this provider. Credential, transport and OpenRouter headers are rejected. Responses never return this field.
+	ExtraUpstreamHeaders map[string]string `json:"extra_upstream_headers,omitzero"`
 	// Provider name, shown in your activity, logs and Broadcast output. 2-64 letters, numbers, spaces, dots, underscores or hyphens. Cannot be changed later. Neither the name nor its slug may match a public provider name or slug (case-insensitive); other customers may use the same name.
 	Name string `json:"name"`
 	// 2-64 lowercase letters and numbers, separated by single hyphens. Cannot be changed later. Defaults to the name lowercased, with every run of other characters replaced by a hyphen (`Acme Inference` becomes `acme-inference`).
 	Slug *string `json:"slug,omitzero"`
+}
+
+func (c CreatePrivateProviderRequest) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(c, "", false)
+}
+
+func (c *CreatePrivateProviderRequest) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (c *CreatePrivateProviderRequest) GetBaseURL() *string {
@@ -26,6 +43,13 @@ func (c *CreatePrivateProviderRequest) GetDisplayName() *string {
 		return nil
 	}
 	return c.DisplayName
+}
+
+func (c *CreatePrivateProviderRequest) GetExtraUpstreamHeaders() map[string]string {
+	if c == nil {
+		return nil
+	}
+	return c.ExtraUpstreamHeaders
 }
 
 func (c *CreatePrivateProviderRequest) GetName() string {
