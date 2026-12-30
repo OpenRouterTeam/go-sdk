@@ -2,10 +2,27 @@
 
 package components
 
+import (
+	"github.com/OpenRouterTeam/go-sdk/internal/utils"
+)
+
 type UpdatePrivateProviderRequest struct {
 	// HTTPS base URL of an OpenAI-compatible API, used by private endpoints under this provider that set no URL of their own. Without it, each endpoint must set its own. Private, internal, metadata and OpenRouter hosts are rejected.
 	BaseURL     *string `json:"base_url,omitzero"`
 	DisplayName *string `json:"display_name,omitzero"`
+	// Fixed headers sent on every request to this provider, including endpoint validation, such as an integration or tenant ID. Values are not treated as secrets, so never put a credential or personal data here. An update replaces the whole set, and an empty object clears it. Changing the set clears the validation of the endpoints under this provider. Credential, transport and OpenRouter headers are rejected. Responses never return this field.
+	ExtraUpstreamHeaders map[string]string `json:"extra_upstream_headers,omitzero"`
+}
+
+func (u UpdatePrivateProviderRequest) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UpdatePrivateProviderRequest) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (u *UpdatePrivateProviderRequest) GetBaseURL() *string {
@@ -20,4 +37,11 @@ func (u *UpdatePrivateProviderRequest) GetDisplayName() *string {
 		return nil
 	}
 	return u.DisplayName
+}
+
+func (u *UpdatePrivateProviderRequest) GetExtraUpstreamHeaders() map[string]string {
+	if u == nil {
+		return nil
+	}
+	return u.ExtraUpstreamHeaders
 }
