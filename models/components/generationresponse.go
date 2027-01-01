@@ -156,7 +156,7 @@ type GenerationResponseData struct {
 	UpstreamInferenceCost *float64 `json:"upstream_inference_cost"`
 	// Billed cost of the prompt tokens in USD, after any discount, or null if not recorded. Not a breakdown of upstream_inference_cost
 	UpstreamInferencePromptCost optionalnullable.OptionalNullable[float64] `json:"upstream_inference_prompt_cost,omitzero"`
-	// Flat per-request fee the endpoint charged for this generation in USD, or null if the endpoint has no per-request fee or the fee was not recorded (generations stored before this field existed). Never discounted. Not a breakdown of upstream_inference_cost
+	// Flat per-request fee the endpoint charged for this generation in USD, or null if the endpoint has no per-request fee or the fee was not recorded (generations stored before this field existed). After any discount. Not a breakdown of upstream_inference_cost
 	UpstreamInferenceRequestCost optionalnullable.OptionalNullable[float64] `json:"upstream_inference_request_cost,omitzero"`
 	// Usage amount in USD
 	Usage float64 `json:"usage"`

@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: 4add0a1033cd2bdc1f02c98ece9f4de7
+  docChecksum: e5f6ad956f26a4477efa6a7a9bdb048a
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.279
-  configChecksum: be2055a367799c114226650f7627b628
+  releaseVersion: 0.9.280
+  configChecksum: b270cc2f93c97a93faea5f5afd3e1106
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 8540d3ad-38e9-4753-a82b-648f61609b02
-  pristine_commit_hash: e1fc6be26655508b74d48657ebdc1813ba18a590
-  pristine_tree_hash: b1555b00bf12d7cf67bec75c6788b5ffb1f81078
+  generation_id: 79ceea79-fc8a-40c5-b2e0-9ee5b94fd3f3
+  pristine_commit_hash: 3b3738c565cfb95710153e501a6343a40ed3617d
+  pristine_tree_hash: d7e37f752df51dd45bc6d90e009ceffc1c1aa1b1
 features:
   go:
     acceptHeaders: 2.81.2
@@ -5009,8 +5009,8 @@ trackedFiles:
     pristine_git_object: 29a2d26d50f144bf6e1e04263d58613a768cb8c2
   docs/models/components/generationresponsedata.mdx:
     id: a263f499e0b9
-    last_write_checksum: sha1:a19cae75e38a5ea20ab4bbf02ee804c8bb26d026
-    pristine_git_object: cda931a8a0b50ed49da5d1ff7db7f8de533a69d3
+    last_write_checksum: sha1:e18f167a887027543c89f8236a490b199c08607c
+    pristine_git_object: 78912cba79a5a8c049c2cce1f401649a4a56a179
   docs/models/components/generationresponsedataregion.mdx:
     id: 35fc9233928d
     last_write_checksum: sha1:297ddc32e91e67a3a45b5e0d8bb98ba4ab5c97c0
@@ -15437,8 +15437,8 @@ trackedFiles:
     pristine_git_object: 9fa4e66f1b9e1a0882870f2633e90ffec3e2f698
   models/components/generationresponse.go:
     id: 89ce21b091ac
-    last_write_checksum: sha1:2aee350bc18bda82020aa8d309b02b3ba8463183
-    pristine_git_object: 15fe69d6323c2b44ad0a1387f4ae78ef371e7645
+    last_write_checksum: sha1:7e3b123d7fd56dc0ea23c2b46dc13ca8c45c2a35
+    pristine_git_object: 2d33299c0c92a67ae2b60f30a8f13f0f53ddef83
   models/components/getbyokkeyresponse.go:
     id: 7a2bc074b2e0
     last_write_checksum: sha1:2c730a305b0f4628e664405f1a4f9e23a2285cf4
@@ -18801,8 +18801,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:6c0a6c65d765ca88a61ca325d2d695ef44d4d332
-    pristine_git_object: 70e249ed8e123e4624ca8d9895ef79e0e20dfd29
+    last_write_checksum: sha1:a7223e18766325aca8bd3d8de8b5b742be22359c
+    pristine_git_object: 250995825c2fedcfa56d543e69a2833620073c98
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2
@@ -24867,4 +24867,3 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Go SDK Changes:\n* `OpenRouter.PrivateProviders.Create()`: \n  *  `request.Request.ExtraUpstreamHeaders` **Added**\n* `OpenRouter.PrivateProviders.Update()`: \n  *  `request.UpdatePrivateProviderRequest.ExtraUpstreamHeaders` **Added**\n"
