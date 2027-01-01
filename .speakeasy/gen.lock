@@ -1,18 +1,18 @@
 lockVersion: 2.0.0
 id: 9eea3e30-2722-4060-973b-57b7f1f75dc0
 management:
-  docChecksum: e5f6ad956f26a4477efa6a7a9bdb048a
+  docChecksum: 9a28661f3d6838ebf00890ff389ac89f
   docVersion: 1.0.0
   speakeasyVersion: 1.803.2
   generationVersion: 2.950.13
-  releaseVersion: 0.9.280
-  configChecksum: b270cc2f93c97a93faea5f5afd3e1106
+  releaseVersion: 0.9.281
+  configChecksum: f701a8f2c16e3c3e9402976c492dcdcd
   repoURL: https://github.com/OpenRouterTeam/go-sdk.git
   installationURL: https://github.com/OpenRouterTeam/go-sdk
 persistentEdits:
-  generation_id: 79ceea79-fc8a-40c5-b2e0-9ee5b94fd3f3
-  pristine_commit_hash: 3b3738c565cfb95710153e501a6343a40ed3617d
-  pristine_tree_hash: d7e37f752df51dd45bc6d90e009ceffc1c1aa1b1
+  generation_id: 6706aae5-c8d4-48e8-b8d9-c9c281aa3d34
+  pristine_commit_hash: e2daa087960abe0656366f8cfed75235a37f4c86
+  pristine_tree_hash: 9d21aba596a051bf8a9dba2b5dee248daadf4fd6
 features:
   go:
     acceptHeaders: 2.81.2
@@ -8401,8 +8401,8 @@ trackedFiles:
     pristine_git_object: 45888037c5cfe145603b5a30a79ca2263004ae43
   docs/models/components/outputwebfetchservertoolitem.mdx:
     id: db0ec751b803
-    last_write_checksum: sha1:d038bca8c174668cb924b1781dc294ac6ac99d57
-    pristine_git_object: bd791e1d1ca662e7fc57e9e88e65771c53ffd0ce
+    last_write_checksum: sha1:e6526d576ef70776316691ef1672e6794d62bf53
+    pristine_git_object: 63ca65188fde4e43eb31ca42427cc8c7eb579681
   docs/models/components/outputwebfetchservertoolitemtype.mdx:
     id: 8d565c53d3cd
     last_write_checksum: sha1:2340fab49865097190e92a39a7f41107572e4ce5
@@ -16617,8 +16617,8 @@ trackedFiles:
     pristine_git_object: 9d8de0f096b8235364f0c9fa82212bbd5c9fa21c
   models/components/outputwebfetchservertoolitem.go:
     id: 7e43b62b570d
-    last_write_checksum: sha1:f2a6fc007ed164f0475f51daa565f58735aa8705
-    pristine_git_object: c7310404d34d132346263fc9aea8737fe0bd41b6
+    last_write_checksum: sha1:e4124f298c0f041e4fc3b5e88829d49bea7265fc
+    pristine_git_object: 8b2229defc7e0a1d0a05ddf76c8effa16c374a04
   models/components/outputwebsearchcallitem.go:
     id: 4ce600afdb11
     last_write_checksum: sha1:530db4d06fcd84749b236f60ee6073664351481d
@@ -18801,8 +18801,8 @@ trackedFiles:
     pristine_git_object: 59ceafcc8b55336b0026dda84004f85c1cd16538
   openrouter.go:
     id: 207ad004b774
-    last_write_checksum: sha1:a7223e18766325aca8bd3d8de8b5b742be22359c
-    pristine_git_object: 250995825c2fedcfa56d543e69a2833620073c98
+    last_write_checksum: sha1:8438b8a1bfc4160ccd23ae40e7ebcf55188e1d48
+    pristine_git_object: 63e173e0d2405dcbfe3244ca34f696cd07970186
   optionalnullable/optionalnullable.go:
     id: ce60f259ead3
     last_write_checksum: sha1:b828c94c45116e632925027e4e2c211e971e04e2

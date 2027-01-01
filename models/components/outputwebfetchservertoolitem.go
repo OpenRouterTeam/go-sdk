@@ -39,7 +39,7 @@ type OutputWebFetchServerToolItem struct {
 	// The HTTP status code returned by the upstream URL fetch.
 	HTTPStatus *int64  `json:"httpStatus,omitzero"`
 	ID         *string `json:"id,omitzero"`
-	// The time the content was fetched, as an ISO 8601 timestamp.
+	// The time the content was fetched from the page, as an ISO 8601 timestamp. Absent when the engine returns a page without saying when it fetched it. The `parallel` engine reports only the start of the UTC day.
 	RetrievedAt *string                          `json:"retrieved_at,omitzero"`
 	Status      ToolCallStatus                   `json:"status"`
 	Title       *string                          `json:"title,omitzero"`
